@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Modelo Studio · Vitrinezap — salão, nail, cílios, estética: serviços, galeria e pedido de horário */
+:root{--cor:#B5476B;--sobre-cor:#fff;--fundo:#FAF6F2;--painel:#FFFFFF;--linha:#ECE3DA;--texto:#231B17;--suave:#6F625A;--apagado:#9D9087;--zap:#1FA060}
+.escuro{--fundo:#141011;--painel:#1E191A;--linha:#332B2C;--texto:#F5EEEA;--suave:#C1B4AE;--apagado:#8B7E79}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cor);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.cx{max-width:1120px;margin:0 auto;padding:0 22px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;border:0;font-weight:600;font-size:15.5px;text-decoration:none;white-space:nowrap}
+.bt-cor{background:var(--cor);color:var(--sobre-cor)}
+.bt-cor:hover{filter:brightness(1.08)}
+.bt-linha{background:transparent;border:1px solid var(--linha);color:var(--texto)}
+.bt-zap{background:var(--zap);color:#fff}
+
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo .cx{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 26px/1 "Cormorant Garamond",serif}
+.marca img{height:42px;width:auto}
+.topo nav{display:flex;align-items:center;gap:22px;font-size:15px}
+.topo nav a{text-decoration:none;color:var(--suave)}
+.topo nav .bt{min-height:42px;padding:0 16px;color:var(--sobre-cor)}
+
+.capa .cx{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:60px;padding-bottom:40px}
+.capa .local{font-size:15px;color:var(--suave)}
+.capa h1{margin-top:10px;font-size:clamp(44px,6.6vw,84px);line-height:.98}
+.capa .sub{margin-top:18px;font-size:18px;color:var(--suave);max-width:30em}
+.capa .bts{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.info{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--suave)}
+.info b{color:var(--texto);font-weight:600}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:1/1.05}
+.mosaico div{border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--cor) 60%,var(--painel)),color-mix(in srgb,var(--cor) 20%,var(--painel)))}
+.mosaico div:first-child{grid-row:span 2;border-radius:200px 200px 22px 22px}
+.mosaico img{width:100%;height:100%;object-fit:cover}
+.mosaico div::after,.galeria div::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.35));pointer-events:none}
+.mosaico span{position:absolute;z-index:1;left:14px;bottom:12px;font-size:13px;font-weight:500;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+
+.sec{padding:88px 0 0}
+.sec h2{font-size:clamp(36px,4.8vw,54px);line-height:1.04}
+.sec .lead{margin-top:10px;color:var(--suave);max-width:36em}
+.servicos{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.grupo{grid-column:1/-1;margin-top:18px;font:600 26px/1.2 "Cormorant Garamond",serif;color:var(--cor)}
+.grupo:first-child{margin-top:0}
+.serv{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--linha)}
+.serv .txt{flex:1}
+.serv h3{font:600 17px/1.3 Outfit,sans-serif}
+.serv p{font-size:14.5px;color:var(--suave);margin-top:2px}
+.serv .dur{font-size:13.5px;color:var(--apagado);margin-top:4px}
+.serv .lado{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.serv .preco{font-weight:600;font-size:17px;white-space:nowrap}
+.serv .preco small{display:block;font-size:12px;font-weight:400;color:var(--apagado)}
+.marcar{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--cor);background:transparent;font-size:14px;font-weight:600}
+.marcar:hover,.marcar.ok{background:var(--cor);color:var(--sobre-cor)}
+
+.galeria{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.galeria div{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--cor) 45%,var(--painel)),color-mix(in srgb,var(--cor) 12%,var(--painel)));position:relative}
+.galeria img{width:100%;height:100%;object-fit:cover}
+.galeria span{position:absolute;z-index:1;inset:auto 12px 10px;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.equipe{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pessoa .ft{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--cor) 55%,var(--painel)),color-mix(in srgb,var(--cor) 15%,var(--painel)));display:grid;place-items:center;font:600 60px/1 "Cormorant Garamond",serif;color:rgba(255,255,255,.85)}
+.pessoa .ft img{width:100%;height:100%;object-fit:cover}
+.pessoa b{display:block;margin-top:10px;font-weight:600}
+.pessoa span{font-size:14px;color:var(--suave)}
+
+.regras{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.regras div{padding:20px 22px;border-radius:18px;border:1px solid var(--linha);background:var(--painel);font-size:15px;color:var(--suave)}
+.regras b{display:block;color:var(--texto);margin-bottom:4px}
+
+.reserva{margin-top:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:28px;border-radius:26px;background:var(--painel);border:1px solid var(--linha)}
+.campos{display:flex;flex-direction:column;gap:14px}
+.campos label{font-size:13.5px;color:var(--suave);display:flex;flex-direction:column;gap:6px}
+.campos input,.campos select{height:46px;border-radius:12px;border:1px solid var(--linha);background:var(--fundo);padding:0 12px;font-size:15px}
+.dias,.turnos{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.dias::-webkit-scrollbar{display:none}
+.dia,.turno{flex:none;min-width:62px;padding:10px 12px;border-radius:12px;border:1px solid var(--linha);background:var(--fundo);text-align:center;font-size:13.5px;line-height:1.3}
+.dia b{display:block;font-size:17px}
+.dia[aria-pressed="true"],.turno[aria-pressed="true"]{background:var(--texto);color:var(--fundo);border-color:var(--texto)}
+.escolhidos{display:flex;flex-direction:column;gap:8px}
+.resumo{border-radius:18px;background:var(--fundo);padding:20px;display:flex;flex-direction:column;gap:10px}
+.resumo h3{font:600 24px/1.2 "Cormorant Garamond",serif}
+.resumo ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.resumo li{display:flex;justify-content:space-between;gap:10px}
+.resumo .vazio{color:var(--apagado);font-size:14.5px}
+.resumo .tot{border-top:1px solid var(--linha);padding-top:10px;font-weight:600}
+.resumo small{color:var(--apagado);font-size:12.5px}
+
+footer{margin-top:96px;border-top:1px solid var(--linha);padding:30px 0 120px;color:var(--apagado);font-size:14px}
+footer .cx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:var(--suave);text-decoration:none}
+.flutua{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--zap);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(31,160,96,.6)}
+
+@media (max-width:920px){
+  .capa .cx,.reserva{grid-template-columns:1fr}
+  .mosaico{max-width:440px}
+  .servicos{grid-template-columns:1fr}
+  .galeria,.equipe{grid-template-columns:repeat(2,1fr)}
+  .regras{grid-template-columns:1fr}
+  .topo nav a:not(.bt){display:none}
+}
+@media (max-width:520px){.capa .bts .bt{flex:1 1 100%}.reserva{padding:18px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="dados" type="application/json">/*DADOS*/</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('dados').textContent);
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var zap=function(t){return 'https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t)};
+  var ini=function(n){return esc((n||'?').trim().charAt(0).toUpperCase())};
+  var ZAPICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
+  var r=document.documentElement;
+  if(D.tema==='escuro')document.body.classList.add('escuro');
+  r.style.setProperty('--cor',D.cor||'#B5476B');
+  var h=(D.cor||'#B5476B').replace('#',''),R=parseInt(h.substr(0,2),16),G=parseInt(h.substr(2,2),16),B=parseInt(h.substr(4,2),16);
+  r.style.setProperty('--sobre-cor',(R*299+G*587+B*114)/1000>150?'#231B17':'#FFFFFF');
+  document.title=D.nome+(D.cidade?' | '+D.cidade:'');
+  document.querySelector('meta[name=description]').content=D.sobre||'';
+
+  var S=D.servicos||[], gal=D.galeria||[], eq=D.equipe||[];
+  var grupos=[];S.forEach(function(s){var g=s.categoria||'Serviços';if(grupos.indexOf(g)<0)grupos.push(g)});
+  var precoTxt=function(s){return s.preco==null?'<span class="preco">Sob consulta</span>':'<span class="preco">'+(s.aPartir?'<small>a partir de</small>':'')+brl(s.preco)+'</span>'};
+  var foto=function(f,legenda){return (f?'<img src="'+esc(f)+'" alt="'+esc(legenda||'')+'" loading="lazy">':'')+(legenda?'<span>'+esc(legenda)+'</span>':'')};
+  var gm=gal.slice(0,3);while(gm.length<3)gm.push({});
+
+  $('#app').innerHTML=
+    '<header class="topo"><div class="cx"><a class="marca" href="#">'+(D.logo?'<img src="'+esc(D.logo)+'" alt="'+esc(D.nome)+'">':esc(D.nome))+'</a>'+
+    '<nav aria-label="Principal"><a href="#servicos">Serviços</a>'+(gal.length?'<a href="#trabalhos">Trabalhos</a>':'')+'<a href="#horario">Horário</a><a class="bt bt-cor" href="#horario">Marcar horário</a></nav></div></header>'+
+    '<main><section class="capa"><div class="cx"><div>'+(D.bairro||D.cidade?'<p class="local">'+esc([D.bairro,D.cidade].filter(Boolean).join(', '))+'</p>':'')+
+    '<h1>'+esc(D.titulo||D.nome)+'</h1>'+(D.sobre?'<p class="sub">'+esc(D.sobre)+'</p>':'')+
+    '<div class="bts"><a class="bt bt-cor" href="#horario">Marcar horário</a><a class="bt bt-linha" href="#servicos">Ver serviços e preços</a></div>'+
+    '<div class="info">'+(D.horarios?'<span><b>Horário</b> '+esc(D.horarios)+'</span>':'')+(D.endereco?'<span><b>Endereço</b> '+esc(D.endereco)+'</span>':'')+'</div></div>'+
+    '<div class="mosaico" aria-hidden="true">'+gm.map(function(g){return '<div>'+foto(g.foto,g.legenda)+'</div>'}).join('')+'</div></div></section>'+
+    '<section class="sec" id="servicos"><div class="cx"><h2>Serviços</h2><p class="lead">Toque em "Escolher" nos serviços que você quer. Depois é só escolher o dia e mandar pelo WhatsApp.</p><div class="servicos">'+
+    grupos.map(function(g){return '<p class="grupo">'+esc(g)+'</p>'+S.map(function(s,i){return [s,i]}).filter(function(a){return (a[0].categoria||'Serviços')===g}).map(function(a){var s=a[0],i=a[1];
+      return '<div class="serv"><div class="txt"><h3>'+esc(s.nome)+'</h3>'+(s.descricao?'<p>'+esc(s.descricao)+'</p>':'')+(s.duracao?'<p class="dur">'+esc(s.duracao)+'</p>':'')+'</div><div class="lado">'+precoTxt(s)+'<button class="marcar" type="button" data-i="'+i+'" aria-pressed="false">Escolher</button></div></div>'}).join('')}).join('')+
+    '</div></div></section>'+
+    (gal.length?'<section class="sec" id="trabalhos"><div class="cx"><h2>Trabalhos</h2><div class="galeria">'+gal.map(function(g){return '<div>'+foto(g.foto,g.legenda)+'</div>'}).join('')+'</div></div></section>':'')+
+    (eq.length?'<section class="sec"><div class="cx"><h2>Quem atende</h2><div class="equipe">'+eq.map(function(p){return '<div class="pessoa"><div class="ft">'+(p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy">':ini(p.nome))+'</div><b>'+esc(p.nome)+'</b><span>'+esc(p.funcao||'')+'</span></div>'}).join('')+'</div></div></section>':'')+
+    '<section class="sec" id="horario"><div class="cx"><h2>Pedir horário</h2><p class="lead">Escolha o dia e o turno. O pedido vai para o WhatsApp e o '+esc(D.nome)+' confirma o horário exato.</p>'+
+    '<div class="reserva"><div class="campos"><label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>'+
+    (eq.length>1?'<label>Com quem<select id="prof"><option>Tanto faz</option>'+eq.map(function(p){return '<option>'+esc(p.nome)+'</option>'}).join('')+'</select></label>':'')+
+    '<div><p style="font-size:13.5px;color:var(--suave);margin-bottom:6px">Dia</p><div class="dias" id="dias" role="group" aria-label="Dia"></div></div>'+
+    '<div><p style="font-size:13.5px;color:var(--suave);margin-bottom:6px">Turno</p><div class="turnos" id="turnos" role="group" aria-label="Turno">'+['Manhã','Tarde','Noite'].map(function(t){return '<button class="turno" type="button" aria-pressed="false">'+t+'</button>'}).join('')+'</div></div></div>'+
+    '<div class="resumo"><h3>Seu pedido</h3><ul id="lista"></ul><a class="bt bt-zap" id="enviar" href="#">'+ZAPICO+'Pedir horário no WhatsApp</a><small>O horário só fica marcado depois que o '+esc(D.nome)+' confirmar.</small></div></div>'+
+    ((D.regras||[]).length?'<div class="regras">'+D.regras.map(function(x){return '<div><b>'+esc(x.titulo)+'</b>'+esc(x.texto)+'</div>'}).join('')+'</div>':'')+
+    '</div></section></main>'+
+    '<footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b><br>'+esc(D.endereco||D.cidade||'')+'</div><div style="display:flex;gap:18px;flex-wrap:wrap">'+
+    (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    '<a class="flutua" data-zap="Oi! Vim pelo site da '+esc(D.nome)+'." aria-label="Falar no WhatsApp">'+ZAPICO+'</a>';
+
+  document.querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'});
+
+  // próximos dias de atendimento (D.diasFechados: 0=domingo ... 6=sábado)
+  var fechados=D.diasFechados||[0], nomes=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'], dias=[], d=new Date();
+  while(dias.length<10){ if(fechados.indexOf(d.getDay())<0) dias.push(new Date(d)); d.setDate(d.getDate()+1); }
+  var diaSel=null, turnoSel=null, sel=[];
+  $('#dias').innerHTML=dias.map(function(x,i){return '<button class="dia" type="button" data-i="'+i+'" aria-pressed="false">'+(i===0&&x.toDateString()===new Date().toDateString()?'Hoje':nomes[x.getDay()])+'<b>'+x.getDate()+'</b></button>'}).join('');
+  $('#dias').onclick=function(e){var b=e.target.closest('.dia');if(!b)return;diaSel=dias[+b.dataset.i];document.querySelectorAll('.dia').forEach(function(x){x.setAttribute('aria-pressed',x===b)})};
+  $('#turnos').onclick=function(e){var b=e.target.closest('.turno');if(!b)return;turnoSel=b.textContent;document.querySelectorAll('.turno').forEach(function(x){x.setAttribute('aria-pressed',x===b)})};
+  function lista(){var tot=0,temPreco=true;
+    $('#lista').innerHTML=sel.length?sel.map(function(i){var s=S[i];if(s.preco==null)temPreco=false;else tot+=s.preco;return '<li><span>'+esc(s.nome)+'</span><span>'+(s.preco==null?'sob consulta':(s.aPartir?'a partir de ':'')+brl(s.preco))+'</span></li>'}).join('')+'<li class="tot"><span>Total'+(temPreco?'':' (aproximado)')+'</span><span>'+brl(tot)+'</span></li>'
+      :'<li class="vazio">Nenhum serviço escolhido ainda.</li>';
+    document.querySelectorAll('.marcar').forEach(function(b){var on=sel.indexOf(+b.dataset.i)>=0;b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Escolhido':'Escolher'})}
+  document.querySelector('.servicos').onclick=function(e){var b=e.target.closest('.marcar');if(!b)return;var i=+b.dataset.i,k=sel.indexOf(i);if(k<0)sel.push(i);else sel.splice(k,1);lista()};
+  lista();
+  $('#enviar').onclick=function(e){e.preventDefault();
+    if(!sel.length){$('#servicos').scrollIntoView();return}
+    var nome=$('#nome').value.trim(),prof=$('#prof')?$('#prof').value:'';
+    var dia=diaSel?nomes[diaSel.getDay()]+', '+diaSel.getDate()+'/'+(diaSel.getMonth()+1):'a combinar';
+    var msg='Oi! Quero marcar um horário no '+D.nome+':\n\n'+sel.map(function(i){return '• '+S[i].nome}).join('\n')+
+      '\n\nDia: '+dia+'\nTurno: '+(turnoSel||'a combinar')+(prof&&prof!=='Tanto faz'?'\nCom: '+prof:'')+(nome?'\nNome: '+nome:'');
+    window.open(zap(msg),'_blank','noopener')};
+})();
+</script>
+</body>
+</html>

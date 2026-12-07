@@ -1,0 +1,30 @@
+{
+  "modelo": "boutique",
+  "apelido": "recife-lingerie",
+  "nome": "Recife Lingerie",
+  "titulo": "Para noites que merecem um capricho.",
+  "sobre": "Lingerie, cosméticos sensuais e kits para presente. Pedido pelo WhatsApp e entrega em embalagem discreta.",
+  "whatsapp": "5581982515295",
+  "instagram": "",
+  "cidade": "Recife, PE",
+  "endereco": "Recife, PE",
+  "horarios": "Seg a Sáb, 9h às 21h",
+  "cor": "#E9A6B8",
+  "tema": "escuro",
+  "faixa": "Embalagem discreta, sem o nome da loja na caixa",
+  "destaques": ["Atendimento sigiloso", "Entrega em Recife", "Pix ou cartão"],
+  "categorias": ["Lingerie", "Cosméticos", "Acessórios", "Kits"],
+  "entrega": ["Entrega em Recife (taxa combinada)", "Retirada combinada", "Correios"],
+  "pagamento": ["Pix", "Cartão"],
+  "maior18": true,
+  "produtos": [
+    {"nome": "Conjunto de renda", "categoria": "Lingerie", "preco": 89.9, "tamanhos": ["P","M","G"], "selo": "Mais vendido"},
+    {"nome": "Body rendado", "categoria": "Lingerie", "preco": 119.9, "tamanhos": ["P","M","G"]},
+    {"nome": "Camisola de cetim", "categoria": "Lingerie", "preco": 79.9, "tamanhos": ["Único"]},
+    {"nome": "Gel beijável", "categoria": "Cosméticos", "preco": 24.9, "descricao": "Vários sabores, 15 ml"},
+    {"nome": "Óleo para massagem", "categoria": "Cosméticos", "preco": 34.9, "descricao": "60 ml"},
+    {"nome": "Vela de massagem", "categoria": "Cosméticos", "preco": 49.9},
+    {"nome": "Venda de cetim", "categoria": "Acessórios", "preco": 19.9},
+    {"nome": "Kit noite especial", "categoria": "Kits", "preco": 189.9, "selo": "Para presente", "descricao": "Lingerie, gel e vela"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "modelo": "clinica",
+  "apelido": "ana-lima-psicologa",
+  "nome": "Ana Lima Psicologia",
+  "especialidade": "Psicologia clínica",
+  "titulo": "Um espaço para falar com calma.",
+  "sobre": "Atendimento psicológico para adultos, online e presencial no Espinheiro. Marque uma primeira conversa pelo WhatsApp.",
+  "whatsapp": "5581999565635",
+  "instagram": "",
+  "bairro": "Espinheiro, Recife",
+  "endereco": "Espinheiro, Recife (endereço enviado na confirmação)",
+  "horarios": "Seg a Sex, 8h às 20h",
+  "cor": "#3E7C6B",
+  "mostrarPrecos": false,
+  "modalidades": ["Online", "Presencial"],
+  "destaques": ["Sessões de 50 minutos", "Recibo para reembolso"],
+  "convenios": [],
+  "responsavelTecnico": "Ana Lima · CRP 02/00000",
+  "verboAgendar": "Marcar uma conversa",
+  "textoAtendimentos": "Valores e horários são combinados na primeira conversa.",
+  "servicos": [
+    {"nome": "Psicoterapia individual", "descricao": "Para adultos, com abordagem cognitivo-comportamental", "duracao": "50 min"},
+    {"nome": "Atendimento online", "descricao": "Por chamada de vídeo, de onde você estiver", "duracao": "50 min"},
+    {"nome": "Orientação profissional", "descricao": "Para quem está mudando de carreira", "duracao": "50 min"}
+  ],
+  "profissionais": [
+    {"nome": "Ana Lima", "especialidade": "Psicóloga", "registro": "CRP 02/00000", "sobre": "Atende adultos em ansiedade, luto e mudanças de vida."}
+  ],
+  "perguntas": [
+    {"p": "Como funciona a primeira conversa?", "r": "É um encontro para entender o que te trouxe e combinar dias, valores e formato."},
+    {"p": "Atende por plano de saúde?", "r": "O atendimento é particular, com recibo para você pedir reembolso ao seu plano."}
+  ]
+}

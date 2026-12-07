@@ -1,0 +1,30 @@
+{
+  "modelo": "boutique",
+  "apelido": "atelie-mare",
+  "nome": "Ateliê Maré",
+  "titulo": "Moda leve para o calor de Recife.",
+  "sobre": "Vestidos, conjuntos e acessórios em linho e algodão. Você escolhe aqui e fecha o pedido no WhatsApp.",
+  "whatsapp": "5581999565635",
+  "instagram": "",
+  "cidade": "Recife, PE",
+  "endereco": "Rua da Hora, Espinheiro, Recife",
+  "horarios": "Seg a Sáb, 10h às 19h",
+  "cor": "#1F5F5B",
+  "tema": "claro",
+  "faixa": "Entrega no mesmo dia em Recife para pedidos até 15h",
+  "destaques": ["Troca em 7 dias", "Pix ou cartão em até 3x", "Entrega em Recife"],
+  "categorias": ["Vestidos", "Conjuntos", "Acessórios"],
+  "entrega": ["Entrega em Recife (R$ 12)", "Retirada no Espinheiro", "Correios"],
+  "pagamento": ["Pix", "Cartão em até 3x"],
+  "maior18": false,
+  "produtos": [
+    {"nome": "Vestido midi de linho", "categoria": "Vestidos", "preco": 189.9, "tamanhos": ["P","M","G"], "selo": "Mais vendido", "descricao": "Linho com elastano, forro leve"},
+    {"nome": "Vestido chemise", "categoria": "Vestidos", "preco": 159.9, "precoAntigo": 199.9, "tamanhos": ["P","M","G","GG"], "selo": "Oferta"},
+    {"nome": "Vestido longo estampado", "categoria": "Vestidos", "preco": 229.9, "tamanhos": ["P","M","G"]},
+    {"nome": "Conjunto cropped e saia", "categoria": "Conjuntos", "preco": 179.9, "tamanhos": ["P","M","G"]},
+    {"nome": "Conjunto alfaiataria", "categoria": "Conjuntos", "preco": 249.9, "tamanhos": ["36","38","40","42"]},
+    {"nome": "Conjunto de linho", "categoria": "Conjuntos", "preco": 219.9, "tamanhos": ["P","M","G"], "selo": "Novo"},
+    {"nome": "Bolsa de palha", "categoria": "Acessórios", "preco": 89.9, "descricao": "Feita à mão"},
+    {"nome": "Brinco dourado", "categoria": "Acessórios", "preco": 49.9}
+  ]
+}
