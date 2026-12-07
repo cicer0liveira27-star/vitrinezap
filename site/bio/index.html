@@ -65,7 +65,7 @@ footer a{color:var(--suave)}
     Pedir diagnóstico grátis
   </a>
 
-  <h2>Qual é o seu negócio?<small>Toque no seu e a conversa já começa com o assunto certo.</small></h2>
+  <h2>Qual é o seu negócio?<small>Toque no seu, responda umas perguntas rápidas e mande pelo WhatsApp.</small></h2>
   <div class="lista" id="nichos"></div>
 
   <h2>Conheça antes de chamar</h2>
@@ -83,15 +83,15 @@ footer a{color:var(--suave)}
   var zapIc='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
   var seta='<svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var N=[
-    ['Salão de beleza','Agenda online com horário por profissional','Tenho um salão de beleza'],
-    ['Nail designer','Fotos dos trabalhos e horários livres','Sou nail designer'],
-    ['Cílios e sobrancelhas','Técnicas, manutenção e lembretes','Trabalho com cílios e sobrancelhas'],
-    ['Psicologia','Página com CRP e agenda de sessões','Sou psicólogo(a)'],
-    ['Clínica ou consultório','Consultas, retornos e convênios','Tenho uma clínica ou consultório'],
-    ['Loja ou comércio','Catálogo com pedido no WhatsApp e Pix','Tenho uma loja ou comércio']
+    ['salao','Salão de beleza','Agenda online com horário por profissional'],
+    ['nail','Nail designer','Fotos dos trabalhos e horários livres'],
+    ['cilios','Cílios e sobrancelhas','Técnicas, manutenção e lembretes'],
+    ['psicologia','Psicologia','Página com CRP e agenda de sessões'],
+    ['clinica','Clínica ou consultório','Consultas, retornos e convênios'],
+    ['loja','Loja ou comércio','Catálogo com pedido no WhatsApp e Pix']
   ];
   document.getElementById('nichos').innerHTML=N.map(function(n){
-    return '<a class="link zap" data-zap="Oi! Vim pelo Instagram. '+n[2]+' e quero saber como fica o meu site."><span class="ic">'+zapIc+'</span><div><b>'+n[0]+'</b><span>'+n[1]+'</span></div>'+seta+'</a>';
+    return '<a class="link" href="/comecar?n='+n[0]+'"><span class="ic">'+zapIc+'</span><div><b>'+n[1]+'</b><span>'+n[2]+'</span></div>'+seta+'</a>';
   }).join('');
   document.querySelectorAll('[data-zap]').forEach(function(a){
     a.href='https://wa.me/'+FONE+'?text='+encodeURIComponent(a.getAttribute('data-zap'));
