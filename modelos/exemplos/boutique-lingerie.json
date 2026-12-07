@@ -12,19 +12,94 @@
   "cor": "#E9A6B8",
   "tema": "escuro",
   "faixa": "Embalagem discreta, sem o nome da loja na caixa",
-  "destaques": ["Atendimento sigiloso", "Entrega em Recife", "Pix ou cartão"],
-  "categorias": ["Lingerie", "Cosméticos", "Acessórios", "Kits"],
-  "entrega": ["Entrega em Recife (taxa combinada)", "Retirada combinada", "Correios"],
-  "pagamento": ["Pix", "Cartão"],
+  "destaques": [
+    "Atendimento sigiloso",
+    "Entrega em Recife",
+    "Pix ou cartão"
+  ],
+  "categorias": [
+    "Lingerie",
+    "Cosméticos",
+    "Acessórios",
+    "Kits"
+  ],
+  "entrega": [
+    "Entrega em Recife (taxa combinada)",
+    "Retirada combinada",
+    "Correios"
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão"
+  ],
   "maior18": true,
   "produtos": [
-    {"nome": "Conjunto de renda", "categoria": "Lingerie", "preco": 89.9, "tamanhos": ["P","M","G"], "selo": "Mais vendido"},
-    {"nome": "Body rendado", "categoria": "Lingerie", "preco": 119.9, "tamanhos": ["P","M","G"]},
-    {"nome": "Camisola de cetim", "categoria": "Lingerie", "preco": 79.9, "tamanhos": ["Único"]},
-    {"nome": "Gel beijável", "categoria": "Cosméticos", "preco": 24.9, "descricao": "Vários sabores, 15 ml"},
-    {"nome": "Óleo para massagem", "categoria": "Cosméticos", "preco": 34.9, "descricao": "60 ml"},
-    {"nome": "Vela de massagem", "categoria": "Cosméticos", "preco": 49.9},
-    {"nome": "Venda de cetim", "categoria": "Acessórios", "preco": 19.9},
-    {"nome": "Kit noite especial", "categoria": "Kits", "preco": 189.9, "selo": "Para presente", "descricao": "Lingerie, gel e vela"}
-  ]
+    {
+      "nome": "Conjunto de renda",
+      "categoria": "Lingerie",
+      "preco": 89.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "selo": "Mais vendido",
+      "foto": "https://images.pexels.com/photos/33469138/pexels-photo-33469138.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Body rendado",
+      "categoria": "Lingerie",
+      "preco": 119.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "foto": "https://images.pexels.com/photos/20360915/pexels-photo-20360915.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Camisola de cetim",
+      "categoria": "Lingerie",
+      "preco": 79.9,
+      "tamanhos": [
+        "Único"
+      ],
+      "foto": "https://images.pexels.com/photos/8467379/pexels-photo-8467379.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Gel beijável",
+      "categoria": "Cosméticos",
+      "preco": 24.9,
+      "descricao": "Vários sabores, 15 ml",
+      "foto": "https://images.pexels.com/photos/20065927/pexels-photo-20065927.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Óleo para massagem",
+      "categoria": "Cosméticos",
+      "preco": 34.9,
+      "descricao": "60 ml",
+      "foto": "https://images.pexels.com/photos/8467379/pexels-photo-8467379.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Vela de massagem",
+      "categoria": "Cosméticos",
+      "preco": 49.9,
+      "foto": "https://images.pexels.com/photos/20360915/pexels-photo-20360915.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Venda de cetim",
+      "categoria": "Acessórios",
+      "preco": 19.9,
+      "foto": "https://images.pexels.com/photos/33469138/pexels-photo-33469138.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Kit noite especial",
+      "categoria": "Kits",
+      "preco": 189.9,
+      "selo": "Para presente",
+      "descricao": "Lingerie, gel e vela",
+      "foto": "https://images.pexels.com/photos/20065927/pexels-photo-20065927.jpeg?auto=compress&cs=tinysrgb&w=700"
+    }
+  ],
+  "capa": "https://images.pexels.com/photos/20360915/pexels-photo-20360915.jpeg?auto=compress&cs=tinysrgb&w=900"
 }

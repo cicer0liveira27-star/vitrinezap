@@ -12,28 +12,92 @@
   "horarios": "Seg a Sex, 8h às 18h",
   "cor": "#1D6FA3",
   "mostrarPrecos": true,
-  "modalidades": ["Presencial"],
-  "destaques": ["Estacionamento no prédio", "Retorno em 30 dias incluso"],
-  "convenios": ["Unimed", "Bradesco Saúde", "SulAmérica", "Amil"],
+  "modalidades": [
+    "Presencial"
+  ],
+  "destaques": [
+    "Estacionamento no prédio",
+    "Retorno em 30 dias incluso"
+  ],
+  "convenios": [
+    "Unimed",
+    "Bradesco Saúde",
+    "SulAmérica",
+    "Amil"
+  ],
   "responsavelTecnico": "Dra. Marina Alves · CRM-PE 00000",
   "verboAgendar": "Agendar consulta",
   "textoAtendimentos": "Valores da consulta particular. Com convênio, confirme a cobertura pelo WhatsApp.",
   "servicos": [
-    {"nome": "Consulta dermatológica", "descricao": "Avaliação da pele, cabelos e unhas", "preco": 250, "duracao": "40 min"},
-    {"nome": "Retorno", "descricao": "Em até 30 dias após a consulta", "preco": 0, "duracao": "20 min"},
-    {"nome": "Avaliação estética", "descricao": "Plano de tratamento personalizado", "preco": 150, "duracao": "40 min"},
-    {"nome": "Mapeamento de pintas", "descricao": "Exame com dermatoscópio", "preco": 300, "duracao": "50 min"},
-    {"nome": "Limpeza de pele", "descricao": "Feita por esteticista da clínica", "preco": 180, "duracao": "1 h"},
-    {"nome": "Peeling", "descricao": "Indicado após avaliação", "duracao": "40 min"}
+    {
+      "nome": "Consulta dermatológica",
+      "descricao": "Avaliação da pele, cabelos e unhas",
+      "preco": 250,
+      "duracao": "40 min"
+    },
+    {
+      "nome": "Retorno",
+      "descricao": "Em até 30 dias após a consulta",
+      "preco": 0,
+      "duracao": "20 min"
+    },
+    {
+      "nome": "Avaliação estética",
+      "descricao": "Plano de tratamento personalizado",
+      "preco": 150,
+      "duracao": "40 min"
+    },
+    {
+      "nome": "Mapeamento de pintas",
+      "descricao": "Exame com dermatoscópio",
+      "preco": 300,
+      "duracao": "50 min"
+    },
+    {
+      "nome": "Limpeza de pele",
+      "descricao": "Feita por esteticista da clínica",
+      "preco": 180,
+      "duracao": "1 h"
+    },
+    {
+      "nome": "Peeling",
+      "descricao": "Indicado após avaliação",
+      "duracao": "40 min"
+    }
   ],
   "profissionais": [
-    {"nome": "Dra. Marina Alves", "especialidade": "Dermatologista", "registro": "CRM-PE 00000", "sobre": "Dermatologia clínica e cirúrgica."},
-    {"nome": "Dr. Paulo Nunes", "especialidade": "Dermatologista", "registro": "CRM-PE 00001", "sobre": "Tricologia e doenças das unhas."},
-    {"nome": "Júlia Castro", "especialidade": "Esteticista", "registro": "", "sobre": "Limpeza de pele e protocolos faciais."}
+    {
+      "nome": "Dra. Marina Alves",
+      "especialidade": "Dermatologista",
+      "registro": "CRM-PE 00000",
+      "sobre": "Dermatologia clínica e cirúrgica."
+    },
+    {
+      "nome": "Dr. Paulo Nunes",
+      "especialidade": "Dermatologista",
+      "registro": "CRM-PE 00001",
+      "sobre": "Tricologia e doenças das unhas."
+    },
+    {
+      "nome": "Júlia Castro",
+      "especialidade": "Esteticista",
+      "registro": "",
+      "sobre": "Limpeza de pele e protocolos faciais."
+    }
   ],
   "perguntas": [
-    {"p": "Atende convênio?", "r": "Sim: Unimed, Bradesco Saúde, SulAmérica e Amil. Confirme a cobertura do seu plano pelo WhatsApp."},
-    {"p": "Preciso de pedido médico?", "r": "Não para a consulta. Alguns convênios pedem autorização para procedimentos."},
-    {"p": "Como desmarco?", "r": "Pelo WhatsApp, com pelo menos 24 horas de antecedência."}
-  ]
+    {
+      "p": "Atende convênio?",
+      "r": "Sim: Unimed, Bradesco Saúde, SulAmérica e Amil. Confirme a cobertura do seu plano pelo WhatsApp."
+    },
+    {
+      "p": "Preciso de pedido médico?",
+      "r": "Não para a consulta. Alguns convênios pedem autorização para procedimentos."
+    },
+    {
+      "p": "Como desmarco?",
+      "r": "Pelo WhatsApp, com pelo menos 24 horas de antecedência."
+    }
+  ],
+  "capa": "https://images.pexels.com/photos/7446661/pexels-photo-7446661.jpeg?auto=compress&cs=tinysrgb&w=900"
 }

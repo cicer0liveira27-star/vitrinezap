@@ -10,30 +10,126 @@
   "cidade": "Recife",
   "endereco": "Av. Conselheiro Aguiar, Boa Viagem",
   "horarios": "Ter a Sáb, 9h às 19h",
-  "diasFechados": [0, 1],
+  "diasFechados": [
+    0,
+    1
+  ],
   "cor": "#B5476B",
   "tema": "claro",
   "servicos": [
-    {"categoria": "Cabelo", "nome": "Escova", "preco": 60, "duracao": "45 min"},
-    {"categoria": "Cabelo", "nome": "Corte feminino", "preco": 90, "duracao": "1 h", "descricao": "Com lavagem e finalização"},
-    {"categoria": "Cabelo", "nome": "Coloração", "preco": 180, "aPartir": true, "duracao": "2 h", "descricao": "Valor final depende do comprimento"},
-    {"categoria": "Cabelo", "nome": "Progressiva", "preco": 250, "aPartir": true, "duracao": "3 h"},
-    {"categoria": "Unhas", "nome": "Mão e pé", "preco": 55, "duracao": "1 h"},
-    {"categoria": "Unhas", "nome": "Alongamento em gel", "preco": 150, "duracao": "2 h"},
-    {"categoria": "Cílios e sobrancelhas", "nome": "Design de sobrancelha", "preco": 40, "duracao": "30 min"},
-    {"categoria": "Cílios e sobrancelhas", "nome": "Volume brasileiro", "preco": 140, "duracao": "2 h"}
+    {
+      "categoria": "Cabelo",
+      "nome": "Escova",
+      "preco": 60,
+      "duracao": "45 min"
+    },
+    {
+      "categoria": "Cabelo",
+      "nome": "Corte feminino",
+      "preco": 90,
+      "duracao": "1 h",
+      "descricao": "Com lavagem e finalização"
+    },
+    {
+      "categoria": "Cabelo",
+      "nome": "Coloração",
+      "preco": 180,
+      "aPartir": true,
+      "duracao": "2 h",
+      "descricao": "Valor final depende do comprimento"
+    },
+    {
+      "categoria": "Cabelo",
+      "nome": "Progressiva",
+      "preco": 250,
+      "aPartir": true,
+      "duracao": "3 h"
+    },
+    {
+      "categoria": "Unhas",
+      "nome": "Mão e pé",
+      "preco": 55,
+      "duracao": "1 h"
+    },
+    {
+      "categoria": "Unhas",
+      "nome": "Alongamento em gel",
+      "preco": 150,
+      "duracao": "2 h"
+    },
+    {
+      "categoria": "Cílios e sobrancelhas",
+      "nome": "Design de sobrancelha",
+      "preco": 40,
+      "duracao": "30 min"
+    },
+    {
+      "categoria": "Cílios e sobrancelhas",
+      "nome": "Volume brasileiro",
+      "preco": 140,
+      "duracao": "2 h"
+    }
   ],
   "galeria": [
-    {"legenda": "Coloração"}, {"legenda": "Alongamento em gel"}, {"legenda": "Volume brasileiro"}, {"legenda": "Escova"}
+    {
+      "legenda": "Nosso espaço",
+      "foto": "https://images.pexels.com/photos/7750099/pexels-photo-7750099.jpeg?auto=compress&cs=tinysrgb&w=900"
+    },
+    {
+      "legenda": "Alongamento em gel",
+      "foto": "https://images.pexels.com/photos/22668324/pexels-photo-22668324.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Volume brasileiro",
+      "foto": "https://images.pexels.com/photos/5128220/pexels-photo-5128220.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Esmaltação",
+      "foto": "https://images.pexels.com/photos/3997382/pexels-photo-3997382.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Cílios",
+      "foto": "https://images.pexels.com/photos/8554941/pexels-photo-8554941.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Gel na cabine UV",
+      "foto": "https://images.pexels.com/photos/9099607/pexels-photo-9099607.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Manicure",
+      "foto": "https://images.pexels.com/photos/3997386/pexels-photo-3997386.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Fio a fio",
+      "foto": "https://images.pexels.com/photos/7755531/pexels-photo-7755531.jpeg?auto=compress&cs=tinysrgb&w=700"
+    }
   ],
   "equipe": [
-    {"nome": "Bela Souza", "funcao": "Cabeleireira"},
-    {"nome": "Carla Lima", "funcao": "Nail designer"},
-    {"nome": "Dani Rocha", "funcao": "Lash designer"}
+    {
+      "nome": "Bela Souza",
+      "funcao": "Cabeleireira"
+    },
+    {
+      "nome": "Carla Lima",
+      "funcao": "Nail designer"
+    },
+    {
+      "nome": "Dani Rocha",
+      "funcao": "Lash designer"
+    }
   ],
   "regras": [
-    {"titulo": "Atraso", "texto": "Tolerância de 15 minutos. Depois disso o horário pode ser remarcado."},
-    {"titulo": "Desmarcar", "texto": "Avise com 24 horas de antecedência pelo WhatsApp."},
-    {"titulo": "Pagamento", "texto": "Pix, cartão ou dinheiro no dia do atendimento."}
+    {
+      "titulo": "Atraso",
+      "texto": "Tolerância de 15 minutos. Depois disso o horário pode ser remarcado."
+    },
+    {
+      "titulo": "Desmarcar",
+      "texto": "Avise com 24 horas de antecedência pelo WhatsApp."
+    },
+    {
+      "titulo": "Pagamento",
+      "texto": "Pix, cartão ou dinheiro no dia do atendimento."
+    }
   ]
 }

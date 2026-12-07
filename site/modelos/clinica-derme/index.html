@@ -216,7 +216,8 @@ footer a{color:var(--suave);text-decoration:none}
    "p": "Como desmarco?",
    "r": "Pelo WhatsApp, com pelo menos 24 horas de antecedência."
   }
- ]
+ ],
+ "capa": "https://images.pexels.com/photos/7446661/pexels-photo-7446661.jpeg?auto=compress&cs=tinysrgb&w=900"
 }</script>
 <script>
 (function(){
@@ -245,7 +246,7 @@ footer a{color:var(--suave);text-decoration:none}
     '<h1>'+esc(D.titulo||D.nome)+'</h1>'+(D.sobre?'<p class="sub">'+esc(D.sobre)+'</p>':'')+
     '<div class="bts"><a class="bt bt-cor" href="#agendar">'+esc(verbo)+'</a><a class="bt bt-linha" href="#atendimentos">Ver atendimentos</a></div>'+
     '<div class="fatos">'+(D.modalidades||[]).concat(D.destaques||[]).map(function(f){return '<span>'+OK+esc(f)+'</span>'}).join('')+'</div></div>'+
-    '<div class="cartao"><div class="ft">'+(p0.foto?'<img src="'+esc(p0.foto)+'" alt="'+esc(p0.nome)+'">':ini(p0.nome||D.nome))+'</div><h3>'+esc(p0.nome||D.nome)+'</h3><p>'+esc([p0.especialidade,p0.registro].filter(Boolean).join(' · '))+'</p>'+
+    '<div class="cartao"><div class="ft">'+(D.capa?'<img src="'+esc(D.capa)+'" alt="">':p0.foto?'<img src="'+esc(p0.foto)+'" alt="'+esc(p0.nome)+'">':ini(p0.nome||D.nome))+'</div><h3>'+esc(p0.nome||D.nome)+'</h3><p>'+esc([p0.especialidade,p0.registro].filter(Boolean).join(' · '))+'</p>'+
     '<ul>'+(D.horarios?'<li><span>Horário</span>'+esc(D.horarios)+'</li>':'')+(D.bairro?'<li><span>Local</span>'+esc(D.bairro)+'</li>':'')+((D.convenios||[]).length?'<li><span>Convênios</span>'+D.convenios.length+' aceitos</li>':'')+'</ul></div></div></section>'+
     '<section class="sec" id="atendimentos"><div class="cx"><h2>Atendimentos</h2>'+(D.textoAtendimentos?'<p class="lead">'+esc(D.textoAtendimentos)+'</p>':'')+'<div class="lista">'+
     S.map(function(s){return '<div class="item"><h3>'+esc(s.nome)+'</h3>'+(s.descricao?'<p>'+esc(s.descricao)+'</p>':'')+

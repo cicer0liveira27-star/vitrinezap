@@ -35,3 +35,11 @@ Três layouts prontos. O cliente escolhe um em vitrinezap-recife.vercel.app/mode
   (false para psicologia), `modalidades`, `responsavelTecnico`, `verboAgendar`, `perguntas`.
 
 Os pedidos e horários chegam no WhatsApp do cliente. Para agenda com login e painel, use o plano Agenda (deploy/novo-cliente-vitrinezap.py).
+
+## Fotos de exemplo (Pexels)
+
+Os exemplos usam fotos gratuitas do Pexels, ligadas direto pelo endereço:
+`https://images.pexels.com/photos/<número>/pexels-photo-<número>.jpeg?auto=compress&cs=tinysrgb&w=700`
+O número é o final do link da foto no site do Pexels. Para o cliente real, troque pelas fotos dele:
+fotos reais do espaço e dos produtos vendem mais e evitam que o site pareça genérico.
+Evite usar foto de pessoa do Pexels como se fosse a profissional do cliente.
