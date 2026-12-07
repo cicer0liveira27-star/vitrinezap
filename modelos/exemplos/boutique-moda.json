@@ -3,7 +3,7 @@
   "apelido": "atelie-mare",
   "nome": "Ateliê Maré",
   "titulo": "Moda leve para o calor de Recife.",
-  "sobre": "Vestidos, conjuntos e acessórios em linho e algodão. Você escolhe aqui e fecha o pedido no WhatsApp.",
+  "sobre": "Vestidos, camisas e acessórios em linho e algodão. Você escolhe aqui e fecha o pedido no WhatsApp.",
   "whatsapp": "5581999565635",
   "instagram": "",
   "cidade": "Recife, PE",
@@ -19,7 +19,7 @@
   ],
   "categorias": [
     "Vestidos",
-    "Conjuntos",
+    "Camisas e blusas",
     "Acessórios"
   ],
   "entrega": [
@@ -34,7 +34,7 @@
   "maior18": false,
   "produtos": [
     {
-      "nome": "Vestido midi de linho",
+      "nome": "Vestido floral",
       "categoria": "Vestidos",
       "preco": 189.9,
       "tamanhos": [
@@ -43,12 +43,12 @@
         "G"
       ],
       "selo": "Mais vendido",
-      "descricao": "Linho com elastano, forro leve",
+      "descricao": "Viscose leve, estampa de flores",
       "foto": "https://images.pexels.com/photos/8386652/pexels-photo-8386652.jpeg?auto=compress&cs=tinysrgb&w=700"
     },
     {
-      "nome": "Vestido chemise",
-      "categoria": "Vestidos",
+      "nome": "Camisa de linho",
+      "categoria": "Camisas e blusas",
       "preco": 159.9,
       "precoAntigo": 199.9,
       "tamanhos": [
@@ -58,12 +58,13 @@
         "GG"
       ],
       "selo": "Oferta",
+      "descricao": "Várias cores",
       "foto": "https://images.pexels.com/photos/4857762/pexels-photo-4857762.jpeg?auto=compress&cs=tinysrgb&w=700"
     },
     {
-      "nome": "Vestido longo estampado",
-      "categoria": "Vestidos",
-      "preco": 229.9,
+      "nome": "Blusa de linho amarela",
+      "categoria": "Camisas e blusas",
+      "preco": 129.9,
       "tamanhos": [
         "P",
         "M",
@@ -72,51 +73,36 @@
       "foto": "https://images.pexels.com/photos/5531746/pexels-photo-5531746.jpeg?auto=compress&cs=tinysrgb&w=700"
     },
     {
-      "nome": "Conjunto cropped e saia",
-      "categoria": "Conjuntos",
-      "preco": 179.9,
-      "tamanhos": [
-        "P",
-        "M",
-        "G"
-      ],
-      "foto": "https://images.pexels.com/photos/8483487/pexels-photo-8483487.jpeg?auto=compress&cs=tinysrgb&w=700"
-    },
-    {
-      "nome": "Conjunto alfaiataria",
-      "categoria": "Conjuntos",
-      "preco": 249.9,
-      "tamanhos": [
-        "36",
-        "38",
-        "40",
-        "42"
-      ],
-      "foto": "https://images.pexels.com/photos/33469138/pexels-photo-33469138.jpeg?auto=compress&cs=tinysrgb&w=700"
-    },
-    {
-      "nome": "Conjunto de linho",
-      "categoria": "Conjuntos",
-      "preco": 219.9,
+      "nome": "Camisa de botão",
+      "categoria": "Camisas e blusas",
+      "preco": 139.9,
       "tamanhos": [
         "P",
         "M",
         "G"
       ],
       "selo": "Novo",
-      "foto": "https://images.pexels.com/photos/4857762/pexels-photo-4857762.jpeg?auto=compress&cs=tinysrgb&w=700"
+      "descricao": "Algodão, cores sortidas",
+      "foto": "https://images.pexels.com/photos/8483487/pexels-photo-8483487.jpeg?auto=compress&cs=tinysrgb&w=700"
     },
     {
-      "nome": "Bolsa de palha",
+      "nome": "Kit presente com perfume",
       "categoria": "Acessórios",
-      "preco": 89.9,
-      "descricao": "Feita à mão",
+      "preco": 219.9,
+      "descricao": "Peça de roupa, perfume e nécessaire",
+      "foto": "https://images.pexels.com/photos/33469138/pexels-photo-33469138.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "nome": "Brinco de argola",
+      "categoria": "Acessórios",
+      "preco": 49.9,
       "foto": "https://images.pexels.com/photos/2986445/pexels-photo-2986445.jpeg?auto=compress&cs=tinysrgb&w=700"
     },
     {
-      "nome": "Brinco dourado",
+      "nome": "Conjunto de joias douradas",
       "categoria": "Acessórios",
-      "preco": 49.9,
+      "preco": 119.9,
+      "descricao": "Anel, pulseira e brinco",
       "foto": "https://images.pexels.com/photos/7248760/pexels-photo-7248760.jpeg?auto=compress&cs=tinysrgb&w=700"
     }
   ],
