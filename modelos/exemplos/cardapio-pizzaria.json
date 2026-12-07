@@ -1,0 +1,211 @@
+{
+  "modelo": "cardapio",
+  "apelido": "forno-de-casa",
+  "nome": "Forno de Casa Pizzaria",
+  "sobre": "Pizza de massa de longa fermentação, assada no forno a lenha. Entregamos em toda a Zona Norte.",
+  "cidade": "Recife, PE",
+  "endereco": "Estrada do Arraial, Casa Amarela, Recife",
+  "cor": "#C62828",
+  "tema": "escuro",
+  "capa": "https://images.pexels.com/photos/9685264/pexels-photo-9685264.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "tempoEntrega": "45–60 min",
+  "pedidoMinimo": 40,
+  "funcionamento": [
+    {
+      "dias": [
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "abre": "18:30",
+      "fecha": "00:00"
+    }
+  ],
+  "bairros": [
+    {
+      "nome": "Casa Amarela",
+      "taxa": 0
+    },
+    {
+      "nome": "Casa Forte",
+      "taxa": 5
+    },
+    {
+      "nome": "Graças",
+      "taxa": 6
+    },
+    {
+      "nome": "Espinheiro",
+      "taxa": 6
+    },
+    {
+      "nome": "Tamarineira",
+      "taxa": 5
+    },
+    {
+      "nome": "Parnamirim",
+      "taxa": 5
+    }
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "destaques": [
+    "Forno a lenha",
+    "Massa de 48 horas",
+    "Entrega grátis em Casa Amarela"
+  ],
+  "itens": [
+    {
+      "categoria": "Pizzas tradicionais",
+      "nome": "Margherita",
+      "descricao": "Molho de tomate, muçarela, tomate e manjericão.",
+      "selo": "Clássica",
+      "foto": "https://images.pexels.com/photos/31596394/pexels-photo-31596394.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "Média (6 fatias)",
+          "preco": 49
+        },
+        {
+          "nome": "Grande (8 fatias)",
+          "preco": 62
+        }
+      ],
+      "adicionais": [
+        {
+          "nome": "Borda de catupiry",
+          "preco": 10
+        },
+        {
+          "nome": "Borda de cheddar",
+          "preco": 10
+        }
+      ]
+    },
+    {
+      "categoria": "Pizzas tradicionais",
+      "nome": "Calabresa",
+      "descricao": "Calabresa fatiada, cebola roxa e azeitona.",
+      "foto": "https://images.pexels.com/photos/31094832/pexels-photo-31094832.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "Média (6 fatias)",
+          "preco": 47
+        },
+        {
+          "nome": "Grande (8 fatias)",
+          "preco": 59
+        }
+      ],
+      "adicionais": [
+        {
+          "nome": "Borda de catupiry",
+          "preco": 10
+        }
+      ]
+    },
+    {
+      "categoria": "Pizzas tradicionais",
+      "nome": "Pepperoni",
+      "descricao": "Muçarela e pepperoni em dobro.",
+      "selo": "Mais pedido",
+      "foto": "https://images.pexels.com/photos/31587831/pexels-photo-31587831.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "Média (6 fatias)",
+          "preco": 55
+        },
+        {
+          "nome": "Grande (8 fatias)",
+          "preco": 69
+        }
+      ],
+      "adicionais": [
+        {
+          "nome": "Borda de cheddar",
+          "preco": 10
+        }
+      ]
+    },
+    {
+      "categoria": "Pizzas da casa",
+      "nome": "Nordestina",
+      "descricao": "Carne de sol desfiada, queijo coalho, cebola e nata.",
+      "selo": "Da casa",
+      "foto": "https://images.pexels.com/photos/5903315/pexels-photo-5903315.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "Média (6 fatias)",
+          "preco": 58
+        },
+        {
+          "nome": "Grande (8 fatias)",
+          "preco": 74
+        }
+      ]
+    },
+    {
+      "categoria": "Pizzas da casa",
+      "nome": "Quatro queijos",
+      "descricao": "Muçarela, provolone, gorgonzola e parmesão.",
+      "foto": "https://images.pexels.com/photos/6223186/pexels-photo-6223186.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "Média (6 fatias)",
+          "preco": 56
+        },
+        {
+          "nome": "Grande (8 fatias)",
+          "preco": 70
+        }
+      ]
+    },
+    {
+      "categoria": "Pizzas doces",
+      "nome": "Banana com canela",
+      "descricao": "Banana, açúcar, canela e leite condensado.",
+      "tamanhos": [
+        {
+          "nome": "Brotinho",
+          "preco": 29
+        },
+        {
+          "nome": "Média",
+          "preco": 42
+        }
+      ]
+    },
+    {
+      "categoria": "Pizzas doces",
+      "nome": "Romeu e Julieta",
+      "descricao": "Goiabada cascão e queijo.",
+      "tamanhos": [
+        {
+          "nome": "Brotinho",
+          "preco": 29
+        },
+        {
+          "nome": "Média",
+          "preco": 42
+        }
+      ]
+    },
+    {
+      "categoria": "Bebidas",
+      "nome": "Refrigerante 2 L",
+      "preco": 14
+    },
+    {
+      "categoria": "Bebidas",
+      "nome": "Cerveja long neck",
+      "preco": 10
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

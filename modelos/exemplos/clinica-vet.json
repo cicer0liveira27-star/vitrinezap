@@ -1,0 +1,88 @@
+{
+  "apelido": "vet-amigo",
+  "nome": "Clínica Vet Amigo",
+  "especialidade": "Clínica veterinária",
+  "titulo": "Cuidado de verdade para quem é da família.",
+  "sobre": "Consultas, vacinas e exames para cães e gatos em Boa Viagem. Agende pelo WhatsApp.",
+  "bairro": "Boa Viagem, Recife",
+  "endereco": "Rua Padre Carapuceiro, Boa Viagem, Recife",
+  "horarios": "Seg a Sáb, 8h às 20h",
+  "cor": "#EF6C00",
+  "mostrarPrecos": true,
+  "modalidades": [
+    "Presencial",
+    "Domiciliar"
+  ],
+  "destaques": [
+    "Atende gatos em sala separada",
+    "Exames no local"
+  ],
+  "convenios": [
+    "Petlove",
+    "Porto Pet"
+  ],
+  "responsavelTecnico": "Dra. Fernanda Lira · CRMV-PE 0000",
+  "verboAgendar": "Agendar consulta",
+  "textoAtendimentos": "Valores de referência. Exames e medicações à parte.",
+  "capa": "https://images.unsplash.com/photo-1770836037289-e00e5f351d11?auto=format&fit=crop&w=900&q=75",
+  "servicos": [
+    {
+      "nome": "Consulta clínica",
+      "descricao": "Cães e gatos",
+      "preco": 150,
+      "duracao": "30 min"
+    },
+    {
+      "nome": "Vacina V10",
+      "descricao": "Com aplicação",
+      "preco": 90,
+      "duracao": "15 min"
+    },
+    {
+      "nome": "Vacina antirrábica",
+      "preco": 60,
+      "duracao": "15 min"
+    },
+    {
+      "nome": "Castração",
+      "descricao": "Com avaliação pré-cirúrgica",
+      "preco": 450,
+      "duracao": "Agendada"
+    },
+    {
+      "nome": "Exame de sangue",
+      "descricao": "Hemograma completo",
+      "preco": 80,
+      "duracao": "Resultado em 24 h"
+    },
+    {
+      "nome": "Consulta em casa",
+      "descricao": "Zona Sul",
+      "preco": 220,
+      "duracao": "40 min"
+    }
+  ],
+  "profissionais": [
+    {
+      "nome": "Dra. Fernanda Lira",
+      "especialidade": "Clínica geral",
+      "registro": "CRMV-PE 0000",
+      "sobre": "Responsável técnica."
+    },
+    {
+      "nome": "Dr. Tiago Moura",
+      "especialidade": "Felinos",
+      "registro": "CRMV-PE 0001",
+      "sobre": "Medicina de gatos."
+    }
+  ],
+  "perguntas": [
+    {
+      "p": "Atendem emergência?",
+      "r": "Em horário comercial, sim. Ligue antes para prepararmos o atendimento."
+    }
+  ],
+  "modelo": "clinica",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

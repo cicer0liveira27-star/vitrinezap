@@ -1,0 +1,84 @@
+{
+  "apelido": "fisio-movimento",
+  "nome": "Fisio Movimento",
+  "especialidade": "Fisioterapia e pilates",
+  "titulo": "Volte a se mexer sem dor.",
+  "sobre": "Fisioterapia ortopédica, pilates clínico e reabilitação pós-cirúrgica na Madalena.",
+  "bairro": "Madalena, Recife",
+  "endereco": "Rua Benfica, Madalena, Recife",
+  "horarios": "Seg a Sex, 6h às 21h · Sáb, 7h às 12h",
+  "cor": "#3949AB",
+  "mostrarPrecos": false,
+  "modalidades": [
+    "Presencial",
+    "Domiciliar"
+  ],
+  "destaques": [
+    "Atendimento individual",
+    "Estacionamento"
+  ],
+  "convenios": [
+    "Unimed",
+    "Hapvida",
+    "Bradesco Saúde"
+  ],
+  "responsavelTecnico": "Dr. André Lemos · CREFITO-1 000000-F",
+  "verboAgendar": "Agendar avaliação",
+  "textoAtendimentos": "Particular ou convênio. Confirme pelo WhatsApp.",
+  "capa": "https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=900&q=75",
+  "servicos": [
+    {
+      "nome": "Avaliação fisioterapêutica",
+      "descricao": "Testes e plano de tratamento",
+      "duracao": "50 min"
+    },
+    {
+      "nome": "Fisioterapia ortopédica",
+      "descricao": "Coluna, joelho, ombro",
+      "duracao": "50 min"
+    },
+    {
+      "nome": "Pilates clínico",
+      "descricao": "Turmas de até 3 pessoas",
+      "duracao": "50 min"
+    },
+    {
+      "nome": "Pós-operatório",
+      "descricao": "LCA, prótese e coluna",
+      "duracao": "1 h"
+    },
+    {
+      "nome": "RPG",
+      "descricao": "Reeducação postural",
+      "duracao": "1 h"
+    },
+    {
+      "nome": "Atendimento domiciliar",
+      "descricao": "Para quem não pode sair",
+      "duracao": "1 h"
+    }
+  ],
+  "profissionais": [
+    {
+      "nome": "Dr. André Lemos",
+      "especialidade": "Fisioterapeuta ortopédico",
+      "registro": "CREFITO-1 000000-F",
+      "sobre": "Responsável técnico."
+    },
+    {
+      "nome": "Dra. Lúcia Prado",
+      "especialidade": "Fisioterapeuta e instrutora de pilates",
+      "registro": "CREFITO-1 000001-F",
+      "sobre": "Pilates clínico."
+    }
+  ],
+  "perguntas": [
+    {
+      "p": "Precisa de pedido médico?",
+      "r": "Para convênio, sim. No particular, pode vir direto para a avaliação."
+    }
+  ],
+  "modelo": "clinica",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

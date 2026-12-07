@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Modelo Clínica · Vitrinezap — clínicas, consultórios e psicologia */
+:root{--cor:#1D6FA3;--sobre-cor:#fff;--clara:#EAF3F8;--fundo:#FFFFFF;--fundo2:#F5F8FA;--linha:#E1E8ED;--texto:#122230;--suave:#56687A;--apagado:#8495A6;--zap:#1FA060}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.65 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:Sora,sans-serif;font-weight:600;letter-spacing:-.03em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cor);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.cx{max-width:1120px;margin:0 auto;padding:0 22px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:0;font-weight:600;font-size:15.5px;text-decoration:none;white-space:nowrap}
+.bt-cor{background:var(--cor);color:var(--sobre-cor)}
+.bt-cor:hover{filter:brightness(1.08)}
+.bt-linha{background:var(--fundo);border:1px solid var(--linha)}
+.bt-zap{background:var(--zap);color:#fff}
+
+.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo .cx{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.marca img{height:40px;width:auto}
+.marca i{width:34px;height:34px;border-radius:10px;background:var(--cor);display:grid;place-items:center}
+.topo nav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
+.topo nav a{text-decoration:none;color:var(--suave)}
+.topo nav .bt{min-height:42px;padding:0 16px;color:var(--sobre-cor)}
+
+.capa{background:linear-gradient(180deg,var(--clara),var(--fundo))}
+.capa .cx{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:64px}
+.capa .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--cor);background:var(--fundo);border:1px solid var(--linha);padding:6px 12px;border-radius:999px}
+.capa h1{margin-top:16px;font-size:clamp(36px,5.2vw,60px);line-height:1.06}
+.capa .sub{margin-top:16px;font-size:18px;color:var(--suave);max-width:32em}
+.capa .bts{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.fatos{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.fatos span{display:flex;align-items:center;gap:8px;font-size:14.5px;padding:8px 12px;border-radius:10px;background:var(--fundo);border:1px solid var(--linha)}
+.fatos svg{color:var(--cor);flex:none}
+.cartao{background:var(--fundo);border:1px solid var(--linha);border-radius:24px;padding:24px;box-shadow:0 30px 70px -40px rgba(18,34,48,.35)}
+.cartao .ft{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,var(--cor),color-mix(in srgb,var(--cor) 35%,#fff));display:grid;place-items:center;color:#fff;font-size:64px;font-weight:700}
+.cartao .ft img{width:100%;height:100%;object-fit:cover}
+.cartao h3{margin-top:16px;font-size:20px}
+.cartao p{color:var(--suave);font-size:14.5px}
+.cartao ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.cartao li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linha);padding-top:8px}
+.cartao li span{color:var(--suave)}
+
+.sec{padding:88px 0 0}
+.sec.cinza{background:var(--fundo2);padding:72px 0;margin-top:88px}
+.sec h2{font-size:clamp(28px,3.8vw,40px);line-height:1.12}
+.sec .lead{margin-top:10px;color:var(--suave);max-width:38em}
+.lista{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.item{padding:22px;border-radius:18px;border:1px solid var(--linha);background:var(--fundo);display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:17px}
+.item p{font-size:14.5px;color:var(--suave)}
+.item .pe{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.item .pe b{font-size:16px}
+.item .pe span{color:var(--apagado)}
+.item a{color:var(--cor);font-weight:600;text-decoration:none;font-size:14.5px}
+.profs{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prof{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--fundo);border:1px solid var(--linha)}
+.prof .ft{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none;background:var(--clara);color:var(--cor);display:grid;place-items:center;font-weight:700;font-size:26px}
+.prof .ft img{width:100%;height:100%;object-fit:cover}
+.prof b{display:block;font-size:16.5px}
+.prof .reg{font-size:13px;color:var(--apagado)}
+.prof p{font-size:14.5px;color:var(--suave);margin-top:6px}
+.conv{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.conv span{padding:8px 14px;border-radius:10px;border:1px solid var(--linha);background:var(--fundo);font-size:14.5px;font-weight:500}
+
+.agenda{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.form{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:22px;border:1px solid var(--linha);background:var(--fundo)}
+.form label{font-size:13.5px;color:var(--suave);display:flex;flex-direction:column;gap:6px;font-weight:500}
+.form input,.form select{height:46px;border-radius:12px;border:1px solid var(--linha);background:var(--fundo2);padding:0 12px;font-size:15px}
+.form small{color:var(--apagado);font-size:12.5px}
+.onde{display:flex;flex-direction:column;gap:14px}
+.onde div{padding:20px 22px;border-radius:18px;background:var(--fundo2)}
+.onde b{display:block;margin-bottom:4px}
+.onde span{color:var(--suave);font-size:15px}
+details{border-top:1px solid var(--linha);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;color:var(--cor);transition:transform .2s}
+details[open] summary i{transform:rotate(45deg)}
+details p{margin-top:8px;color:var(--suave)}
+.faq{margin-top:24px;max-width:760px}
+
+footer{margin-top:88px;border-top:1px solid var(--linha);padding:30px 0 120px;color:var(--apagado);font-size:14px}
+footer .cx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:var(--suave);text-decoration:none}
+.flutua{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--zap);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(31,160,96,.6)}
+
+@media (max-width:920px){
+  .capa .cx,.agenda{grid-template-columns:1fr}
+  .lista,.profs{grid-template-columns:1fr 1fr}
+  .topo nav a:not(.bt){display:none}
+}
+@media (max-width:600px){
+  .lista,.profs{grid-template-columns:1fr}
+  .capa .bts .bt{flex:1 1 100%}
+  .capa .cx{padding-top:40px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="dados" type="application/json">{
+ "apelido": "vet-amigo",
+ "nome": "Clínica Vet Amigo",
+ "especialidade": "Clínica veterinária",
+ "titulo": "Cuidado de verdade para quem é da família.",
+ "sobre": "Consultas, vacinas e exames para cães e gatos em Boa Viagem. Agende pelo WhatsApp.",
+ "bairro": "Boa Viagem, Recife",
+ "endereco": "Rua Padre Carapuceiro, Boa Viagem, Recife",
+ "horarios": "Seg a Sáb, 8h às 20h",
+ "cor": "#EF6C00",
+ "mostrarPrecos": true,
+ "modalidades": [
+  "Presencial",
+  "Domiciliar"
+ ],
+ "destaques": [
+  "Atende gatos em sala separada",
+  "Exames no local"
+ ],
+ "convenios": [
+  "Petlove",
+  "Porto Pet"
+ ],
+ "responsavelTecnico": "Dra. Fernanda Lira · CRMV-PE 0000",
+ "verboAgendar": "Agendar consulta",
+ "textoAtendimentos": "Valores de referência. Exames e medicações à parte.",
+ "capa": "https://images.unsplash.com/photo-1770836037289-e00e5f351d11?auto=format&fit=crop&w=900&q=75",
+ "servicos": [
+  {
+   "nome": "Consulta clínica",
+   "descricao": "Cães e gatos",
+   "preco": 150,
+   "duracao": "30 min"
+  },
+  {
+   "nome": "Vacina V10",
+   "descricao": "Com aplicação",
+   "preco": 90,
+   "duracao": "15 min"
+  },
+  {
+   "nome": "Vacina antirrábica",
+   "preco": 60,
+   "duracao": "15 min"
+  },
+  {
+   "nome": "Castração",
+   "descricao": "Com avaliação pré-cirúrgica",
+   "preco": 450,
+   "duracao": "Agendada"
+  },
+  {
+   "nome": "Exame de sangue",
+   "descricao": "Hemograma completo",
+   "preco": 80,
+   "duracao": "Resultado em 24 h"
+  },
+  {
+   "nome": "Consulta em casa",
+   "descricao": "Zona Sul",
+   "preco": 220,
+   "duracao": "40 min"
+  }
+ ],
+ "profissionais": [
+  {
+   "nome": "Dra. Fernanda Lira",
+   "especialidade": "Clínica geral",
+   "registro": "CRMV-PE 0000",
+   "sobre": "Responsável técnica."
+  },
+  {
+   "nome": "Dr. Tiago Moura",
+   "especialidade": "Felinos",
+   "registro": "CRMV-PE 0001",
+   "sobre": "Medicina de gatos."
+  }
+ ],
+ "perguntas": [
+  {
+   "p": "Atendem emergência?",
+   "r": "Em horário comercial, sim. Ligue antes para prepararmos o atendimento."
+  }
+ ],
+ "modelo": "clinica",
+ "whatsapp": "5581999565635",
+ "instagram": ""
+}</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('dados').textContent);
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var zap=function(t){return 'https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t)};
+  var ini=function(n){var p=(n||'?').replace(/^(dra?\.?|psic\.?)\s+/i,'').trim().split(/\s+/);return esc((p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase())};
+  var ZAPICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
+  var OK='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var r=document.documentElement;
+  r.style.setProperty('--cor',D.cor||'#1D6FA3');
+  r.style.setProperty('--clara','color-mix(in srgb,'+(D.cor||'#1D6FA3')+' 9%,#fff)');
+  var h=(D.cor||'#1D6FA3').replace('#',''),R=parseInt(h.substr(0,2),16),G=parseInt(h.substr(2,2),16),B=parseInt(h.substr(4,2),16);
+  r.style.setProperty('--sobre-cor',(R*299+G*587+B*114)/1000>150?'#122230':'#FFFFFF');
+  document.title=D.nome+(D.especialidade?' | '+D.especialidade:'');
+  document.querySelector('meta[name=description]').content=D.sobre||'';
+
+  var S=D.servicos||[], P=D.profissionais||[], precos=!!D.mostrarPrecos, verbo=D.verboAgendar||'Agendar consulta';
+  var p0=P[0]||{};
+  $('#app').innerHTML=
+    '<header class="topo"><div class="cx"><a class="marca" href="#">'+(D.logo?'<img src="'+esc(D.logo)+'" alt="'+esc(D.nome)+'">':'<i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>'+esc(D.nome))+'</a>'+
+    '<nav aria-label="Principal"><a href="#atendimentos">Atendimentos</a>'+(P.length?'<a href="#equipe">'+(P.length>1?'Equipe':'Sobre')+'</a>':'')+'<a href="#agendar">Onde estamos</a><a class="bt bt-cor" href="#agendar">'+esc(verbo)+'</a></nav></div></header>'+
+    '<main><section class="capa"><div class="cx"><div>'+(D.especialidade?'<span class="tag">'+esc(D.especialidade)+'</span>':'')+
+    '<h1>'+esc(D.titulo||D.nome)+'</h1>'+(D.sobre?'<p class="sub">'+esc(D.sobre)+'</p>':'')+
+    '<div class="bts"><a class="bt bt-cor" href="#agendar">'+esc(verbo)+'</a><a class="bt bt-linha" href="#atendimentos">Ver atendimentos</a></div>'+
+    '<div class="fatos">'+(D.modalidades||[]).concat(D.destaques||[]).map(function(f){return '<span>'+OK+esc(f)+'</span>'}).join('')+'</div></div>'+
+    '<div class="cartao"><div class="ft">'+(D.capa?'<img src="'+esc(D.capa)+'" alt="">':p0.foto?'<img src="'+esc(p0.foto)+'" alt="'+esc(p0.nome)+'">':ini(p0.nome||D.nome))+'</div><h3>'+esc(p0.nome||D.nome)+'</h3><p>'+esc([p0.especialidade,p0.registro].filter(Boolean).join(' · '))+'</p>'+
+    '<ul>'+(D.horarios?'<li><span>Horário</span>'+esc(D.horarios)+'</li>':'')+(D.bairro?'<li><span>Local</span>'+esc(D.bairro)+'</li>':'')+((D.convenios||[]).length?'<li><span>Convênios</span>'+D.convenios.length+' aceitos</li>':'')+'</ul></div></div></section>'+
+    '<section class="sec" id="atendimentos"><div class="cx"><h2>Atendimentos</h2>'+(D.textoAtendimentos?'<p class="lead">'+esc(D.textoAtendimentos)+'</p>':'')+'<div class="lista">'+
+    S.map(function(s){return '<div class="item"><h3>'+esc(s.nome)+'</h3>'+(s.descricao?'<p>'+esc(s.descricao)+'</p>':'')+
+      '<div class="pe">'+(precos&&s.preco!=null?'<b>'+(s.preco===0?'Incluso':brl(s.preco))+'</b>':'<a data-zap="Oi! Queria saber mais sobre '+esc(s.nome)+' no '+esc(D.nome)+'.">Saber mais</a>')+(s.duracao?'<span>'+esc(s.duracao)+'</span>':'')+'</div></div>'}).join('')+
+    '</div></div></section>'+
+    (P.length?'<section class="sec cinza" id="equipe"><div class="cx"><h2>'+(P.length>1?'Quem atende':'Sobre')+'</h2><div class="profs">'+P.map(function(p){return '<div class="prof"><div class="ft">'+(p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy">':ini(p.nome))+'</div><div><b>'+esc(p.nome)+'</b><span class="reg">'+esc([p.especialidade,p.registro].filter(Boolean).join(' · '))+'</span>'+(p.sobre?'<p>'+esc(p.sobre)+'</p>':'')+'</div></div>'}).join('')+'</div>'+
+    ((D.convenios||[]).length?'<h3 style="margin-top:36px;font-size:19px">Convênios aceitos</h3><div class="conv">'+D.convenios.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':'')+'</div></section>':'')+
+    '<section class="sec" id="agendar"><div class="cx"><h2>'+esc(verbo)+'</h2><p class="lead">Preencha e envie pelo WhatsApp. A recepção responde com os horários livres.</p><div class="agenda">'+
+    '<div class="form"><label>Seu nome<input id="nome" autocomplete="name"></label>'+
+    '<label>Atendimento<select id="serv">'+S.map(function(s){return '<option>'+esc(s.nome)+'</option>'}).join('')+'</select></label>'+
+    (P.length>1?'<label>Profissional<select id="prof"><option>Sem preferência</option>'+P.map(function(p){return '<option>'+esc(p.nome)+'</option>'}).join('')+'</select></label>':'')+
+    ((D.modalidades||[]).length>1?'<label>Como prefere<select id="mod">'+D.modalidades.map(function(m){return '<option>'+esc(m)+'</option>'}).join('')+'</select></label>':'')+
+    ((D.convenios||[]).length?'<label>Pagamento<select id="conv"><option>Particular</option>'+D.convenios.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select></label>':'')+
+    '<label>Melhor período<select id="per"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Qualquer horário</option></select></label>'+
+    '<a class="bt bt-zap" id="enviar" href="#">'+ZAPICO+'Enviar pelo WhatsApp</a><small>Não envie detalhes de saúde por aqui. Conversamos sobre isso no atendimento.</small></div>'+
+    '<div class="onde">'+(D.endereco?'<div><b>Endereço</b><span>'+esc(D.endereco)+'</span></div>':'')+(D.horarios?'<div><b>Horário</b><span>'+esc(D.horarios)+'</span></div>':'')+
+    (D.responsavelTecnico?'<div><b>Responsável técnico</b><span>'+esc(D.responsavelTecnico)+'</span></div>':'')+'</div></div>'+
+    ((D.perguntas||[]).length?'<h2 style="margin-top:72px">Perguntas frequentes</h2><div class="faq">'+D.perguntas.map(function(q){return '<details><summary>'+esc(q.p)+'<i aria-hidden="true">+</i></summary><p>'+esc(q.r)+'</p></details>'}).join('')+'</div>':'')+
+    '</div></section></main>'+
+    '<footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b><br>'+esc(D.responsavelTecnico||'')+'</div><div style="display:flex;gap:18px;flex-wrap:wrap">'+
+    (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site do '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    '<a class="flutua" data-zap="Oi! Vim pelo site do '+esc(D.nome)+'." aria-label="Falar no WhatsApp">'+ZAPICO+'</a>';
+
+  document.querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'});
+  var v=function(id){var e=document.getElementById(id);return e?e.value:''};
+  $('#enviar').onclick=function(e){e.preventDefault();
+    var linhas=['Atendimento: '+v('serv')];
+    if(v('prof')&&v('prof')!=='Sem preferência')linhas.push('Profissional: '+v('prof'));
+    if(v('mod'))linhas.push('Como prefiro: '+v('mod'));
+    if(v('conv'))linhas.push('Pagamento: '+v('conv'));
+    linhas.push('Melhor período: '+v('per'));
+    if(v('nome').trim())linhas.push('Nome: '+v('nome').trim());
+    window.open(zap('Oi! Quero '+verbo.toLowerCase()+' no '+D.nome+'.\n\n'+linhas.join('\n')),'_blank','noopener')};
+})();
+</script>
+</body>
+</html>

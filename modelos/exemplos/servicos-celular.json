@@ -1,0 +1,135 @@
+{
+  "modelo": "servicos",
+  "apelido": "conserta-cel",
+  "nome": "Conserta Cel",
+  "profissao": "Assistência técnica de celulares",
+  "titulo": "Celular quebrado? Conserto no mesmo dia.",
+  "sobre": "Troca de tela, bateria e conector com peças de qualidade e garantia de 90 dias. Orçamento grátis pelo WhatsApp.",
+  "cidade": "Recife, PE",
+  "eti": "Boa Vista · Recife",
+  "endereco": "Rua do Hospício, Boa Vista, Recife",
+  "horarios": "Seg a Sáb, 9h às 18h",
+  "cor": "#00897B",
+  "tema": "claro",
+  "capa": "https://images.unsplash.com/photo-1550041473-d296a3a8a18a?auto=format&fit=crop&w=1400&q=75",
+  "icone": "celular",
+  "destaques": [
+    "Garantia de 90 dias",
+    "Orçamento grátis",
+    "Conserto na hora",
+    "Busca e entrega"
+  ],
+  "servicos": [
+    {
+      "nome": "Troca de tela",
+      "descricao": "iPhone, Samsung, Motorola e Xiaomi. Tela com toque original.",
+      "preco": 180,
+      "aPartir": true,
+      "prazo": "1 a 2 horas",
+      "icone": "celular"
+    },
+    {
+      "nome": "Troca de bateria",
+      "descricao": "Bateria nova com teste de saúde.",
+      "preco": 120,
+      "aPartir": true,
+      "prazo": "40 min",
+      "icone": "raio"
+    },
+    {
+      "nome": "Conector de carga",
+      "descricao": "Celular não carrega ou carrega só de jeito.",
+      "preco": 90,
+      "aPartir": true,
+      "prazo": "1 hora",
+      "icone": "ferramenta"
+    },
+    {
+      "nome": "Celular molhado",
+      "descricao": "Limpeza da placa. Quanto antes trouxer, melhor.",
+      "preco": 100,
+      "aPartir": true,
+      "prazo": "24 horas",
+      "icone": "gota"
+    },
+    {
+      "nome": "Vidro traseiro",
+      "descricao": "Troca do vidro de trás com máquina a laser.",
+      "preco": 150,
+      "aPartir": true,
+      "prazo": "2 horas",
+      "icone": "tela"
+    },
+    {
+      "nome": "Película e capinha",
+      "descricao": "Película 3D e capas para os principais modelos.",
+      "preco": 30,
+      "aPartir": true,
+      "prazo": "Na hora",
+      "icone": "escudo"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1550041473-d296a3a8a18a?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Bancada de reparo"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1746005514011-ea00280f3b6e?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Troca de tela de iPhone"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1782671987176-a9b521bcf296?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Placa por dentro"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1539331586018-346b53b2aaa4?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Reparo de conector"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1639776738932-956082f0b704?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Teste final"
+    }
+  ],
+  "diferenciais": [
+    {
+      "titulo": "Você acompanha",
+      "texto": "O conserto é feito na bancada, na sua frente, se quiser esperar."
+    },
+    {
+      "titulo": "Peças com garantia",
+      "texto": "90 dias em tela, bateria e conector, com nota."
+    },
+    {
+      "titulo": "Seus dados seguros",
+      "texto": "Não precisamos da sua senha para a maioria dos reparos."
+    }
+  ],
+  "area": [
+    "Boa Vista",
+    "Derby",
+    "Graças",
+    "Santo Amaro",
+    "Recife Antigo",
+    "Espinheiro"
+  ],
+  "atendimento": "na loja ou com busca e entrega",
+  "garantia": "90 dias de garantia em peça e serviço.",
+  "dica": "Modelo do celular e o que aconteceu",
+  "perguntas": [
+    {
+      "p": "Quanto tempo demora?",
+      "r": "Tela e bateria ficam prontas em até 2 horas na maioria dos modelos."
+    },
+    {
+      "p": "Vocês buscam o celular?",
+      "r": "Sim, nos bairros próximos, por R$ 15 ida e volta."
+    },
+    {
+      "p": "E se não tiver conserto?",
+      "r": "O orçamento é grátis. Se não compensar consertar, você não paga nada."
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

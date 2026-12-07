@@ -1,0 +1,120 @@
+{
+  "apelido": "corpo-leve",
+  "nome": "Corpo Leve Estética",
+  "titulo": "Massagem e estética para o corpo descansar.",
+  "sobre": "Drenagem, massagem relaxante e limpeza de pele em Boa Viagem. Pacotes com desconto e vale-presente.",
+  "bairro": "Boa Viagem",
+  "cidade": "Recife",
+  "endereco": "Rua Barão de Souza Leão, Boa Viagem, Recife",
+  "horarios": "Seg a Sáb, 8h às 20h",
+  "diasFechados": [
+    0
+  ],
+  "cor": "#4E8C6A",
+  "tema": "claro",
+  "servicos": [
+    {
+      "categoria": "Massagem",
+      "nome": "Massagem relaxante",
+      "preco": 120,
+      "duracao": "1 h"
+    },
+    {
+      "categoria": "Massagem",
+      "nome": "Pedras quentes",
+      "preco": 160,
+      "duracao": "1h15"
+    },
+    {
+      "categoria": "Massagem",
+      "nome": "Drenagem linfática",
+      "preco": 110,
+      "duracao": "1 h"
+    },
+    {
+      "categoria": "Massagem",
+      "nome": "Pacote 10 drenagens",
+      "preco": 900,
+      "duracao": "10 sessões",
+      "descricao": "Economize R$ 200"
+    },
+    {
+      "categoria": "Rosto",
+      "nome": "Limpeza de pele",
+      "preco": 150,
+      "duracao": "1h20"
+    },
+    {
+      "categoria": "Rosto",
+      "nome": "Peeling de diamante",
+      "preco": 130,
+      "duracao": "50 min"
+    },
+    {
+      "categoria": "Corpo",
+      "nome": "Esfoliação corporal",
+      "preco": 100,
+      "duracao": "50 min"
+    },
+    {
+      "categoria": "Corpo",
+      "nome": "Day spa",
+      "preco": 350,
+      "duracao": "3 h",
+      "descricao": "Massagem, esfoliação e limpeza de pele"
+    }
+  ],
+  "galeria": [
+    {
+      "legenda": "Pedras quentes",
+      "foto": "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Massagem",
+      "foto": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Ambiente",
+      "foto": "https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Óleos",
+      "foto": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Rosto",
+      "foto": "https://images.unsplash.com/photo-1598901986949-f593ff2a31a6?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Relaxante",
+      "foto": "https://images.unsplash.com/photo-1639162906614-0603b0ae95fd?auto=format&fit=crop&w=800&q=75"
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Helena Prado",
+      "funcao": "Esteticista"
+    },
+    {
+      "nome": "Márcia Reis",
+      "funcao": "Massoterapeuta"
+    }
+  ],
+  "regras": [
+    {
+      "titulo": "Chegue 10 minutos antes",
+      "texto": "Para trocar de roupa e relaxar."
+    },
+    {
+      "titulo": "Vale-presente",
+      "texto": "Peça pelo WhatsApp. Vale por 90 dias."
+    },
+    {
+      "titulo": "Desmarcar",
+      "texto": "Com 24 horas de antecedência."
+    }
+  ],
+  "modelo": "studio",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

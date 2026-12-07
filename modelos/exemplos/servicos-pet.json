@@ -1,0 +1,126 @@
+{
+  "modelo": "servicos",
+  "apelido": "patinha-banho-tosa",
+  "nome": "Patinha Banho & Tosa",
+  "profissao": "Banho, tosa e táxi dog",
+  "titulo": "Banho e tosa com carinho e busca em casa.",
+  "sobre": "Pet shop em Casa Forte com banho, tosa higiênica e na tesoura. Buscamos e levamos o seu pet de táxi dog.",
+  "cidade": "Recife, PE",
+  "eti": "Casa Forte · Recife",
+  "endereco": "Av. 17 de Agosto, Casa Forte, Recife",
+  "horarios": "Ter a Sáb, 8h às 18h",
+  "cor": "#F9A825",
+  "tema": "claro",
+  "capa": "https://images.unsplash.com/photo-1719464454959-9cf304ef4774?auto=format&fit=crop&w=1400&q=75",
+  "icone": "pata",
+  "verbo": "Agendar banho",
+  "destaques": [
+    "Táxi dog",
+    "Produtos hipoalergênicos",
+    "Câmera ao vivo",
+    "Sem sedação"
+  ],
+  "servicos": [
+    {
+      "nome": "Banho porte pequeno",
+      "descricao": "Até 10 kg. Com corte de unhas e limpeza de ouvidos.",
+      "preco": 55,
+      "prazo": "1h30",
+      "icone": "gota"
+    },
+    {
+      "nome": "Banho porte médio",
+      "descricao": "De 10 a 25 kg.",
+      "preco": 75,
+      "prazo": "2 horas",
+      "icone": "gota"
+    },
+    {
+      "nome": "Banho e tosa higiênica",
+      "descricao": "Patas, barriga e partes íntimas.",
+      "preco": 75,
+      "aPartir": true,
+      "prazo": "2 horas",
+      "icone": "pata"
+    },
+    {
+      "nome": "Tosa na tesoura",
+      "descricao": "Shih tzu, poodle, lhasa e outras raças.",
+      "preco": 110,
+      "aPartir": true,
+      "prazo": "3 horas",
+      "icone": "brilho"
+    },
+    {
+      "nome": "Hidratação",
+      "descricao": "Para pelo ressecado ou com nós.",
+      "preco": 30,
+      "prazo": "+30 min",
+      "icone": "coracao"
+    },
+    {
+      "nome": "Táxi dog",
+      "descricao": "Busca e entrega na Zona Norte.",
+      "preco": 15,
+      "aPartir": true,
+      "prazo": "Ida e volta",
+      "icone": "carro"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1719464454959-9cf304ef4774?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Tosa na tesoura"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1772437883387-8076cf660c65?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Pronto para ir para casa"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Shih tzu tosado"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1760596687383-887f0eeae71b?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Depois do banho"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Cheiroso e de roupinha"
+    }
+  ],
+  "diferenciais": [
+    {
+      "titulo": "Câmera ao vivo",
+      "texto": "Acompanhe o banho do seu pet pelo celular."
+    },
+    {
+      "titulo": "Sem gaiola",
+      "texto": "Espaço de espera com caminhas, separado por porte."
+    },
+    {
+      "titulo": "Banhista treinada",
+      "texto": "Equipe com curso de manejo e primeiros socorros."
+    }
+  ],
+  "area": [
+    "Casa Forte",
+    "Parnamirim",
+    "Poço da Panela",
+    "Graças",
+    "Espinheiro",
+    "Torre",
+    "Madalena"
+  ],
+  "atendimento": "na loja, com táxi dog",
+  "garantia": "Se o pet voltar com nó, refazemos na hora.",
+  "dica": "Raça, peso aproximado e o serviço",
+  "prazos": [
+    "Esta semana",
+    "Sábado",
+    "Sem pressa"
+  ],
+  "textoServicos": "Valores para pelo curto. Pelo longo ou com nós pode ter acréscimo.",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

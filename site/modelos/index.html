@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vitrinezap | Escolha o modelo do seu site</title>
-<meta name="description" content="Modelos prontos de site para loja, moda, salão, nail, cílios, clínica e psicologia. Escolha o seu e receba o site em até 3 dias úteis.">
+<meta name="description" content="Modelos prontos de site para delivery, lojas, moda, salão, barbearia, clínicas, prestadores de serviço, fotógrafos e página da bio. Escolha o seu e receba o site em até 3 dias úteis.">
 <meta name="theme-color" content="#08101F">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,18 @@ img{display:block;max-width:100%;height:auto}
 .como b{color:var(--texto)}
 footer{margin-top:72px;border-top:1px solid var(--linha);padding:28px 0 60px;color:var(--apagado);font-size:14px}
 @media (max-width:820px){.cards{grid-template-columns:1fr}.como{padding:24px}}
+.total{display:inline-block;margin-bottom:14px;font-size:13.5px;font-weight:600;color:var(--sol);padding:6px 12px;border-radius:999px;border:1px solid var(--linha2)}
+.filtros{position:sticky;top:0;z-index:5;margin:28px -22px 0;padding:12px 22px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--noite) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--linha2);background:transparent;color:var(--suave);font:500 14.5px/1 Geist,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--sol);border-color:var(--sol);color:#1A1405}
+.grupo h2 small{font:500 15px/1 Geist,sans-serif;color:var(--apagado);margin-left:6px}
+.grupo[hidden]{display:none}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lay{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--linha);color:var(--suave);white-space:nowrap}
+.cards{grid-template-columns:repeat(3,1fr)!important}
+@media (max-width:1080px){.cards{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:700px){.cards{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -62,9 +74,11 @@ footer{margin-top:72px;border-top:1px solid var(--linha);padding:28px 0 60px;col
 
 <main class="cx">
   <section class="abre">
+    <span class="total" id="total"></span>
     <h1>Escolha o modelo do seu site.</h1>
-    <p>São modelos prontos e testados. Você escolhe o que combina com o seu negócio, a gente troca as cores, as fotos, os preços e o nome pelos seus, e o site fica no ar em até 3 dias úteis.</p>
+    <p>São 7 layouts diferentes, com exemplos para cada tipo de negócio. Você escolhe o que combina com o seu, a gente troca as cores, as fotos, os preços e o nome pelos seus, e o site fica no ar em até 3 dias úteis.</p>
   </section>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de negócio"></div>
   <div id="lista"></div>
 
   <section class="como">
@@ -82,32 +96,77 @@ footer{margin-top:72px;border-top:1px solid var(--linha);padding:28px 0 60px;col
 <script>
 (function(){
   var FONE='5581999565635';
+  // m: nome do card · u: apelido do exemplo · p: para quem · t: texto · l: layout
+  var L={
+    cardapio:['Cardápio','Itens com foto, tamanhos e adicionais','Taxa de entrega por bairro e pedido mínimo','Aberto ou fechado agora, pelo horário','Pedido com troco e endereço no WhatsApp'],
+    boutique:['Boutique','Categorias e filtro','Tamanhos por produto','Preço antigo riscado para ofertas','Sacola com entrega e pagamento'],
+    studio:['Studio','Serviços com preço e duração','Escolha do dia e do turno','Galeria de trabalhos e equipe','Regras de atraso e desmarcação'],
+    clinica:['Clínica','Profissionais com registro do conselho','Convênios aceitos','Com ou sem preços, como o conselho permite','Perguntas frequentes'],
+    servicos:['Serviços','Formulário de orçamento direto no WhatsApp','Serviços com "a partir de" e prazo','Bairros atendidos e garantia','Faixa de plantão para urgência'],
+    portfolio:['Portfólio','Capa grande e galeria com filtro','Pacotes com o mais escolhido em destaque','Consulta de data com tipo de evento','Foto ampliada ao tocar'],
+    cartao:['Cartão','Botões grandes para a bio do Instagram','Chave Pix com botão de copiar','Mini vitrine com preços','Horário, aberto agora e mapa']};
   var M=[
-    {grupo:'Lojas e moda',lead:'Catálogo com tamanhos, sacola e pedido pronto no WhatsApp.',itens:[
-      {nome:'Boutique clara',url:'/modelos/atelie-mare/',para:'Moda, acessórios, presentes, doces',
-       txt:'Fundo claro e elegante. Destaque para o produto e para o preço.',
-       tem:['Categorias e filtro','Tamanhos por produto','Preço antigo riscado para ofertas','Sacola com entrega e pagamento']},
-      {nome:'Boutique escura',url:'/modelos/recife-lingerie/',previa:'/modelos/recife-lingerie/?previa',para:'Lingerie, perfumaria, produtos adultos',
-       txt:'Fundo escuro e discreto, com aviso de 18 anos quando precisar.',
-       tem:['Tudo da Boutique clara','Aviso de maioridade na entrada','Faixa de aviso no topo (ex.: embalagem discreta)']}]},
-    {grupo:'Beleza',lead:'Serviços com preço e tempo, galeria de trabalhos e pedido de horário.',itens:[
-      {nome:'Studio',url:'/modelos/studio-bela/',para:'Salão, nail designer, cílios, sobrancelhas, estética',
-       txt:'O cliente escolhe os serviços, o dia e o turno, e o pedido chega no WhatsApp.',
-       tem:['Serviços por categoria, com "a partir de"','Galeria de trabalhos','Equipe com foto','Regras de atraso e desmarcação']}]},
-    {grupo:'Saúde',lead:'Profissionais com registro, convênios e agendamento pelo WhatsApp.',itens:[
-      {nome:'Clínica',url:'/modelos/clinica-derme/',para:'Clínicas, consultórios, odontologia, fisioterapia',
-       txt:'Visual limpo, com preços ou só "Saber mais", como o conselho da área permitir.',
-       tem:['Profissionais com CRM, CRO ou registro','Convênios aceitos','Responsável técnico','Perguntas frequentes']},
-      {nome:'Clínica para psicologia',url:'/modelos/ana-lima-psicologa/',para:'Psicólogas, terapeutas, nutricionistas',
-       txt:'Sem preços na página e com "Marcar uma conversa", como pede o Conselho de Psicologia.',
-       tem:['CRP em destaque','Online e presencial','Recibo para reembolso']}]}
+    {g:'Comida e delivery',lead:'Cardápio com sacola, adicionais e taxa por bairro. O pedido chega pronto no WhatsApp.',itens:[
+      {m:'Hamburgueria',u:'brasa-burger',l:'cardapio',p:'Hamburguerias, lanchonetes, dogueiros',t:'Escuro e com fome: fotos grandes, combos e adicionais.'},
+      {m:'Açaiteria',u:'acai-da-praia',l:'cardapio',p:'Açaí, sorveterias, sucos',t:'O cliente escolhe o tamanho e marca os complementos.'},
+      {m:'Pizzaria',u:'forno-de-casa',l:'cardapio',p:'Pizzarias, esfirrarias, massas',t:'Pizza por tamanho, com borda recheada como adicional.'},
+      {m:'Marmitaria',u:'panela-da-vo',l:'cardapio',p:'Quentinhas, restaurantes, comida fit',t:'Prato do dia com a proteína à escolha e entrega no almoço.'},
+      {m:'Doceria',u:'doce-clara',l:'cardapio',p:'Bolos, docinhos, confeitaria por encomenda',t:'Claro e delicado, com bolos por peso e kits de festa.'}]},
+    {g:'Lojas e moda',lead:'Catálogo com tamanhos, sacola e pedido pronto no WhatsApp.',itens:[
+      {m:'Boutique clara',u:'atelie-mare',l:'boutique',p:'Moda feminina, presentes',t:'Fundo claro e elegante. Destaque para o produto e o preço.'},
+      {m:'Semijoias',u:'brilho-semijoias',l:'boutique',p:'Semijoias, bijuterias, relógios',t:'Dourado e limpo, com tamanho de anel e kits para presente.'},
+      {m:'Moda praia',u:'mare-alta',l:'boutique',p:'Biquínis, maiôs, moda fitness',t:'Cores do mar, tamanhos do P ao GG e faixa de promoção.'},
+      {m:'Moda infantil',u:'pequeno-recife',l:'boutique',p:'Roupa de bebê e infantil, enxoval',t:'Alegre, com tamanhos por idade.'},
+      {m:'Streetwear',u:'rua-7',l:'boutique',p:'Camisetas, tênis, moda masculina',t:'Escuro com cor neon, para drops e coleções limitadas.'},
+      {m:'Perfumaria',u:'essencia-perfumaria',l:'boutique',p:'Perfumes, cosméticos, maquiagem',t:'Escuro e sofisticado, com decants e kits.'},
+      {m:'Boutique escura',u:'recife-lingerie',v:'?previa',l:'boutique',p:'Lingerie, produtos adultos',t:'Discreto, com aviso de 18 anos na entrada.'}]},
+    {g:'Beleza',lead:'Serviços com preço e tempo, galeria de trabalhos e pedido de horário.',itens:[
+      {m:'Salão',u:'studio-bela',l:'studio',p:'Salão de beleza completo',t:'Cabelo, unhas e cílios no mesmo lugar.'},
+      {m:'Nail designer',u:'nail-rose',l:'studio',p:'Nail designers e manicures',t:'Escuro e rosa, com a galeria de unhas em destaque.'},
+      {m:'Barbearia',u:'barbearia-capitao',l:'studio',p:'Barbearias e barbeiros',t:'Escuro com dourado, corte, barba e plano mensal.'},
+      {m:'Cílios e sobrancelhas',u:'olhar-lash',l:'studio',p:'Lash designers, designers de sobrancelha',t:'Tons neutros e acabamento natural.'},
+      {m:'Estética e massagem',u:'corpo-leve',l:'studio',p:'Estética, spa, massoterapia',t:'Verde calmo, com pacotes e day spa.'}]},
+    {g:'Saúde',lead:'Profissionais com registro, convênios e agendamento pelo WhatsApp.',itens:[
+      {m:'Clínica',u:'clinica-derme',l:'clinica',p:'Clínicas e consultórios médicos',t:'Visual limpo, com preços da consulta particular.'},
+      {m:'Odontologia',u:'sorriso-casa-forte',l:'clinica',p:'Dentistas e clínicas odontológicas',t:'Sem preços, com avaliação e convênios odontológicos.'},
+      {m:'Fisioterapia',u:'fisio-movimento',l:'clinica',p:'Fisioterapia, pilates, RPG',t:'Presencial e domiciliar, com CREFITO.'},
+      {m:'Nutrição',u:'nutri-clara-mendes',l:'clinica',p:'Nutricionistas',t:'Online e presencial, com recibo para reembolso.'},
+      {m:'Psicologia',u:'ana-lima-psicologa',l:'clinica',p:'Psicólogas, terapeutas',t:'Sem preços e com "Marcar uma conversa", como pede o CRP.'},
+      {m:'Veterinária',u:'vet-amigo',l:'clinica',p:'Clínicas veterinárias',t:'Consultas, vacinas e atendimento em casa.'}]},
+    {g:'Serviços',lead:'Para quem vai até o cliente ou atende na oficina: orçamento pelo WhatsApp em um toque.',itens:[
+      {m:'Assistência técnica',u:'conserta-cel',l:'servicos',p:'Celular, notebook, eletrônicos',t:'Serviços com preço e prazo, garantia em destaque.'},
+      {m:'Ar-condicionado',u:'friozinho',l:'servicos',p:'Refrigeração, eletricista, encanador',t:'Faixa de plantão e bairros atendidos.'},
+      {m:'Limpeza',u:'limpa-sofa',l:'servicos',p:'Higienização, diaristas, lavanderia',t:'Preço por peça e dúvidas comuns.'},
+      {m:'Personal trainer',u:'rafa-personal',l:'servicos',p:'Personal, professores, consultorias',t:'Escuro e forte, com aula experimental e planos mensais.'},
+      {m:'Pet shop',u:'patinha-banho-tosa',l:'servicos',p:'Banho e tosa, adestramento, pet sitter',t:'Amarelo alegre, com táxi dog.'}]},
+    {g:'Eventos, fotos e arte',lead:'O trabalho em primeiro lugar: galeria grande, pacotes e consulta de data.',itens:[
+      {m:'Fotografia',u:'luz-de-mare',l:'portfolio',p:'Fotógrafos, filmmakers',t:'Editorial e claro, com pacotes de ensaio e casamento.'},
+      {m:'Maquiagem',u:'make-by-julia',l:'portfolio',p:'Maquiadoras, cabeleireiras de noiva',t:'Escuro e rosa, com pacote de noiva.'},
+      {m:'Decoração de festas',u:'festa-encantada',l:'portfolio',p:'Decoração, buffet, aluguel de itens',t:'Colorido, com pacotes pegue e monte.'},
+      {m:'Tatuagem',u:'tinta-preta',l:'portfolio',p:'Tatuadores, piercing, artistas',t:'Preto e dourado, com estilo e parte do corpo no pedido.'}]},
+    {g:'Página da bio',lead:'Uma página só, para o link do Instagram: botões, Pix e endereço. O jeito mais rápido e barato de começar.',itens:[
+      {m:'Lanche de rua',u:'tapioca-da-rita',l:'cartao',p:'Barracas, food trucks, ambulantes',t:'Fundo em degradê, mini cardápio e Pix.'},
+      {m:'Barbeiro autônomo',u:'ze-barbeiro',l:'cartao',p:'Profissionais autônomos',t:'Foto do espaço no fundo e serviços com foto.'},
+      {m:'Costureira',u:'neide-costura',l:'cartao',p:'Costura, consertos, artesanato',t:'Fundo de bolinhas e tabela de preços.'},
+      {m:'Professora',u:'prof-livia',l:'cartao',p:'Aulas, cursos, reforço escolar',t:'Escuro, com planos e links para vídeos.'}]}
   ];
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var total=M.reduce(function(n,g){return n+g.itens.length},0);
+  document.getElementById('total').textContent=total+' modelos prontos';
+  document.getElementById('filtros').innerHTML=['Todos'].concat(M.map(function(g){return g.g})).map(function(g,i){return '<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-g="'+esc(g)+'">'+esc(g)+'</button>'}).join('');
   document.getElementById('lista').innerHTML=M.map(function(g){
-    return '<section class="grupo"><h2>'+esc(g.grupo)+'</h2><p class="lead">'+esc(g.lead)+'</p><div class="cards">'+g.itens.map(function(m){
-      return '<article class="card"><div class="tela"><iframe src="'+(m.previa||m.url)+'" title="Prévia do modelo '+esc(m.nome)+'" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>'+
-        '<div class="txt"><h3>'+esc(m.nome)+'</h3><span class="para">'+esc(m.para)+'</span><p>'+esc(m.txt)+'</p><ul>'+m.tem.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+
-        '<div class="bts"><a class="bt bt-linha" href="'+m.url+'" target="_blank" rel="noopener">Ver o modelo</a><a class="bt bt-sol" data-zap="Oi! Gostei do modelo '+esc(m.nome)+' da Vitrinezap. Quero um site assim para o meu negócio.">Quero este</a></div></div></article>'}).join('')+'</div></section>'}).join('');
+    return '<section class="grupo" data-g="'+esc(g.g)+'"><h2>'+esc(g.g)+' <small>'+g.itens.length+'</small></h2><p class="lead">'+esc(g.lead)+'</p><div class="cards">'+g.itens.map(function(m){var url='/modelos/'+m.u+'/',lay=L[m.l];
+      return '<article class="card"><div class="tela"><iframe data-src="'+url+(m.v||'')+'" title="Prévia do modelo '+esc(m.m)+'" tabindex="-1" aria-hidden="true"></iframe></div>'+
+        '<div class="txt"><div class="cab"><h3>'+esc(m.m)+'</h3><span class="lay">Layout '+esc(lay[0])+'</span></div><span class="para">'+esc(m.p)+'</span><p>'+esc(m.t)+'</p><ul>'+lay.slice(1).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+
+        '<div class="bts"><a class="bt bt-linha" href="'+url+'" target="_blank" rel="noopener">Ver o modelo</a><a class="bt bt-sol" data-zap="Oi! Gostei do modelo '+esc(m.m)+' (layout '+esc(lay[0])+') da Vitrinezap. Quero um site assim para o meu negócio.">Quero este</a></div></div></article>'}).join('')+'</div></section>'}).join('');
+  // filtro por tipo de negócio
+  document.getElementById('filtros').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var g=b.dataset.g;
+    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    document.querySelectorAll('.grupo').forEach(function(s){s.hidden=g!=='Todos'&&s.dataset.g!==g});ajusta();carrega()};
+  // as prévias só carregam quando aparecem na tela (são muitas)
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var f=e.target;f.src=f.dataset.src;io.unobserve(f)}})},{rootMargin:'400px 0px'}):null;
+  function carrega(){document.querySelectorAll('iframe[data-src]').forEach(function(f){if(f.src)return;if(io)io.observe(f);else f.src=f.dataset.src})}
+  carrega();
   document.querySelectorAll('[data-zap]').forEach(function(a){a.href='https://wa.me/'+FONE+'?text='+encodeURIComponent(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'});
   // encaixa a prévia de 1280px na largura do cartão
   function ajusta(){document.querySelectorAll('.tela').forEach(function(t){var f=t.querySelector('iframe');f.style.transform='scale('+(t.clientWidth/1280)+')'})}

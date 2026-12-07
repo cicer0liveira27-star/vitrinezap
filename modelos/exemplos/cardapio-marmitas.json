@@ -1,0 +1,157 @@
+{
+  "modelo": "cardapio",
+  "apelido": "panela-da-vo",
+  "nome": "Panela da Vó",
+  "sobre": "Comida caseira de verdade, feita todo dia. Quentinha no almoço para quem trabalha no centro e na Boa Vista.",
+  "cidade": "Recife, PE",
+  "endereco": "Rua da Matriz, Boa Vista, Recife",
+  "cor": "#2E7D32",
+  "tema": "claro",
+  "capa": "https://images.pexels.com/photos/19781592/pexels-photo-19781592.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "tempoEntrega": "30–45 min",
+  "pedidoMinimo": 18,
+  "funcionamento": [
+    {
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "abre": "10:30",
+      "fecha": "14:30"
+    },
+    {
+      "dias": [
+        6
+      ],
+      "abre": "11:00",
+      "fecha": "14:00"
+    }
+  ],
+  "bairros": [
+    {
+      "nome": "Boa Vista",
+      "taxa": 0
+    },
+    {
+      "nome": "Santo Amaro",
+      "taxa": 3
+    },
+    {
+      "nome": "Soledade",
+      "taxa": 3
+    },
+    {
+      "nome": "Recife Antigo",
+      "taxa": 4
+    },
+    {
+      "nome": "São José",
+      "taxa": 4
+    },
+    {
+      "nome": "Derby",
+      "taxa": 4
+    }
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro",
+    "Vale-refeição"
+  ],
+  "destaques": [
+    "Cardápio novo todo dia",
+    "Entrega grátis na Boa Vista",
+    "Peça até 11h30 para garantir"
+  ],
+  "faixa": "Sexta tem feijoada completa",
+  "itens": [
+    {
+      "categoria": "Quentinhas do dia",
+      "nome": "Prato feito",
+      "descricao": "Arroz, feijão, macarrão, salada e uma proteína à escolha.",
+      "selo": "Mais pedido",
+      "foto": "https://images.pexels.com/photos/28992199/pexels-photo-28992199.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "Frango assado",
+          "preco": 20
+        },
+        {
+          "nome": "Carne de panela",
+          "preco": 23
+        },
+        {
+          "nome": "Peixe frito",
+          "preco": 24
+        },
+        {
+          "nome": "Bife acebolado",
+          "preco": 24
+        }
+      ],
+      "adicionais": [
+        {
+          "nome": "Farofa",
+          "preco": 2
+        },
+        {
+          "nome": "Ovo frito",
+          "preco": 3
+        },
+        {
+          "nome": "Vinagrete",
+          "preco": 2
+        }
+      ]
+    },
+    {
+      "categoria": "Quentinhas do dia",
+      "nome": "Feijoada completa (sexta)",
+      "descricao": "Feijoada, arroz, couve, farofa e laranja.",
+      "preco": 28,
+      "foto": "https://images.pexels.com/photos/34234277/pexels-photo-34234277.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Quentinhas do dia",
+      "nome": "Galinha à cabidela",
+      "descricao": "Com arroz, pirão e salada.",
+      "preco": 25,
+      "foto": "https://images.pexels.com/photos/34442368/pexels-photo-34442368.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Fit",
+      "nome": "Marmita fit",
+      "descricao": "Arroz integral, frango grelhado, legumes no vapor.",
+      "preco": 24,
+      "foto": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "categoria": "Fit",
+      "nome": "Kit semanal fit (5 marmitas)",
+      "descricao": "Congeladas, cardápio variado. Entrega na segunda.",
+      "preco": 110,
+      "selo": "Economize"
+    },
+    {
+      "categoria": "Bebidas e sobremesas",
+      "nome": "Suco de caju 500 ml",
+      "preco": 7
+    },
+    {
+      "categoria": "Bebidas e sobremesas",
+      "nome": "Cocada",
+      "preco": 4
+    },
+    {
+      "categoria": "Bebidas e sobremesas",
+      "nome": "Pudim (fatia)",
+      "preco": 7
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

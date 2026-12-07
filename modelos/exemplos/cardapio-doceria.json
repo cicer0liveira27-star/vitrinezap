@@ -1,0 +1,147 @@
+{
+  "modelo": "cardapio",
+  "apelido": "doce-clara",
+  "nome": "Doce Clara Confeitaria",
+  "sobre": "Bolos, brigadeiros gourmet e kits de festa feitos por encomenda. Encomende com 2 dias de antecedência.",
+  "cidade": "Recife, PE",
+  "endereco": "Rua Amélia, Graças, Recife (retirada com hora marcada)",
+  "cor": "#D9578A",
+  "tema": "claro",
+  "capa": "https://images.pexels.com/photos/11883323/pexels-photo-11883323.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "tempoEntrega": "Encomenda: 2 dias",
+  "pedidoMinimo": 30,
+  "funcionamento": [
+    {
+      "dias": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "abre": "09:00",
+      "fecha": "18:00"
+    }
+  ],
+  "bairros": [
+    {
+      "nome": "Graças",
+      "taxa": 8
+    },
+    {
+      "nome": "Aflitos",
+      "taxa": 8
+    },
+    {
+      "nome": "Espinheiro",
+      "taxa": 8
+    },
+    {
+      "nome": "Boa Viagem",
+      "taxa": 15
+    },
+    {
+      "nome": "Olinda",
+      "taxa": 18
+    }
+  ],
+  "pagamento": [
+    "Pix (50% na encomenda)",
+    "Cartão"
+  ],
+  "destaques": [
+    "Bolo de rolo pernambucano",
+    "Sem conservantes",
+    "Topo de bolo personalizado"
+  ],
+  "itens": [
+    {
+      "categoria": "Bolos",
+      "nome": "Bolo de morango com ninho",
+      "descricao": "Massa branca, creme de leite ninho e morangos frescos.",
+      "selo": "Mais pedido",
+      "foto": "https://images.pexels.com/photos/11883323/pexels-photo-11883323.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "1 kg (10 fatias)",
+          "preco": 95
+        },
+        {
+          "nome": "2 kg (20 fatias)",
+          "preco": 180
+        }
+      ],
+      "adicionais": [
+        {
+          "nome": "Topo personalizado",
+          "preco": 25
+        },
+        {
+          "nome": "Vela de número",
+          "preco": 8
+        }
+      ]
+    },
+    {
+      "categoria": "Bolos",
+      "nome": "Bolo de rolo",
+      "descricao": "Receita tradicional pernambucana, com goiabada.",
+      "tamanhos": [
+        {
+          "nome": "Meio",
+          "preco": 45
+        },
+        {
+          "nome": "Inteiro",
+          "preco": 80
+        }
+      ],
+      "selo": "Tradição"
+    },
+    {
+      "categoria": "Bolos",
+      "nome": "Bolo de aniversário decorado",
+      "descricao": "Tema à sua escolha. Mande a referência no WhatsApp.",
+      "foto": "https://images.pexels.com/photos/7180731/pexels-photo-7180731.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "2 kg",
+          "preco": 220
+        },
+        {
+          "nome": "3 kg",
+          "preco": 310
+        }
+      ]
+    },
+    {
+      "categoria": "Docinhos",
+      "nome": "Brigadeiro gourmet",
+      "descricao": "Cento. Sabores: tradicional, ninho, pistache.",
+      "preco": 160,
+      "foto": "https://images.pexels.com/photos/14714031/pexels-photo-14714031.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Docinhos",
+      "nome": "Caixa com 12 brigadeiros",
+      "descricao": "Para presente.",
+      "preco": 30
+    },
+    {
+      "categoria": "Kits festa",
+      "nome": "Kit festa 20 pessoas",
+      "descricao": "Bolo 2 kg, 100 docinhos e 100 salgadinhos.",
+      "preco": 390,
+      "foto": "https://images.pexels.com/photos/31972322/pexels-photo-31972322.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Kits festa",
+      "nome": "Mesa de doces completa",
+      "descricao": "Montagem com bandejas e decoração. Valor a partir de.",
+      "preco": 650,
+      "foto": "https://images.pexels.com/photos/34008843/pexels-photo-34008843.jpeg?auto=compress&cs=tinysrgb&w=700"
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

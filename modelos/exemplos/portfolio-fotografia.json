@@ -1,0 +1,142 @@
+{
+  "modelo": "portfolio",
+  "apelido": "luz-de-mare",
+  "nome": "Luz de Maré",
+  "profissao": "Fotografia de casamento e ensaio",
+  "responsavel": "Marina Costa",
+  "cidade": "Recife e Porto de Galinhas",
+  "titulo": "Histórias de amor *com luz do Nordeste*.",
+  "sobre": "Casamentos na praia, elopements e ensaios de casal em Recife, Olinda e no litoral sul.",
+  "cor": "#B08968",
+  "tema": "claro",
+  "capa": "https://images.unsplash.com/photo-1617724975854-70b5d0cedb0a?auto=format&fit=crop&w=1800&q=75",
+  "retrato": "https://images.unsplash.com/photo-1623783356340-95375aac85ce?auto=format&fit=crop&w=900&q=75",
+  "bio": "Fotografo casamentos há 9 anos, sempre com luz natural e pouca pose.\nGosto de chegar cedo, conhecer a família e contar o dia inteiro em fotos que vocês vão querer mostrar para os netos.",
+  "numeros": [
+    {
+      "valor": "9 anos",
+      "texto": "fotografando casamentos"
+    },
+    {
+      "valor": "30 dias",
+      "texto": "para receber a galeria"
+    },
+    {
+      "valor": "Litoral",
+      "texto": "Porto, Carneiros e Maragogi"
+    },
+    {
+      "valor": "Online",
+      "texto": "galeria privada para baixar"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1617724975854-70b5d0cedb0a?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Casamento",
+      "legenda": "Casamento na praia"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Casamento",
+      "legenda": "Pôr do sol"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Ensaio",
+      "legenda": "Ensaio de casal"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Casamento",
+      "legenda": "Beira-mar"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1533091090875-1ff4acc497dd?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Detalhes",
+      "legenda": "Alianças"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Ensaio",
+      "legenda": "Pré-wedding"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Detalhes",
+      "legenda": "Making of da noiva"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1519741196428-6a2175fa2557?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Ensaio",
+      "legenda": "Ensaio no fim da tarde"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1783579084824-8eebb7a7f116?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Casamento",
+      "legenda": "Saída dos noivos"
+    }
+  ],
+  "pacotes": [
+    {
+      "nome": "Ensaio",
+      "descricao": "Casal, gestante ou família",
+      "preco": 900,
+      "inclui": [
+        "2 horas de ensaio",
+        "1 locação em Recife ou Olinda",
+        "60 fotos editadas",
+        "Galeria online"
+      ]
+    },
+    {
+      "nome": "Casamento",
+      "descricao": "Do making of à festa",
+      "preco": 5900,
+      "aPartir": true,
+      "destaque": true,
+      "inclui": [
+        "Até 10 horas de cobertura",
+        "Fotógrafa + assistente",
+        "Ensaio pré-wedding",
+        "500+ fotos editadas",
+        "Galeria online e pendrive"
+      ]
+    },
+    {
+      "nome": "Elopement",
+      "descricao": "Casamento só a dois na praia",
+      "preco": 2900,
+      "inclui": [
+        "3 horas de cobertura",
+        "Ajuda com locação e horário de luz",
+        "200 fotos editadas",
+        "Galeria online"
+      ]
+    }
+  ],
+  "tipos": [
+    "Casamento",
+    "Ensaio de casal",
+    "Gestante",
+    "Família",
+    "Elopement"
+  ],
+  "rotuloTipo": "Tipo de evento",
+  "rotuloLocal": "Local",
+  "verbo": "Consultar data",
+  "textoPacotes": "Valores para Recife. No litoral, o deslocamento é combinado à parte.",
+  "dica": "Quantos convidados, horário, como imaginam as fotos",
+  "perguntas": [
+    {
+      "p": "Como reservo a data?",
+      "r": "Com contrato assinado e 30% de entrada. O restante até 15 dias antes."
+    },
+    {
+      "p": "Quanto tempo para receber as fotos?",
+      "r": "Ensaio em 10 dias e casamento em até 30 dias, por galeria online."
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

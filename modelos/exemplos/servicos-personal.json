@@ -1,0 +1,134 @@
+{
+  "modelo": "servicos",
+  "apelido": "rafa-personal",
+  "nome": "Rafa Moura",
+  "profissao": "Personal trainer · CREF 000000-G/PE",
+  "titulo": "Treino feito para você, no seu horário.",
+  "sobre": "Personal em academias de Boa Viagem, em condomínio ou online. Emagrecimento, hipertrofia e treino para quem está voltando a se exercitar.",
+  "cidade": "Recife, PE",
+  "eti": "Boa Viagem · Online",
+  "horarios": "Seg a Sex, 5h às 21h · Sáb, 6h às 12h",
+  "cor": "#E53935",
+  "tema": "escuro",
+  "capa": "https://images.unsplash.com/photo-1758875569256-f37c438cac65?auto=format&fit=crop&w=1400&q=75",
+  "icone": "haltere",
+  "verbo": "Agendar aula grátis",
+  "registro": "Rafael Moura · CREF 000000-G/PE",
+  "destaques": [
+    "Aula experimental grátis",
+    "Avaliação física inclusa",
+    "Treino no app",
+    "Online ou presencial"
+  ],
+  "servicos": [
+    {
+      "nome": "Personal 2x por semana",
+      "descricao": "8 aulas no mês, com avaliação e treino no app.",
+      "preco": 480,
+      "prazo": "Mensal",
+      "icone": "haltere"
+    },
+    {
+      "nome": "Personal 3x por semana",
+      "descricao": "12 aulas no mês. O plano mais escolhido.",
+      "preco": 660,
+      "prazo": "Mensal",
+      "icone": "haltere"
+    },
+    {
+      "nome": "Consultoria online",
+      "descricao": "Treino montado para você, ajustes a cada 15 dias e chat.",
+      "preco": 150,
+      "prazo": "Mensal",
+      "icone": "celular"
+    },
+    {
+      "nome": "Treino em dupla",
+      "descricao": "Divida o personal com alguém. Valor por pessoa.",
+      "preco": 350,
+      "prazo": "Mensal",
+      "icone": "coracao"
+    },
+    {
+      "nome": "Avaliação física",
+      "descricao": "Bioimpedância, medidas e teste de força.",
+      "preco": 100,
+      "prazo": "40 min",
+      "icone": "relogio"
+    },
+    {
+      "nome": "Corrida na orla",
+      "descricao": "Grupo de corrida na Av. Boa Viagem, sábado às 6h.",
+      "preco": 120,
+      "prazo": "Mensal",
+      "icone": "raio"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1758875569256-f37c438cac65?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Treino de força"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1758875569399-99a7d80ace43?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Plano de treino"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Acompanhamento"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1758875569334-27579a49ed0b?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Correção de postura"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Hipertrofia"
+    }
+  ],
+  "passos": [
+    {
+      "titulo": "Aula grátis",
+      "texto": "Marque uma aula experimental para a gente se conhecer."
+    },
+    {
+      "titulo": "Avaliação",
+      "texto": "Medidas, histórico e objetivo."
+    },
+    {
+      "titulo": "Seu treino",
+      "texto": "Plano no app, com vídeo de cada exercício."
+    },
+    {
+      "titulo": "Ajustes",
+      "texto": "Reavaliação a cada 60 dias."
+    }
+  ],
+  "area": [
+    "Boa Viagem",
+    "Pina",
+    "Setúbal",
+    "Piedade",
+    "Online"
+  ],
+  "dica": "Seu objetivo e os horários que prefere",
+  "prazos": [
+    "Manhã",
+    "Tarde",
+    "Noite"
+  ],
+  "textoForm": "Escolha o turno e eu te mando os horários livres.",
+  "chamadaFinal": "Sua primeira aula é por minha conta.",
+  "perguntas": [
+    {
+      "p": "Preciso estar matriculado em academia?",
+      "r": "Não. Atendo também em condomínio, na orla ou online."
+    },
+    {
+      "p": "Faz treino para iniciantes?",
+      "r": "Sim, a maior parte dos meus alunos começou do zero."
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

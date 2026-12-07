@@ -1,0 +1,126 @@
+{
+  "modelo": "boutique",
+  "apelido": "mare-alta",
+  "nome": "Maré Alta Beachwear",
+  "titulo": "Biquínis feitos em Pernambuco.",
+  "sobre": "Moda praia com tecido de proteção UV e modelagem que veste do P ao GG. Escolha aqui e fecha no WhatsApp.",
+  "cidade": "Recife, PE",
+  "endereco": "Rua Setúbal, Boa Viagem, Recife",
+  "horarios": "Seg a Sáb, 9h às 19h",
+  "cor": "#00838F",
+  "tema": "claro",
+  "faixa": "Leve 3 peças e ganhe 10% de desconto",
+  "destaques": [
+    "Proteção UV 50+",
+    "Do P ao GG",
+    "Troca em 7 dias"
+  ],
+  "categorias": [
+    "Biquínis",
+    "Maiôs",
+    "Saídas de praia"
+  ],
+  "entrega": [
+    "Entrega em Recife (R$ 12)",
+    "Retirada em Boa Viagem",
+    "Correios"
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão em até 3x"
+  ],
+  "capa": "https://images.unsplash.com/photo-1515161318750-781d6122e367?auto=format&fit=crop&w=900&q=75",
+  "produtos": [
+    {
+      "nome": "Biquíni floral",
+      "categoria": "Biquínis",
+      "preco": 139.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "selo": "Mais vendido",
+      "foto": "https://images.unsplash.com/photo-1515161318750-781d6122e367?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Biquíni azul e branco",
+      "categoria": "Biquínis",
+      "preco": 129.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "foto": "https://images.unsplash.com/photo-1630588034516-9180c7ead89e?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Biquíni vermelho",
+      "categoria": "Biquínis",
+      "preco": 119.9,
+      "precoAntigo": 149.9,
+      "selo": "Oferta",
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "foto": "https://images.unsplash.com/photo-1593836788196-9fd68e904906?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Biquíni poá",
+      "categoria": "Biquínis",
+      "preco": 129.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "selo": "Novo",
+      "foto": "https://images.unsplash.com/photo-1691315720837-ba3509f28ed1?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Maiô branco",
+      "categoria": "Maiôs",
+      "preco": 179.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "foto": "https://images.unsplash.com/photo-1585924756944-b82af627eca9?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Maiô cinza",
+      "categoria": "Maiôs",
+      "preco": 169.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "foto": "https://images.unsplash.com/photo-1467632499275-7a693a761056?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Saída de praia em crochê",
+      "categoria": "Saídas de praia",
+      "preco": 119.9,
+      "tamanhos": [
+        "Único"
+      ]
+    },
+    {
+      "nome": "Kimono estampado",
+      "categoria": "Saídas de praia",
+      "preco": 99.9,
+      "tamanhos": [
+        "Único"
+      ]
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

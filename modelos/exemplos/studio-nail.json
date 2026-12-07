@@ -1,0 +1,124 @@
+{
+  "apelido": "nail-rose",
+  "nome": "Nail Rosé",
+  "titulo": "Unhas impecáveis que duram três semanas.",
+  "sobre": "Nail designer em Casa Forte. Alongamento em gel, blindagem e nail art. Escolha o serviço e o melhor dia.",
+  "bairro": "Casa Forte",
+  "cidade": "Recife",
+  "endereco": "Praça de Casa Forte, Recife",
+  "horarios": "Ter a Sáb, 9h às 19h",
+  "diasFechados": [
+    0,
+    1
+  ],
+  "cor": "#E91E63",
+  "tema": "escuro",
+  "servicos": [
+    {
+      "categoria": "Alongamento",
+      "nome": "Alongamento em gel",
+      "preco": 160,
+      "duracao": "2h30",
+      "descricao": "Fibra ou molde F1"
+    },
+    {
+      "categoria": "Alongamento",
+      "nome": "Manutenção",
+      "preco": 110,
+      "duracao": "1h30",
+      "descricao": "Até 21 dias"
+    },
+    {
+      "categoria": "Alongamento",
+      "nome": "Banho de gel",
+      "preco": 100,
+      "duracao": "1h30"
+    },
+    {
+      "categoria": "Esmaltação",
+      "nome": "Esmaltação em gel",
+      "preco": 60,
+      "duracao": "1 h"
+    },
+    {
+      "categoria": "Esmaltação",
+      "nome": "Mão e pé tradicional",
+      "preco": 50,
+      "duracao": "1h20"
+    },
+    {
+      "categoria": "Arte",
+      "nome": "Nail art (por unha)",
+      "preco": 5,
+      "aPartir": true,
+      "duracao": "+10 min"
+    },
+    {
+      "categoria": "Arte",
+      "nome": "Francesinha",
+      "preco": 20,
+      "duracao": "+20 min"
+    }
+  ],
+  "galeria": [
+    {
+      "legenda": "Rosa com glitter",
+      "foto": "https://images.pexels.com/photos/34835286/pexels-photo-34835286.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Vermelho com arte",
+      "foto": "https://images.pexels.com/photos/34871553/pexels-photo-34871553.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Rosa floral",
+      "foto": "https://images.pexels.com/photos/34885842/pexels-photo-34885842.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Oncinha",
+      "foto": "https://images.pexels.com/photos/34835304/pexels-photo-34835304.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Poá",
+      "foto": "https://images.pexels.com/photos/7066298/pexels-photo-7066298.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Vermelho clássico",
+      "foto": "https://images.pexels.com/photos/34871570/pexels-photo-34871570.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Preto e branco",
+      "foto": "https://images.pexels.com/photos/18730147/pexels-photo-18730147.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "legenda": "Rosa e flor",
+      "foto": "https://images.pexels.com/photos/20758448/pexels-photo-20758448.jpeg?auto=compress&cs=tinysrgb&w=700"
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Rosana Melo",
+      "funcao": "Nail designer"
+    },
+    {
+      "nome": "Lari Santos",
+      "funcao": "Manicure"
+    }
+  ],
+  "regras": [
+    {
+      "titulo": "Atraso",
+      "texto": "Tolerância de 10 minutos para não atrasar a próxima cliente."
+    },
+    {
+      "titulo": "Sinal",
+      "texto": "R$ 30 por Pix para alongamento, descontado no dia."
+    },
+    {
+      "titulo": "Garantia",
+      "texto": "Quebrou em até 5 dias? Refazemos a unha sem custo."
+    }
+  ],
+  "modelo": "studio",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

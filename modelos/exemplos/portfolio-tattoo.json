@@ -1,0 +1,125 @@
+{
+  "modelo": "portfolio",
+  "apelido": "tinta-preta",
+  "nome": "Tinta Preta Tattoo",
+  "profissao": "Estúdio de tatuagem",
+  "responsavel": "Diego Lins",
+  "cidade": "Recife Antigo",
+  "titulo": "Tatuagem autoral, *fineline e blackwork*.",
+  "sobre": "Estúdio no Recife Antigo com artistas residentes. Projetos exclusivos, sob agendamento.",
+  "cor": "#E0B354",
+  "tema": "escuro",
+  "capa": "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1800&q=75",
+  "retrato": "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=900&q=75",
+  "bio": "Tatuo há 11 anos e desenho cada projeto do zero, a partir da sua ideia.\nO estúdio segue todas as normas da Vigilância Sanitária, com material descartável e esterilização em autoclave.",
+  "numeros": [
+    {
+      "valor": "11 anos",
+      "texto": "tatuando"
+    },
+    {
+      "valor": "100%",
+      "texto": "material descartável"
+    },
+    {
+      "valor": "Autoral",
+      "texto": "desenho exclusivo"
+    },
+    {
+      "valor": "+18",
+      "texto": "atendimento só para maiores"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=800&q=75",
+      "categoria": "No estúdio",
+      "legenda": "Sessão em andamento"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1597852075234-fd721ac361d3?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Blackwork",
+      "legenda": "Braço fechado"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1479767574301-a01c78234a0c?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Blackwork",
+      "legenda": "Antebraço"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1775135981378-4e7c1767436d?auto=format&fit=crop&w=800&q=75",
+      "categoria": "No estúdio",
+      "legenda": "Traço fino"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=800&q=75",
+      "categoria": "No estúdio",
+      "legenda": "Mão firme"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1760877611905-0f885a3ce551?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Estúdio",
+      "legenda": "Nossa fachada"
+    }
+  ],
+  "pacotes": [
+    {
+      "nome": "Flash",
+      "descricao": "Desenhos prontos do catálogo",
+      "preco": 250,
+      "aPartir": true,
+      "inclui": [
+        "Até 8 cm",
+        "Uma sessão",
+        "Retoque em 30 dias"
+      ]
+    },
+    {
+      "nome": "Projeto autoral",
+      "descricao": "Desenho exclusivo",
+      "preco": 600,
+      "aPartir": true,
+      "destaque": true,
+      "inclui": [
+        "Conversa sobre a ideia",
+        "Desenho exclusivo aprovado antes",
+        "Sessão no estúdio",
+        "Retoque grátis"
+      ]
+    },
+    {
+      "nome": "Sessão",
+      "descricao": "Fechamentos e peças grandes",
+      "preco": 900,
+      "inclui": [
+        "Até 5 horas",
+        "Para projetos em várias sessões"
+      ]
+    }
+  ],
+  "tipos": [
+    "Fineline",
+    "Blackwork",
+    "Realismo",
+    "Flash",
+    "Cobertura"
+  ],
+  "rotuloTipo": "Estilo",
+  "rotuloLocal": "Parte do corpo e tamanho",
+  "verbo": "Agendar orçamento",
+  "tituloAgenda": "Me conta a sua ideia.",
+  "textoAgenda": "Mande a ideia, o local do corpo e o tamanho. Respondo com o valor e as datas livres.",
+  "dica": "Referências e significado da tatuagem",
+  "perguntas": [
+    {
+      "p": "Precisa de sinal?",
+      "r": "Sim, R$ 100 para reservar a data, descontado do valor final."
+    },
+    {
+      "p": "Tatuam menores de idade?",
+      "r": "Não. Só atendemos maiores de 18 anos, com documento."
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

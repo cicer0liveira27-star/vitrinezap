@@ -1,0 +1,108 @@
+{
+  "modelo": "portfolio",
+  "apelido": "festa-encantada",
+  "nome": "Festa Encantada",
+  "profissao": "Decoração de festas",
+  "responsavel": "Carol e Bia",
+  "cidade": "Recife e Região Metropolitana",
+  "titulo": "Sua festa *do jeitinho que você sonhou*.",
+  "sobre": "Decoração de aniversário infantil, chá revelação, mesversário e festas em casa ou no salão do prédio.",
+  "cor": "#EC407A",
+  "tema": "claro",
+  "capa": "https://images.unsplash.com/photo-1741969494307-55394e3e4071?auto=format&fit=crop&w=1800&q=75",
+  "retrato": "https://images.unsplash.com/photo-1604668915840-580c30026e5f?auto=format&fit=crop&w=900&q=75",
+  "tituloSobre": "Somos a Carol e a Bia.",
+  "bio": "Duas irmãs apaixonadas por festa. Começamos decorando os aniversários da família e hoje montamos mais de 20 festas por mês.\nCuidamos de tudo: mesa, painel, balões e os detalhes que aparecem nas fotos.",
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1741969494307-55394e3e4071?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Aniversário",
+      "legenda": "Festa com balões"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1770804351780-071225cd3889?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Infantil",
+      "legenda": "Tema leão"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Balões",
+      "legenda": "Arco de balões"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1784450441669-2d536cf3c395?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Aniversário",
+      "legenda": "Mesa posta"
+    },
+    {
+      "foto": "https://images.pexels.com/photos/34008843/pexels-photo-34008843.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "categoria": "Mesa de doces",
+      "legenda": "Mesa de doces"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1604668915840-580c30026e5f?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Balões",
+      "legenda": "Balões amarelos"
+    },
+    {
+      "foto": "https://images.pexels.com/photos/31972322/pexels-photo-31972322.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "categoria": "Mesa de doces",
+      "legenda": "Mesa colorida"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1531956531700-dc0ee0f1f9a5?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Infantil",
+      "legenda": "Decoração infantil"
+    }
+  ],
+  "pacotes": [
+    {
+      "nome": "Pegue e monte",
+      "descricao": "Você retira e monta em casa",
+      "preco": 250,
+      "inclui": [
+        "Painel redondo",
+        "Mesa e 3 suportes",
+        "Bandejas e vasos",
+        "Retirada em Casa Amarela"
+      ]
+    },
+    {
+      "nome": "Festa completa",
+      "descricao": "A gente monta e desmonta",
+      "preco": 890,
+      "aPartir": true,
+      "destaque": true,
+      "inclui": [
+        "Painel, mesa e balões",
+        "Arco de balões desconstruído",
+        "Montagem e desmontagem",
+        "Tema personalizado"
+      ]
+    },
+    {
+      "nome": "Mesversário",
+      "descricao": "Para fotos em casa",
+      "preco": 180,
+      "inclui": [
+        "Painel pequeno",
+        "Bolo cenográfico",
+        "Letreiro do mês"
+      ]
+    }
+  ],
+  "nomePacotes": "Pacotes",
+  "tipos": [
+    "Aniversário infantil",
+    "Chá revelação",
+    "Mesversário",
+    "Aniversário adulto",
+    "Outro"
+  ],
+  "rotuloTipo": "Tipo de festa",
+  "rotuloLocal": "Bairro ou salão",
+  "verbo": "Consultar data",
+  "dica": "Tema, idade e número de convidados",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

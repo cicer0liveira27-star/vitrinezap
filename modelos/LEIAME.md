@@ -1,12 +1,23 @@
 # Modelos de site da Vitrinezap
 
-Três layouts prontos. O cliente escolhe um em vitrinezap-recife.vercel.app/modelos e você só preenche os dados dele.
+Sete layouts prontos e 36 exemplos ao vivo em vitrinezap-recife.vercel.app/modelos.
+O cliente escolhe um e você só preenche os dados dele.
 
-| Modelo | Para quem | Exemplos ao vivo |
+| Modelo | Para quem | Exemplos ao vivo (/modelos/...) |
 | --- | --- | --- |
-| `boutique` | Moda, lingerie, acessórios, presentes, doces, lojas | /modelos/atelie-mare (claro), /modelos/recife-lingerie (escuro, com aviso de 18 anos) |
-| `studio` | Salão, nail, cílios, sobrancelhas, estética | /modelos/studio-bela |
-| `clinica` | Clínicas, consultórios, psicologia, nutrição, fisioterapia | /modelos/clinica-derme, /modelos/ana-lima-psicologa (sem preços) |
+| `cardapio` | Delivery: hamburgueria, açaí, pizzaria, marmita, doceria, lanchonete | brasa-burger, acai-da-praia, forno-de-casa, panela-da-vo, doce-clara |
+| `boutique` | Moda, semijoias, praia, infantil, streetwear, perfumaria, lingerie | atelie-mare, brilho-semijoias, mare-alta, pequeno-recife, rua-7, essencia-perfumaria, recife-lingerie |
+| `studio` | Salão, nail, barbearia, cílios, estética e massagem | studio-bela, nail-rose, barbearia-capitao, olhar-lash, corpo-leve |
+| `clinica` | Clínicas, odonto, fisio, nutrição, psicologia, veterinária | clinica-derme, sorriso-casa-forte, fisio-movimento, nutri-clara-mendes, ana-lima-psicologa, vet-amigo |
+| `servicos` | Prestador de serviço com orçamento: assistência técnica, ar-condicionado, limpeza, personal, pet shop | conserta-cel, friozinho, limpa-sofa, rafa-personal, patinha-banho-tosa |
+| `portfolio` | Trabalho visual: fotografia, maquiagem, decoração de festas, tatuagem | luz-de-mare, make-by-julia, festa-encantada, tinta-preta |
+| `cartao` | Página única para a bio do Instagram (plano Vitrine): autônomos, barracas, aulas | tapioca-da-rita, ze-barbeiro, neide-costura, prof-livia |
+
+O arquivo de cada exemplo está em `modelos/exemplos/` (ex.: `cardapio-pizzaria.json`). Para começar um cliente,
+copie o exemplo mais parecido com o negócio dele.
+
+Mudou um layout ou um exemplo? Rode `python3 modelos/gerar-exemplos.py`: ele gera de novo todos os exemplos
+e atualiza `site/modelos/`. Exemplo novo também precisa entrar na lista da galeria (`site/modelos/index.html`).
 
 ## Cliente fechou: passo a passo (cabe em 3 dias)
 
@@ -25,7 +36,7 @@ Três layouts prontos. O cliente escolhe um em vitrinezap-recife.vercel.app/mode
 
 ## O que cada campo faz
 
-- `modelo`: boutique, studio ou clinica.
+- `modelo`: boutique, studio, clinica, cardapio, servicos, portfolio ou cartao.
 - `cor`: cor principal no formato #RRGGBB. `tema`: claro ou escuro (boutique e studio).
 - `faixa`: aviso no topo da loja (boutique). `maior18`: true mostra o aviso de maioridade.
 - `destaques`: frases curtas embaixo do título.
@@ -34,12 +45,29 @@ Três layouts prontos. O cliente escolhe um em vitrinezap-recife.vercel.app/mode
 - Clínica: `servicos`, `profissionais` (nome, especialidade, registro, sobre, foto), `convenios`, `mostrarPrecos`
   (false para psicologia), `modalidades`, `responsavelTecnico`, `verboAgendar`, `perguntas`.
 
+- Cardápio: `itens` (categoria, nome, descricao, preco, precoAntigo, selo, foto, `tamanhos` [{nome, preco}], `adicionais` [{nome, preco}]),
+  `funcionamento` [{dias: [0 a 6, 0 = domingo], abre: "18:00", fecha: "23:30"}] (fecha depois da meia-noite funciona),
+  `bairros` [{nome, taxa}], `retirada` (false esconde "Retirar no local"), `pedidoMinimo`, `tempoEntrega`, `pagamento`, `capa`, `faixa`.
+  As abas do cardápio seguem a ordem das categorias nos itens. Itens com `selo` aparecem em "Mais pedidos".
+- Serviços: `profissao`, `servicos` (nome, descricao, preco, aPartir, prazo, icone), `mostrarPrecos`, `area` (bairros),
+  `diferenciais` [{titulo, texto}], `galeria` [{foto, legenda}], `perguntas`, `passos`, `garantia`, `urgencia` (faixa de plantão),
+  `verbo` (texto do botão, ex.: "Agendar aula grátis"), `prazos` (opções de "Para quando?"), `registro` (CREF etc.).
+  Ícones: ferramenta, raio, gota, floco, celular, casa, pata, haltere, camera, brilho, carro, tela, sofa, relogio, escudo, coracao.
+- Portfólio: `galeria` [{foto, categoria, legenda}] (as categorias viram filtro), `pacotes` [{nome, descricao, preco, aPartir, inclui, destaque}],
+  `responsavel`, `retrato`, `bio`, `numeros` [{valor, texto}], `tipos` (opções do formulário), `rotuloTipo`, `rotuloLocal`, `verbo`.
+  No `titulo`, o trecho entre *asteriscos* fica em itálico.
+- Cartão: `frase`, `foto` (redonda), `estilo` (gradiente, pontos, liso ou foto, que usa a `capa` borrada no fundo), `cor2`,
+  `links` [{texto, sub, zap ou url, icone, destaque}] (com `zap` o botão abre o WhatsApp com essa mensagem),
+  `vitrine` [{nome, preco, foto}], `pix` {chave, tipo, nome}, `funcionamento`, `endereco` (vira link do mapa), `tiktok`.
+  Ícones: zap, instagram, calendario, sacola, mapa, estrela, cardapio, video, livro, presente, link, moto, tesoura, pix, tiktok, youtube.
+
 Os pedidos e horários chegam no WhatsApp do cliente. Para agenda com login e painel, use o plano Agenda (deploy/novo-cliente-vitrinezap.py).
 
-## Fotos de exemplo (Pexels)
+## Fotos de exemplo (Pexels e Unsplash)
 
 Os exemplos usam fotos gratuitas do Pexels, ligadas direto pelo endereço:
 `https://images.pexels.com/photos/<número>/pexels-photo-<número>.jpeg?auto=compress&cs=tinysrgb&w=700`
-O número é o final do link da foto no site do Pexels. Para o cliente real, troque pelas fotos dele:
+O número é o final do link da foto no site do Pexels. Do Unsplash, use
+`https://images.unsplash.com/photo-<código>?auto=format&fit=crop&w=800&q=75`. Para o cliente real, troque pelas fotos dele:
 fotos reais do espaço e dos produtos vendem mais e evitam que o site pareça genérico.
 Evite usar foto de pessoa do Pexels como se fosse a profissional do cliente.

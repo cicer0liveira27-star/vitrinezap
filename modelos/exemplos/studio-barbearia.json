@@ -1,0 +1,133 @@
+{
+  "apelido": "barbearia-capitao",
+  "nome": "Barbearia Capitão",
+  "titulo": "Corte na régua, barba feita e boa conversa.",
+  "sobre": "Barbearia clássica nas Graças. Escolha o serviço e o turno, e a gente confirma o horário pelo WhatsApp.",
+  "bairro": "Graças",
+  "cidade": "Recife",
+  "endereco": "Rua das Pernambucanas, Graças, Recife",
+  "horarios": "Ter a Sáb, 9h às 20h",
+  "diasFechados": [
+    0,
+    1
+  ],
+  "cor": "#C49A3A",
+  "tema": "escuro",
+  "servicos": [
+    {
+      "categoria": "Cabelo",
+      "nome": "Corte",
+      "preco": 40,
+      "duracao": "40 min"
+    },
+    {
+      "categoria": "Cabelo",
+      "nome": "Corte + lavagem",
+      "preco": 50,
+      "duracao": "50 min"
+    },
+    {
+      "categoria": "Cabelo",
+      "nome": "Pigmentação",
+      "preco": 30,
+      "duracao": "20 min"
+    },
+    {
+      "categoria": "Cabelo",
+      "nome": "Luzes / platinado",
+      "preco": 120,
+      "aPartir": true,
+      "duracao": "2 h"
+    },
+    {
+      "categoria": "Barba",
+      "nome": "Barba com toalha quente",
+      "preco": 35,
+      "duracao": "30 min"
+    },
+    {
+      "categoria": "Barba",
+      "nome": "Corte + barba",
+      "preco": 70,
+      "duracao": "1h10",
+      "descricao": "O mais pedido"
+    },
+    {
+      "categoria": "Outros",
+      "nome": "Sobrancelha",
+      "preco": 15,
+      "duracao": "10 min"
+    },
+    {
+      "categoria": "Outros",
+      "nome": "Plano mensal (4 cortes)",
+      "preco": 130,
+      "duracao": "Mensal"
+    }
+  ],
+  "galeria": [
+    {
+      "legenda": "Nosso espaço",
+      "foto": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Corte na tesoura",
+      "foto": "https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Navalha",
+      "foto": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Barba",
+      "foto": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Finalização",
+      "foto": "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Ferramentas",
+      "foto": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Cadeira",
+      "foto": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Equipe",
+      "foto": "https://images.unsplash.com/photo-1759134198561-e2041049419c?auto=format&fit=crop&w=800&q=75"
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Capitão",
+      "funcao": "Barbeiro"
+    },
+    {
+      "nome": "Léo",
+      "funcao": "Barbeiro"
+    },
+    {
+      "nome": "Gui",
+      "funcao": "Barbeiro e visagista"
+    }
+  ],
+  "regras": [
+    {
+      "titulo": "Atraso",
+      "texto": "Tolerância de 10 minutos."
+    },
+    {
+      "titulo": "Desmarcar",
+      "texto": "Avise com 2 horas de antecedência."
+    },
+    {
+      "titulo": "Pagamento",
+      "texto": "Pix, cartão ou dinheiro."
+    }
+  ],
+  "modelo": "studio",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

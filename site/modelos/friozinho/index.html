@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Modelo Serviços · Vitrinezap — prestador de serviço com pedido de orçamento no WhatsApp */
+:root{--cor:#1565C0;--sobre-cor:#fff;--fundo:#F5F7FA;--painel:#FFFFFF;--linha:#E1E6EE;--texto:#0F1724;--suave:#566173;--apagado:#8B95A5;--zap:#1FA060}
+.escuro{--fundo:#0B0F16;--painel:#131A24;--linha:#222C3A;--texto:#EEF2F8;--suave:#AAB5C6;--apagado:#738096}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:Archivo,Geist,sans-serif;font-weight:800;letter-spacing:-.025em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cor);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.cx{max-width:1160px;margin:0 auto;padding:0 22px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:10px;border:0;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
+.bt-cor{background:var(--cor);color:var(--sobre-cor)}
+.bt-cor:hover{filter:brightness(1.08)}
+.bt-zap{background:var(--zap);color:#fff}
+.bt-linha{border:1.5px solid var(--linha);background:var(--painel)}
+.topo{background:var(--painel);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
+.topo .cx{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 20px/1.1 Archivo,sans-serif}
+.marca .sel{width:42px;height:42px;border-radius:10px;background:var(--cor);color:var(--sobre-cor);display:grid;place-items:center;font-size:20px;overflow:hidden}
+.marca .sel img{width:100%;height:100%;object-fit:cover}
+.marca small{display:block;font:500 12.5px/1.2 Geist,sans-serif;color:var(--apagado);letter-spacing:0}
+.menu{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--suave)}
+.menu a{text-decoration:none}
+.urg{background:#FFF4E5;color:#8A4B00;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.escuro .urg{background:#2A1E0C;color:#FFCF8A}
+.urg a{font-weight:800}
+
+.capa{position:relative;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--cor) 92%,#000),color-mix(in srgb,var(--cor) 60%,#000));color:#fff}
+.capa .foto{position:absolute;inset:0}
+.capa .foto img{width:100%;height:100%;object-fit:cover;opacity:.28;mix-blend-mode:luminosity}
+.capa .cx{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding-top:72px;padding-bottom:72px}
+.capa .eti{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:6px;background:rgba(255,255,255,.16)}
+.capa h1{margin-top:18px;font-size:clamp(38px,5.6vw,68px);line-height:1;font-weight:900}
+.capa .sub{margin-top:18px;font-size:18px;color:rgba(255,255,255,.86);max-width:32em}
+.capa .chk{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-weight:600}
+.capa .chk li{display:flex;gap:10px;align-items:center}
+.capa .chk svg{flex:none}
+.form{background:var(--painel);color:var(--texto);border-radius:18px;padding:26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.form h2{font-size:24px}
+.form p.l{margin-top:4px;color:var(--suave);font-size:14.5px}
+.form .cps{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--suave)}
+.form input,.form select,.form textarea{border-radius:10px;border:1.5px solid var(--linha);background:var(--fundo);color:var(--texto);padding:0 12px;height:46px;font:inherit;font-size:15px;font-weight:400}
+.form textarea{height:84px;padding:10px 12px;resize:vertical}
+.quando{display:flex;gap:8px}
+.quando button{flex:1;height:42px;border-radius:10px;border:1.5px solid var(--linha);background:transparent;font-size:14px;font-weight:600;color:var(--suave)}
+.quando button[aria-pressed="true"]{border-color:var(--cor);color:var(--cor);background:color-mix(in srgb,var(--cor) 8%,transparent)}
+.form .bt{width:100%;margin-top:4px}
+.form small{display:block;margin-top:10px;text-align:center;color:var(--apagado);font-size:12.5px}
+
+.sec{padding-top:96px}
+.sec .ti{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sec h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
+.sec .lead{margin-top:10px;color:var(--suave);max-width:38em}
+.srv{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s{padding:24px;border-radius:14px;background:var(--painel);border:1px solid var(--linha);display:flex;flex-direction:column;gap:10px}
+.s .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor) 12%,transparent);color:var(--cor)}
+.s h3{font-size:19px;font-weight:700}
+.s p{font-size:14.5px;color:var(--suave)}
+.s .rod{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--linha)}
+.s .pr{font-weight:700}
+.s .pr small{font-weight:500;color:var(--apagado);font-size:12.5px;display:block}
+.s .pz{font-size:13px;color:var(--apagado);text-align:right}
+.s button{border:0;background:transparent;color:var(--cor);font-weight:700;font-size:14px;padding:0;text-align:left}
+
+.passos{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--linha);background:var(--painel)}
+.passo{padding:26px 22px;border-right:1px solid var(--linha)}
+.passo:last-child{border-right:0}
+.passo b{font:900 40px/1 Archivo,sans-serif;color:var(--cor)}
+.passo h3{margin-top:12px;font-size:17px;font-weight:700}
+.passo p{margin-top:6px;font-size:14.5px;color:var(--suave)}
+
+.gal{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal figure{margin:0;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1}
+.gal figure:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+.dif{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dif div{padding:22px;border-left:4px solid var(--cor);background:var(--painel);border-radius:0 12px 12px 0}
+.dif h3{font-size:17px;font-weight:700}
+.dif p{margin-top:6px;color:var(--suave);font-size:14.5px}
+.area{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.area span{padding:8px 14px;border-radius:8px;background:var(--painel);border:1px solid var(--linha);font-size:14px}
+.faq{margin-top:26px;display:flex;flex-direction:column;gap:10px;max-width:820px}
+.faq details{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:0 20px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--cor)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:18px;color:var(--suave)}
+.fim{margin-top:96px;background:var(--texto);color:var(--fundo);border-radius:20px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.fim h2{font-size:clamp(26px,3.4vw,38px);max-width:18ch}
+.fim p{margin-top:8px;opacity:.75}
+footer{margin-top:60px;border-top:1px solid var(--linha);padding:28px 0 110px;color:var(--apagado);font-size:14px}
+footer .cx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--suave);text-decoration:none}
+.flutua{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--zap);display:grid;place-items:center;color:#fff;box-shadow:0 14px 34px -10px rgba(31,160,96,.6)}
+@media (max-width:940px){.capa .cx{grid-template-columns:1fr;padding-top:44px}.srv,.dif{grid-template-columns:1fr 1fr}.passos{grid-template-columns:1fr 1fr}.passo:nth-child(2){border-right:0}.passo:nth-child(-n+2){border-bottom:1px solid var(--linha)}.menu{display:none}.gal{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.srv,.dif,.passos{grid-template-columns:1fr}.passo{border-right:0;border-bottom:1px solid var(--linha)}.capa .chk{grid-template-columns:1fr}.fim{padding:28px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="dados" type="application/json">{
+ "modelo": "servicos",
+ "apelido": "friozinho",
+ "nome": "Friozinho Refrigeração",
+ "profissao": "Instalação e manutenção de ar-condicionado",
+ "titulo": "Ar-condicionado gelando de novo, sem dor de cabeça.",
+ "sobre": "Instalação, limpeza e conserto de split em casas, apartamentos e lojas de Recife e Jaboatão. Técnico com NR-35 e seguro.",
+ "cidade": "Recife e Jaboatão",
+ "eti": "Recife e Jaboatão",
+ "horarios": "Seg a Sáb, 7h às 18h · plantão aos domingos",
+ "cor": "#0277BD",
+ "tema": "claro",
+ "capa": "https://images.unsplash.com/photo-1762341123870-d706f257a12e?auto=format&fit=crop&w=1400&q=75",
+ "icone": "floco",
+ "urgencia": "Ar parou de gelar? Temos plantão hoje.",
+ "destaques": [
+  "Técnico com NR-35",
+  "Garantia de 6 meses",
+  "Nota fiscal",
+  "Atende no mesmo dia"
+ ],
+ "servicos": [
+  {
+   "nome": "Instalação de split",
+   "descricao": "Até 3 m de tubulação, suporte e dreno inclusos.",
+   "preco": 450,
+   "aPartir": true,
+   "prazo": "3 horas",
+   "icone": "ferramenta"
+  },
+  {
+   "nome": "Limpeza completa",
+   "descricao": "Higienização com bomba, evaporadora e condensadora.",
+   "preco": 180,
+   "aPartir": true,
+   "prazo": "1h30",
+   "icone": "gota"
+  },
+  {
+   "nome": "Carga de gás",
+   "descricao": "Teste de vazamento antes de completar.",
+   "preco": 250,
+   "aPartir": true,
+   "prazo": "1 hora",
+   "icone": "floco"
+  },
+  {
+   "nome": "Conserto e diagnóstico",
+   "descricao": "Placa, capacitor, sensor e motor.",
+   "preco": 120,
+   "aPartir": true,
+   "prazo": "Visita técnica",
+   "icone": "raio"
+  },
+  {
+   "nome": "Contrato para lojas",
+   "descricao": "Manutenção mensal (PMOC) para comércio e consultório.",
+   "prazo": "Mensal",
+   "icone": "casa"
+  },
+  {
+   "nome": "Desinstalação",
+   "descricao": "Para mudança, com recolhimento do gás.",
+   "preco": 200,
+   "aPartir": true,
+   "prazo": "1h30",
+   "icone": "carro"
+  }
+ ],
+ "galeria": [
+  {
+   "foto": "https://images.unsplash.com/photo-1759772238012-9d5ad59ae637?auto=format&fit=crop&w=800&q=75",
+   "legenda": "Split instalado"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1776860150250-757406c52438?auto=format&fit=crop&w=800&q=75",
+   "legenda": "Condensadoras em fachada"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1761330440311-16e160cad236?auto=format&fit=crop&w=800&q=75",
+   "legenda": "Sala climatizada"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1718203862467-c33159fdc504?auto=format&fit=crop&w=800&q=75",
+   "legenda": "Condensadora externa"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=800&q=75",
+   "legenda": "Instalação comercial"
+  }
+ ],
+ "diferenciais": [
+  {
+   "titulo": "Pontualidade",
+   "texto": "Hora marcada de verdade, com aviso quando sair para a sua casa."
+  },
+  {
+   "titulo": "Sem sujeira",
+   "texto": "Forramos o chão e os móveis e deixamos tudo limpo."
+  },
+  {
+   "titulo": "Preço antes",
+   "texto": "Valor fechado no WhatsApp, sem surpresa no fim."
+  }
+ ],
+ "area": [
+  "Boa Viagem",
+  "Piedade",
+  "Candeias",
+  "Imbiribeira",
+  "Pina",
+  "Casa Forte",
+  "Graças",
+  "Madalena"
+ ],
+ "atendimento": "na sua casa ou empresa",
+ "garantia": "6 meses de garantia no serviço.",
+ "dica": "Marca, BTUs e o que está acontecendo",
+ "perguntas": [
+  {
+   "p": "A visita é cobrada?",
+   "r": "A visita para diagnóstico custa R$ 120 e é descontada se você fizer o conserto."
+  },
+  {
+   "p": "Vocês dão nota fiscal?",
+   "r": "Sim, para pessoa física e empresa."
+  }
+ ],
+ "whatsapp": "5581999565635",
+ "instagram": ""
+}</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('dados').textContent);
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var zap=function(t){return 'https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t)};
+  var ZAPICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
+  var CHK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  // ícones simples para os serviços (campo "icone")
+  var P={ferramenta:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
+    raio:'<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',gota:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12Z"/>',
+    floco:'<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5"/>',celular:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    casa:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',pata:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3Z"/>',
+    haltere:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',camera:'<path d="M4 7h4l2-3h4l2 3h4v13H4Z"/><circle cx="12" cy="13" r="4"/>',
+    brilho:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+    carro:'<path d="M5 16h14l-1.5-6h-11Z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
+    tela:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    sofa:'<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2Z"/>',
+    relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',escudo:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/>',
+    coracao:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"/>'};
+  var ic=function(n,s){return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||P.ferramenta)+'</svg>'};
+
+  var r=document.documentElement;
+  if(D.tema==='escuro')document.body.classList.add('escuro');
+  var cor=D.cor||'#1565C0';r.style.setProperty('--cor',cor);
+  var h=cor.slice(1),R=parseInt(h.substr(0,2),16),G=parseInt(h.substr(2,2),16),B=parseInt(h.substr(4,2),16);
+  r.style.setProperty('--sobre-cor',(R*299+G*587+B*114)/1000>160?'#0F1724':'#FFFFFF');
+  document.title=D.nome+(D.profissao?' | '+D.profissao:'');
+  $('meta[name=description]').content=D.sobre||'';
+  var S=D.servicos||[],mostra=D.mostrarPrecos!==false,verbo=D.verbo||'Pedir orçamento';
+  var area=D.area||[];
+
+  $('#app').innerHTML=
+    (D.urgencia?'<div class="urg">'+esc(D.urgencia)+' <a data-zap="Oi! Preciso de atendimento urgente.">Chamar agora</a></div>':'')+
+    '<header class="topo"><div class="cx"><a class="marca" href="#"><span class="sel">'+(D.logo?'<img src="'+esc(D.logo)+'" alt="">':ic(D.icone||(S[0]&&S[0].icone),22))+'</span><span>'+esc(D.nome)+(D.profissao?'<small>'+esc(D.profissao)+'</small>':'')+'</span></a>'+
+    '<nav class="menu"><a href="#servicos">Serviços</a>'+((D.galeria||[]).length?'<a href="#trabalhos">Trabalhos</a>':'')+'<a href="#como">Como funciona</a>'+((D.perguntas||[]).length?'<a href="#duvidas">Dúvidas</a>':'')+'</nav>'+
+    '<a class="bt bt-cor" href="#orcamento" style="min-height:44px;padding:0 18px">'+esc(verbo)+'</a></div></header>'+
+    '<main><section class="capa">'+(D.capa?'<div class="foto"><img src="'+esc(D.capa)+'" alt=""></div>':'')+'<div class="cx"><div>'+
+    (D.eti||D.cidade?'<span class="eti">'+esc(D.eti||D.cidade)+'</span>':'')+'<h1>'+esc(D.titulo||D.nome)+'</h1>'+(D.sobre?'<p class="sub">'+esc(D.sobre)+'</p>':'')+
+    ((D.destaques||[]).length?'<ul class="chk">'+D.destaques.map(function(d){return '<li>'+CHK+esc(d)+'</li>'}).join('')+'</ul>':'')+'</div>'+
+    '<form class="form" id="orcamento" novalidate><h2>'+esc(verbo)+'</h2><p class="l">'+esc(D.textoForm||'Conte o que precisa. A resposta chega no seu WhatsApp.')+'</p><div class="cps">'+
+    '<label>Serviço<select id="fs">'+S.map(function(s){return '<option>'+esc(s.nome)+'</option>'}).join('')+'<option>Outro</option></select></label>'+
+    (area.length?'<label>Bairro<select id="fb">'+area.map(function(b){return '<option>'+esc(b)+'</option>'}).join('')+'<option>Outro bairro</option></select></label>':'<label>Bairro<input id="fb" placeholder="Ex.: Boa Viagem"></label>')+
+    '<div><span style="font-size:13.5px;font-weight:600;color:var(--suave)">Para quando?</span><div class="quando" role="group" aria-label="Para quando" style="margin-top:6px"><button type="button" aria-pressed="true">'+esc((D.prazos||['Hoje','Esta semana','Sem pressa'])[0])+'</button>'+(D.prazos||['Hoje','Esta semana','Sem pressa']).slice(1).map(function(p){return '<button type="button" aria-pressed="false">'+esc(p)+'</button>'}).join('')+'</div></div>'+
+    '<label>Detalhes<textarea id="fd" placeholder="'+esc(D.dica||'Descreva o que precisa')+'"></textarea></label>'+
+    '<label>Seu nome<input id="fn" autocomplete="name"></label>'+
+    '<button class="bt bt-zap" type="submit">'+ZAPICO+'Enviar pelo WhatsApp</button></div><small>Sem compromisso. '+esc(D.respostaEm||'Respondemos no mesmo dia.')+'</small></form></div></section>'+
+
+    '<section class="sec" id="servicos"><div class="cx"><div class="ti"><div><h2>Serviços</h2><p class="lead">'+esc(D.textoServicos||(mostra?'Valores de referência. O preço final é confirmado no orçamento.':'Cada caso é avaliado antes. Peça um orçamento sem compromisso.'))+'</p></div></div>'+
+    '<div class="srv">'+S.map(function(s,i){return '<article class="s"><span class="ic">'+ic(s.icone||D.icone)+'</span><h3>'+esc(s.nome)+'</h3>'+(s.descricao?'<p>'+esc(s.descricao)+'</p>':'')+
+      '<div class="rod">'+(mostra&&s.preco!=null?'<span class="pr">'+(s.aPartir?'<small>a partir de</small>':'')+brl(s.preco)+'</span>':'<button type="button" data-s="'+i+'">'+esc(verbo)+' →</button>')+(s.prazo?'<span class="pz">'+esc(s.prazo)+'</span>':'')+'</div></article>'}).join('')+'</div></div></section>'+
+
+    ((D.galeria||[]).length?'<section class="sec" id="trabalhos"><div class="cx"><h2>Trabalhos feitos</h2><div class="gal">'+D.galeria.map(function(g){return '<figure><img src="'+esc(g.foto)+'" alt="'+esc(g.legenda||'')+'" loading="lazy">'+(g.legenda?'<figcaption>'+esc(g.legenda)+'</figcaption>':'')+'</figure>'}).join('')+'</div></div></section>':'')+
+
+    '<section class="sec" id="como"><div class="cx"><h2>Como funciona</h2><div class="passos">'+(D.passos||[
+      {titulo:'Você chama',texto:'Pelo formulário ou direto no WhatsApp, com fotos se puder.'},
+      {titulo:'Orçamento',texto:'Você recebe o valor e o prazo antes de qualquer serviço.'},
+      {titulo:'Atendimento',texto:'No dia e horário combinados, '+(D.atendimento||'no local ou na sua casa')+'.'},
+      {titulo:'Garantia',texto:D.garantia||'Serviço com garantia por escrito.'}]).map(function(p,i){return '<div class="passo"><b>0'+(i+1)+'</b><h3>'+esc(p.titulo)+'</h3><p>'+esc(p.texto)+'</p></div>'}).join('')+'</div>'+
+    ((D.diferenciais||[]).length?'<div class="dif">'+D.diferenciais.map(function(d){return '<div><h3>'+esc(d.titulo)+'</h3><p>'+esc(d.texto)+'</p></div>'}).join('')+'</div>':'')+
+    (area.length?'<h3 style="margin-top:44px;font-size:22px">Onde atendemos</h3><div class="area">'+area.map(function(b){return '<span>'+esc(b)+'</span>'}).join('')+'</div>':'')+'</div></section>'+
+
+    ((D.perguntas||[]).length?'<section class="sec" id="duvidas"><div class="cx"><h2>Dúvidas comuns</h2><div class="faq">'+D.perguntas.map(function(q){return '<details><summary>'+esc(q.p)+'</summary><p>'+esc(q.r)+'</p></details>'}).join('')+'</div></div></section>':'')+
+
+    '<div class="cx"><div class="fim"><div><h2>'+esc(D.chamadaFinal||'Precisa resolver isso logo?')+'</h2><p>'+esc(D.horarios||'')+'</p></div><a class="bt bt-zap" data-zap="Oi! Vim pelo site da '+esc(D.nome)+' e quero um orçamento.">'+ZAPICO+'Chamar no WhatsApp</a></div></div></main>'+
+    '<footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b><br>'+esc(D.endereco||D.cidade||'')+(D.registro?'<br>'+esc(D.registro):'')+'</div><div style="display:flex;gap:18px">'+(D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:12px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    '<a class="flutua" data-zap="Oi! Vim pelo site da '+esc(D.nome)+'." aria-label="Falar no WhatsApp">'+ZAPICO+'</a>';
+
+  document.querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'});
+  var q=document.querySelectorAll('.quando button');
+  q.forEach(function(b){b.onclick=function(){q.forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;$('#fs').selectedIndex=+b.dataset.s;$('#orcamento').scrollIntoView({block:'center'});$('#fd').focus({preventScroll:true})});
+  $('#orcamento').onsubmit=function(e){e.preventDefault();
+    var quando=[].filter.call(q,function(b){return b.getAttribute('aria-pressed')==='true'})[0];
+    var t='Oi! Vim pelo site da '+D.nome+' e quero um orçamento.\n\nServiço: '+$('#fs').value+'\nBairro: '+$('#fb').value+'\nPara quando: '+(quando?quando.textContent:'')+
+      ($('#fd').value.trim()?'\nDetalhes: '+$('#fd').value.trim():'')+($('#fn').value.trim()?'\nNome: '+$('#fn').value.trim():'');
+    window.open(zap(t),'_blank','noopener')};
+})();
+</script>
+</body>
+</html>
