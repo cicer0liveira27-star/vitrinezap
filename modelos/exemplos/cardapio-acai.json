@@ -1,0 +1,175 @@
+{
+  "modelo": "cardapio",
+  "apelido": "acai-da-praia",
+  "nome": "Açaí da Praia",
+  "sobre": "Açaí cremoso batido na hora, com mais de 20 complementos. Monte o seu e receba gelado em casa.",
+  "cidade": "Recife, PE",
+  "endereco": "Av. Boa Viagem, 3000, Boa Viagem, Recife",
+  "cor": "#6A1B9A",
+  "tema": "claro",
+  "capa": "https://images.pexels.com/photos/5150303/pexels-photo-5150303.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "tempoEntrega": "25–40 min",
+  "pedidoMinimo": 15,
+  "funcionamento": [
+    {
+      "dias": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "abre": "13:00",
+      "fecha": "23:00"
+    }
+  ],
+  "bairros": [
+    {
+      "nome": "Boa Viagem",
+      "taxa": 5
+    },
+    {
+      "nome": "Pina",
+      "taxa": 6
+    },
+    {
+      "nome": "Imbiribeira",
+      "taxa": 7
+    },
+    {
+      "nome": "Ipsep",
+      "taxa": 8
+    }
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "destaques": [
+    "Açaí do Pará",
+    "Complementos à vontade no copo de 700 ml",
+    "Embalagem térmica"
+  ],
+  "itens": [
+    {
+      "categoria": "Monte seu açaí",
+      "nome": "Açaí no copo",
+      "descricao": "Escolha o tamanho e até 4 complementos grátis. Extras à parte.",
+      "selo": "Mais pedido",
+      "foto": "https://images.pexels.com/photos/1334129/pexels-photo-1334129.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "tamanhos": [
+        {
+          "nome": "300 ml",
+          "preco": 14
+        },
+        {
+          "nome": "500 ml",
+          "preco": 19
+        },
+        {
+          "nome": "700 ml",
+          "preco": 24
+        }
+      ],
+      "adicionais": [
+        {
+          "nome": "Leite em pó",
+          "preco": 0
+        },
+        {
+          "nome": "Granola",
+          "preco": 0
+        },
+        {
+          "nome": "Banana",
+          "preco": 0
+        },
+        {
+          "nome": "Paçoca",
+          "preco": 0
+        },
+        {
+          "nome": "Leite condensado",
+          "preco": 0
+        },
+        {
+          "nome": "Morango",
+          "preco": 3
+        },
+        {
+          "nome": "Nutella",
+          "preco": 6
+        },
+        {
+          "nome": "Kiwi",
+          "preco": 4
+        }
+      ]
+    },
+    {
+      "categoria": "Monte seu açaí",
+      "nome": "Barca de açaí",
+      "descricao": "1 litro para dividir, com 6 complementos.",
+      "preco": 45,
+      "foto": "https://images.pexels.com/photos/12273052/pexels-photo-12273052.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Bowls prontos",
+      "nome": "Bowl Tropical",
+      "descricao": "Açaí, banana, morango, granola e mel.",
+      "preco": 24,
+      "selo": "Novo",
+      "foto": "https://images.pexels.com/photos/6637835/pexels-photo-6637835.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Bowls prontos",
+      "nome": "Bowl Fit",
+      "descricao": "Açaí sem açúcar, frutas vermelhas, chia e castanha.",
+      "preco": 26,
+      "foto": "https://images.pexels.com/photos/8230032/pexels-photo-8230032.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Bowls prontos",
+      "nome": "Bowl Kids",
+      "descricao": "300 ml com confete, leite em pó e morango.",
+      "preco": 17,
+      "foto": "https://images.pexels.com/photos/2173772/pexels-photo-2173772.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Cremes e milk-shakes",
+      "nome": "Creme de cupuaçu",
+      "tamanhos": [
+        {
+          "nome": "300 ml",
+          "preco": 15
+        },
+        {
+          "nome": "500 ml",
+          "preco": 20
+        }
+      ]
+    },
+    {
+      "categoria": "Cremes e milk-shakes",
+      "nome": "Milk-shake de açaí",
+      "descricao": "500 ml.",
+      "preco": 18
+    },
+    {
+      "categoria": "Bebidas",
+      "nome": "Água de coco",
+      "descricao": "Gelada, 300 ml.",
+      "preco": 6
+    },
+    {
+      "categoria": "Bebidas",
+      "nome": "Água mineral",
+      "preco": 3
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

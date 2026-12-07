@@ -1,0 +1,87 @@
+{
+  "modelo": "cartao",
+  "apelido": "neide-costura",
+  "nome": "Neide Costura e Ajustes",
+  "frase": "Barra, ajuste, conserto e roupa sob medida",
+  "cidade": "Olinda, PE",
+  "cor": "#5E35B1",
+  "cor2": "#5E35B1",
+  "estilo": "pontos",
+  "tema": "claro",
+  "endereco": "Rua do Sol, Carmo, Olinda",
+  "funcionamento": [
+    {
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "abre": "08:00",
+      "fecha": "17:00"
+    },
+    {
+      "dias": [
+        6
+      ],
+      "abre": "08:00",
+      "fecha": "12:00"
+    }
+  ],
+  "destaques": [
+    "Barra em 1 dia",
+    "Busca em casa",
+    "Desde 1998"
+  ],
+  "links": [
+    {
+      "texto": "Pedir orçamento",
+      "sub": "Mande a foto da peça",
+      "zap": "Oi Neide! Quero um orçamento de costura.",
+      "destaque": true,
+      "icone": "tesoura"
+    },
+    {
+      "texto": "Tabela de preços",
+      "icone": "livro",
+      "zap": "Oi! Pode me mandar a tabela de preços?"
+    },
+    {
+      "texto": "Marcar prova de roupa",
+      "icone": "calendario",
+      "zap": "Oi! Quero marcar uma prova de roupa."
+    },
+    {
+      "texto": "Instagram com trabalhos",
+      "icone": "instagram",
+      "url": "https://instagram.com/"
+    }
+  ],
+  "vitrine": [
+    {
+      "nome": "Barra de calça",
+      "preco": 15
+    },
+    {
+      "nome": "Ajuste de cintura",
+      "preco": 25
+    },
+    {
+      "nome": "Troca de zíper",
+      "preco": 20
+    },
+    {
+      "nome": "Vestido sob medida",
+      "preco": 250
+    }
+  ],
+  "tituloVitrine": "Preços mais pedidos",
+  "pix": {
+    "chave": "81999990000",
+    "tipo": "celular",
+    "nome": "Neide Albuquerque"
+  },
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

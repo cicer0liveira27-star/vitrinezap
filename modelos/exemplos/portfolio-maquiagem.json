@@ -1,0 +1,124 @@
+{
+  "modelo": "portfolio",
+  "apelido": "make-by-julia",
+  "nome": "Make by Júlia",
+  "profissao": "Maquiagem e penteado",
+  "responsavel": "Júlia Ramos",
+  "cidade": "Recife, PE",
+  "titulo": "Maquiagem que *dura a festa toda*.",
+  "sobre": "Noivas, madrinhas, formandas e debutantes. Atendo no estúdio em Casa Forte ou no local do evento.",
+  "cor": "#C2185B",
+  "tema": "escuro",
+  "capa": "https://images.unsplash.com/photo-1773688189414-7637b9b138e1?auto=format&fit=crop&w=1800&q=75",
+  "retrato": "https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&w=900&q=75",
+  "bio": "Sou maquiadora há 7 anos e me especializei em pele bonita e que aguenta o calor de Recife.\nCada maquiagem começa com uma conversa sobre o seu estilo, o vestido e a luz do evento.",
+  "numeros": [
+    {
+      "valor": "7 anos",
+      "texto": "de experiência"
+    },
+    {
+      "valor": "12 h",
+      "texto": "de duração da maquiagem"
+    },
+    {
+      "valor": "Teste",
+      "texto": "incluso para noivas"
+    },
+    {
+      "valor": "Equipe",
+      "texto": "para madrinhas e família"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1773688189414-7637b9b138e1?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Social",
+      "legenda": "Maquiagem social"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1709477542149-f4e0e21d590b?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Noivas",
+      "legenda": "Preparação da noiva"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Social",
+      "legenda": "Batom vermelho"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1774660810725-fb04e002003d?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Penteado",
+      "legenda": "Coque baixo"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Estúdio",
+      "legenda": "Produtos profissionais"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1709477542170-f11ee7d471a0?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Noivas",
+      "legenda": "Pele leve"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1551723454-7565a1f5b161?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Estúdio",
+      "legenda": "Nosso camarim"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=75",
+      "categoria": "Estúdio",
+      "legenda": "Pincéis higienizados"
+    }
+  ],
+  "pacotes": [
+    {
+      "nome": "Social",
+      "descricao": "Festas, formaturas e eventos",
+      "preco": 220,
+      "inclui": [
+        "Maquiagem com cílios",
+        "Fixação para calor",
+        "No estúdio"
+      ]
+    },
+    {
+      "nome": "Noiva",
+      "descricao": "O dia mais importante",
+      "preco": 1200,
+      "aPartir": true,
+      "destaque": "Para noivas",
+      "inclui": [
+        "Teste de maquiagem e penteado",
+        "Maquiagem e penteado no dia",
+        "Atendimento no local",
+        "Kit de retoque"
+      ]
+    },
+    {
+      "nome": "Penteado",
+      "descricao": "Coque, semi-preso ou ondas",
+      "preco": 180,
+      "inclui": [
+        "Penteado com fixação",
+        "Acessórios por conta da cliente",
+        "No estúdio"
+      ]
+    }
+  ],
+  "tipos": [
+    "Noiva",
+    "Madrinha",
+    "Formatura",
+    "Debutante",
+    "Festa"
+  ],
+  "rotuloTipo": "Ocasião",
+  "rotuloLocal": "Onde vai se arrumar",
+  "verbo": "Reservar horário",
+  "tituloAgenda": "Vamos reservar o seu horário?",
+  "dica": "Horário do evento e quantas pessoas vão se arrumar",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

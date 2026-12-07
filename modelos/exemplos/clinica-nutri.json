@@ -1,0 +1,68 @@
+{
+  "apelido": "nutri-clara-mendes",
+  "nome": "Clara Mendes Nutrição",
+  "especialidade": "Nutrição clínica e esportiva",
+  "titulo": "Comer bem sem dieta da moda.",
+  "sobre": "Consultas de nutrição para emagrecimento, ganho de massa e saúde intestinal. Online ou no consultório nas Graças.",
+  "bairro": "Graças, Recife",
+  "endereco": "Rua Dom Bosco, Boa Vista, Recife",
+  "horarios": "Seg a Sex, 8h às 19h",
+  "cor": "#7CB342",
+  "mostrarPrecos": false,
+  "modalidades": [
+    "Presencial",
+    "Online"
+  ],
+  "destaques": [
+    "Plano alimentar em 48 h",
+    "Suporte pelo WhatsApp"
+  ],
+  "convenios": [],
+  "responsavelTecnico": "Clara Mendes · CRN-6 00000",
+  "verboAgendar": "Marcar consulta",
+  "textoAtendimentos": "Valores e pacotes são informados pelo WhatsApp.",
+  "capa": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=75",
+  "servicos": [
+    {
+      "nome": "Primeira consulta",
+      "descricao": "Anamnese, bioimpedância e metas",
+      "duracao": "1 h"
+    },
+    {
+      "nome": "Retorno",
+      "descricao": "Ajustes no plano",
+      "duracao": "40 min"
+    },
+    {
+      "nome": "Nutrição esportiva",
+      "descricao": "Para treino e performance",
+      "duracao": "1 h"
+    },
+    {
+      "nome": "Consulta online",
+      "descricao": "Por vídeo, com plano no app",
+      "duracao": "50 min"
+    }
+  ],
+  "profissionais": [
+    {
+      "nome": "Clara Mendes",
+      "especialidade": "Nutricionista",
+      "registro": "CRN-6 00000",
+      "sobre": "Pós-graduada em nutrição esportiva."
+    }
+  ],
+  "perguntas": [
+    {
+      "p": "Emite recibo para reembolso?",
+      "r": "Sim, recibo para reembolso do plano de saúde."
+    },
+    {
+      "p": "A consulta online funciona?",
+      "r": "Sim. Você recebe o plano alimentar no app e tira dúvidas pelo WhatsApp."
+    }
+  ],
+  "modelo": "clinica",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

@@ -1,0 +1,84 @@
+{
+  "modelo": "boutique",
+  "apelido": "essencia-perfumaria",
+  "nome": "Essência Perfumaria",
+  "titulo": "Perfumes importados com nota fiscal.",
+  "sobre": "Perfumes originais, decants para testar antes de comprar e kits para presente. Pedido pelo WhatsApp com entrega no mesmo dia.",
+  "cidade": "Recife, PE",
+  "endereco": "Av. Rosa e Silva, Aflitos, Recife",
+  "horarios": "Seg a Sáb, 10h às 20h",
+  "cor": "#C9A96E",
+  "tema": "escuro",
+  "faixa": "Todos os perfumes são originais e vão com nota fiscal",
+  "destaques": [
+    "Originais com nota",
+    "Decant de 5 ml",
+    "Embalagem de presente"
+  ],
+  "categorias": [
+    "Femininos",
+    "Masculinos",
+    "Decants",
+    "Kits"
+  ],
+  "entrega": [
+    "Motoboy em Recife (R$ 12)",
+    "Retirada nos Aflitos",
+    "Correios"
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão em até 6x"
+  ],
+  "capa": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=75",
+  "produtos": [
+    {
+      "nome": "Eau de parfum floral 100 ml",
+      "categoria": "Femininos",
+      "preco": 589,
+      "selo": "Mais vendido",
+      "foto": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Eau de toilette fresco 100 ml",
+      "categoria": "Femininos",
+      "preco": 429,
+      "foto": "https://images.unsplash.com/photo-1763986665850-6e66549aa8e0?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Eau de parfum amadeirado 100 ml",
+      "categoria": "Masculinos",
+      "preco": 649,
+      "foto": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Eau de parfum oriental 90 ml",
+      "categoria": "Masculinos",
+      "preco": 559,
+      "precoAntigo": 629,
+      "selo": "Oferta",
+      "foto": "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Eau de parfum intenso 100 ml",
+      "categoria": "Masculinos",
+      "preco": 699,
+      "foto": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Decant 5 ml (escolha o perfume)",
+      "categoria": "Decants",
+      "preco": 39.9,
+      "selo": "Teste antes",
+      "foto": "https://images.unsplash.com/photo-1458538977777-0549b2370168?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Kit presente com hidratante",
+      "categoria": "Kits",
+      "preco": 329,
+      "foto": "https://images.unsplash.com/photo-1622618991746-fe6004db3a47?auto=format&fit=crop&w=700&q=75"
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

@@ -1,0 +1,194 @@
+{
+  "modelo": "cardapio",
+  "apelido": "brasa-burger",
+  "nome": "Brasa Burger",
+  "sobre": "Hambúrguer artesanal na brasa, pão brioche da casa e batata frita na hora. Peça aqui e o pedido chega pronto no nosso WhatsApp.",
+  "cidade": "Recife, PE",
+  "endereco": "Rua Ernesto de Paula Santos, Boa Viagem, Recife",
+  "cor": "#F26B1D",
+  "tema": "escuro",
+  "capa": "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "tempoEntrega": "35–50 min",
+  "pedidoMinimo": 25,
+  "funcionamento": [
+    {
+      "dias": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "abre": "18:00",
+      "fecha": "23:30"
+    }
+  ],
+  "bairros": [
+    {
+      "nome": "Boa Viagem",
+      "taxa": 5
+    },
+    {
+      "nome": "Pina",
+      "taxa": 6
+    },
+    {
+      "nome": "Imbiribeira",
+      "taxa": 7
+    },
+    {
+      "nome": "Ipsep",
+      "taxa": 8
+    },
+    {
+      "nome": "Setúbal (Jaboatão)",
+      "taxa": 9
+    }
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão na entrega",
+    "Dinheiro"
+  ],
+  "destaques": [
+    "Carne 160 g na brasa",
+    "Pão brioche da casa",
+    "Molhos artesanais"
+  ],
+  "faixa": "Terça é dia de combo em dobro: 2 Brasa Clássico por R$ 49,90",
+  "itens": [
+    {
+      "categoria": "Burgers",
+      "nome": "Brasa Clássico",
+      "descricao": "Blend 160 g, queijo cheddar, alface, tomate e molho da casa no brioche.",
+      "preco": 29.9,
+      "selo": "Mais pedido",
+      "foto": "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "adicionais": [
+        {
+          "nome": "Bacon",
+          "preco": 5
+        },
+        {
+          "nome": "Cheddar extra",
+          "preco": 4
+        },
+        {
+          "nome": "Ovo",
+          "preco": 3
+        },
+        {
+          "nome": "Carne extra 160 g",
+          "preco": 12
+        }
+      ]
+    },
+    {
+      "categoria": "Burgers",
+      "nome": "Duplo Cheddar",
+      "descricao": "Duas carnes de 120 g, cheddar duplo e cebola caramelizada.",
+      "preco": 36.9,
+      "foto": "https://images.pexels.com/photos/15344191/pexels-photo-15344191.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "adicionais": [
+        {
+          "nome": "Bacon",
+          "preco": 5
+        },
+        {
+          "nome": "Cebola crispy",
+          "preco": 4
+        }
+      ]
+    },
+    {
+      "categoria": "Burgers",
+      "nome": "Bacon Supremo",
+      "descricao": "Carne 160 g, muito bacon, queijo prato e maionese defumada.",
+      "preco": 34.9,
+      "selo": "Novo",
+      "foto": "https://images.pexels.com/photos/18632201/pexels-photo-18632201.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "adicionais": [
+        {
+          "nome": "Cheddar extra",
+          "preco": 4
+        },
+        {
+          "nome": "Ovo",
+          "preco": 3
+        }
+      ]
+    },
+    {
+      "categoria": "Burgers",
+      "nome": "Smash da Casa",
+      "descricao": "Dois smash de 90 g, queijo americano e picles.",
+      "preco": 27.9,
+      "foto": "https://images.pexels.com/photos/15818983/pexels-photo-15818983.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Combos",
+      "nome": "Combo Brasa",
+      "descricao": "Brasa Clássico + batata média + refrigerante lata.",
+      "preco": 44.9,
+      "precoAntigo": 51.8,
+      "selo": "Economize",
+      "foto": "https://images.pexels.com/photos/1137473/pexels-photo-1137473.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Combos",
+      "nome": "Combo Casal",
+      "descricao": "2 burgers à escolha + batata grande + 2 refrigerantes.",
+      "preco": 89.9,
+      "foto": "https://images.pexels.com/photos/4109130/pexels-photo-4109130.jpeg?auto=compress&cs=tinysrgb&w=700"
+    },
+    {
+      "categoria": "Acompanhamentos",
+      "nome": "Batata frita",
+      "descricao": "Crocante, com sal e alecrim.",
+      "tamanhos": [
+        {
+          "nome": "Média",
+          "preco": 14
+        },
+        {
+          "nome": "Grande",
+          "preco": 19
+        }
+      ],
+      "foto": "https://images.pexels.com/photos/4571510/pexels-photo-4571510.jpeg?auto=compress&cs=tinysrgb&w=700",
+      "adicionais": [
+        {
+          "nome": "Cheddar e bacon por cima",
+          "preco": 7
+        }
+      ]
+    },
+    {
+      "categoria": "Acompanhamentos",
+      "nome": "Onion rings",
+      "descricao": "Anéis de cebola empanados, 10 unidades.",
+      "preco": 17
+    },
+    {
+      "categoria": "Bebidas",
+      "nome": "Refrigerante lata",
+      "descricao": "Coca-Cola, Guaraná ou Fanta.",
+      "preco": 6
+    },
+    {
+      "categoria": "Bebidas",
+      "nome": "Suco natural 400 ml",
+      "descricao": "Maracujá, acerola ou cajá.",
+      "preco": 9
+    },
+    {
+      "categoria": "Sobremesas",
+      "nome": "Brownie com sorvete",
+      "descricao": "Brownie quentinho com bola de creme.",
+      "preco": 16
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

@@ -1,0 +1,119 @@
+{
+  "modelo": "servicos",
+  "apelido": "limpa-sofa",
+  "nome": "Limpa Sofá Recife",
+  "profissao": "Higienização de estofados e limpeza",
+  "titulo": "Sofá com cara de novo em uma tarde.",
+  "sobre": "Higienização a seco e com extratora de sofá, colchão, cadeira e tapete. Tiramos manchas, ácaros e cheiro de xixi de pet.",
+  "cidade": "Recife, PE",
+  "eti": "Na sua casa",
+  "horarios": "Seg a Sáb, 8h às 18h",
+  "cor": "#00A884",
+  "tema": "claro",
+  "capa": "https://images.unsplash.com/photo-1686178827149-6d55c72d81df?auto=format&fit=crop&w=1400&q=75",
+  "icone": "sofa",
+  "destaques": [
+    "Seca em até 6 horas",
+    "Produtos seguros para pets",
+    "Atende sábado",
+    "Pix ou cartão"
+  ],
+  "servicos": [
+    {
+      "nome": "Sofá 2 lugares",
+      "descricao": "Assento, encosto e braços.",
+      "preco": 150,
+      "prazo": "1h30",
+      "icone": "sofa"
+    },
+    {
+      "nome": "Sofá 3 lugares",
+      "descricao": "Com almofadas soltas.",
+      "preco": 190,
+      "prazo": "2 horas",
+      "icone": "sofa"
+    },
+    {
+      "nome": "Sofá retrátil",
+      "descricao": "Assento, encosto e chaise.",
+      "preco": 250,
+      "aPartir": true,
+      "prazo": "2h30",
+      "icone": "sofa"
+    },
+    {
+      "nome": "Colchão casal",
+      "descricao": "Os dois lados, contra ácaros.",
+      "preco": 160,
+      "prazo": "1h30",
+      "icone": "casa"
+    },
+    {
+      "nome": "Cadeiras",
+      "descricao": "Assento estofado, por unidade.",
+      "preco": 25,
+      "prazo": "15 min cada",
+      "icone": "brilho"
+    },
+    {
+      "nome": "Impermeabilização",
+      "descricao": "Protege contra líquidos por até 1 ano.",
+      "preco": 180,
+      "aPartir": true,
+      "prazo": "1 hora",
+      "icone": "escudo"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1686178827149-6d55c72d81df?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Higienização de puff"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1713110824336-f78c320dcf8e?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Cadeira estofada"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Limpeza pesada"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Produtos certificados"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Pós-obra"
+    }
+  ],
+  "area": [
+    "Boa Viagem",
+    "Piedade",
+    "Candeias",
+    "Graças",
+    "Casa Forte",
+    "Madalena",
+    "Torre",
+    "Olinda"
+  ],
+  "atendimento": "na sua casa",
+  "garantia": "Se a mancha voltar em 7 dias, refazemos sem custo.",
+  "dica": "Tamanho do sofá, tecido e se tem mancha ou pet",
+  "prazos": [
+    "Esta semana",
+    "Sábado",
+    "Sem pressa"
+  ],
+  "perguntas": [
+    {
+      "p": "Quanto tempo leva para secar?",
+      "r": "De 4 a 6 horas, com a janela aberta ou o ventilador ligado."
+    },
+    {
+      "p": "Tira cheiro de xixi de gato?",
+      "r": "Sim, usamos um neutralizador enzimático próprio para isso."
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

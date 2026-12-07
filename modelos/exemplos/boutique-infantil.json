@@ -1,0 +1,113 @@
+{
+  "modelo": "boutique",
+  "apelido": "pequeno-recife",
+  "nome": "Pequeno Recife Kids",
+  "titulo": "Roupinha confortável para brincar o dia todo.",
+  "sobre": "Moda infantil de algodão, do recém-nascido ao 10 anos. Peças que aguentam o calor e muitas lavagens.",
+  "cidade": "Recife, PE",
+  "endereco": "Rua Real da Torre, Madalena, Recife",
+  "horarios": "Seg a Sáb, 9h às 18h",
+  "cor": "#FFB300",
+  "tema": "claro",
+  "faixa": "Ganhe um body de brinde nas compras acima de R$ 200",
+  "destaques": [
+    "100% algodão",
+    "Do RN ao 10 anos",
+    "Troca fácil"
+  ],
+  "categorias": [
+    "Bebê",
+    "Menina",
+    "Menino"
+  ],
+  "entrega": [
+    "Entrega em Recife (R$ 10)",
+    "Retirada na Madalena",
+    "Correios"
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão em até 3x"
+  ],
+  "capa": "https://images.unsplash.com/photo-1759313560255-0458c8f4e615?auto=format&fit=crop&w=900&q=75",
+  "produtos": [
+    {
+      "nome": "Kit 3 bodies",
+      "categoria": "Bebê",
+      "preco": 79.9,
+      "tamanhos": [
+        "RN",
+        "P",
+        "M",
+        "G"
+      ],
+      "selo": "Mais vendido",
+      "foto": "https://images.unsplash.com/photo-1766918780914-5df4a5a98c44?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Macacão de algodão",
+      "categoria": "Bebê",
+      "preco": 59.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G"
+      ],
+      "foto": "https://images.unsplash.com/photo-1766918780914-e19d9de76d85?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Vestido unicórnio",
+      "categoria": "Menina",
+      "preco": 89.9,
+      "tamanhos": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "selo": "Novo",
+      "foto": "https://images.unsplash.com/photo-1759313560255-0458c8f4e615?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Vestido branco de festa",
+      "categoria": "Menina",
+      "preco": 129.9,
+      "tamanhos": [
+        "2",
+        "4",
+        "6"
+      ],
+      "foto": "https://images.unsplash.com/photo-1684244160171-97f5dac39204?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Conjunto camiseta e bermuda",
+      "categoria": "Menino",
+      "preco": 69.9,
+      "precoAntigo": 89.9,
+      "selo": "Oferta",
+      "tamanhos": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "foto": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Camiseta básica",
+      "categoria": "Menino",
+      "preco": 29.9,
+      "tamanhos": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "foto": "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=700&q=75"
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

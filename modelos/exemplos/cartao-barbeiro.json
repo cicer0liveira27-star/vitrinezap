@@ -1,0 +1,81 @@
+{
+  "modelo": "cartao",
+  "apelido": "ze-barbeiro",
+  "nome": "Zé Barbeiro",
+  "frase": "Corte, barba e pigmentação no Ipsep",
+  "cidade": "Recife, PE",
+  "cor": "#C9A227",
+  "cor2": "#8D6E63",
+  "estilo": "foto",
+  "tema": "escuro",
+  "capa": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=75",
+  "foto": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=400&q=75",
+  "endereco": "Rua Jean Emile Favre, Ipsep, Recife",
+  "funcionamento": [
+    {
+      "dias": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "abre": "09:00",
+      "fecha": "20:00"
+    }
+  ],
+  "destaques": [
+    "Hora marcada",
+    "Cerveja gelada",
+    "Pix e cartão"
+  ],
+  "links": [
+    {
+      "texto": "Marcar horário",
+      "sub": "Responde em minutos",
+      "zap": "Oi Zé! Quero marcar um horário.",
+      "destaque": true,
+      "icone": "calendario"
+    },
+    {
+      "texto": "Plano mensal (4 cortes)",
+      "icone": "estrela",
+      "zap": "Oi! Quero saber do plano mensal."
+    },
+    {
+      "texto": "Cortes no Instagram",
+      "icone": "instagram",
+      "url": "https://instagram.com/"
+    },
+    {
+      "texto": "Vídeos no TikTok",
+      "icone": "tiktok",
+      "url": "https://tiktok.com/"
+    }
+  ],
+  "vitrine": [
+    {
+      "nome": "Corte",
+      "preco": 35,
+      "foto": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=500&q=75"
+    },
+    {
+      "nome": "Barba",
+      "preco": 25,
+      "foto": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=500&q=75"
+    },
+    {
+      "nome": "Corte + barba",
+      "preco": 55,
+      "foto": "https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=500&q=75"
+    },
+    {
+      "nome": "Pigmentação",
+      "preco": 30,
+      "foto": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=500&q=75"
+    }
+  ],
+  "tituloVitrine": "Serviços",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

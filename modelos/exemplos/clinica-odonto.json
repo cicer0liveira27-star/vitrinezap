@@ -1,0 +1,104 @@
+{
+  "apelido": "sorriso-casa-forte",
+  "nome": "Sorriso Casa Forte",
+  "especialidade": "Odontologia",
+  "titulo": "Dentista perto de casa, sem medo.",
+  "sobre": "Clínica odontológica em Casa Forte para adultos e crianças. Avaliação com hora marcada pelo WhatsApp.",
+  "bairro": "Casa Forte, Recife",
+  "endereco": "Av. 17 de Agosto, Casa Forte, Recife",
+  "horarios": "Seg a Sex, 8h às 19h · Sáb, 8h às 12h",
+  "cor": "#00838F",
+  "mostrarPrecos": false,
+  "modalidades": [
+    "Presencial"
+  ],
+  "destaques": [
+    "Atende crianças",
+    "Raio-x na clínica"
+  ],
+  "convenios": [
+    "Odontoprev",
+    "Amil Dental",
+    "Bradesco Dental",
+    "SulAmérica Odonto"
+  ],
+  "responsavelTecnico": "Dr. Ricardo Tavares · CRO-PE 00000",
+  "verboAgendar": "Agendar avaliação",
+  "textoAtendimentos": "Os valores são passados depois da avaliação, conforme o tratamento.",
+  "capa": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=75",
+  "servicos": [
+    {
+      "nome": "Avaliação",
+      "descricao": "Exame clínico e plano de tratamento",
+      "duracao": "30 min"
+    },
+    {
+      "nome": "Limpeza",
+      "descricao": "Profilaxia e aplicação de flúor",
+      "duracao": "40 min"
+    },
+    {
+      "nome": "Clareamento",
+      "descricao": "Em consultório ou caseiro",
+      "duracao": "1 h"
+    },
+    {
+      "nome": "Restauração",
+      "descricao": "Em resina, da cor do dente",
+      "duracao": "40 min"
+    },
+    {
+      "nome": "Canal",
+      "descricao": "Com microscópio",
+      "duracao": "1h30"
+    },
+    {
+      "nome": "Implante",
+      "descricao": "Avaliação com tomografia",
+      "duracao": "Sob avaliação"
+    },
+    {
+      "nome": "Ortodontia",
+      "descricao": "Aparelho fixo e alinhadores",
+      "duracao": "Mensal"
+    },
+    {
+      "nome": "Odontopediatria",
+      "descricao": "Primeira consulta do bebê",
+      "duracao": "30 min"
+    }
+  ],
+  "profissionais": [
+    {
+      "nome": "Dr. Ricardo Tavares",
+      "especialidade": "Implantes e prótese",
+      "registro": "CRO-PE 00000",
+      "sobre": "Responsável técnico."
+    },
+    {
+      "nome": "Dra. Camila Nóbrega",
+      "especialidade": "Ortodontia",
+      "registro": "CRO-PE 00001",
+      "sobre": "Aparelhos e alinhadores."
+    },
+    {
+      "nome": "Dra. Paula Freitas",
+      "especialidade": "Odontopediatria",
+      "registro": "CRO-PE 00002",
+      "sobre": "Atendimento infantil."
+    }
+  ],
+  "perguntas": [
+    {
+      "p": "Atendem convênio?",
+      "r": "Sim: Odontoprev, Amil Dental, Bradesco Dental e SulAmérica Odonto."
+    },
+    {
+      "p": "Atendem urgência?",
+      "r": "Sim, em horário comercial. Chame no WhatsApp."
+    }
+  ],
+  "modelo": "clinica",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Modelo Portfólio · Vitrinezap — trabalho em destaque, pacotes e consulta de data no WhatsApp */
+:root{--cor:#9C6B4E;--sobre-cor:#fff;--fundo:#F7F3EE;--painel:#FFFDF9;--linha:#E4DBD0;--texto:#1F1A16;--suave:#6B6058;--apagado:#9C9087;--zap:#1FA060}
+.escuro{--fundo:#0F0E0D;--painel:#181614;--linha:#2C2825;--texto:#F3EEE8;--suave:#B9AEA4;--apagado:#7F756C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.65 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.cx{max-width:1240px;margin:0 auto;padding:0 24px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:0;border-radius:0;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.bt-cor{background:var(--texto);color:var(--fundo)}
+.bt-cor:hover{background:var(--cor);color:var(--sobre-cor)}
+.bt-linha{border:1px solid var(--texto)}
+.bt-zap{background:var(--zap);color:#fff}
+.topo{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+.topo .cx{display:flex;justify-content:space-between;align-items:center;height:84px}
+.marca{font:400 26px/1 Fraunces,serif;text-decoration:none}
+.marca img{height:46px;width:auto}
+.topo nav{display:flex;gap:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.topo nav a{text-decoration:none;opacity:.85}
+.capa{position:relative;height:min(92vh,860px);min-height:540px;color:#fff;background:#222;overflow:hidden}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.6))}
+.capa .tx{position:absolute;left:0;right:0;bottom:56px;z-index:2}
+.capa .prof{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.capa h1{margin-top:14px;font-size:clamp(44px,7.4vw,104px);line-height:.98;max-width:13ch}
+.capa h1 em{font-style:italic;color:color-mix(in srgb,var(--cor) 40%,#fff)}
+.capa .bts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.capa .bt-linha{border-color:rgba(255,255,255,.7);color:#fff}
+.capa .bt-cor{background:#fff;color:#111}
+.semfoto{background:linear-gradient(140deg,color-mix(in srgb,var(--cor) 80%,#000),#111)}
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--linha)}
+.numeros div{padding:30px 24px;border-right:1px solid var(--linha)}
+.numeros div:last-child{border-right:0}
+.numeros b{display:block;font:400 38px/1 Fraunces,serif;color:var(--cor)}
+.numeros span{display:block;margin-top:8px;color:var(--suave);font-size:14px}
+.sec{padding-top:110px}
+.sec .eti{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cor)}
+.sec h2{margin-top:10px;font-size:clamp(34px,4.8vw,60px);line-height:1.02}
+.sec .lead{margin-top:14px;color:var(--suave);max-width:36em;font-size:17px}
+.filtros{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 22px;border-bottom:1px solid var(--linha)}
+.filtros button{border:0;background:transparent;padding:10px 0;font-size:14px;letter-spacing:.06em;color:var(--apagado);border-bottom:2px solid transparent;margin-bottom:-1px}
+.filtros button[aria-pressed="true"]{color:var(--texto);border-color:var(--texto)}
+.mosaico{margin-top:26px;columns:3;column-gap:14px}
+.mosaico figure{margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden;cursor:zoom-in;background:var(--linha)}
+.mosaico img{width:100%;height:auto;transition:transform .5s}
+.mosaico figure:hover img{transform:scale(1.03)}
+.mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;color:#fff;font-size:13.5px;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .25s}
+.mosaico figure:hover figcaption{opacity:1}
+.sobre{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.retrato{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--cor) 60%,var(--painel)),var(--painel));position:relative}
+.retrato img{width:100%;height:100%;object-fit:cover}
+.retrato span{position:absolute;inset:0;display:grid;place-items:center;font:400 120px/1 Fraunces,serif;color:rgba(255,255,255,.8)}
+.sobre p.bio{margin-top:20px;color:var(--suave);font-size:17px;white-space:pre-line}
+.assina{margin-top:22px;font:italic 400 26px/1 Fraunces,serif;color:var(--cor)}
+.pacotes{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linha)}
+.pac{padding:32px 28px;border-right:1px solid var(--linha);display:flex;flex-direction:column;background:var(--painel)}
+.pac:last-child{border-right:0}
+.pac.dest{background:var(--texto);color:var(--fundo)}
+.pac.dest .pi,.pac.dest li{color:color-mix(in srgb,var(--fundo) 75%,transparent)}
+.pac .tag{align-self:flex-start;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;background:var(--cor);color:var(--sobre-cor);margin-bottom:14px}
+.pac h3{font-size:28px}
+.pac .pi{margin-top:6px;color:var(--suave);font-size:14.5px}
+.pac .pr{margin-top:22px;font:400 34px/1 Fraunces,serif}
+.pac .pr small{display:block;font:400 12.5px/1.4 Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.pac ul{margin:22px 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--suave);font-size:15px}
+.pac li{padding-left:22px;position:relative}
+.pac li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:1px;background:currentColor}
+.pac .bt{margin-top:auto}
+.pac.dest .bt-cor{background:var(--fundo);color:var(--texto)}
+.agenda{margin-top:110px;background:var(--painel);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.agenda .cx{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:80px;padding-bottom:80px}
+.agenda form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.agenda label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--apagado)}
+.agenda label.l2{grid-column:span 2}
+.agenda input,.agenda select,.agenda textarea{border:0;border-bottom:1px solid var(--linha);background:transparent;color:var(--texto);padding:10px 0;font:inherit;font-size:16px;letter-spacing:0;text-transform:none;border-radius:0}
+.agenda textarea{min-height:70px;resize:vertical}
+.agenda .bt{grid-column:span 2;margin-top:8px}
+.agenda .ct{margin-top:26px;display:flex;flex-direction:column;gap:6px;color:var(--suave)}
+.faq{margin-top:26px;border-top:1px solid var(--linha);max-width:860px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 0;font:400 21px/1.3 Fraunces,serif;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--cor)}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding-bottom:22px;color:var(--suave)}
+footer{margin-top:100px;padding:40px 0 110px;border-top:1px solid var(--linha);color:var(--apagado);font-size:14px}
+footer .cx{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+footer a{text-decoration:none;color:var(--suave)}
+.luz{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:30px}
+.luz.on{display:flex}
+.luz img{max-width:100%;max-height:86vh;width:auto}
+.luz p{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+.luz button{position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px}
+.luz .ant,.luz .prx{top:50%;transform:translateY(-50%)}
+.luz .ant{left:16px;right:auto}
+.flutua{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--zap);display:grid;place-items:center;color:#fff;box-shadow:0 14px 34px -10px rgba(31,160,96,.6)}
+@media (max-width:960px){.mosaico{columns:2}.sobre,.agenda .cx{grid-template-columns:1fr;gap:36px}.pacotes{grid-template-columns:1fr}.pac{border-right:0;border-bottom:1px solid var(--linha)}.numeros{grid-template-columns:1fr 1fr}.numeros div:nth-child(2){border-right:0}.numeros div:nth-child(-n+2){border-bottom:1px solid var(--linha)}.topo nav{display:none}}
+@media (max-width:560px){.agenda form{grid-template-columns:1fr}.agenda label.l2,.agenda .bt{grid-column:auto}.mosaico{column-gap:8px}.mosaico figure{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="dados" type="application/json">{
+ "modelo": "portfolio",
+ "apelido": "luz-de-mare",
+ "nome": "Luz de Maré",
+ "profissao": "Fotografia de casamento e ensaio",
+ "responsavel": "Marina Costa",
+ "cidade": "Recife e Porto de Galinhas",
+ "titulo": "Histórias de amor *com luz do Nordeste*.",
+ "sobre": "Casamentos na praia, elopements e ensaios de casal em Recife, Olinda e no litoral sul.",
+ "cor": "#B08968",
+ "tema": "claro",
+ "capa": "https://images.unsplash.com/photo-1617724975854-70b5d0cedb0a?auto=format&fit=crop&w=1800&q=75",
+ "retrato": "https://images.unsplash.com/photo-1623783356340-95375aac85ce?auto=format&fit=crop&w=900&q=75",
+ "bio": "Fotografo casamentos há 9 anos, sempre com luz natural e pouca pose.\nGosto de chegar cedo, conhecer a família e contar o dia inteiro em fotos que vocês vão querer mostrar para os netos.",
+ "numeros": [
+  {
+   "valor": "9 anos",
+   "texto": "fotografando casamentos"
+  },
+  {
+   "valor": "30 dias",
+   "texto": "para receber a galeria"
+  },
+  {
+   "valor": "Litoral",
+   "texto": "Porto, Carneiros e Maragogi"
+  },
+  {
+   "valor": "Online",
+   "texto": "galeria privada para baixar"
+  }
+ ],
+ "galeria": [
+  {
+   "foto": "https://images.unsplash.com/photo-1617724975854-70b5d0cedb0a?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Casamento",
+   "legenda": "Casamento na praia"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Casamento",
+   "legenda": "Pôr do sol"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Ensaio",
+   "legenda": "Ensaio de casal"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Casamento",
+   "legenda": "Beira-mar"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1533091090875-1ff4acc497dd?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Detalhes",
+   "legenda": "Alianças"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Ensaio",
+   "legenda": "Pré-wedding"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Detalhes",
+   "legenda": "Making of da noiva"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1519741196428-6a2175fa2557?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Ensaio",
+   "legenda": "Ensaio no fim da tarde"
+  },
+  {
+   "foto": "https://images.unsplash.com/photo-1783579084824-8eebb7a7f116?auto=format&fit=crop&w=800&q=75",
+   "categoria": "Casamento",
+   "legenda": "Saída dos noivos"
+  }
+ ],
+ "pacotes": [
+  {
+   "nome": "Ensaio",
+   "descricao": "Casal, gestante ou família",
+   "preco": 900,
+   "inclui": [
+    "2 horas de ensaio",
+    "1 locação em Recife ou Olinda",
+    "60 fotos editadas",
+    "Galeria online"
+   ]
+  },
+  {
+   "nome": "Casamento",
+   "descricao": "Do making of à festa",
+   "preco": 5900,
+   "aPartir": true,
+   "destaque": true,
+   "inclui": [
+    "Até 10 horas de cobertura",
+    "Fotógrafa + assistente",
+    "Ensaio pré-wedding",
+    "500+ fotos editadas",
+    "Galeria online e pendrive"
+   ]
+  },
+  {
+   "nome": "Elopement",
+   "descricao": "Casamento só a dois na praia",
+   "preco": 2900,
+   "inclui": [
+    "3 horas de cobertura",
+    "Ajuda com locação e horário de luz",
+    "200 fotos editadas",
+    "Galeria online"
+   ]
+  }
+ ],
+ "tipos": [
+  "Casamento",
+  "Ensaio de casal",
+  "Gestante",
+  "Família",
+  "Elopement"
+ ],
+ "rotuloTipo": "Tipo de evento",
+ "rotuloLocal": "Local",
+ "verbo": "Consultar data",
+ "textoPacotes": "Valores para Recife. No litoral, o deslocamento é combinado à parte.",
+ "dica": "Quantos convidados, horário, como imaginam as fotos",
+ "perguntas": [
+  {
+   "p": "Como reservo a data?",
+   "r": "Com contrato assinado e 30% de entrada. O restante até 15 dias antes."
+  },
+  {
+   "p": "Quanto tempo para receber as fotos?",
+   "r": "Ensaio em 10 dias e casamento em até 30 dias, por galeria online."
+  }
+ ],
+ "whatsapp": "5581999565635",
+ "instagram": ""
+}</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('dados').textContent);
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})};
+  var zap=function(t){return 'https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t)};
+  var ZAPICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
+
+  var r=document.documentElement;
+  if(D.tema==='escuro')document.body.classList.add('escuro');
+  var cor=D.cor||'#9C6B4E';r.style.setProperty('--cor',cor);
+  var h=cor.slice(1),R=parseInt(h.substr(0,2),16),G=parseInt(h.substr(2,2),16),B=parseInt(h.substr(4,2),16);
+  r.style.setProperty('--sobre-cor',(R*299+G*587+B*114)/1000>160?'#1F1A16':'#FFFFFF');
+  document.title=D.nome+(D.profissao?' | '+D.profissao:'');
+  $('meta[name=description]').content=D.sobre||'';
+
+  var GAL=D.galeria||[],mostra=D.mostrarPrecos!==false,verbo=D.verbo||'Consultar data';
+  var cats=['Tudo'];GAL.forEach(function(g){if(g.categoria&&cats.indexOf(g.categoria)<0)cats.push(g.categoria)});
+  // título: o trecho entre *asteriscos* fica em itálico
+  var tit=esc(D.titulo||D.nome).replace(/\*(.+?)\*/g,'<em>$1</em>');
+
+  $('#app').innerHTML=
+    '<header class="topo"><div class="cx"><a class="marca" href="#">'+(D.logo?'<img src="'+esc(D.logo)+'" alt="'+esc(D.nome)+'">':esc(D.nome))+'</a><nav><a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a>'+((D.pacotes||[]).length?'<a href="#pacotes">'+esc(D.nomePacotes||'Pacotes')+'</a>':'')+'<a href="#agenda">'+esc(verbo)+'</a></nav></div></header>'+
+    '<section class="capa'+(D.capa?'':' semfoto')+'">'+(D.capa?'<img src="'+esc(D.capa)+'" alt="">':'')+'<div class="tx"><div class="cx">'+(D.profissao?'<p class="prof">'+esc(D.profissao)+(D.cidade?' · '+esc(D.cidade):'')+'</p>':'')+'<h1>'+tit+'</h1>'+
+    '<div class="bts"><a class="bt bt-cor" href="#agenda">'+esc(verbo)+'</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div></div></div></section>'+
+    ((D.numeros||[]).length?'<div class="numeros">'+D.numeros.map(function(n){return '<div><b>'+esc(n.valor)+'</b><span>'+esc(n.texto)+'</span></div>'}).join('')+'</div>':'')+
+    '<main><section class="sec" id="trabalhos"><div class="cx"><p class="eti">Portfólio</p><h2>'+esc(D.tituloGaleria||'Trabalhos recentes')+'</h2>'+(D.sobre?'<p class="lead">'+esc(D.sobre)+'</p>':'')+
+    (cats.length>2?'<div class="filtros" role="group" aria-label="Filtrar trabalhos">'+cats.map(function(c,i){return '<button type="button" data-c="'+esc(c)+'" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>'}).join('')+'</div>':'')+
+    '<div class="mosaico" id="mosaico"></div></div></section>'+
+    '<section class="sec" id="sobre"><div class="cx sobre"><div class="retrato">'+(D.retrato?'<img src="'+esc(D.retrato)+'" alt="'+esc(D.responsavel||D.nome)+'" loading="lazy">':'<span aria-hidden="true">'+esc((D.responsavel||D.nome).charAt(0))+'</span>')+'</div>'+
+    '<div><p class="eti">Sobre</p><h2>'+esc(D.tituloSobre||('Oi, eu sou '+(D.responsavel||D.nome)+'.'))+'</h2><p class="bio">'+esc(D.bio||'')+'</p>'+(D.responsavel?'<p class="assina">'+esc(D.responsavel)+'</p>':'')+(D.registro?'<p style="margin-top:10px;color:var(--apagado);font-size:14px">'+esc(D.registro)+'</p>':'')+'</div></div></section>'+
+    ((D.pacotes||[]).length?'<section class="sec" id="pacotes"><div class="cx"><p class="eti">'+esc(D.nomePacotes||'Pacotes')+'</p><h2>'+esc(D.tituloPacotes||'Escolha o seu')+'</h2>'+(D.textoPacotes?'<p class="lead">'+esc(D.textoPacotes)+'</p>':'')+
+      '<div class="pacotes">'+D.pacotes.map(function(p){return '<article class="pac'+(p.destaque?' dest':'')+'">'+(p.destaque?'<span class="tag">'+esc(p.destaque===true?'Mais escolhido':p.destaque)+'</span>':'')+'<h3>'+esc(p.nome)+'</h3>'+(p.descricao?'<p class="pi">'+esc(p.descricao)+'</p>':'')+
+        (mostra&&p.preco!=null?'<p class="pr">'+(p.aPartir?'<small>a partir de</small>':'')+brl(p.preco)+'</p>':'')+'<ul>'+(p.inclui||[]).map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>'+
+        '<a class="bt bt-cor" data-zap="Oi! Vi o pacote '+esc(p.nome)+' no site da '+esc(D.nome)+' e quero saber mais.">Quero este</a></article>'}).join('')+'</div></div></section>':'')+
+    '<section class="agenda" id="agenda"><div class="cx"><div><p class="eti" style="font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cor)">'+esc(verbo)+'</p><h2 style="margin-top:10px;font-size:clamp(32px,4.4vw,52px);line-height:1.04">'+esc(D.tituloAgenda||'Vamos ver se a sua data está livre?')+'</h2>'+
+      '<p style="margin-top:14px;color:var(--suave);font-size:17px">'+esc(D.textoAgenda||'Mande os detalhes e eu respondo no WhatsApp com a disponibilidade e o orçamento.')+'</p>'+
+      '<div class="ct">'+(D.horarios?'<span>'+esc(D.horarios)+'</span>':'')+(D.endereco?'<span>'+esc(D.endereco)+'</span>':'')+(D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">@'+esc(D.instagram)+'</a>':'')+'</div></div>'+
+      '<form id="form" novalidate><label>Seu nome<input id="fn" autocomplete="name"></label><label>Data<input id="fd" type="date"></label>'+
+      '<label>'+esc(D.rotuloTipo||'Tipo')+'<select id="ft">'+(D.tipos||['Outro']).map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select></label><label>'+esc(D.rotuloLocal||'Local ou bairro')+'<input id="fl"></label>'+
+      '<label class="l2">Conte um pouco<textarea id="fm" placeholder="'+esc(D.dica||'')+'"></textarea></label><button class="bt bt-zap" type="submit">'+ZAPICO+'Enviar no WhatsApp</button></form></div></section>'+
+    ((D.perguntas||[]).length?'<section class="sec" style="padding-top:100px"><div class="cx"><p class="eti">Dúvidas</p><h2>Perguntas frequentes</h2><div class="faq">'+D.perguntas.map(function(q){return '<details><summary>'+esc(q.p)+'</summary><p>'+esc(q.r)+'</p></details>'}).join('')+'</div></div></section>':'')+
+    '</main><footer><div class="cx"><div><span style="font:400 22px/1 Fraunces,serif;color:var(--texto)">'+esc(D.nome)+'</span><br>'+esc(D.cidade||'')+'</div><div style="display:flex;gap:20px">'+(D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    '<a class="flutua" data-zap="Oi! Vim pelo site da '+esc(D.nome)+'." aria-label="Falar no WhatsApp">'+ZAPICO+'</a>'+
+    '<div class="luz" id="luz" role="dialog" aria-modal="true" aria-label="Foto ampliada"><img id="lzi" alt=""><p id="lzp"></p><button type="button" id="lzx" aria-label="Fechar">×</button><button type="button" class="ant" aria-label="Foto anterior">‹</button><button type="button" class="prx" aria-label="Próxima foto">›</button></div>';
+
+  document.querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'});
+  var atual='Tudo',vis=[];
+  function desenha(){vis=GAL.filter(function(g){return atual==='Tudo'||g.categoria===atual});
+    $('#mosaico').innerHTML=vis.map(function(g,i){return '<figure data-k="'+i+'"><img src="'+esc(g.foto)+'" alt="'+esc(g.legenda||g.categoria||'')+'" loading="lazy">'+(g.legenda?'<figcaption>'+esc(g.legenda)+'</figcaption>':'')+'</figure>'}).join('')}
+  desenha();
+  var f=$('.filtros');if(f)f.onclick=function(e){var b=e.target.closest('button');if(!b)return;atual=b.dataset.c;f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});desenha()};
+  var luz=$('#luz'),k=0;
+  function mostraLuz(i){k=(i+vis.length)%vis.length;$('#lzi').src=vis[k].foto;$('#lzi').alt=vis[k].legenda||'';$('#lzp').textContent=vis[k].legenda||'';luz.classList.add('on');$('#lzx').focus()}
+  $('#mosaico').onclick=function(e){var fg=e.target.closest('figure');if(fg)mostraLuz(+fg.dataset.k)};
+  $('#lzx').onclick=function(){luz.classList.remove('on')};
+  luz.querySelector('.ant').onclick=function(){mostraLuz(k-1)};luz.querySelector('.prx').onclick=function(){mostraLuz(k+1)};
+  luz.onclick=function(e){if(e.target===luz)luz.classList.remove('on')};
+  document.addEventListener('keydown',function(e){if(!luz.classList.contains('on'))return;if(e.key==='Escape')luz.classList.remove('on');if(e.key==='ArrowLeft')mostraLuz(k-1);if(e.key==='ArrowRight')mostraLuz(k+1)});
+  $('#form').onsubmit=function(e){e.preventDefault();var dt=$('#fd').value,dts=dt?dt.split('-').reverse().join('/'):'a combinar';
+    var t='Oi! Vim pelo site da '+D.nome+'.\n\n'+(D.rotuloTipo||'Tipo')+': '+$('#ft').value+'\nData: '+dts+($('#fl').value.trim()?'\n'+(D.rotuloLocal||'Local')+': '+$('#fl').value.trim():'')+($('#fm').value.trim()?'\n'+$('#fm').value.trim():'')+($('#fn').value.trim()?'\nNome: '+$('#fn').value.trim():'');
+    window.open(zap(t),'_blank','noopener')};
+})();
+</script>
+</body>
+</html>

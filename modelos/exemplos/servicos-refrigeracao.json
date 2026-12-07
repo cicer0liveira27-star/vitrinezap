@@ -1,0 +1,131 @@
+{
+  "modelo": "servicos",
+  "apelido": "friozinho",
+  "nome": "Friozinho Refrigeração",
+  "profissao": "Instalação e manutenção de ar-condicionado",
+  "titulo": "Ar-condicionado gelando de novo, sem dor de cabeça.",
+  "sobre": "Instalação, limpeza e conserto de split em casas, apartamentos e lojas de Recife e Jaboatão. Técnico com NR-35 e seguro.",
+  "cidade": "Recife e Jaboatão",
+  "eti": "Recife e Jaboatão",
+  "horarios": "Seg a Sáb, 7h às 18h · plantão aos domingos",
+  "cor": "#0277BD",
+  "tema": "claro",
+  "capa": "https://images.unsplash.com/photo-1762341123870-d706f257a12e?auto=format&fit=crop&w=1400&q=75",
+  "icone": "floco",
+  "urgencia": "Ar parou de gelar? Temos plantão hoje.",
+  "destaques": [
+    "Técnico com NR-35",
+    "Garantia de 6 meses",
+    "Nota fiscal",
+    "Atende no mesmo dia"
+  ],
+  "servicos": [
+    {
+      "nome": "Instalação de split",
+      "descricao": "Até 3 m de tubulação, suporte e dreno inclusos.",
+      "preco": 450,
+      "aPartir": true,
+      "prazo": "3 horas",
+      "icone": "ferramenta"
+    },
+    {
+      "nome": "Limpeza completa",
+      "descricao": "Higienização com bomba, evaporadora e condensadora.",
+      "preco": 180,
+      "aPartir": true,
+      "prazo": "1h30",
+      "icone": "gota"
+    },
+    {
+      "nome": "Carga de gás",
+      "descricao": "Teste de vazamento antes de completar.",
+      "preco": 250,
+      "aPartir": true,
+      "prazo": "1 hora",
+      "icone": "floco"
+    },
+    {
+      "nome": "Conserto e diagnóstico",
+      "descricao": "Placa, capacitor, sensor e motor.",
+      "preco": 120,
+      "aPartir": true,
+      "prazo": "Visita técnica",
+      "icone": "raio"
+    },
+    {
+      "nome": "Contrato para lojas",
+      "descricao": "Manutenção mensal (PMOC) para comércio e consultório.",
+      "prazo": "Mensal",
+      "icone": "casa"
+    },
+    {
+      "nome": "Desinstalação",
+      "descricao": "Para mudança, com recolhimento do gás.",
+      "preco": 200,
+      "aPartir": true,
+      "prazo": "1h30",
+      "icone": "carro"
+    }
+  ],
+  "galeria": [
+    {
+      "foto": "https://images.unsplash.com/photo-1759772238012-9d5ad59ae637?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Split instalado"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1776860150250-757406c52438?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Condensadoras em fachada"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1761330440311-16e160cad236?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Sala climatizada"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1718203862467-c33159fdc504?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Condensadora externa"
+    },
+    {
+      "foto": "https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=800&q=75",
+      "legenda": "Instalação comercial"
+    }
+  ],
+  "diferenciais": [
+    {
+      "titulo": "Pontualidade",
+      "texto": "Hora marcada de verdade, com aviso quando sair para a sua casa."
+    },
+    {
+      "titulo": "Sem sujeira",
+      "texto": "Forramos o chão e os móveis e deixamos tudo limpo."
+    },
+    {
+      "titulo": "Preço antes",
+      "texto": "Valor fechado no WhatsApp, sem surpresa no fim."
+    }
+  ],
+  "area": [
+    "Boa Viagem",
+    "Piedade",
+    "Candeias",
+    "Imbiribeira",
+    "Pina",
+    "Casa Forte",
+    "Graças",
+    "Madalena"
+  ],
+  "atendimento": "na sua casa ou empresa",
+  "garantia": "6 meses de garantia no serviço.",
+  "dica": "Marca, BTUs e o que está acontecendo",
+  "perguntas": [
+    {
+      "p": "A visita é cobrada?",
+      "r": "A visita para diagnóstico custa R$ 120 e é descontada se você fizer o conserto."
+    },
+    {
+      "p": "Vocês dão nota fiscal?",
+      "r": "Sim, para pessoa física e empresa."
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

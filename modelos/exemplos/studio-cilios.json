@@ -1,0 +1,118 @@
+{
+  "apelido": "olhar-lash",
+  "nome": "Olhar Lash Studio",
+  "titulo": "Cílios e sobrancelhas com acabamento natural.",
+  "sobre": "Extensão de cílios, lash lifting e design de sobrancelha em Olinda. Atendimento individual, com hora marcada.",
+  "bairro": "Bairro Novo",
+  "cidade": "Olinda",
+  "endereco": "Av. Getúlio Vargas, Bairro Novo, Olinda",
+  "horarios": "Seg a Sáb, 8h às 18h",
+  "diasFechados": [
+    0
+  ],
+  "cor": "#8D6E63",
+  "tema": "claro",
+  "servicos": [
+    {
+      "categoria": "Cílios",
+      "nome": "Fio a fio",
+      "preco": 130,
+      "duracao": "2 h"
+    },
+    {
+      "categoria": "Cílios",
+      "nome": "Volume brasileiro",
+      "preco": 150,
+      "duracao": "2 h"
+    },
+    {
+      "categoria": "Cílios",
+      "nome": "Volume russo",
+      "preco": 190,
+      "duracao": "2h30"
+    },
+    {
+      "categoria": "Cílios",
+      "nome": "Manutenção (até 20 dias)",
+      "preco": 90,
+      "duracao": "1h20"
+    },
+    {
+      "categoria": "Cílios",
+      "nome": "Lash lifting",
+      "preco": 120,
+      "duracao": "1 h"
+    },
+    {
+      "categoria": "Sobrancelhas",
+      "nome": "Design simples",
+      "preco": 35,
+      "duracao": "30 min"
+    },
+    {
+      "categoria": "Sobrancelhas",
+      "nome": "Design com henna",
+      "preco": 50,
+      "duracao": "45 min"
+    },
+    {
+      "categoria": "Sobrancelhas",
+      "nome": "Brow lamination",
+      "preco": 120,
+      "duracao": "1 h"
+    }
+  ],
+  "galeria": [
+    {
+      "legenda": "Aplicação",
+      "foto": "https://images.unsplash.com/photo-1589710751893-f9a6770ad71b?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Volume",
+      "foto": "https://images.unsplash.com/photo-1639629509821-c54cdd984227?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Resultado",
+      "foto": "https://images.unsplash.com/photo-1683719312734-e31de63957ab?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Atendimento",
+      "foto": "https://images.unsplash.com/photo-1674049406467-824ea37c7184?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Sobrancelha",
+      "foto": "https://images.unsplash.com/photo-1674049406179-d7bf2c263e71?auto=format&fit=crop&w=800&q=75"
+    },
+    {
+      "legenda": "Materiais",
+      "foto": "https://images.unsplash.com/photo-1770999086860-143f54adf01b?auto=format&fit=crop&w=800&q=75"
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Tainá Lopes",
+      "funcao": "Lash designer"
+    },
+    {
+      "nome": "Bruna Alves",
+      "funcao": "Designer de sobrancelha"
+    }
+  ],
+  "regras": [
+    {
+      "titulo": "Venha sem maquiagem",
+      "texto": "Os olhos precisam estar limpos para a cola fixar."
+    },
+    {
+      "titulo": "Desmarcar",
+      "texto": "Avise com 24 horas de antecedência."
+    },
+    {
+      "titulo": "Sinal",
+      "texto": "R$ 30 por Pix para garantir o horário."
+    }
+  ],
+  "modelo": "studio",
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

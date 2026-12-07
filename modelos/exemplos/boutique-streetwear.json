@@ -1,0 +1,119 @@
+{
+  "modelo": "boutique",
+  "apelido": "rua-7",
+  "nome": "RUA 7",
+  "titulo": "Streetwear com sotaque do Recife.",
+  "sobre": "Camisetas oversized, moletons e tênis selecionados. Coleções pequenas, sem repetir.",
+  "cidade": "Recife, PE",
+  "endereco": "Rua da Moeda, Recife Antigo",
+  "horarios": "Ter a Sáb, 11h às 20h",
+  "cor": "#D7FF3A",
+  "tema": "escuro",
+  "faixa": "Drop novo toda sexta, às 19h",
+  "destaques": [
+    "Coleções limitadas",
+    "Frete grátis acima de R$ 250",
+    "Troca em 15 dias"
+  ],
+  "categorias": [
+    "Camisetas",
+    "Tênis",
+    "Acessórios"
+  ],
+  "entrega": [
+    "Entrega em Recife (R$ 12)",
+    "Retirada no Recife Antigo",
+    "Correios"
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão em até 5x"
+  ],
+  "capa": "https://images.unsplash.com/photo-1618453292459-53424b66bb6a?auto=format&fit=crop&w=900&q=75",
+  "produtos": [
+    {
+      "nome": "Oversized preta",
+      "categoria": "Camisetas",
+      "preco": 119.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "selo": "Drop",
+      "foto": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Oversized off-white",
+      "categoria": "Camisetas",
+      "preco": 119.9,
+      "tamanhos": [
+        "P",
+        "M",
+        "G",
+        "GG"
+      ],
+      "foto": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Kit 2 camisetas cores",
+      "categoria": "Camisetas",
+      "preco": 199.9,
+      "precoAntigo": 239.8,
+      "selo": "Kit",
+      "tamanhos": [
+        "M",
+        "G"
+      ],
+      "foto": "https://images.unsplash.com/photo-1759572095384-1a7e646d0d4f?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Tênis branco couro",
+      "categoria": "Tênis",
+      "preco": 399.9,
+      "tamanhos": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "foto": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Tênis vermelho",
+      "categoria": "Tênis",
+      "preco": 459.9,
+      "tamanhos": [
+        "39",
+        "40",
+        "41",
+        "42"
+      ],
+      "selo": "Últimos pares",
+      "foto": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Tênis pastel",
+      "categoria": "Tênis",
+      "preco": 349.9,
+      "tamanhos": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "foto": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Boné aba curva",
+      "categoria": "Acessórios",
+      "preco": 89.9
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

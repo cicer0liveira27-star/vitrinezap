@@ -5,7 +5,7 @@ Vitrinezap · gera o site de um cliente a partir de um modelo pronto.
     python3 modelos/gerar.py modelos/clientes/studiobela.json
 
 O arquivo .json tem as respostas do roteiro (nome, WhatsApp, cor, produtos ou serviços...).
-O campo "modelo" escolhe o layout: boutique, studio ou clinica.
+O campo "modelo" escolhe o layout: boutique, studio, clinica, cardapio, servicos, portfolio ou cartao.
 Fotos: ponha na pasta modelos/clientes/fotos/<apelido>/ e use "fotos/arquivo.jpg" no .json.
 
 Sai em modelos/saida/<apelido>/ uma pasta pronta para publicar na Vercel.
@@ -17,7 +17,10 @@ import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-MODELOS = {"boutique", "studio", "clinica"}
+MODELOS = {"boutique", "studio", "clinica", "cardapio", "servicos", "portfolio", "cartao"}
+# lista obrigatória de cada modelo
+LISTA = {"boutique": "produtos", "studio": "servicos", "clinica": "servicos", "cardapio": "itens",
+         "servicos": "servicos", "portfolio": "galeria", "cartao": "links"}
 
 
 def erro(msg):
@@ -56,14 +59,29 @@ def main():
     if cor and not re.fullmatch(r"#[0-9A-Fa-f]{6}", cor):
         erro('"cor" precisa ser no formato #RRGGBB, ex.: #C2185B')
 
-    lista = {"boutique": "produtos", "studio": "servicos", "clinica": "servicos"}[modelo]
+    lista = LISTA[modelo]
     if not d.get(lista):
         erro(f'o modelo {modelo} precisa da lista "{lista}"')
     for n, item in enumerate(d[lista], 1):
-        if not item.get("nome"):
-            erro(f'o item {n} de "{lista}" está sem nome')
+        if modelo == "portfolio":
+            if not item.get("foto"):
+                erro(f'a foto {n} da "galeria" está sem "foto"')
+            continue
+        rotulo = item.get("nome") or item.get("texto")
+        if not rotulo:
+            erro(f'o item {n} de "{lista}" está sem {"texto" if modelo == "cartao" else "nome"}')
         if modelo == "boutique" and not isinstance(item.get("preco"), (int, float)):
-            erro(f'o produto "{item["nome"]}" precisa de "preco" em número, ex.: 89.9')
+            erro(f'o produto "{rotulo}" precisa de "preco" em número, ex.: 89.9')
+        if modelo == "cardapio":
+            tams = item.get("tamanhos") or []
+            if tams:
+                if not all(isinstance(t.get("preco"), (int, float)) and t.get("nome") for t in tams):
+                    erro(f'"{rotulo}": cada tamanho precisa de "nome" e "preco" em número')
+            elif not isinstance(item.get("preco"), (int, float)):
+                erro(f'"{rotulo}" precisa de "preco" em número (ou de "tamanhos")')
+            for a in item.get("adicionais") or []:
+                if not a.get("nome") or not isinstance(a.get("preco", 0), (int, float)):
+                    erro(f'"{rotulo}": cada adicional precisa de "nome" e "preco" em número')
 
     modelo_html = (AQUI / f"{modelo}.html").read_text(encoding="utf-8")
     dados = json.dumps(d, ensure_ascii=False, indent=1).replace("</", "<\\/")

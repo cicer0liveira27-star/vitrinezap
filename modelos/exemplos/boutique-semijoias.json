@@ -1,0 +1,103 @@
+{
+  "modelo": "boutique",
+  "apelido": "brilho-semijoias",
+  "nome": "Brilho Semijoias",
+  "titulo": "Semijoias que não escurecem.",
+  "sobre": "Banho de ouro 18k com 1 ano de garantia. Brincos, colares e anéis para usar todo dia ou dar de presente.",
+  "cidade": "Recife, PE",
+  "endereco": "Shopping Tacaruna, quiosque piso L1",
+  "horarios": "Seg a Sáb, 10h às 22h",
+  "cor": "#B8860B",
+  "tema": "claro",
+  "faixa": "Frete grátis em Recife acima de R$ 150",
+  "destaques": [
+    "Garantia de 1 ano",
+    "Antialérgica",
+    "Embalagem para presente"
+  ],
+  "categorias": [
+    "Brincos",
+    "Colares",
+    "Anéis",
+    "Pulseiras"
+  ],
+  "entrega": [
+    "Entrega em Recife (R$ 10)",
+    "Retirada no Tacaruna",
+    "Correios"
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão em até 4x"
+  ],
+  "capa": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=75",
+  "produtos": [
+    {
+      "nome": "Argola torcida",
+      "categoria": "Brincos",
+      "preco": 69.9,
+      "selo": "Mais vendida",
+      "descricao": "Banho de ouro 18k",
+      "foto": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Brinco gota azul",
+      "categoria": "Brincos",
+      "preco": 79.9,
+      "foto": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Colar lua e pedra",
+      "categoria": "Colares",
+      "preco": 89.9,
+      "precoAntigo": 119.9,
+      "selo": "Oferta",
+      "foto": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Kit 4 colares delicados",
+      "categoria": "Colares",
+      "preco": 149.9,
+      "selo": "Presente",
+      "foto": "https://images.unsplash.com/photo-1782400027969-a4970b076eb1?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Trio de anéis cravejados",
+      "categoria": "Anéis",
+      "preco": 99.9,
+      "tamanhos": [
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "foto": "https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Anel pedra vermelha",
+      "categoria": "Anéis",
+      "preco": 74.9,
+      "tamanhos": [
+        "14",
+        "16",
+        "18"
+      ],
+      "foto": "https://images.unsplash.com/photo-1775651958524-e128964602cf?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Pulseira elos",
+      "categoria": "Pulseiras",
+      "preco": 84.9,
+      "foto": "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=700&q=75"
+    },
+    {
+      "nome": "Choker ponto de luz",
+      "categoria": "Colares",
+      "preco": 59.9,
+      "selo": "Novo",
+      "foto": "https://images.unsplash.com/photo-1585960622850-ed33c41d6418?auto=format&fit=crop&w=700&q=75"
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

@@ -1,0 +1,66 @@
+{
+  "modelo": "cartao",
+  "apelido": "prof-livia",
+  "nome": "Professora Lívia",
+  "frase": "Aulas de reforço e alfabetização · 1º ao 5º ano",
+  "cidade": "Recife, PE",
+  "cor": "#00897B",
+  "cor2": "#26C6DA",
+  "estilo": "gradiente",
+  "tema": "escuro",
+  "destaques": [
+    "Pedagoga",
+    "Presencial em Casa Amarela",
+    "Online"
+  ],
+  "links": [
+    {
+      "texto": "Agendar aula experimental",
+      "sub": "A primeira é grátis",
+      "zap": "Oi Lívia! Quero agendar uma aula experimental.",
+      "destaque": true,
+      "icone": "calendario"
+    },
+    {
+      "texto": "Valores e horários",
+      "icone": "livro",
+      "zap": "Oi! Quais são os valores e horários?"
+    },
+    {
+      "texto": "Dicas para os pais no Instagram",
+      "icone": "instagram",
+      "url": "https://instagram.com/"
+    },
+    {
+      "texto": "Vídeos de atividades",
+      "icone": "youtube",
+      "url": "https://youtube.com/"
+    }
+  ],
+  "vitrine": [
+    {
+      "nome": "Reforço 2x por semana",
+      "preco": 280
+    },
+    {
+      "nome": "Alfabetização",
+      "preco": 320
+    },
+    {
+      "nome": "Aula avulsa",
+      "preco": 45
+    },
+    {
+      "nome": "Preparação para provas",
+      "preco": 60
+    }
+  ],
+  "tituloVitrine": "Planos por mês",
+  "pix": {
+    "chave": "00.000.000/0001-00",
+    "tipo": "CNPJ",
+    "nome": "Lívia Ensino"
+  },
+  "whatsapp": "5581999565635",
+  "instagram": ""
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Modelo Cartão · Vitrinezap — página única para a bio do Instagram: botões, Pix, mini vitrine e endereço */
+:root{--cor:#7B2CBF;--cor2:#F72585;--sobre-cor:#fff;--fundo:#F4F1FA;--painel:rgba(255,255,255,.86);--linha:rgba(20,10,40,.1);--texto:#1A1326;--suave:#5E5670;--zap:#1FA060}
+.escuro{--fundo:#0D0A14;--painel:rgba(28,22,40,.82);--linha:rgba(255,255,255,.1);--texto:#F3EEFB;--suave:#B7AECB}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--fundo);color:var(--texto);font:400 16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cor);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.e-gradiente .fundo{background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--cor2) 55%,transparent),transparent 60%),radial-gradient(120% 80% at 100% 100%,color-mix(in srgb,var(--cor) 70%,transparent),transparent 60%),var(--fundo)}
+.e-foto .fundo img{width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.2);transform:scale(1.15);opacity:.75}
+.e-foto .fundo::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--fundo) 55%,transparent)}
+.e-liso .fundo{background:var(--fundo)}
+.e-pontos .fundo{background:radial-gradient(color-mix(in srgb,var(--cor) 28%,transparent) 1.2px,transparent 1.6px) 0 0/18px 18px,var(--fundo)}
+.col{max-width:520px;margin:0 auto;padding:44px 18px 60px}
+.perfil{text-align:center}
+.av{width:116px;height:116px;margin:0 auto;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--cor),var(--cor2))}
+.av>*{width:100%;height:100%;border-radius:50%;border:4px solid var(--fundo);object-fit:cover;background:var(--fundo);display:grid;place-items:center;font:800 46px/1 Outfit,sans-serif;color:var(--cor)}
+.perfil h1{margin-top:16px;font-size:28px;line-height:1.15}
+.perfil .ver{display:inline-flex;vertical-align:middle;margin-left:4px;color:var(--cor)}
+.perfil .fr{margin-top:6px;color:var(--suave);font-size:16.5px}
+.st{margin-top:12px;display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--painel);border:1px solid var(--linha)}
+.st i{width:8px;height:8px;border-radius:50%;background:#1F9D55}
+.st.off i{background:#C0392B}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--cor) 14%,transparent)}
+.links{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.lk{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 18px 10px 12px;border-radius:18px;background:var(--painel);border:1px solid var(--linha);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:600;font-size:16px;transition:transform .15s,box-shadow .15s}
+.lk:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+.lk .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor) 14%,transparent);color:var(--cor)}
+.lk span.t{flex:1}
+.lk span.t small{display:block;font-weight:400;font-size:13px;color:var(--suave)}
+.lk.dest{background:linear-gradient(120deg,var(--cor),var(--cor2));color:var(--sobre-cor);border:0}
+.lk.dest .ic{background:rgba(255,255,255,.2);color:inherit}
+.lk.dest span.t small{color:inherit;opacity:.85}
+.lk .seta{opacity:.5}
+.bloco{margin-top:28px;padding:20px;border-radius:22px;background:var(--painel);border:1px solid var(--linha);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bloco h2{font-size:18px}
+.vit{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vit a{border-radius:14px;overflow:hidden;background:var(--fundo);border:1px solid var(--linha)}
+.vit .f{aspect-ratio:1;background:linear-gradient(135deg,var(--cor),var(--cor2))}
+.vit .f img{width:100%;height:100%;object-fit:cover}
+.vit .i{padding:8px 10px 10px;font-size:14px;line-height:1.3}
+.vit b{display:block;margin-top:2px}
+.pix{display:flex;gap:10px;align-items:center;margin-top:12px}
+.pix code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 15px/1 Outfit,sans-serif;padding:14px;border-radius:12px;background:var(--fundo);border:1px dashed var(--linha)}
+.pix button{height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--texto);color:var(--fundo);font-weight:600}
+.pix+p{margin-top:8px;font-size:13.5px;color:var(--suave)}
+.hor{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--suave);display:flex;flex-direction:column;gap:4px}
+.hor li{display:flex;justify-content:space-between}
+.mapa{margin-top:12px;display:flex;gap:12px;align-items:center;font-size:15px}
+.mapa .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor) 14%,transparent);color:var(--cor)}
+.soc{margin-top:28px;display:flex;justify-content:center;gap:12px}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--painel);border:1px solid var(--linha)}
+.rod{margin-top:30px;text-align:center;font-size:12.5px;color:var(--suave)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--texto);color:var(--fundo);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .25s;z-index:10;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+</head>
+<body>
+<div class="fundo" id="fundo"></div>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="dados" type="application/json">/*DADOS*/</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('dados').textContent);
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var zap=function(t){return 'https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t)};
+  var sv=function(p,s){return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+  var ICO={
+    zap:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>',
+    instagram:sv('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>'),
+    calendario:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+    sacola:sv('<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),
+    mapa:sv('<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>'),
+    estrela:sv('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>'),
+    cardapio:sv('<path d="M5 3v18M5 3c3 0 4 2 4 5s-1 4-4 4M15 3v8a3 3 0 0 0 3 3v7M18 3v8"/>'),
+    video:sv('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'),
+    livro:sv('<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4Z"/><path d="M20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>'),
+    presente:sv('<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4.5 9 8 12 8Zm0 0s2-5 4.5-3.5S15 8 12 8Z"/>'),
+    link:sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    moto:sv('<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-6h3M9 11h4"/>'),
+    tesoura:sv('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/>'),
+    pix:sv('<path d="m12 3 4 4-4 4-4-4Zm0 10 4 4-4 4-4-4ZM3 12l4-4 4 4-4 4Zm10 0 4-4 4 4-4 4Z"/>'),
+    tiktok:sv('<path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 5 5"/>'),
+    youtube:sv('<rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z" fill="currentColor"/>')};
+  var DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+  var r=document.documentElement,est=D.estilo||'gradiente';
+  document.body.classList.add('e-'+est);if(D.tema==='escuro')document.body.classList.add('escuro');
+  var cor=D.cor||'#7B2CBF';r.style.setProperty('--cor',cor);r.style.setProperty('--cor2',D.cor2||cor);
+  var h=cor.slice(1),R=parseInt(h.substr(0,2),16),G=parseInt(h.substr(2,2),16),B=parseInt(h.substr(4,2),16);
+  r.style.setProperty('--sobre-cor',(R*299+G*587+B*114)/1000>165?'#1A1326':'#FFFFFF');
+  document.title=D.nome+(D.frase?' | '+D.frase:'');$('meta[name=description]').content=D.frase||'';
+  if(est==='foto'&&D.capa)$('#fundo').innerHTML='<img src="'+esc(D.capa)+'" alt="">';
+
+  function min(hm){var p=String(hm).split(':');return +p[0]*60+(+p[1]||0)}
+  var F=D.funcionamento||[],agora=new Date(),hj=agora.getDay(),mm=agora.getHours()*60+agora.getMinutes();
+  var aberto=F.some(function(f){return f.dias.indexOf(hj)>=0&&mm>=min(f.abre)&&mm<min(f.fecha)});
+  function href(l){if(l.zap!=null)return zap(l.zap||('Oi! Vim pelo link da bio da '+D.nome+'.'));return l.url||'#'}
+  var mapsUrl=D.endereco?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(D.endereco):'';
+
+  $('#app').innerHTML='<main class="col"><section class="perfil"><div class="av">'+(D.foto||D.logo?'<img src="'+esc(D.foto||D.logo)+'" alt="'+esc(D.nome)+'">':'<span>'+esc(D.nome.charAt(0).toUpperCase())+'</span>')+'</div>'+
+    '<h1>'+esc(D.nome)+'</h1>'+(D.frase?'<p class="fr">'+esc(D.frase)+'</p>':'')+
+    (F.length?'<div class="st'+(aberto?'':' off')+'"><i></i>'+(aberto?'Aberto agora':'Fechado agora')+'</div>':'')+
+    ((D.destaques||[]).length?'<div class="chips">'+D.destaques.map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>':'')+'</section>'+
+    '<nav class="links">'+(D.links||[]).map(function(l){return '<a class="lk'+(l.destaque?' dest':'')+'" href="'+esc(href(l))+'" target="_blank" rel="noopener"><span class="ic">'+(ICO[l.icone]||(l.zap!=null?ICO.zap:ICO.link))+'</span><span class="t">'+esc(l.texto)+(l.sub?'<small>'+esc(l.sub)+'</small>':'')+'</span><span class="seta" aria-hidden="true">›</span></a>'}).join('')+'</nav>'+
+    ((D.vitrine||[]).length?'<section class="bloco"><h2>'+esc(D.tituloVitrine||'Mais pedidos')+'</h2><div class="vit">'+D.vitrine.map(function(v){return '<a href="'+esc(zap('Oi! Quero '+v.nome+(v.preco!=null?' ('+brl(v.preco)+')':'')+'. Vim pelo link da bio.'))+'" target="_blank" rel="noopener"><div class="f">'+(v.foto?'<img src="'+esc(v.foto)+'" alt="" loading="lazy">':'')+'</div><div class="i">'+esc(v.nome)+(v.preco!=null?'<b>'+brl(v.preco)+'</b>':'')+'</div></a>'}).join('')+'</div></section>':'')+
+    (D.pix?'<section class="bloco"><h2>Pague com Pix</h2><div class="pix"><code id="chave">'+esc(D.pix.chave)+'</code><button type="button" id="copiar">Copiar</button></div><p>'+esc((D.pix.tipo?'Chave '+D.pix.tipo:'Chave Pix')+(D.pix.nome?' · em nome de '+D.pix.nome:''))+'. Mande o comprovante no WhatsApp.</p></section>':'')+
+    (F.length||D.endereco?'<section class="bloco"><h2>'+(D.endereco?'Onde e quando':'Horários')+'</h2>'+
+      (F.length?'<ul class="hor">'+[1,2,3,4,5,6,0].map(function(d){var t=F.filter(function(f){return f.dias.indexOf(d)>=0}).map(function(f){return f.abre+'–'+f.fecha}).join(', ');return '<li'+(d===hj?' style="color:var(--texto);font-weight:600"':'')+'><span>'+DIAS[d]+'</span><span>'+(t||'Fechado')+'</span></li>'}).join('')+'</ul>':'')+
+      (D.endereco?'<a class="mapa" href="'+esc(mapsUrl)+'" target="_blank" rel="noopener"><span class="ic">'+ICO.mapa+'</span><span>'+esc(D.endereco)+'<br><small style="color:var(--suave)">Abrir no mapa</small></span></a>':'')+'</section>':'')+
+    '<div class="soc">'+(D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" target="_blank" rel="noopener" aria-label="Instagram">'+ICO.instagram+'</a>':'')+(D.tiktok?'<a href="https://tiktok.com/@'+esc(D.tiktok)+'" target="_blank" rel="noopener" aria-label="TikTok">'+ICO.tiktok+'</a>':'')+
+    '<a href="'+esc(zap('Oi! Vim pelo link da bio da '+D.nome+'.'))+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+ICO.zap+'</a></div>'+
+    '<p class="rod">'+esc(D.nome)+(D.cidade?' · '+esc(D.cidade):'')+'<br>Página feita pela Vitrinezap</p></main>';
+
+  var cp=$('#copiar');if(cp)cp.onclick=function(){var t=D.pix.chave,ok=function(){var to=$('#toast');to.textContent='Chave Pix copiada';to.classList.add('on');setTimeout(function(){to.classList.remove('on')},1800)};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}};
+})();
+</script>
+</body>
+</html>
