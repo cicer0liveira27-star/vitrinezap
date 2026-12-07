@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#141518" />
+        <link rel="manifest" href="/manifest.json?v=1" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=1" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+        <meta name="apple-mobile-web-app-title" content="GestorBarber" />
+        <script>
+          // App instalado na tela inicial: sem zoom (pinça e toque duplo). No navegador normal o zoom continua liberado.
+          (function () {
+            var app = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+            if (!app) return;
+            var v = document.querySelector('meta[name="viewport"]');
+            if (v) v.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
+            document.documentElement.style.touchAction = "manipulation";
+            ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
+              document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+            });
+            document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+            var ultimo = 0;
+            document.addEventListener("touchend", function (e) {
+              var agora = Date.now();
+              if (agora - ultimo < 300) e.preventDefault();
+              ultimo = agora;
+            }, { passive: false });
+          })();
+        </script>
+        <meta name="description" content="Agende seu corte e sua barba online, entre na fila e acompanhe seu plano." />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:title" content="Agende seu horário online" />
+        <meta property="og:description" content="Corte, barba e acabamento. Agende online em segundos." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" type="image/png" href="/icon-192.png?v=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <title>Agende online</title>
+    </head>
+    <body>
+        <noscript>
+            <p>Ative o JavaScript para agendar online.</p>
+        </noscript>
+        <div id="root"></div>
+    </body>
+</html>

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrinezap | Sites com agenda, catálogo e Pix para negócios de Recife</title>
+<meta name="description" content="Site com agenda online, catálogo e Pix para salões, nail designers, estúdios de cílios, consultórios e pequenos comércios de Recife. Pedidos e horários chegam no seu WhatsApp.">
+<meta name="theme-color" content="#08101F">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vitrinezap | Seu negócio no Google, seus clientes no WhatsApp">
+<meta property="og:description" content="Sites com agenda, catálogo e Pix para negócios de Recife. Planos a partir de R$ 49 por mês.">
+<meta property="og:image" content="https://vitrinezap-recife.vercel.app/assets/logo-3d.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#08101F; --painel:#0E1830; --painel2:#121E3A; --linha:#1C2945; --linha2:#2A3A5E;
+  --texto:#EEF2FA; --suave:#A9B5CE; --apagado:#7584A3;
+  --sol:#F6C343; --sol2:#FFD873; --ceu:#5AD1FF; --zap:#1FA060;
+  --raio:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--noite);color:var(--texto);font:400 17px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,Geist,sans-serif;font-weight:600;letter-spacing:-.035em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+html,body{overflow-x:clip}
+.hero{overflow-x:clip}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sol);outline-offset:3px;border-radius:8px}
+.cx{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:600 16px/1 Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-sol{background:var(--sol);color:#1A1405;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 10px 30px -10px rgba(246,195,67,.55)}
+.btn-sol:hover{background:var(--sol2)}
+.btn-linha{border:1px solid var(--linha2);color:var(--texto);background:rgba(255,255,255,.02)}
+.btn-linha:hover{border-color:#40537E}
+.zapico{width:20px;height:20px;flex:none}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(8,16,31,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(28,41,69,.8)}
+.topo .cx{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:36px;height:36px}
+.marca span{font:600 19px/1 Sora,sans-serif;letter-spacing:-.03em}
+.menu{display:flex;align-items:center;gap:28px;font-weight:500;font-size:15px}
+.menu a{text-decoration:none;color:var(--suave)}
+.menu a:hover{color:var(--texto)}
+.menu .btn{min-height:42px;padding:0 16px;font-size:15px;color:#1A1405}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:
+  radial-gradient(40% 45% at 72% 40%,rgba(90,209,255,.16),transparent 70%),
+  radial-gradient(30% 30% at 70% 70%,rgba(246,195,67,.12),transparent 70%)}
+.hero .cx{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,78px);line-height:1.02;max-width:12ch}
+.hero .sub{margin-top:24px;font-size:19px;color:var(--suave);max-width:34em}
+.hero .acoes{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.prova{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--suave);font-size:15px}
+.prova b{color:var(--texto);font-weight:600}
+
+.vitrine{position:relative;aspect-ratio:1/1.02;max-width:520px;width:100%;justify-self:end;border-radius:32px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%,rgba(90,209,255,.05));
+  border:1px solid rgba(255,255,255,.09);box-shadow:0 40px 120px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;perspective:900px}
+.vitrine::before{content:"";position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.07) 47%,transparent 53%);pointer-events:none}
+.vitrine .prateleira{position:absolute;left:12%;right:12%;bottom:15%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(4px)}
+.vitrine .peca{position:absolute;left:14%;right:14%;top:9%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.vitrine .peca img{width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+@media (prefers-reduced-motion:no-preference){
+  .vitrine .peca{animation:flutua 7s ease-in-out infinite}
+  @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -10px}}
+}
+.selo{position:absolute;left:22px;bottom:22px;right:22px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(8,16,31,.72);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;color:var(--suave)}
+.selo .bola{width:34px;height:34px;border-radius:50%;background:var(--zap);display:grid;place-items:center;flex:none}
+.selo b{display:block;color:var(--texto);font-weight:600;font-size:15px}
+
+/* seções */
+.secao{padding:120px 0 0}
+.titulo{max-width:740px}
+.titulo h2{font-size:clamp(32px,4.4vw,54px);line-height:1.06}
+.titulo p{margin-top:18px;color:var(--suave);font-size:18px;max-width:38em}
+
+/* exemplos */
+.exemplos{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:start;margin-top:48px}
+.nichos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.nicho{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:16px;border:1px solid var(--linha);background:var(--painel);transition:border-color .15s,background .15s}
+.nicho:hover{border-color:var(--linha2)}
+.nicho b{font:600 18px/1.2 Sora,sans-serif;letter-spacing:-.02em}
+.nicho span{font-size:14px;color:var(--suave);line-height:1.45}
+.nicho[aria-pressed="true"]{border-color:var(--ceu);background:linear-gradient(180deg,rgba(90,209,255,.10),rgba(90,209,255,.03))}
+.nicho:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
+.nota{margin-top:18px;font-size:14px;color:var(--apagado);max-width:36em}
+
+.cel{width:320px;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2A3756,#111A30);box-shadow:0 50px 100px -30px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.08)}
+.tela{border-radius:34px;overflow:hidden;background:#FBFAF7;color:#17191F;height:620px;display:flex;flex-direction:column;position:relative}
+.tela .barra{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:600 12px/1 Geist,sans-serif;color:#17191F}
+.capa{margin:6px 12px 0;border-radius:22px;padding:20px 18px 18px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.capa::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 90% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.capa small{font-size:12px;opacity:.85}
+.capa strong{font:700 24px/1.1 Sora,sans-serif;letter-spacing:-.03em;margin-top:4px}
+.capa p{font-size:13px;opacity:.9;margin-top:6px;line-height:1.4}
+.lista{padding:14px 16px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #ECE8E1;font-size:14px}
+.item b{font-weight:600}
+.item span{color:#5B6170;font-size:13px;white-space:nowrap}
+.horas{padding:14px 16px 0}.horas p{font-size:12px;color:#6B7080;margin-bottom:8px}.horas div{display:flex;gap:6px;flex-wrap:wrap}.horas span{padding:7px 10px;border-radius:10px;border:1px solid #E2DDD4;font-size:13px;font-weight:600;background:#fff}.horas span:first-child{background:#17191F;color:#fff;border-color:#17191F}
+.rodape-cel{padding:14px 16px 18px}
+.rodape-cel a{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;background:var(--zap);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.rodape-cel small{display:block;text-align:center;margin-top:8px;color:#6B7080;font-size:11.5px}
+@media (prefers-reduced-motion:no-preference){.troca{animation:troca .35s ease both}@keyframes troca{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* caminho */
+.passos{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linha)}
+.passo{padding:28px 24px 0 0;position:relative}
+.passo + .passo{padding-left:24px;border-left:1px solid var(--linha)}
+.passo .n{font:600 15px/1 Sora,sans-serif;color:var(--ceu)}
+.passo h3{font-size:21px;margin-top:16px;letter-spacing:-.02em}
+.passo p{margin-top:10px;color:var(--suave);font-size:16px}
+.passo .quando{margin-top:14px;font-size:14px;color:var(--apagado)}
+
+/* planos */
+.planos{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.plano{display:flex;flex-direction:column;padding:28px 24px 24px;border-radius:22px;background:var(--painel);border:1px solid var(--linha)}
+.plano.dest{background:linear-gradient(180deg,#17264A,#0F1A33);border-color:rgba(246,195,67,.55);box-shadow:0 30px 80px -40px rgba(246,195,67,.35);position:relative}
+.plano .tag{position:absolute;top:-13px;left:24px;background:var(--sol);color:#1A1405;font:600 13px/1 Geist,sans-serif;padding:7px 10px;border-radius:8px}
+.plano h3{font-size:24px;letter-spacing:-.03em}
+.plano .pub{margin-top:6px;font-size:14px;color:var(--suave);min-height:42px;line-height:1.45}
+.preco{margin-top:20px;display:flex;align-items:baseline;gap:6px}
+.preco b{font:600 44px/1 Sora,sans-serif;letter-spacing:-.05em}
+.preco span{color:var(--suave);font-size:15px}
+.impl{margin-top:8px;font-size:14px;color:var(--suave)}
+.plano .faz{margin-top:18px;padding-top:18px;border-top:1px solid var(--linha);font-size:15.5px;line-height:1.5}
+.plano ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#D4DBEA;flex:1}
+.plano li{display:flex;gap:10px;line-height:1.45}
+.plano li svg{flex:none;margin-top:3px}
+.plano .btn{margin-top:24px;width:100%}
+.prazo{margin-top:12px;text-align:center;font-size:13px;color:var(--apagado)}
+
+.extras{margin-top:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.caixa{border-radius:22px;border:1px solid var(--linha);padding:26px 26px 22px}
+.caixa h3{font-size:19px;letter-spacing:-.02em}
+.linhas{margin-top:12px}
+.linhas div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--linha);font-size:15.5px}
+.linhas div:first-child{border-top:0}
+.linhas span{color:var(--suave)}
+.linhas b{font-weight:600;white-space:nowrap}
+.caixa ul{margin:12px 0 0;padding:0 0 0 18px;color:var(--suave);font-size:15.5px;display:flex;flex-direction:column;gap:8px}
+.gb{margin-top:16px;font-size:14px;color:var(--apagado)}
+.gb a{color:var(--suave)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+details{border-top:1px solid var(--linha);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:600 18px/1.35 Sora,sans-serif;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--linha2);display:grid;place-items:center;font-style:normal;color:var(--ceu);transition:transform .2s}
+details[open] summary i{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--suave);max-width:38em}
+
+/* final */
+.final{margin:130px auto 0;max-width:1180px;padding:0 24px}
+.final .bloco{position:relative;overflow:hidden;border-radius:32px;padding:64px 56px;background:linear-gradient(135deg,#132449,#0C1630 60%);border:1px solid var(--linha);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.final .bloco::before{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;background:radial-gradient(closest-side,rgba(90,209,255,.18),transparent)}
+.final h2{font-size:clamp(30px,4vw,48px);line-height:1.08;max-width:16ch;position:relative}
+.final p{margin-top:16px;color:var(--suave);max-width:32em;position:relative}
+.final .acoes{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.final img{width:220px;position:relative;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));transform:rotate(-6deg)}
+
+footer{margin-top:90px;border-top:1px solid var(--linha);padding:36px 0 110px;color:var(--apagado);font-size:14.5px}
+footer .cx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{text-decoration:none;color:var(--suave)}
+footer a:hover{color:var(--texto)}
+
+.flutua{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--zap);color:#fff;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 16px 40px -10px rgba(31,160,96,.6)}
+.flutua:hover{background:#22B06A}
+
+@media (max-width:980px){
+  .hero .cx{grid-template-columns:1fr}
+  .vitrine{justify-self:center;max-width:440px}
+  .exemplos{grid-template-columns:1fr;justify-items:center}
+  .nichos{width:100%}
+  .passos{grid-template-columns:1fr 1fr;border-top:0}
+  .passo,.passo + .passo{padding:24px 18px 24px 0;border-left:0;border-top:1px solid var(--linha)}
+  .passo:nth-child(even){padding-left:18px;border-left:1px solid var(--linha)}
+  .planos{grid-template-columns:1fr 1fr;row-gap:28px}
+  .extras,.faq{grid-template-columns:1fr}
+  .faq{gap:28px}
+  .final .bloco{grid-template-columns:1fr;padding:44px 28px}
+  .final img{width:150px;order:-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .menu a:not(.btn){display:none}
+  .hero{padding-top:44px}
+  .hero .sub{font-size:17px}
+  .hero .acoes .btn{flex:1 1 100%}
+  .secao{padding-top:88px}
+  .nichos{grid-template-columns:1fr 1fr}
+  .nicho{padding:14px 14px}
+  .nicho span{display:none}
+  .cel{width:300px}
+  .tela{height:590px}
+  .passos{grid-template-columns:1fr}
+  .passo:nth-child(even){padding-left:0;border-left:0}
+  .planos{grid-template-columns:1fr}
+  .flutua span{display:none}
+  .flutua{width:56px;padding:0;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="cx">
+    <a class="marca" href="#inicio" aria-label="Vitrinezap, início">
+      <img src="/assets/logo-3d-96.webp" alt="" width="36" height="36">
+      <span>vitrinezap</span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#exemplos">Exemplos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a class="btn btn-sol" data-zap="Oi! Vim pelo site da Vitrinezap e quero saber mais.">Falar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="cx">
+    <div>
+      <h1>Seu negócio no Google. Seus clientes no WhatsApp.</h1>
+      <p class="sub">Site com agenda online, catálogo e Pix para salões, nail designers, estúdios de cílios, consultórios e pequenos comércios de Recife. O cliente encontra, escolhe e marca. Você recebe tudo no WhatsApp.</p>
+      <div class="acoes">
+        <a class="btn btn-sol" data-zap="Oi! Quero o diagnóstico grátis do meu negócio. Meu negócio é: ">
+          <svg class="zapico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+          Pedir diagnóstico grátis
+        </a>
+        <a class="btn btn-linha" href="#planos">Ver planos e preços</a>
+      </div>
+      <div class="prova">
+        <span>A partir de <b>R$ 49 por mês</b></span>
+        <span>Site no ar em <b>3 dias úteis</b></span>
+        <span><b>Sem CNPJ</b>, com o Pix do seu CPF</span>
+      </div>
+    </div>
+    <div class="vitrine" id="vitrine">
+      <div class="prateleira" aria-hidden="true"></div>
+      <div class="peca" id="peca"><img src="/assets/logo-3d.webp" alt="Logo da Vitrinezap: um toldo de loja sobre um balão de conversa" width="560" height="553"></div>
+      <div class="selo" aria-hidden="true">
+        <span class="bola"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>
+        <span><b>Novo horário: Escova, sábado 10h</b>Studio Bela pelo site, há 2 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="exemplos">
+  <div class="cx">
+    <div class="titulo">
+      <h2>Veja como fica no celular do seu cliente.</h2>
+      <p>Cada ramo tem a sua página: serviços com preço, horários, catálogo e um botão que leva o pedido pronto para o seu WhatsApp. Escolha um exemplo.</p>
+    </div>
+    <div class="exemplos">
+      <div>
+        <div class="nichos" role="group" aria-label="Exemplos por ramo" id="nichos"></div>
+        <p class="nota" id="nota"></p>
+      </div>
+      <div class="cel" aria-live="polite">
+        <div class="tela" id="tela"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="como-funciona">
+  <div class="cx">
+    <div class="titulo">
+      <h2>Do primeiro oi ao site no ar.</h2>
+      <p>Você não precisa entender de site. Manda as fotos e os preços pelo WhatsApp e a gente cuida do resto.</p>
+    </div>
+    <div class="passos">
+      <div class="passo"><span class="n">1</span><h3>Você chama no WhatsApp</h3><p>Conta o que faz, onde atende e manda o link do seu Instagram.</p><p class="quando">Hoje</p></div>
+      <div class="passo"><span class="n">2</span><h3>Recebe o diagnóstico</h3><p>Um vídeo curto mostrando o que falta no seu Google e no seu Instagram, e qual plano resolve.</p><p class="quando">Em até 1 dia útil</p></div>
+      <div class="passo"><span class="n">3</span><h3>Montamos seu site</h3><p>Com suas fotos, seus preços e o nome do bairro para quem procura perto.</p><p class="quando">Depois da primeira parcela</p></div>
+      <div class="passo"><span class="n">4</span><h3>Clientes chegando</h3><p>Pedidos, horários e pagamentos passam a cair direto no seu WhatsApp.</p><p class="quando">A partir de 3 dias úteis</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="planos">
+  <div class="cx">
+    <div class="titulo">
+      <h2>Planos com preço fechado.</h2>
+      <p>Você paga a implantação uma vez, em duas parcelas, e uma mensalidade que cobre hospedagem, suporte e ajustes.</p>
+    </div>
+    <div class="planos" id="lista-planos"></div>
+    <div class="extras">
+      <div class="caixa">
+        <h3>Extras para qualquer plano</h3>
+        <div class="linhas">
+          <div><span>Domínio próprio .com.br, registrado no seu nome</span><b>R$ 80 + taxa anual</b></div>
+          <div><span>8 posts e 4 Reels por mês para o Instagram</span><b>R$ 350/mês</b></div>
+          <div><span>Fotos do espaço ou dos produtos, no local</span><b>R$ 150/visita</b></div>
+        </div>
+      </div>
+      <div class="caixa">
+        <h3>Condições</h3>
+        <ul>
+          <li>Implantação em 2 vezes: metade no início, metade na entrega.</li>
+          <li>Fidelidade de 6 meses. Depois, cancele avisando com 30 dias.</li>
+          <li>Pix ou cartão. Não precisa de CNPJ.</li>
+        </ul>
+        <p class="gb">Tem barbearia? Ela tem um sistema próprio: <a href="https://gestorbarber.app.br" rel="noopener">GestorBarber</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="cx faq">
+    <div class="titulo"><h2>Perguntas frequentes</h2><p>Não achou a sua? Pergunte no WhatsApp, quem responde é a mesma pessoa que monta o seu site.</p></div>
+    <div>
+      <details><summary>Preciso ter CNPJ?<i aria-hidden="true">+</i></summary><p>Não. O site funciona com o Pix do seu CPF e o WhatsApp que você já usa.</p></details>
+      <details><summary>Posso mudar preços e fotos depois?<i aria-hidden="true">+</i></summary><p>Pode. Nos planos Agenda, Catálogo e Completo você muda pelo painel, do celular. No Vitrine, manda no WhatsApp e a gente ajusta em até 2 dias úteis.</p></details>
+      <details><summary>Sou psicóloga ou médico. Posso ter um site assim?<i aria-hidden="true">+</i></summary><p>Pode. Para psicologia, o site mostra seu CRP e não exibe preços nem promessas de resultado, como pede o Conselho. Para consultórios médicos, seguimos as regras de publicidade do CFM.</p></details>
+      <details><summary>O cliente precisa baixar algum aplicativo?<i aria-hidden="true">+</i></summary><p>Não. Ele abre o link no navegador, escolhe o serviço ou o produto e o pedido chega pronto no seu WhatsApp.</p></details>
+      <details><summary>E se eu quiser cancelar?<i aria-hidden="true">+</i></summary><p>Depois dos 6 primeiros meses, é só avisar com 30 dias de antecedência.</p></details>
+      <details><summary>O domínio fica no meu nome?<i aria-hidden="true">+</i></summary><p>Fica. Um endereço como seunegocio.com.br é registrado no seu nome, e é seu mesmo se um dia você sair.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="final">
+  <div class="bloco">
+    <div>
+      <h2>Peça o diagnóstico grátis do seu negócio.</h2>
+      <p>Mande o nome do negócio e o bairro. A resposta mostra o que falta no seu Google e no seu Instagram, e qual plano resolve.</p>
+      <div class="acoes">
+        <a class="btn btn-sol" data-zap="Oi! Quero o diagnóstico grátis. Nome do negócio e bairro: ">Pedir diagnóstico no WhatsApp</a>
+      </div>
+    </div>
+    <img src="/assets/logo-3d.webp" alt="" width="560" height="553" loading="lazy">
+  </div>
+</section>
+
+<footer>
+  <div class="cx">
+    <div><b style="color:var(--texto);font-family:Sora,sans-serif">vitrinezap</b><br>Sites com WhatsApp, agenda e Pix para negócios de Recife.</div>
+    <nav aria-label="Rodapé">
+      <a href="#exemplos">Exemplos</a>
+      <a href="#planos">Planos</a>
+      <a href="/bio">Links</a>
+      <a href="https://instagram.com/vitrinezap" rel="noopener">Instagram</a>
+      <a data-zap="Oi! Vim pelo site da Vitrinezap.">(81) 99956-5635</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="flutua" data-zap="Oi! Vim pelo site da Vitrinezap e quero saber mais." aria-label="Falar no WhatsApp">
+  <svg class="zapico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var FONE='5581999565635';
+  function zap(msg){return 'https://wa.me/'+FONE+'?text='+encodeURIComponent(msg)}
+  function liga(raiz){
+    (raiz||document).querySelectorAll('[data-zap]').forEach(function(a){
+      a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener';
+    });
+  }
+
+  var check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#5AD1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PLANOS=[
+    {n:'Vitrine',pub:'Autônomos, prestadores e lojas pequenas',m:'49',i:'297',prazo:'Site no ar em 3 dias úteis',faz:'Coloca seu negócio no Google e leva quem achou você direto para o seu WhatsApp.',it:['Site de uma página com seu nome, fotos e serviços','Botão de WhatsApp com mensagem pronta','Pix na página, com QR Code e copia e cola','Google Meu Negócio configurado','Ajustes pelo WhatsApp em até 2 dias úteis']},
+    {n:'Agenda',d:1,pub:'Salões, nail, cílios, consultórios e estúdios',m:'89',i:'497',prazo:'Site no ar em 7 a 10 dias úteis',faz:'O cliente marca o horário sozinho, a qualquer hora, e você só confere a agenda.',it:['Tudo do plano Vitrine','Agendamento online 24 horas','Lembrete automático no WhatsApp','Painel para mudar horários, serviços e preços','Página por bairro para aparecer na busca local']},
+    {n:'Catálogo',pub:'Moda, doces, presentes e lojas de bairro',m:'99',i:'597',prazo:'Site no ar em 7 a 10 dias úteis',faz:'Sua loja aberta no celular do cliente, com o pedido fechado no WhatsApp.',it:['Tudo do plano Vitrine','Produtos com foto, preço e tamanho','Carrinho que envia o pedido pronto no WhatsApp','Pix com QR Code no valor do pedido','Painel para cadastrar e esconder produtos']},
+    {n:'Completo',pub:'Negócios com equipe ou mais de uma unidade',m:'149',i:'997',prazo:'Site no ar em 7 a 10 dias úteis',faz:'Atendimento, vendas e caixa de todas as unidades no mesmo painel.',it:['Agenda ou Catálogo, à sua escolha','Atendente virtual que responde, agenda e cobra','Caixa por unidade e fechamento do dia','Cadastro de clientes com histórico','Pacotes e assinaturas com cobrança recorrente']}
+  ];
+  document.getElementById('lista-planos').innerHTML=PLANOS.map(function(p){
+    return '<article class="plano'+(p.d?' dest':'')+'">'+(p.d?'<span class="tag">Mais escolhido</span>':'')+
+      '<h3>'+p.n+'</h3><p class="pub">'+p.pub+'</p>'+
+      '<div class="preco"><b>R$ '+p.m+'</b><span>por mês</span></div>'+
+      '<p class="impl">+ R$ '+p.i+' de implantação, em 2x</p>'+
+      '<p class="faz">'+p.faz+'</p><ul>'+p.it.map(function(x){return '<li>'+check+'<span>'+x+'</span></li>'}).join('')+'</ul>'+
+      '<a class="btn '+(p.d?'btn-sol':'btn-linha')+'" data-zap="Oi! Tenho interesse no plano '+p.n+' (R$ '+p.m+'/mês) da Vitrinezap.">Escolher '+p.n+'</a>'+
+      '<p class="prazo">'+p.prazo+'</p></article>';
+  }).join('');
+
+  var NICHOS={
+    salao:{b:'Salão de beleza',s:'Agenda com horário por profissional',cor:'linear-gradient(145deg,#B23A5F,#6E1F45)',nome:'Studio Bela',local:'Boa Viagem, Recife',frase:'Cabelo, maquiagem e penteados. Agende pelo celular.',it:[['Escova','R$ 60'],['Corte feminino','R$ 90'],['Coloração','R$ 180']],btn:'Agendar pelo WhatsApp'},
+    nail:{b:'Nail designer',s:'Fotos dos trabalhos e horários livres',cor:'linear-gradient(145deg,#C25B8A,#7A2F63)',nome:'Ateliê Unha Fina',local:'Casa Forte, Recife',frase:'Alongamento e esmaltação em gel com hora marcada.',it:[['Alongamento em gel','R$ 150'],['Manutenção','R$ 90'],['Esmaltação em gel','R$ 60']],btn:'Agendar pelo WhatsApp'},
+    cilios:{b:'Cílios e sobrancelhas',s:'Técnicas, manutenção e lembretes',cor:'linear-gradient(145deg,#3E3A63,#1D1B36)',nome:'Olhar Studio',local:'Graças, Recife',frase:'Extensão de cílios e design de sobrancelhas.',it:[['Volume brasileiro','R$ 140'],['Fio a fio','R$ 120'],['Manutenção','R$ 80']],btn:'Agendar pelo WhatsApp'},
+    psicologia:{b:'Psicologia',s:'Sessões online e presenciais, com CRP',cor:'linear-gradient(145deg,#2E6B66,#173E3C)',nome:'Ana Lima, psicóloga',local:'CRP 02/00000, Espinheiro',frase:'Atendimento para adultos, online e presencial.',it:[['Psicoterapia individual','50 min'],['Atendimento online','50 min'],['Primeira conversa','Agende']],btn:'Marcar uma conversa no WhatsApp',nota:'Em psicologia o site mostra o CRP e não exibe preços nem promessas de resultado, como pede o Conselho Federal de Psicologia.'},
+    clinica:{b:'Clínica e consultório',s:'Consultas, retornos e convênios',cor:'linear-gradient(145deg,#2D5BA8,#162F63)',nome:'Clínica Derme',local:'Ilha do Leite, Recife',frase:'Dermatologia clínica e estética. Agende sua consulta.',it:[['Consulta','R$ 250'],['Retorno em 30 dias','Incluso'],['Avaliação estética','R$ 150']],btn:'Agendar consulta no WhatsApp',nota:'Para consultórios médicos o site segue as regras de publicidade do Conselho Federal de Medicina.'},
+    loja:{b:'Loja e comércio',s:'Catálogo com carrinho e Pix',cor:'linear-gradient(145deg,#C98A1B,#7A4E0C)',nome:'Loja da Esquina',local:'Centro, Recife',frase:'Moda e acessórios com entrega em Recife.',it:[['Vestido midi','R$ 129'],['Bolsa de palha','R$ 89'],['Sandália','R$ 99']],btn:'Fechar pedido no WhatsApp',h:['Entrega em Recife',['Hoje até 18h','Pix ou cartão','Retirada no Centro']]}
+  };
+  var ordem=['salao','nail','cilios','psicologia','clinica','loja'];
+  var caixa=document.getElementById('nichos');
+  caixa.innerHTML=ordem.map(function(k){var n=NICHOS[k];return '<button class="nicho" type="button" data-k="'+k+'" aria-pressed="false"><b>'+n.b+'</b><span>'+n.s+'</span></button>'}).join('');
+  function mostra(k){
+    var n=NICHOS[k];
+    caixa.querySelectorAll('.nicho').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k?'true':'false')});
+    document.getElementById('nota').textContent=n.nota||'Os nomes e preços são de exemplo. No seu site entram os seus.';
+    var t=document.getElementById('tela');
+    t.innerHTML='<div class="barra"><span>9:41</span><span>'+n.nome.split(',')[0].toLowerCase().replace(/[^a-z]/g,'')+'.vitrinezap.app.br</span></div>'+
+      '<div class="troca" style="display:flex;flex-direction:column;flex:1">'+
+      '<div class="capa" style="background:'+n.cor+'"><small>'+n.local+'</small><strong>'+n.nome+'</strong><p>'+n.frase+'</p></div>'+
+      '<div class="lista">'+n.it.map(function(i){return '<div class="item"><b>'+i[0]+'</b><span>'+i[1]+'</span></div>'}).join('')+'</div>'+
+      '<div class="horas"><p>'+(n.h?n.h[0]:'Próximos horários livres')+'</p><div>'+(n.h?n.h[1]:['Hoje 14h','Hoje 16h30','Amanhã 9h','Amanhã 11h']).map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'+
+      '<div class="rodape-cel"><a data-zap="Oi! Vi o exemplo de '+n.b.toLowerCase()+' no site da Vitrinezap e quero um site assim para o meu negócio.">'+n.btn+'</a><small>Toque para pedir um site assim</small></div></div>';
+    liga(t);
+  }
+  caixa.addEventListener('click',function(e){var b=e.target.closest('.nicho');if(b)mostra(b.getAttribute('data-k'))});
+  mostra('salao');
+  liga();
+
+  // a logo acompanha o mouse dentro da vitrine
+  var v=document.getElementById('vitrine'),p=document.getElementById('peca');
+  if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    v.addEventListener('mousemove',function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform='rotateY('+(x*16).toFixed(2)+'deg) rotateX('+(-y*12).toFixed(2)+'deg)'});
+    v.addEventListener('mouseleave',function(){p.style.transform=''});
+  }
+})();
+</script>
+</body>
+</html>

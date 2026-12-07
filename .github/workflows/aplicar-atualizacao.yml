@@ -1,0 +1,43 @@
+# Aplica pacotes de atualização enviados pelo site do GitHub (Adicionar arquivo > Enviar arquivos).
+# Cada atualizacao-vNN.tar.gz é extraído (e o .patch que vier dentro, aplicado), removido do
+# repositório e o resultado vai para a main. O Render percebe o novo commit e publica sozinho.
+name: Aplicar atualização
+on:
+  push:
+    branches: [main]
+    paths: ['atualizacao-*.tar.gz']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: aplicar-atualizacao
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair os pacotes e publicar
+        run: |
+          set -e
+          pacotes=$(ls atualizacao-*.tar.gz 2>/dev/null | sort -V || true)
+          if [ -z "$pacotes" ]; then echo "Nenhum pacote para aplicar"; exit 0; fi
+          for f in $pacotes; do
+            echo "Aplicando $f"
+            tar -xzf "$f"
+            for p in atualizacao-*.patch; do
+              [ -f "$p" ] || continue
+              echo "Aplicando mudanças de $p"
+              git apply --whitespace=nowarn "$p"
+              rm -f "$p"
+            done
+          done
+          git rm -q --cached atualizacao-*.tar.gz || true
+          rm -f atualizacao-*.tar.gz
+          git rm -r -q --cached --ignore-unmatch backend/.env frontend/.env
+          # a automação não pode alterar a si mesma (regra do GitHub): mudanças nela vão pelo site
+          git checkout -- .github 2>/dev/null || true
+          python3 -m py_compile backend/server.py
+          git config user.name "Atualizador automático"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Aplica $(echo $pacotes | sed 's/atualizacao-//g; s/.tar.gz//g')" || echo "Nada mudou"
+          git push

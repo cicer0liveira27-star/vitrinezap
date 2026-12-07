@@ -1,0 +1,56 @@
+# Vitrinezap · modelo de implantação no Render (um serviço por cliente: salão, nail, cílios, psicologia, clínica, estética).
+# É o mesmo sistema do GestorBarber com PLATAFORMA=vitrinezap: cores e fontes da Vitrinezap, serviços e vocabulário do ramo.
+# Para cada cliente novo: copie este arquivo, troque NOME-DO-CLIENTE, o DB_NAME e o NICHO, e crie em Render > New > Blueprint.
+services:
+  - type: web
+    name: vz-NOME-DO-CLIENTE
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter            # não "dorme" (o plano free fica lento para acordar)
+    region: virginia         # mesma região do banco no MongoDB Atlas (AWS N. Virginia)
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    # domains:
+    #   - agendar.nomedocliente.com.br
+    envVars:
+      - key: PLATAFORMA         # liga o modo Vitrinezap
+        value: vitrinezap
+      - key: NICHO              # salao | nail | cilios | psicologia | clinica | estetica
+        value: salao
+      - key: GB_SHOP_DOMAIN     # endereços nome.vitrinezap.app.br
+        value: vitrinezap.app.br
+      - key: MONGO_URL          # mesmo cluster do Atlas para todos os clientes (mongodb+srv://...)
+        sync: false
+      - key: DB_NAME            # um banco por cliente, ex.: vz_studiobela
+        value: vz_NOME_DO_CLIENTE
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GB_PLANO           # plano Vitrinezap: essential = Agenda, professional = Agenda Pro, premium = Completo
+        value: professional
+      - key: SHOP_NAME          # nome da barbearia (o dono ajusta depois em Painel > Marca e regras)
+        sync: false
+      - key: ADMIN_EMAIL        # e-mail do dono: vira o master; a troca de senha é pedida no 1º acesso
+        sync: false
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_PASSWORD     # senha provisória do dono
+        sync: false
+      - key: SUPPORT_EMAILS     # opcional: e-mail do suporte GestorBarber com acesso master
+        sync: false
+      - key: SITE_URL           # endereço público, ex.: https://agendar.nomedabarbearia.com.br
+        sync: false
+      - key: CLIENT_EMAIL_DOMAIN
+        value: clientes.vitrinezap.app.br
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: INFINITEPAY_HANDLE # só no plano Premium (pagamento online)
+        sync: false

@@ -1,0 +1,11 @@
+**/node_modules
+**/build
+**/__pycache__
+.git
+backups
+backups.log
+deploy/.env
+backend/.env
+frontend/.env
+*.tar.gz
+*.zip

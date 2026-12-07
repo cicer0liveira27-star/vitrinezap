@@ -1,0 +1,61 @@
+# Testes de isolamento do multi-barbearia: um MongoDB de verdade e o sistema rodando dentro do teste.
+# O resultado é gravado na branch "ci-resultados" (arquivo resultado.txt) para conferir sem abrir o GitHub.
+name: Testes multi-barbearia
+on:
+  push:
+    branches: [multi-barbearia]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: testes-multibarbearia
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Instalar
+        run: |
+          grep -viE '^(emergentintegrations|black|isort|flake8|mypy|jq|pandas|numpy|typer)([=<> ]|$)' backend/requirements.txt > /tmp/req.txt
+          pip install -q -r /tmp/req.txt segno dnspython tzdata pytest
+      - name: Testar
+        id: t
+        run: |
+          cd backend
+          set +e
+          python -m pytest -q -p no:cacheprovider tests/test_multibarbearia.py > /tmp/resultado.txt 2>&1
+          echo "code=$?" >> $GITHUB_OUTPUT
+          tail -80 /tmp/resultado.txt
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Compilar o site
+        id: s
+        run: |
+          cd frontend
+          node -e "const fs=require('fs');const p=require('./package.json');for(const g of ['dependencies','devDependencies'])for(const k of Object.keys(p[g]||{}))if(k.startsWith('@emergentbase/'))delete p[g][k];fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          set +e
+          (yarn install --network-timeout 600000 --silent && REACT_APP_BACKEND_URL="" GENERATE_SOURCEMAP=false CI=false DISABLE_ESLINT_PLUGIN=true yarn build) > /tmp/site.txt 2>&1
+          echo "code=$?" >> $GITHUB_OUTPUT
+          tail -30 /tmp/site.txt
+          git checkout -- package.json
+      - name: Gravar resultado
+        if: always()
+        run: |
+          git config user.name "Testes automáticos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sha=$(git rev-parse --short HEAD)
+          git fetch -q origin ci-resultados || true
+          git checkout -q -B ci-resultados
+          git rm -rq --cached . >/dev/null
+          { echo "commit $sha · exit ${{ steps.t.outputs.code }} · site ${{ steps.s.outputs.code }}"; echo; cat /tmp/resultado.txt; echo; echo "=== SITE ==="; tail -25 /tmp/site.txt 2>/dev/null; } > resultado.txt
+          git add -f resultado.txt
+          git commit -qm "Resultado dos testes ($sha)"
+          git push -qf origin ci-resultados
+      - name: Falhar se teste falhou
+        if: steps.t.outputs.code != '0' || steps.s.outputs.code != '0'
+        run: exit 1
