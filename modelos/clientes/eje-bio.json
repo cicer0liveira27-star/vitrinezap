@@ -1,0 +1,50 @@
+{
+  "modelo": "cartao",
+  "apelido": "eje-bio",
+  "nome": "Eje Moda Fitness",
+  "frase": "Moda fitness para treinar e viver",
+  "cidade": "Recife, PE",
+  "cor": "#FC026A",
+  "cor2": "#031622",
+  "estilo": "gradiente",
+  "tema": "claro",
+  "logo": "fotos/logo.svg",
+  "endereco": "Brasília Teimosa, Recife",
+  "destaques": [
+    "Moda fitness",
+    "Entrega em Recife",
+    "Retirada em Brasília Teimosa"
+  ],
+  "links": [
+    {
+      "texto": "Ver a loja online",
+      "sub": "Escolha a peça, o tamanho e monte sua sacola",
+      "icone": "sacola",
+      "url": "https://vitrinezap-recife.vercel.app/clientes/ejemodafitness/",
+      "destaque": true
+    },
+    {
+      "texto": "Comprar pelo WhatsApp",
+      "sub": "Tire dúvidas sobre tamanhos e cores",
+      "zap": "Oi! Vim pelo link da bio da Eje Moda Fitness. Quero saber mais sobre as peças."
+    },
+    {
+      "texto": "Ver as novidades",
+      "icone": "estrela",
+      "zap": "Oi! Quais são as novidades da semana na Eje?"
+    },
+    {
+      "texto": "Instagram @eje_moda_fitness",
+      "icone": "instagram",
+      "url": "https://instagram.com/eje_moda_fitness"
+    },
+    {
+      "texto": "Como chegar",
+      "sub": "Retirada em Brasília Teimosa",
+      "icone": "mapa",
+      "url": "https://www.google.com/maps/search/?api=1&query=Bras%C3%ADlia+Teimosa+Recife"
+    }
+  ],
+  "whatsapp": "558198294942",
+  "instagram": "eje_moda_fitness"
+}
