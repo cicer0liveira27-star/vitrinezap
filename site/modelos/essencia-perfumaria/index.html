@@ -221,7 +221,14 @@ footer a{color:var(--suave);text-decoration:none}
 }</script>
 <script>
 (function(){
-  var D=JSON.parse(document.getElementById('dados').textContent);
+  var D0=JSON.parse(document.getElementById('dados').textContent);
+  if(D0.api&&D0.apelido){
+    var pronto=false,vai=function(x){if(pronto)return;pronto=true;iniciar(x&&x.produtos?Object.assign({},x,{api:D0.api}):D0)};
+    setTimeout(function(){vai(null)},3500);
+    fetch(D0.api+'/loja/?a='+encodeURIComponent(D0.apelido)).then(function(r){return r.ok?r.json():null}).then(vai,function(){vai(null)});
+  } else iniciar(D0);
+})();
+function iniciar(D){
   var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
@@ -270,7 +277,9 @@ footer a{color:var(--suave);text-decoration:none}
     '<label>Bairro<input id="bairro" placeholder="Ex.: Boa Viagem"></label>'+
     '<label>Pagamento<select id="pag">'+(D.pagamento||['Pix']).map(function(e){return '<option>'+esc(e)+'</option>'}).join('')+'</select></label>'+
     (D.pix&&D.pix.chave?'<div class="pixbox" id="pixbox"><b>Pague no Pix'+(D.pix.tipo?' ('+esc(D.pix.tipo)+')':'')+'</b><span class="ch" id="pixch">'+esc(D.pix.chave)+'</span>'+(D.pix.nome?'<small>'+esc(D.pix.nome)+'</small>':'')+'<button type="button" id="copiapix">Copiar chave Pix</button></div>':'')+
-    '<div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><a class="bt bt-zap" id="enviar" href="#">'+ZAPICO+'Enviar pedido no WhatsApp</a>'+
+    '<div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>'+
+    (D.infinitetag?'<button class="bt bt-cor" type="button" id="pagar" style="width:100%">Pagar agora: Pix ou cartão em até 12x</button><span class="aviso" id="avpag" aria-live="polite"></span>':'')+
+    '<a class="bt bt-zap" id="enviar" href="#">'+ZAPICO+(D.infinitetag?'Ou combinar pelo WhatsApp':'Enviar pedido no WhatsApp')+'</a>'+
     '<small>Nada é cobrado aqui. A loja confirma o pedido e o valor da entrega pelo WhatsApp.</small></div></aside>';
 
   function liga(raiz){(raiz||document).querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'})}
@@ -311,12 +320,30 @@ footer a{color:var(--suave);text-decoration:none}
   var temPix=function(){return D.pix&&D.pix.chave&&/pix/i.test($('#pag').value)};
   if($('#pixbox')){var vePix=function(){$('#pixbox').hidden=!temPix()};$('#pag').onchange=vePix;vePix();
     $('#copiapix').onclick=function(){var b=this,ok=function(){b.textContent='Chave copiada'};try{navigator.clipboard.writeText(D.pix.chave).then(ok,ok)}catch(e){ok()}}}
+  function textoPedido(){var total=0,linhas=sacola.map(function(s){var x=P[s.i];total+=s.q*x.preco;return '• '+s.q+'x '+x.nome+(s.tam?' ('+s.tam+')':'')+' — '+brl(s.q*x.preco)});
+    var nome=$('#nome').value.trim(),bairro=$('#bairro').value.trim();
+    return linhas.join('\n')+'\n\nTotal: '+brl(total)+'\nEntrega: '+$('#entrega').value+(bairro?', '+bairro:'')+(nome?'\nNome: '+nome:'')}
+  if($('#pagar'))$('#pagar').onclick=function(){
+    if(!sacola.length){abre(false);$('#produtos').scrollIntoView();return}
+    var b=this;b.disabled=true;b.textContent='Abrindo o pagamento…';$('#avpag').textContent='';
+    try{localStorage.setItem('pedido-'+D.apelido,textoPedido())}catch(e){}
+    fetch(D.api+'/checkout/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:D.apelido,itens:sacola,nome:$('#nome').value.trim(),volta:location.origin+location.pathname})})
+      .then(function(r){return r.json()}).then(function(j){if(j.url){location.href=j.url;return}throw new Error(j.erro)})
+      .catch(function(e){b.disabled=false;b.textContent='Pagar agora: Pix ou cartão em até 12x';$('#avpag').textContent=(e&&e.message)||'Não deu para abrir o pagamento. Envie pelo WhatsApp.'})};
+  (function(){var q=new URLSearchParams(location.search);if(!q.get('order_nsu')&&!q.get('receipt_url'))return;
+    var ped='';try{ped=localStorage.getItem('pedido-'+D.apelido)||''}catch(e){}
+    var rec=q.get('receipt_url')||'';
+    var msg='Oi! Acabei de pagar meu pedido na '+D.nome+' pelo site.\n\n'+(ped?ped+'\n\n':'')+'Pedido: '+(q.get('order_nsu')||'')+(rec?'\nComprovante: '+rec:'');
+    var cx=document.createElement('div');cx.className='idade';cx.setAttribute('role','dialog');cx.setAttribute('aria-modal','true');
+    cx.innerHTML='<div class="caixa"><h2>Pagamento enviado!</h2><p>Agora mande o pedido para a '+esc(D.nome)+' no WhatsApp. Ela confirma o pagamento e combina a entrega com você.</p><div class="bts"><a class="bt bt-zap" target="_blank" rel="noopener" href="'+esc(zap(msg))+'">'+ZAPICO+'Enviar pedido no WhatsApp</a><button class="bt bt-linha" type="button">Fechar</button></div></div>';
+    cx.querySelector('button').onclick=function(){cx.remove();history.replaceState(null,'',location.pathname)};
+    document.body.appendChild(cx)})();
   $('#enviar').onclick=function(e){e.preventDefault();
     if(!sacola.length){abre(false);$('#produtos').scrollIntoView();return}
     var total=0,linhas=sacola.map(function(s){var x=P[s.i];total+=s.q*x.preco;return '• '+s.q+'x '+x.nome+(s.tam?' ('+s.tam+')':'')+' — '+brl(s.q*x.preco)});
     var nome=$('#nome').value.trim(),bairro=$('#bairro').value.trim();
     window.open(zap('Oi! Quero fazer um pedido na '+D.nome+':\n\n'+linhas.join('\n')+'\n\nTotal: '+brl(total)+'\nEntrega: '+$('#entrega').value+(bairro?', '+bairro:'')+'\nPagamento: '+$('#pag').value+(nome?'\nNome: '+nome:'')+(temPix()?'\n\nVou pagar no Pix ('+D.pix.chave+') e mando o comprovante aqui.':'')),'_blank','noopener')};
-})();
+}
 </script>
 </body>
 </html>

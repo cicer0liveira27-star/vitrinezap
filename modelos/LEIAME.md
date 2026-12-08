@@ -72,3 +72,18 @@ O número é o final do link da foto no site do Pexels. Do Unsplash, use
 `https://images.unsplash.com/photo-<código>?auto=format&fit=crop&w=800&q=75`. Para o cliente real, troque pelas fotos dele:
 fotos reais do espaço e dos produtos vendem mais e evitam que o site pareça genérico.
 Evite usar foto de pessoa do Pexels como se fosse a profissional do cliente.
+
+## Painel da dona (lojas do modelo Boutique)
+
+Cada dona entra em `/painel/` com e-mail e senha e muda sozinha: nome, textos, cor, WhatsApp, endereço, horário,
+produtos (foto, preço, tamanhos, selo), entrega, Pix e a InfiniteTag da InfinitePay. O site lê esses dados ao vivo
+pela API (`site/api/`), que guarda tudo no Vercel Blob (loja `vitrinezap-lojas`). Muda no site em até 1 minuto.
+
+1. Gere o site normalmente (`gerar.py`) e publique.
+2. Crie o acesso: `python3 modelos/convite.py modelos/clientes/<apelido>.json`. Ele mostra o código e a mensagem para a dona.
+3. Commit, push e publique. A dona faz o primeiro acesso com o código.
+4. Esqueceu a senha? Rode o `convite.py` de novo, publique e mande o código novo.
+
+InfinitePay: com a InfiniteTag salva, aparece no site o botão "Pagar agora" (Pix sem taxa ou cartão em até 12x).
+A dona precisa ligar "Habilitar checkout integrado" nas Configurações do Checkout da InfinitePay. O passo a passo
+está no próprio painel. Os preços cobrados saem do cadastro no servidor, não do navegador.

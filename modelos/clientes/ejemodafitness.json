@@ -26,14 +26,9 @@
   ],
   "pagamento": [
     "Pix",
-    "Cartão (combinar)",
+    "Cartão de crédito",
     "Dinheiro na retirada"
   ],
-  "pix": {
-    "chave": "SUA CHAVE PIX AQUI",
-    "tipo": "celular",
-    "nome": "Elaine Soares"
-  },
   "capa": "https://images.unsplash.com/photo-1763771522867-c26bf75f12bc?auto=format&fit=crop&w=700&q=75",
   "produtos": [
     {
@@ -136,5 +131,6 @@
   "instagram": "eje_moda_fitness",
   "corTexto": "#031622",
   "corSobre": "#FFFFFF",
-  "logo": "fotos/logo.svg"
+  "logo": "fotos/logo.svg",
+  "api": "https://vitrinezap-recife.vercel.app/api"
 }

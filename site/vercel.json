@@ -11,5 +11,11 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "api/_lojas/**",
+      "maxDuration": 15
+    }
+  }
 }
