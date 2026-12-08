@@ -24,6 +24,16 @@ function limpa(novo, antigo) {
   d.logo = foto(novo.logo) || antigo.logo || '';
   d.capa = foto(novo.capa);
   d.entrega = lista(novo.entrega, 6, 80);
+  d.entregaAtiva = novo.entregaAtiva !== false;
+  d.retirada = !!novo.retirada;
+  const valor = (v) => { const n = Math.round(Number(String(v).replace(',', '.')) * 100) / 100; return n >= 0 && n < 1000 ? n : 0; };
+  d.fretes = (Array.isArray(novo.fretes) ? novo.fretes : []).slice(0, 40)
+    .map((f) => ({ bairro: txt(f.bairro, 40), valor: valor(f.valor) })).filter((f) => f.bairro);
+  d.freteOutros = novo.freteOutros === '' || novo.freteOutros == null ? null : valor(novo.freteOutros);
+  d.freteGratisAcima = valor(novo.freteGratisAcima) || 0;
+  d.unidades = (Array.isArray(novo.unidades) ? novo.unidades : []).slice(0, 10)
+    .map((u) => ({ nome: txt(u.nome, 40), endereco: txt(u.endereco, 120) })).filter((u) => u.nome || u.endereco);
+  if (!d.entregaAtiva && !d.retirada) d.entregaAtiva = true;
   d.pagamento = lista(novo.pagamento, 6, 40);
   const px = novo.pix || {};
   d.pix = txt(px.chave, 120) ? { chave: txt(px.chave, 120), tipo: txt(px.tipo, 30), nome: txt(px.nome, 60) } : null;

@@ -132,5 +132,16 @@
   "corTexto": "#031622",
   "corSobre": "#FFFFFF",
   "logo": "fotos/logo.svg",
-  "api": "https://vitrinezap-recife.vercel.app/api"
+  "api": "https://vitrinezap-recife.vercel.app/api",
+  "entregaAtiva": true,
+  "retirada": true,
+  "fretes": [],
+  "freteOutros": null,
+  "freteGratisAcima": 0,
+  "unidades": [
+    {
+      "nome": "Eje Moda Fitness",
+      "endereco": "Brasília Teimosa, Recife"
+    }
+  ]
 }

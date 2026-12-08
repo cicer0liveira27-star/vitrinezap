@@ -84,6 +84,11 @@ pela API (`site/api/`), que guarda tudo no Vercel Blob (loja `vitrinezap-lojas`)
 3. Commit, push e publique. A dona faz o primeiro acesso com o código.
 4. Esqueceu a senha? Rode o `convite.py` de novo, publique e mande o código novo.
 
+Entrega e retirada (painel): a dona liga "Faço entrega" e/ou "A cliente pode retirar", cadastra o frete por bairro,
+o valor para outros bairros (vazio = combinar no WhatsApp), frete grátis acima de um valor e as unidades de retirada.
+Na retirada o site não pede bairro; com mais de uma unidade, a cliente escolhe onde retirar. O frete entra no total e no
+pagamento da InfinitePay.
+
 InfinitePay: com a InfiniteTag salva, aparece no site o botão "Pagar agora" (Pix sem taxa ou cartão em até 12x).
 A dona precisa ligar "Habilitar checkout integrado" nas Configurações do Checkout da InfinitePay. O passo a passo
 está no próprio painel. Os preços cobrados saem do cadastro no servidor, não do navegador.

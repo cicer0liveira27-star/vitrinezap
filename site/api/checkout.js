@@ -18,6 +18,15 @@ export default async function handler(req, res) {
     return { description: (x.nome + (tam ? ' (' + tam + ')' : '')).slice(0, 100), price: Math.round(x.preco * 100), quantity: q };
   }).filter(Boolean);
   if (!items.length) return responde(res, 400, { erro: 'Sua sacola está vazia.' });
+  if (b.receber === 'entrega' && (d.fretes || d.freteOutros != null)) {
+    const sub = items.reduce((t, x) => t + x.price * x.quantity, 0) / 100;
+    const bairro = String(b.bairro || '').trim().slice(0, 40);
+    const f = (d.fretes || []).find((x) => x.bairro.toLowerCase() === bairro.toLowerCase());
+    let v = f ? f.valor : d.freteOutros;
+    if (v == null) return responde(res, 400, { erro: 'Para esse bairro, a entrega é combinada. Envie o pedido pelo WhatsApp.' });
+    if (d.freteGratisAcima && sub >= d.freteGratisAcima) v = 0;
+    if (v > 0) items.push({ description: ('Entrega - ' + (f ? f.bairro : (bairro || 'outro bairro'))).slice(0, 100), price: Math.round(v * 100), quantity: 1 });
+  }
   const volta = /^https:\/\/[^\s]+$/.test(b.volta || '') ? b.volta : 'https://vitrinezap-recife.vercel.app/clientes/' + d.apelido + '/';
   const pedido = {
     handle: d.infinitetag,

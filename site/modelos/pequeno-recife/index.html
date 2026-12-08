@@ -131,6 +131,7 @@ footer a{color:var(--suave);text-decoration:none}
   .prod .info{padding:12px}
 }
 .pixbox{border:1.5px dashed var(--cor);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:14px}.pixbox b{font-size:13px}.pixbox small{text-align:left;margin:0}.pixbox .ch{font:600 16px/1.3 inherit;word-break:break-all}.pixbox button{justify-self:start;margin-top:4px;border:0;border-radius:999px;padding:8px 14px;background:var(--cor);color:var(--sobre-cor);font:600 13px inherit;cursor:pointer}
+.fecha .sub{display:flex;justify-content:space-between;font-size:14px;color:var(--suave)}.retira{font-size:14px;margin:8px 0 0;color:var(--suave)}.retira b{color:var(--texto)}#boxEntrega,#boxRetirada{display:flex;flex-direction:column;gap:10px}.fecha [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -276,6 +277,20 @@ function iniciar(D){
   document.title=D.nome+(D.slogan?' | '+D.slogan:'');
   document.querySelector('meta[name=description]').content=D.sobre||D.slogan||'';
 
+  var FR=(D.fretes||[]).filter(function(f){return f&&f.bairro}),UN=(D.unidades||[]).filter(function(u){return u&&(u.endereco||u.nome)});
+  var novoModo=D.fretes!=null||D.unidades!=null||D.entregaAtiva!=null||D.retirada!=null;
+  var temEntrega=D.entregaAtiva!=null?!!D.entregaAtiva:true;
+  var temRetirada=D.retirada!=null?!!D.retirada:/retir/i.test((D.entrega||[]).join(' '));
+  if(!temEntrega&&!temRetirada)temEntrega=true;
+  if(!UN.length)UN=[{nome:D.nome,endereco:D.endereco||D.cidade||''}];
+  var gratis=Number(D.freteGratisAcima)||0,outros=D.freteOutros===''||D.freteOutros==null?null:Number(D.freteOutros);
+  function textoEntrega(){
+    if(!novoModo)return (D.entrega||[]).join(' · ');
+    var t=[];if(temEntrega){var vs=FR.map(function(f){return Number(f.valor)||0});
+      t.push(FR.length?'Entrega a partir de '+brl(Math.min.apply(null,vs)):'Entrega combinada no WhatsApp');
+      if(gratis)t.push('grátis acima de '+brl(gratis))}
+    if(temRetirada)t.push(UN.length>1?'Retirada em '+UN.length+' unidades':'Retirada grátis');
+    return t.join(' · ')}
   var cats=['Todos'].concat(D.categorias||[]);
   var P=D.produtos||[];
   var sacola=[]; // {i, tam, q}
@@ -296,20 +311,23 @@ function iniciar(D){
     '<div class="passo"><span class="n">1</span><h3>Monte sua sacola</h3><p>Escolha os produtos e o tamanho. Dá para mudar a quantidade a qualquer momento.</p></div>'+
     '<div class="passo"><span class="n">2</span><h3>Envie pelo WhatsApp</h3><p>O pedido chega pronto, com itens, tamanhos, total e forma de entrega.</p></div>'+
     '<div class="passo"><span class="n">3</span><h3>Pague e receba</h3><p>'+esc((D.pagamento||['Pix']).join(', '))+'. A loja confirma o pedido e o prazo pelo WhatsApp.</p></div></div>'+
-    '<div class="info2"><div><b>Entrega</b><span>'+esc((D.entrega||[]).join(' · '))+'</span></div><div><b>Horário</b><span>'+esc(D.horarios||'')+'</span></div><div><b>Onde estamos</b><span>'+esc(D.endereco||D.cidade||'')+'</span></div></div></div></section></main>'+
+    '<div class="info2"><div><b>Entrega</b><span>'+esc(textoEntrega())+'</span></div><div><b>Horário</b><span>'+esc(D.horarios||'')+'</span></div><div><b>Onde estamos</b><span>'+esc(D.endereco||D.cidade||'')+'</span></div></div></div></section></main>'+
     '<footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b><br>'+esc(D.cidade||'')+(D.maior18?' · Venda para maiores de 18 anos':'')+'</div><div style="display:flex;gap:18px;flex-wrap:wrap">'+
     (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
     '<a class="flutua" data-zap="Oi! Vim pelo site da '+esc(D.nome)+'." aria-label="Falar no WhatsApp" style="color:#fff">'+ZAPICO+'</a>'+
     '<div class="fundo-g" id="fundo"></div><aside class="gaveta" id="gaveta" aria-label="Sacola" aria-hidden="true"><header><h2>Sua sacola</h2><button class="fechar" type="button" id="fechar" aria-label="Fechar sacola">×</button></header>'+
     '<div class="itens" id="itens"></div><div class="fecha"><label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>'+
-    '<label>Entrega<select id="entrega">'+(D.entrega||['Combinar pelo WhatsApp']).map(function(e){return '<option>'+esc(e)+'</option>'}).join('')+'</select></label>'+
-    '<label>Bairro<input id="bairro" placeholder="Ex.: Boa Viagem"></label>'+
+    '<label>Como quer receber?<select id="receber">'+(temEntrega?'<option value="entrega">Entrega no meu endereço</option>':'')+(temRetirada?'<option value="retirada">Retirar na loja (grátis)</option>':'')+'</select></label>'+
+    '<div id="boxEntrega">'+(FR.length?'<label>Bairro<select id="bairroSel">'+FR.map(function(f,k){return '<option value="'+k+'">'+esc(f.bairro)+' · '+(Number(f.valor)?brl(f.valor):'grátis')+'</option>'}).join('')+'<option value="outro">Outro bairro</option></select></label><label id="lbOutro" hidden>Qual bairro?<input id="bairroOutro" placeholder="Ex.: Pina"></label>':'<label>Bairro<input id="bairroOutro" placeholder="Ex.: Boa Viagem"></label>')+
+    '<label>Endereço<input id="enderecoCli" autocomplete="street-address" placeholder="Rua, número e complemento"></label></div>'+
+    '<div id="boxRetirada" hidden>'+(UN.length>1?'<label>Retirar em qual unidade?<select id="unidade">'+UN.map(function(u,k){return '<option value="'+k+'">'+esc(u.nome||('Unidade '+(k+1)))+'</option>'}).join('')+'</select></label><p class="retira" id="uEnd"></p>':'<p class="retira">Retire em: <b>'+esc(UN[0].endereco)+'</b></p>')+'</div>'+
     '<label>Pagamento<select id="pag">'+(D.pagamento||['Pix']).map(function(e){return '<option>'+esc(e)+'</option>'}).join('')+'</select></label>'+
     (D.pix&&D.pix.chave?'<div class="pixbox" id="pixbox"><b>Pague no Pix'+(D.pix.tipo?' ('+esc(D.pix.tipo)+')':'')+'</b><span class="ch" id="pixch">'+esc(D.pix.chave)+'</span>'+(D.pix.nome?'<small>'+esc(D.pix.nome)+'</small>':'')+'<button type="button" id="copiapix">Copiar chave Pix</button></div>':'')+
+    '<div class="sub"><span>Produtos</span><span id="vsub">R$ 0,00</span></div><div class="sub"><span>Entrega</span><span id="vfrete">—</span></div>'+
     '<div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>'+
     (D.infinitetag?'<button class="bt bt-cor" type="button" id="pagar" style="width:100%">Pagar agora: Pix ou cartão em até 12x</button><span class="aviso" id="avpag" aria-live="polite"></span>':'')+
     '<a class="bt bt-zap" id="enviar" href="#">'+ZAPICO+(D.infinitetag?'Ou combinar pelo WhatsApp':'Enviar pedido no WhatsApp')+'</a>'+
-    '<small>Nada é cobrado aqui. A loja confirma o pedido e o valor da entrega pelo WhatsApp.</small></div></aside>';
+    '<small>'+(D.infinitetag?'No WhatsApp, a loja confirma o pedido com você.':'Nada é cobrado aqui. A loja confirma o pedido pelo WhatsApp.')+'</small></div></aside>';
 
   function liga(raiz){(raiz||document).querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'})}
   liga();
@@ -340,23 +358,37 @@ function iniciar(D){
   $('#abrir').onclick=function(){abre(true)};$('#fechar').onclick=fundo.onclick=function(){abre(false)};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')abre(false)});
   $('#itens').onclick=function(e){var b=e.target.closest('button[data-k]');if(!b)return;var s=sacola[+b.dataset.k];s.q+=+b.dataset.d;if(s.q<=0)sacola.splice(+b.dataset.k,1);atualiza();mostra()};
+  function subtotal(){return sacola.reduce(function(a,s){return a+s.q*P[s.i].preco},0)}
+  function frete(){var r=$('#receber').value;if(r!=='entrega')return {v:0,txt:'Retirada'};
+    var sel=$('#bairroSel'),k=sel?sel.value:'outro',b=k==='outro'?($('#bairroOutro').value.trim()):FR[+k].bairro;
+    var v=k==='outro'?outros:(Number(FR[+k].valor)||0);
+    if(v!=null&&gratis&&subtotal()>=gratis)v=0;
+    return {v:v,bairro:b,txt:v==null?'a combinar':(v?brl(v):'grátis')}}
   function atualiza(){var qtd=0,total=0;
     $('#itens').innerHTML=sacola.length?sacola.map(function(s,k){var x=P[s.i];qtd+=s.q;total+=s.q*x.preco;
       return '<div class="it"><div class="nome">'+esc(x.nome)+'<small>'+(s.tam?'Tamanho '+esc(s.tam)+' · ':'')+brl(x.preco)+' cada</small></div><div class="q"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Tirar um">−</button><span>'+s.q+'</span><button type="button" data-k="'+k+'" data-d="1" aria-label="Pôr mais um">+</button></div></div>'}).join('')
       :'<p class="vazio">Sua sacola está vazia. Escolha um produto para começar.</p>';
-    $('#qtd').textContent=qtd;$('#total').textContent=brl(total)}
-  atualiza();mostra();
+    var f=frete();$('#vsub').textContent=brl(total);$('#vfrete').textContent=f.txt;
+    $('#qtd').textContent=qtd;$('#total').textContent=brl(total+(f.v||0))+(f.v==null?' + entrega':'')}
+  function trocaReceber(){var r=$('#receber').value;$('#boxEntrega').hidden=r!=='entrega';$('#boxRetirada').hidden=r!=='retirada';
+    if($('#lbOutro'))$('#lbOutro').hidden=$('#bairroSel').value!=='outro';
+    if($('#unidade'))$('#uEnd').textContent=UN[+$('#unidade').value].endereco||'';atualiza()}
+  ['#receber','#bairroSel','#unidade'].forEach(function(id){if($(id))$(id).onchange=trocaReceber});
+  if($('#bairroOutro'))$('#bairroOutro').oninput=atualiza;
+  trocaReceber();mostra();
   var temPix=function(){return D.pix&&D.pix.chave&&/pix/i.test($('#pag').value)};
   if($('#pixbox')){var vePix=function(){$('#pixbox').hidden=!temPix()};$('#pag').onchange=vePix;vePix();
     $('#copiapix').onclick=function(){var b=this,ok=function(){b.textContent='Chave copiada'};try{navigator.clipboard.writeText(D.pix.chave).then(ok,ok)}catch(e){ok()}}}
   function textoPedido(){var total=0,linhas=sacola.map(function(s){var x=P[s.i];total+=s.q*x.preco;return '• '+s.q+'x '+x.nome+(s.tam?' ('+s.tam+')':'')+' — '+brl(s.q*x.preco)});
-    var nome=$('#nome').value.trim(),bairro=$('#bairro').value.trim();
-    return linhas.join('\n')+'\n\nTotal: '+brl(total)+'\nEntrega: '+$('#entrega').value+(bairro?', '+bairro:'')+(nome?'\nNome: '+nome:'')}
+    var nome=$('#nome').value.trim(),f=frete(),rec;
+    if($('#receber').value==='entrega')rec='Entrega: '+(f.bairro||'bairro a informar')+' ('+f.txt+')'+($('#enderecoCli').value.trim()?'\nEndereço: '+$('#enderecoCli').value.trim():'');
+    else{var u=UN[$('#unidade')?+$('#unidade').value:0];rec='Retirada'+(UN.length>1?' na unidade '+(u.nome||''):'')+(u.endereco?': '+u.endereco:'')}
+    return linhas.join('\n')+'\n\nProdutos: '+brl(total)+'\n'+rec+'\nTotal: '+brl(total+(f.v||0))+(f.v==null?' + entrega a combinar':'')+(nome?'\nNome: '+nome:'')}
   if($('#pagar'))$('#pagar').onclick=function(){
     if(!sacola.length){abre(false);$('#produtos').scrollIntoView();return}
     var b=this;b.disabled=true;b.textContent='Abrindo o pagamento…';$('#avpag').textContent='';
     try{localStorage.setItem('pedido-'+D.apelido,textoPedido())}catch(e){}
-    fetch(D.api+'/checkout/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:D.apelido,itens:sacola,nome:$('#nome').value.trim(),volta:location.origin+location.pathname})})
+    fetch(D.api+'/checkout/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:D.apelido,itens:sacola,nome:$('#nome').value.trim(),receber:$('#receber').value,bairro:(frete().bairro||''),volta:location.origin+location.pathname})})
       .then(function(r){return r.json()}).then(function(j){if(j.url){location.href=j.url;return}throw new Error(j.erro)})
       .catch(function(e){b.disabled=false;b.textContent='Pagar agora: Pix ou cartão em até 12x';$('#avpag').textContent=(e&&e.message)||'Não deu para abrir o pagamento. Envie pelo WhatsApp.'})};
   (function(){var q=new URLSearchParams(location.search);if(!q.get('order_nsu')&&!q.get('receipt_url'))return;
@@ -369,9 +401,7 @@ function iniciar(D){
     document.body.appendChild(cx)})();
   $('#enviar').onclick=function(e){e.preventDefault();
     if(!sacola.length){abre(false);$('#produtos').scrollIntoView();return}
-    var total=0,linhas=sacola.map(function(s){var x=P[s.i];total+=s.q*x.preco;return '• '+s.q+'x '+x.nome+(s.tam?' ('+s.tam+')':'')+' — '+brl(s.q*x.preco)});
-    var nome=$('#nome').value.trim(),bairro=$('#bairro').value.trim();
-    window.open(zap('Oi! Quero fazer um pedido na '+D.nome+':\n\n'+linhas.join('\n')+'\n\nTotal: '+brl(total)+'\nEntrega: '+$('#entrega').value+(bairro?', '+bairro:'')+'\nPagamento: '+$('#pag').value+(nome?'\nNome: '+nome:'')+(temPix()?'\n\nVou pagar no Pix ('+D.pix.chave+') e mando o comprovante aqui.':'')),'_blank','noopener')};
+    window.open(zap('Oi! Quero fazer um pedido na '+D.nome+':\n\n'+textoPedido()+'\nPagamento: '+$('#pag').value+(temPix()?'\n\nVou pagar no Pix ('+D.pix.chave+') e mando o comprovante aqui.':'')),'_blank','noopener')};
 }
 </script>
 </body>

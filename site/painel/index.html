@@ -53,7 +53,9 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #
 .barra .msg{font-size:14px;color:var(--suave)}
 .ok{color:var(--zap)!important;font-weight:500}
 .cor{display:flex;gap:10px;align-items:center}.cor input[type=color]{width:56px;height:46px;padding:4px}
-@media(max-width:560px){.dupla{grid-template-columns:1fr}.prod{grid-template-columns:1fr}.ft{width:100%;max-width:200px}}
+.chk{display:flex;align-items:center;gap:10px;font-size:16px}.chk input{width:22px;height:22px;margin:0}
+.lin{display:grid;grid-template-columns:1fr 110px auto;gap:8px;margin-top:8px}.lin.u{grid-template-columns:1fr 1.4fr auto}.lin input{margin:0}
+@media(max-width:560px){.lin.u{grid-template-columns:1fr auto}.lin.u input[data-uk=endereco]{grid-column:1}.dupla{grid-template-columns:1fr}.prod{grid-template-columns:1fr}.ft{width:100%;max-width:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -102,7 +104,17 @@ function abreEditor(){
 var linhas=function(a){return (a||[]).join('\n')};
 var deLinhas=function(t){return String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)};
 
+function linhaFrete(f,i){return '<div class="lin" data-f="'+i+'"><input data-fk="bairro" placeholder="Bairro" value="'+esc(f.bairro)+'"><input data-fk="valor" inputmode="decimal" placeholder="R$" value="'+esc(f.valor===''||f.valor==null?'':String(f.valor).replace('.',','))+'"><button class="mini x" type="button" data-rf aria-label="Remover bairro">×</button></div>'}
+function linhaUnid(u,i){return '<div class="lin u" data-u="'+i+'"><input data-uk="nome" placeholder="Nome (ex.: Loja Centro)" value="'+esc(u.nome)+'"><input data-uk="endereco" placeholder="Endereço" value="'+esc(u.endereco)+'"><button class="mini x" type="button" data-ru aria-label="Remover unidade">×</button></div>'}
+function lerListas(){
+  D.fretes=[].map.call(document.querySelectorAll('[data-f]'),function(el){return {bairro:$('[data-fk=bairro]',el).value.trim(),valor:$('[data-fk=valor]',el).value.trim()}});
+  D.unidades=[].map.call(document.querySelectorAll('[data-u]'),function(el){return {nome:$('[data-uk=nome]',el).value.trim(),endereco:$('[data-uk=endereco]',el).value.trim()}})}
+function desenhaListas(){$('#fretes').innerHTML=(D.fretes||[]).map(linhaFrete).join('');$('#unidades').innerHTML=(D.unidades||[]).map(linhaUnid).join('')}
 function editor(){
+  var novoModo=D.fretes!=null||D.unidades!=null||D.retirada!=null;
+  var entregaAtiva=D.entregaAtiva!=null?D.entregaAtiva:true,retirada=D.retirada!=null?D.retirada:/retir/i.test((D.entrega||[]).join(' '));
+  if(!D.fretes)D.fretes=[];
+  if(!D.unidades||!D.unidades.length)D.unidades=[{nome:D.nome||'',endereco:D.endereco||''}];
   $('#acoes').hidden=false;$('#versite').href='/clientes/'+sessao.a+'/';
   var px=D.pix||{};
   $('#app').innerHTML='<div class="cx">'+
@@ -123,8 +135,17 @@ function editor(){
   '</section>'+
   '<section class="cartao"><h2>Produtos</h2><p class="l">Toque na foto para trocar. Os preços e tamanhos mudam no site em até 1 minuto.</p><div id="prods"></div>'+
    '<button class="bt bt-s" type="button" id="addp" style="margin-top:16px">+ Adicionar produto</button></section>'+
-  '<section class="cartao"><h2>Entrega e pagamento</h2>'+
-   '<label>Formas de entrega <small>(uma por linha)</small><textarea id="entrega">'+esc(linhas(D.entrega))+'</textarea></label>'+
+  '<section class="cartao"><h2>Entrega e retirada</h2><p class="l">A cliente escolhe como quer receber. Na retirada, o site não pede bairro.</p>'+
+   '<label class="chk"><input type="checkbox" id="entregaAtiva"'+(entregaAtiva?' checked':'')+'> Faço entrega</label>'+
+   '<label class="chk"><input type="checkbox" id="retirada"'+(retirada?' checked':'')+'> A cliente pode retirar na loja</label>'+
+   '<h3 style="font-size:17px;margin-top:22px">Frete por bairro</h3><p class="l" style="margin:4px 0 0">Coloque 0 para entrega grátis naquele bairro.</p><div id="fretes"></div>'+
+   '<button class="mini" type="button" id="addf" style="margin-top:10px">+ Adicionar bairro</button>'+
+   '<div class="dupla"><label>Outros bairros (R$) <small>(vazio = combinar no WhatsApp)</small><input id="freteOutros" inputmode="decimal" value="'+esc(D.freteOutros==null?'':String(D.freteOutros).replace('.',','))+'"></label>'+
+   '<label>Frete grátis acima de (R$) <small>(opcional)</small><input id="freteGratisAcima" inputmode="decimal" value="'+esc(D.freteGratisAcima?String(D.freteGratisAcima).replace('.',','):'')+'"></label></div>'+
+   '<h3 style="font-size:17px;margin-top:22px">Onde retirar</h3><p class="l" style="margin:4px 0 0">Tem mais de uma unidade? Cadastre todas e a cliente escolhe.</p><div id="unidades"></div>'+
+   '<button class="mini" type="button" id="addu" style="margin-top:10px">+ Adicionar unidade</button>'+
+  '</section>'+
+  '<section class="cartao"><h2>Pagamento</h2>'+
    '<label>Formas de pagamento <small>(uma por linha)</small><textarea id="pagamento">'+esc(linhas(D.pagamento))+'</textarea></label>'+
    '<div class="dupla"><label>Sua chave Pix<input id="pixchave" value="'+esc(px.chave)+'"></label>'+
    '<label>Tipo da chave<select id="pixtipo">'+['celular','CPF','CNPJ','e-mail','aleatória'].map(function(t){return '<option'+(px.tipo===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label></div>'+
@@ -142,7 +163,11 @@ function editor(){
    '<label>Senha nova<input type="password" name="nova" required minlength="8" autocomplete="new-password"></label></div>'+
    '<div class="erro" id="ers" role="status"></div><button class="bt bt-s">Trocar senha</button></form></section>'+
   '</div><div class="barra"><span class="msg" id="msg" role="status"></span><button class="bt bt-sol" type="button" id="salvar">Salvar alterações</button></div>';
-  desenhaProdutos();
+  desenhaProdutos();desenhaListas();
+  $('#addf').onclick=function(){lerListas();D.fretes.push({bairro:'',valor:''});desenhaListas();var l=document.querySelectorAll('[data-f]');$('input',l[l.length-1]).focus()};
+  $('#addu').onclick=function(){lerListas();D.unidades.push({nome:'',endereco:''});desenhaListas();var l=document.querySelectorAll('[data-u]');$('input',l[l.length-1]).focus()};
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-rf],[data-ru]');if(!b)return;lerListas();
+    if(b.hasAttribute('data-rf'))D.fretes.splice(+b.closest('[data-f]').dataset.f,1);else D.unidades.splice(+b.closest('[data-u]').dataset.u,1);desenhaListas()});
   $('#addp').onclick=function(){D.produtos.push({nome:'',categoria:(D.produtos[0]||{}).categoria||'',preco:'',tamanhos:['P','M','G']});desenhaProdutos();var l=document.querySelectorAll('.prod');l[l.length-1].scrollIntoView({block:'center'});$('input[data-k=nome]',l[l.length-1]).focus()};
   $('#salvar').onclick=salva;
   $('#fs').onsubmit=function(e){e.preventDefault();var f=e.target;$('#ers').className='erro';$('#ers').textContent='';
@@ -194,7 +219,11 @@ function salva(){
   $('#msg').style.color='';
   var novo={nome:v('nome'),titulo:v('titulo'),sobre:v('sobre'),faixa:v('faixa'),destaques:deLinhas($('#destaques').value),cor:$('#cor').value,
     whatsapp:v('whatsapp'),instagram:v('instagram'),endereco:v('endereco'),cidade:v('cidade'),horarios:v('horarios'),logo:D.logo,capa:D.capa,
-    entrega:deLinhas($('#entrega').value),pagamento:deLinhas($('#pagamento').value),pix:{chave:v('pixchave'),tipo:$('#pixtipo').value,nome:v('pixnome')},
+    entrega:D.entrega||[],entregaAtiva:$('#entregaAtiva').checked,retirada:$('#retirada').checked,
+    fretes:(lerListas(),D.fretes).filter(function(f){return f.bairro}).map(function(f){return {bairro:f.bairro,valor:f.valor===''?0:Number(String(f.valor).replace(/\./g,'').replace(',','.'))}}),
+    freteOutros:v('freteOutros')===''?null:Number(v('freteOutros').replace(/\./g,'').replace(',','.')),
+    freteGratisAcima:v('freteGratisAcima')?Number(v('freteGratisAcima').replace(/\./g,'').replace(',','.')):0,
+    unidades:D.unidades.filter(function(u){return u.nome||u.endereco}),pagamento:deLinhas($('#pagamento').value),pix:{chave:v('pixchave'),tipo:$('#pixtipo').value,nome:v('pixnome')},
     infinitetag:v('infinitetag'),produtos:D.produtos};
   var b=$('#salvar');b.disabled=true;$('#msg').textContent='Salvando…';
   chama('/loja/','PUT',novo).then(function(j){D=j.dados;b.disabled=false;$('#msg').className='msg ok';$('#msg').textContent='Salvo! Seu site atualiza em até 1 minuto.'},
