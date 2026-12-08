@@ -86,6 +86,8 @@ def main():
     modelo_html = (AQUI / f"{modelo}.html").read_text(encoding="utf-8")
     dados = json.dumps(d, ensure_ascii=False, indent=1).replace("</", "<\\/")
     html = modelo_html.replace("/*DADOS*/", dados, 1)
+    credito = (Path(__file__).resolve().parent / "_credito.html").read_text(encoding="utf-8")
+    html = html.replace("</head>", credito + "\n</head>", 1)
 
     saida = AQUI / "saida" / apelido
     if saida.exists():

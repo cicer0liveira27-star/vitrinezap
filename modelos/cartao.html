@@ -132,7 +132,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       (D.endereco?'<a class="mapa" href="'+esc(mapsUrl)+'" target="_blank" rel="noopener"><span class="ic">'+ICO.mapa+'</span><span>'+esc(D.endereco)+'<br><small style="color:var(--suave)">Abrir no mapa</small></span></a>':'')+'</section>':'')+
     '<div class="soc">'+(D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" target="_blank" rel="noopener" aria-label="Instagram">'+ICO.instagram+'</a>':'')+(D.tiktok?'<a href="https://tiktok.com/@'+esc(D.tiktok)+'" target="_blank" rel="noopener" aria-label="TikTok">'+ICO.tiktok+'</a>':'')+
     '<a href="'+esc(zap('Oi! Vim pelo link da bio da '+D.nome+'.'))+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+ICO.zap+'</a></div>'+
-    '<p class="rod">'+esc(D.nome)+(D.cidade?' · '+esc(D.cidade):'')+'<br>Página feita pela Vitrinezap</p></main>';
+    '</main>'+(window.vzCredito?vzCredito(D.nome):'');
 
   var cp=$('#copiar');if(cp)cp.onclick=function(){var t=D.pix.chave,ok=function(){var to=$('#toast');to.textContent='Chave Pix copiada';to.classList.add('on');setTimeout(function(){to.classList.remove('on')},1800)};
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}};

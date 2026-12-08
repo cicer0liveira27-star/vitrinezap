@@ -115,6 +115,28 @@ footer a{text-decoration:none;color:var(--suave)}
 @media (max-width:960px){.mosaico{columns:2}.sobre,.agenda .cx{grid-template-columns:1fr;gap:36px}.pacotes{grid-template-columns:1fr}.pac{border-right:0;border-bottom:1px solid var(--linha)}.numeros{grid-template-columns:1fr 1fr}.numeros div:nth-child(2){border-right:0}.numeros div:nth-child(-n+2){border-bottom:1px solid var(--linha)}.topo nav{display:none}}
 @media (max-width:560px){.agenda form{grid-template-columns:1fr}.agenda label.l2,.agenda .bt{grid-column:auto}.mosaico{column-gap:8px}.mosaico figure{margin-bottom:8px}}
 </style>
+<!-- Rodapé Vitrinezap (inserido pelo gerar.py em todos os modelos) -->
+<style>
+.vz-cred{text-align:center;padding:22px 16px 92px;color:var(--suave);font-size:14px;line-height:1.5}
+.vz-cred p{margin:0}
+.vz-cred a{display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--texto);text-decoration:none;font-size:13.5px;border-radius:8px;padding:2px 4px}
+.vz-cred a:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+.vz-cred svg{width:26px;height:26px;color:var(--cor);flex:none}
+.vz-cred b{font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--cor)}
+</style>
+<script>
+window.vzCredito=function(nome){
+  var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  return '<div class="vz-cred"><p>Copyright '+e(nome)+' - '+new Date().getFullYear()+'. Todos os direitos reservados</p>'+
+    '<a href="https://vitrinezap-recife.vercel.app/?ref=site" target="_blank" rel="noopener" aria-label="Site criado com Vitrinezap">criado com '+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    '<path d="M3 3.5h18l-1.6 4.3a2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.6 0Z"/>'+
+    '<path d="M5 11v6.2c0 .9.7 1.6 1.6 1.6H9l3 2.9 3-2.9h2.4c.9 0 1.6-.7 1.6-1.6V11"/>'+
+    '<circle cx="8.8" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="14.6" r=".9" fill="currentColor" stroke="none"/></svg>'+
+    '<b>vitrinezap</b></a></div>';
+};
+</script>
+
 </head>
 <body>
 <div id="app"></div>
@@ -269,7 +291,7 @@ footer a{text-decoration:none;color:var(--suave)}
       '<label>'+esc(D.rotuloTipo||'Tipo')+'<select id="ft">'+(D.tipos||['Outro']).map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select></label><label>'+esc(D.rotuloLocal||'Local ou bairro')+'<input id="fl"></label>'+
       '<label class="l2">Conte um pouco<textarea id="fm" placeholder="'+esc(D.dica||'')+'"></textarea></label><button class="bt bt-zap" type="submit">'+ZAPICO+'Enviar no WhatsApp</button></form></div></section>'+
     ((D.perguntas||[]).length?'<section class="sec" style="padding-top:100px"><div class="cx"><p class="eti">Dúvidas</p><h2>Perguntas frequentes</h2><div class="faq">'+D.perguntas.map(function(q){return '<details><summary>'+esc(q.p)+'</summary><p>'+esc(q.r)+'</p></details>'}).join('')+'</div></div></section>':'')+
-    '</main><footer><div class="cx"><div><span style="font:400 22px/1 Fraunces,serif;color:var(--texto)">'+esc(D.nome)+'</span><br>'+esc(D.cidade||'')+'</div><div style="display:flex;gap:20px">'+(D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    '</main><footer><div class="cx"><div><span style="font:400 22px/1 Fraunces,serif;color:var(--texto)">'+esc(D.nome)+'</span><br>'+esc(D.cidade||'')+'</div><div style="display:flex;gap:20px">'+(D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div></footer>'+(window.vzCredito?vzCredito(D.nome):'')+
     '<a class="flutua" data-zap="Oi! Vim pelo site da '+esc(D.nome)+'." aria-label="Falar no WhatsApp">'+ZAPICO+'</a>'+
     '<div class="luz" id="luz" role="dialog" aria-modal="true" aria-label="Foto ampliada"><img id="lzi" alt=""><p id="lzp"></p><button type="button" id="lzx" aria-label="Fechar">×</button><button type="button" class="ant" aria-label="Foto anterior">‹</button><button type="button" class="prx" aria-label="Próxima foto">›</button></div>';
 

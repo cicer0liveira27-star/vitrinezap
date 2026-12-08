@@ -165,7 +165,7 @@ footer a{color:var(--suave);text-decoration:none}
     ((D.perguntas||[]).length?'<h2 style="margin-top:72px">Perguntas frequentes</h2><div class="faq">'+D.perguntas.map(function(q){return '<details><summary>'+esc(q.p)+'<i aria-hidden="true">+</i></summary><p>'+esc(q.r)+'</p></details>'}).join('')+'</div>':'')+
     '</div></section></main>'+
     '<footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b><br>'+esc(D.responsavelTecnico||'')+'</div><div style="display:flex;gap:18px;flex-wrap:wrap">'+
-    (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site do '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site do '+esc(D.nome)+'.">WhatsApp</a></div></div></footer>'+(window.vzCredito?vzCredito(D.nome):'')+
     '<a class="flutua" data-zap="Oi! Vim pelo site do '+esc(D.nome)+'." aria-label="Falar no WhatsApp">'+ZAPICO+'</a>';
 
   document.querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'});

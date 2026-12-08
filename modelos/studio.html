@@ -235,7 +235,7 @@ footer a{color:var(--suave);text-decoration:none}
     '<footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b><br>'+esc(D.endereco||D.cidade||'')+(D.whatsapp?'<br>'+esc(fone(D.whatsapp)):'')+'</div><div class="rod-links">'+
     (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener" target="_blank">Instagram</a>':'')+
     (D.email?'<a href="mailto:'+esc(D.email)+'">'+esc(D.email)+'</a>':'')+
-    '<a data-zap="'+esc(zapLegenda)+'">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    '<a data-zap="'+esc(zapLegenda)+'">WhatsApp</a></div></div></footer>'+(window.vzCredito?vzCredito(D.nome):'')+
     '<a class="flutua" data-zap="'+esc(zapLegenda)+'" aria-label="Falar no WhatsApp">'+ZAPICO+'</a>';
 
     document.querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'});

@@ -203,7 +203,7 @@ function iniciar(D){
     '<div class="passo"><span class="n">3</span><h3>Pague e receba</h3><p>'+esc((D.pagamento||['Pix']).join(', '))+'. A loja confirma o pedido e o prazo pelo WhatsApp.</p></div></div>'+
     '<div class="info2"><div><b>Entrega</b><span>'+esc(textoEntrega())+'</span></div><div><b>Horário</b><span>'+esc(D.horarios||'')+'</span></div><div><b>Onde estamos</b><span>'+esc(D.endereco||D.cidade||'')+'</span></div></div></div></section></main>'+
     '<footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b><br>'+esc(D.cidade||'')+(D.maior18?' · Venda para maiores de 18 anos':'')+'</div><div style="display:flex;gap:18px;flex-wrap:wrap">'+
-    (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div><p class="cx" style="margin-top:14px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    (D.instagram?'<a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">Instagram</a>':'')+'<a data-zap="Oi! Vim pelo site da '+esc(D.nome)+'.">WhatsApp</a></div></div></footer>'+(window.vzCredito?vzCredito(D.nome):'')+
     '<a class="flutua" data-zap="Oi! Vim pelo site da '+esc(D.nome)+'." aria-label="Falar no WhatsApp" style="color:#fff">'+ZAPICO+'</a>'+
     '<div class="fundo-g" id="fundo"></div><aside class="gaveta" id="gaveta" aria-label="Sacola" aria-hidden="true"><header><h2>Sua sacola</h2><button class="fechar" type="button" id="fechar" aria-label="Fechar sacola">×</button></header>'+
     '<div class="itens" id="itens"></div><div class="fecha"><label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>'+

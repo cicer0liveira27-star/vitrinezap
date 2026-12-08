@@ -140,6 +140,28 @@ textarea{min-height:70px;resize:vertical}
 @media (max-width:860px){.lista{grid-template-columns:1fr}.fatos{grid-template-columns:repeat(2,1fr)}.info{grid-template-columns:1fr}.logo{width:92px;height:92px;border-radius:24px}}
 @media (max-width:420px){.item .f{width:92px;height:92px}}
 </style>
+<!-- Rodapé Vitrinezap (inserido pelo gerar.py em todos os modelos) -->
+<style>
+.vz-cred{text-align:center;padding:22px 16px 92px;color:var(--suave);font-size:14px;line-height:1.5}
+.vz-cred p{margin:0}
+.vz-cred a{display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--texto);text-decoration:none;font-size:13.5px;border-radius:8px;padding:2px 4px}
+.vz-cred a:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+.vz-cred svg{width:26px;height:26px;color:var(--cor);flex:none}
+.vz-cred b{font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--cor)}
+</style>
+<script>
+window.vzCredito=function(nome){
+  var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  return '<div class="vz-cred"><p>Copyright '+e(nome)+' - '+new Date().getFullYear()+'. Todos os direitos reservados</p>'+
+    '<a href="https://vitrinezap-recife.vercel.app/?ref=site" target="_blank" rel="noopener" aria-label="Site criado com Vitrinezap">criado com '+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    '<path d="M3 3.5h18l-1.6 4.3a2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.6 0Z"/>'+
+    '<path d="M5 11v6.2c0 .9.7 1.6 1.6 1.6H9l3 2.9 3-2.9h2.4c.9 0 1.6-.7 1.6-1.6V11"/>'+
+    '<circle cx="8.8" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="15.2" cy="14.6" r=".9" fill="currentColor" stroke="none"/></svg>'+
+    '<b>vitrinezap</b></a></div>';
+};
+</script>
+
 </head>
 <body>
 <div id="app"></div>
@@ -352,7 +374,7 @@ textarea{min-height:70px;resize:vertical}
     '<div class="info"><div><h3>Horário de funcionamento</h3><ul>'+horariosHtml()+'</ul></div>'+
     '<div><h3>Taxa de entrega</h3><ul>'+(D.retirada!==false?'<li><span>Retirar no local</span><span>Grátis</span></li>':'')+bairros.map(function(b){return '<li><span>'+esc(b.nome)+'</span><span>'+(b.taxa?brl(b.taxa):'Grátis')+'</span></li>'}).join('')+'</ul></div>'+
     '<div><h3>Onde estamos</h3><ul><li>'+esc(D.endereco||D.cidade||'')+'</li>'+(D.instagram?'<li><a href="https://instagram.com/'+esc(D.instagram)+'" rel="noopener">@'+esc(D.instagram)+'</a></li>':'')+'<li>Pagamento: '+esc((D.pagamento||['Pix']).join(', '))+'</li></ul></div></div>'+
-    '</main><footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b> · '+esc(D.cidade||'')+'</div><a data-zap="Oi! Vim pelo cardápio da '+esc(D.nome)+'.">WhatsApp</a></div><p class="cx" style="margin-top:12px;font-size:12.5px">Site feito pela Vitrinezap</p></footer>'+
+    '</main><footer><div class="cx"><div><b style="color:var(--texto)">'+esc(D.nome)+'</b> · '+esc(D.cidade||'')+'</div><a data-zap="Oi! Vim pelo cardápio da '+esc(D.nome)+'.">WhatsApp</a></div></footer>'+(window.vzCredito?vzCredito(D.nome):'')+
     '<a class="flutua" id="flutua" data-zap="Oi! Vim pelo cardápio da '+esc(D.nome)+'." aria-label="Falar no WhatsApp">'+ZAPICO+'</a>'+
     '<div class="barra" id="barra"><button type="button" id="ver"><span id="bq">Ver pedido</span><span id="bt">R$ 0,00</span></button></div>'+
     '<div class="vel" id="vel"></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true"></div>';
