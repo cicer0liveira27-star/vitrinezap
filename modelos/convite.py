@@ -3,7 +3,7 @@
 Uso:
     python3 modelos/convite.py modelos/clientes/<apelido>.json
 
-Gera um código de convite novo, grava site/api/_lojas/<apelido>.json (só com o hash do código)
+Gera um código de convite novo, grava lojas-api/lojas/<apelido>.json (só com o hash do código)
 e mostra a mensagem para mandar à dona. Depois: commit, push e publicar na Vercel.
 Rodar de novo gera outro código: serve para quando a dona esquece a senha.
 """
@@ -22,9 +22,10 @@ alf = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 pre = "".join(c for c in ap.upper() if c.isalnum())[:3] or "VZ"
 cod = pre + "-" + "-".join("".join(secrets.choice(alf) for _ in range(4)) for _ in range(3))
 s = dict(d, conviteHash=hashlib.sha256(cod.encode()).hexdigest())
-destino = RAIZ / "site" / "api" / "_lojas" / f"{ap}.json"
-destino.parent.mkdir(parents=True, exist_ok=True)
-destino.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+for destino in (RAIZ / "lojas-api" / "lojas" / f"{ap}.json", RAIZ / "site" / "api" / "_lojas" / f"{ap}.json"):
+    if destino.parent.parent.exists():
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"""Convite criado para {d['nome']}: {cod}
 
 Mensagem para a dona:

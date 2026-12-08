@@ -92,3 +92,10 @@ pagamento da InfinitePay.
 InfinitePay: com a InfiniteTag salva, aparece no site o botão "Pagar agora" (Pix sem taxa ou cartão em até 12x).
 A dona precisa ligar "Habilitar checkout integrado" nas Configurações do Checkout da InfinitePay. O passo a passo
 está no próprio painel. Os preços cobrados saem do cadastro no servidor, não do navegador.
+
+## Hospedagem na Render (lojas e painel)
+
+O arquivo `render-lojas.yaml` cria na Render o site estático (grátis) e a API das lojas (`lojas-api/`, Starter US$ 7/mês),
+com os dados no MongoDB Atlas (banco `vitrinezap_lojas`; fotos no GridFS). O convite de cada loja fica em
+`lojas-api/lojas/<apelido>.json` (só o hash do código). Depois de criar, o `api` de cada cliente em
+`modelos/clientes/<apelido>.json` passa a ser `https://vitrinezap-lojas-api.onrender.com/api`.

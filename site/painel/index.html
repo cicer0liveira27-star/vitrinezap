@@ -65,7 +65,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #
 
 <script>
 (function(){
-var API='/api';
+var API=/vercel\.app$/.test(location.hostname)?'/api':'https://vitrinezap-lojas-api.onrender.com/api';
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var sessao=null;try{sessao=JSON.parse(localStorage.getItem('vz-sessao')||'null')}catch(e){}

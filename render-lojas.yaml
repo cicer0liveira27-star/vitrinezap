@@ -1,0 +1,45 @@
+# Vitrinezap · lojas (sites dos clientes + painel das donas) na Render.
+# Em Render > New > Blueprint, escolha este repositório e, em "Blueprint Path", digite: render-lojas.yaml
+# Cria dois serviços:
+#   vitrinezap-site       site estático (grátis): home, /bio, /modelos, /comecar, /painel e /clientes/<loja>/
+#   vitrinezap-lojas-api  API das lojas (Starter, US$ 7/mês): login das donas, dados, fotos e checkout InfinitePay
+# Na criação a Render pede o MONGO_URL (texto de conexão do cluster novo do MongoDB Atlas).
+services:
+  - type: web
+    name: vitrinezap-lojas-api
+    runtime: node
+    rootDir: lojas-api
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    plan: starter
+    region: virginia
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: vitrinezap_lojas
+      - key: SESSAO_SEGREDO
+        generateValue: true
+      - key: API_PUBLICA
+        value: https://vitrinezap-lojas-api.onrender.com
+      - key: NODE_VERSION
+        value: "20"
+
+  - type: web
+    name: vitrinezap-site
+    runtime: static
+    branch: main
+    autoDeploy: true
+    buildCommand: rm -rf dist && mkdir dist && cp -r site/. dist/ && rm -rf dist/api dist/package.json dist/vercel.json
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://vitrinezap-lojas-api.onrender.com/api/*
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
