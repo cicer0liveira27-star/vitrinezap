@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
 .topo .cx{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 23px/1 Sora,sans-serif}
-.marca img{height:40px;width:auto}
+.marca img{height:46px;width:auto}
 .sacola{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);background:var(--painel)}
 .sacola b{min-width:22px;height:22px;border-radius:11px;background:var(--cor);color:var(--sobre-cor);font-size:12.5px;display:grid;place-items:center;padding:0 6px}
 
@@ -264,6 +264,8 @@ footer a{color:var(--suave);text-decoration:none}
   r.style.setProperty('--cor',D.cor||'#C2185B');
   var h=(D.cor||'#C2185B').replace('#',''),R=parseInt(h.substr(0,2),16),G=parseInt(h.substr(2,2),16),B=parseInt(h.substr(4,2),16);
   r.style.setProperty('--sobre-cor',(R*299+G*587+B*114)/1000>150?'#1E1518':'#FFFFFF');
+  if(D.corTexto)r.style.setProperty('--texto',D.corTexto);
+  if(D.corSobre)r.style.setProperty('--sobre-cor',D.corSobre);
   document.title=D.nome+(D.slogan?' | '+D.slogan:'');
   document.querySelector('meta[name=description]').content=D.sobre||D.slogan||'';
 

@@ -38,6 +38,7 @@ e atualiza `site/modelos/`. Exemplo novo também precisa entrar na lista da gale
 
 - `modelo`: boutique, studio, clinica, cardapio, servicos, portfolio ou cartao.
 - `cor`: cor principal no formato #RRGGBB. `tema`: claro ou escuro (boutique e studio).
+- Boutique: `corTexto` troca a cor dos textos e `corSobre` a cor do texto em cima da cor principal (use as cores da logo do cliente). `pix` {chave, tipo, nome} mostra a chave com botão de copiar quando a cliente escolhe Pix.
 - `faixa`: aviso no topo da loja (boutique). `maior18`: true mostra o aviso de maioridade.
 - `destaques`: frases curtas embaixo do título.
 - Boutique: `categorias`, `produtos` (nome, categoria, preco, precoAntigo, tamanhos, selo, descricao, foto), `entrega`, `pagamento`.

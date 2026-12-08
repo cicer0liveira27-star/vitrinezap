@@ -7,7 +7,7 @@
   "cidade": "Recife, PE",
   "endereco": "Brasília Teimosa, Recife",
   "horarios": "Seg a Sáb, 9h às 18h",
-  "cor": "#D81B60",
+  "cor": "#FF679A",
   "tema": "claro",
   "faixa": "Entrega em Recife ou retirada em Brasília Teimosa",
   "destaques": [
@@ -133,5 +133,8 @@
     }
   ],
   "whatsapp": "5581999565635",
-  "instagram": "eje_moda_fitness"
+  "instagram": "eje_moda_fitness",
+  "corTexto": "#022538",
+  "corSobre": "#022538",
+  "logo": "fotos/logo.svg"
 }
