@@ -164,6 +164,7 @@ function iniciar(D){
   r.style.setProperty('--sobre-cor',(R*299+G*587+B*114)/1000>150?'#1E1518':'#FFFFFF');
   if(D.corTexto)r.style.setProperty('--texto',D.corTexto);
   if(D.corSobre)r.style.setProperty('--sobre-cor',D.corSobre);
+  if(D.fundo)r.style.setProperty('--fundo',D.fundo);if(D.corLinha)r.style.setProperty('--linha',D.corLinha);if(D.corSuave)r.style.setProperty('--suave',D.corSuave);
   document.title=D.nome+(D.slogan?' | '+D.slogan:'');
   document.querySelector('meta[name=description]').content=D.sobre||D.slogan||'';
 

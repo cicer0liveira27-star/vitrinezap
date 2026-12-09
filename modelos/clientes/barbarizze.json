@@ -1,0 +1,131 @@
+{
+  "modelo": "boutique",
+  "apelido": "barbarizze",
+  "nome": "Barbarizze",
+  "titulo": "A moda quem faz é você.",
+  "sobre": "Vestidos, looks de festa e o dia a dia da Barbarizze num só lugar. Escolha o tamanho, monte sua sacola e feche pelo WhatsApp, com retirada no Bongi ou em San Martin.",
+  "cidade": "Recife, PE",
+  "endereco": "Av. Manoel Gonçalves da Luz, 115, Bongi · Rua 21 de Abril, 2130, San Martin",
+  "horarios": "Seg a Sáb, 9h às 18h",
+  "cor": "#411D07",
+  "corTexto": "#2B1408",
+  "corSobre": "#FFFFFF",
+  "fundo": "#FBEDE6",
+  "corLinha": "#EBD6CB",
+  "corSuave": "#7A5A4A",
+  "tema": "claro",
+  "faixa": "Retire no Bongi ou em San Martin · Entrega em Recife",
+  "destaques": [
+    "Do 36 ao 44",
+    "2 lojas em Recife",
+    "Pix ou cartão"
+  ],
+  "categorias": [
+    "Vestidos longos",
+    "Vestidos curtos"
+  ],
+  "entrega": [
+    "Entrega em Recife",
+    "Retirada no Bongi ou em San Martin"
+  ],
+  "pagamento": [
+    "Pix",
+    "Cartão de crédito",
+    "Dinheiro na retirada"
+  ],
+  "capa": "fotos/vestido-curto-tule-vermelho.jpg",
+  "produtos": [
+    {
+      "nome": "Vestido Jade, curto em tule",
+      "categoria": "Vestidos curtos",
+      "preco": 139.9,
+      "tamanhos": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "selo": "Novo",
+      "foto": "fotos/vestido-curto-tule-vermelho.jpg",
+      "descricao": "Vermelho com decote drapeado, franzidos e faixas leves que dão movimento."
+    },
+    {
+      "nome": "Vestido longo frente única",
+      "categoria": "Vestidos longos",
+      "preco": 159.9,
+      "tamanhos": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "selo": "Mais vendido",
+      "foto": "fotos/vestido-longo-frente-unica.jpg"
+    },
+    {
+      "nome": "Vestido curto com paetê",
+      "categoria": "Vestidos curtos",
+      "preco": 129.9,
+      "tamanhos": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "foto": "fotos/vestido-curto-paete-preto.jpg"
+    },
+    {
+      "nome": "Vestido longo tomara que caia",
+      "categoria": "Vestidos longos",
+      "preco": 149.9,
+      "precoAntigo": 179.9,
+      "selo": "Oferta",
+      "tamanhos": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "foto": "fotos/vestido-longo-tomara-que-caia.jpg"
+    }
+  ],
+  "whatsapp": "5581999565635",
+  "instagram": "barbarizze_moda_feminina",
+  "logo": "fotos/logo.png",
+  "entregaAtiva": true,
+  "retirada": true,
+  "fretes": [
+    {
+      "bairro": "Bongi",
+      "valor": 5
+    },
+    {
+      "bairro": "San Martin",
+      "valor": 5
+    },
+    {
+      "bairro": "Afogados",
+      "valor": 8
+    },
+    {
+      "bairro": "Boa Viagem",
+      "valor": 12
+    }
+  ],
+  "freteOutros": 15,
+  "freteGratisAcima": 300,
+  "unidades": [
+    {
+      "nome": "Barbarizze Bongi",
+      "endereco": "Av. Manoel Gonçalves da Luz, 115, Bongi, Recife"
+    },
+    {
+      "nome": "Barbarizze San Martin",
+      "endereco": "Rua 21 de Abril, 2130, San Martin, Recife"
+    }
+  ]
+}
