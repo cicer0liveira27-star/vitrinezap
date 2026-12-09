@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Domo Kids | Moda infantil de 1 a 10 anos</title>
+<meta name="theme-color" content="#FFF8EC">
+<link rel="icon" type="image/jpeg" href="fotos/icone.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#FFF8EC; --papel:#FFFFFF; --rosa:#E8336E; --sol:#F5A623; --laranja:#F7892B; --verde:#0E8A5F; --folha:#22A24B; --azul:#1E7DC0; --tinta:#1F2A44; --suave:#5E6780;
+  --tit:"Baloo 2","Poppins",system-ui,sans-serif; --txt:Nunito,"Poppins",system-ui,sans-serif; --zap:#1FA060;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--creme);color:var(--tinta);font:500 15.5px/1.55 var(--txt);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--tit);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.demo{background:var(--tinta);color:#fff;font:600 12px/1.4 var(--txt);text-align:center;padding:8px 14px}
+.topo{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 14px;background:rgba(255,248,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topo .logo{height:46px;width:auto}
+.sac{position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:16px;background:var(--verde);color:#fff;font:700 15px var(--tit);box-shadow:0 3px 0 #0A6646}
+.sac:active{transform:translateY(2px);box-shadow:0 1px 0 #0A6646}
+.sac b{min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--verde);font:800 13px/22px var(--tit);text-align:center;padding:0 6px}
+
+/* capa */
+.capa{position:relative;padding:26px 18px 70px;text-align:center;overflow:hidden}
+.capa .nuvem{position:absolute;z-index:0;opacity:.9}
+.capa h1{position:relative;z-index:1;font-size:clamp(42px,12vw,76px);color:var(--tinta)}
+.capa h1 .c1,.capa h1 .c2,.capa h1 .c4{color:inherit}.capa h1 .c3{color:var(--verde)}
+.capa .sub{position:relative;z-index:1;margin:14px auto 0;max-width:420px;font-size:16.5px;color:var(--suave)}
+.capa .bts{position:relative;z-index:1;margin-top:22px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 28px;border-radius:18px;font:700 17px var(--tit);transition:transform .1s}
+.bt:active{transform:translateY(3px)}
+.bt-azul{background:var(--verde);color:#fff;box-shadow:0 4px 0 #0A6646}
+.bt-sol{background:var(--verde);color:#fff;box-shadow:0 4px 0 #0A6646}
+.bt-zap{background:var(--zap);color:#fff;box-shadow:0 5px 0 #157A47}
+.bt-branco{background:#fff;color:var(--tinta);box-shadow:0 4px 0 #EADFCB}
+.trio{position:relative;z-index:1;margin:30px auto 0;display:flex;justify-content:center;gap:10px;max-width:520px}
+.trio .ft{width:31%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 30px -14px rgba(31,42,68,.45)}
+.trio .ft img{width:100%;height:100%;object-fit:cover}
+.trio .ft:nth-child(1){transform:rotate(-6deg) translateY(10px)}
+.trio .ft:nth-child(2){transform:translateY(-6px)}
+.trio .ft:nth-child(3){transform:rotate(6deg) translateY(10px)}
+.selos{position:relative;z-index:1;margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.selos span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:#fff;font:700 13.5px var(--txt);box-shadow:0 3px 0 #EDE1CB}
+.selos i{width:10px;height:10px;border-radius:50%}
+
+/* onda */
+.onda{display:block;width:100%;height:46px;margin-bottom:-1px}
+
+/* vitrine */
+.vit{background:#FBF0DF;padding:30px 0 50px}
+.cx{max-width:1100px;margin:0 auto;padding:0 18px}
+.cab{text-align:center;margin-bottom:20px}
+.cab h2{font-size:clamp(34px,9vw,50px)}
+.cab p{margin-top:6px;color:var(--suave)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:4px 18px 8px;justify-content:flex-start}
+.chips::-webkit-scrollbar{display:none}
+@media (min-width:600px){.chips{justify-content:center}}
+.chip{flex:none;height:44px;padding:0 18px;border-radius:99px;background:#fff;font:700 15px var(--tit);color:var(--suave);box-shadow:0 3px 0 #EADFCB}
+.chip[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:0 3px 0 #0E1528}
+.idades{display:flex;justify-content:center;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.idade{height:36px;padding:0 14px;border-radius:12px;border:1.5px solid #E3D3B8;font:700 14px var(--tit);color:var(--suave)}
+.idade[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:24px;padding:8px 8px 14px;box-shadow:0 4px 0 #EADFCB}
+.card .ft{position:relative;aspect-ratio:1/1.12;border-radius:18px;overflow:hidden;background:#FFF3DF}
+.card .ft img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.card .tag{position:absolute;left:8px;top:8px;padding:4px 10px;border-radius:99px;background:#fff;font:800 12px var(--tit);color:var(--tinta)}
+.card h3{margin:10px 6px 0;font-size:18px;font-weight:700;line-height:1.15}
+.card .pr{margin:4px 6px 0;font:800 18px var(--tit);color:var(--rosa)}
+.card .pr s{font:600 13px var(--txt);color:var(--suave);margin-left:6px}
+.card .id{margin:2px 6px 0;font-size:12.5px;color:var(--suave)}
+
+/* porque */
+.porque{padding:46px 0 10px}
+.bolhas{display:grid;gap:12px}
+.bolha{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 0 #EADFCB}
+.bolha .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:#FBF0DF!important}
+.bolha b{display:block;font:700 18px var(--tit)}
+.bolha p{font-size:14.5px;color:var(--suave)}
+
+/* tabela de medidas */
+.medidas{margin-top:34px;background:#fff;color:var(--tinta);box-shadow:0 4px 0 #EADFCB;border-radius:28px;padding:24px 18px}
+.medidas h3{font-size:26px;color:var(--verde)}
+.medidas p{margin-top:4px;color:var(--suave);font-size:14.5px}
+.tab{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.tab div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 4px}
+.tab b{display:block;font:800 20px var(--tit)}
+.tab span{font-size:12px;color:#D8EAF7}
+
+/* envio */
+.envio{padding:46px 0 0}
+.mapa{background:#fff;border-radius:28px;padding:24px 20px;text-align:center;box-shadow:0 4px 0 #EADFCB}
+.mapa h3{font-size:28px;color:var(--verde)}
+.mapa p{margin-top:6px;color:var(--suave)}
+.mapa .ops{margin-top:16px;display:grid;gap:8px;text-align:left}
+.mapa .ops div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FBF6EC;border-radius:16px;padding:12px 14px;font-weight:700}
+.mapa .ops span{font:800 15px var(--tit);color:var(--verde);white-space:nowrap}
+
+footer{margin-top:56px;padding:32px 18px 120px;text-align:center;color:var(--suave);font-size:13.5px}
+footer img{height:56px;margin:0 auto 10px}
+footer .vz{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--tinta)}
+footer .vz b{font:800 16px var(--tit)}
+.flutua{position:fixed;right:16px;bottom:16px;z-index:25;width:58px;height:58px;border-radius:20px;background:var(--zap);color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #157A47}
+
+/* folhas */
+.vela{position:fixed;inset:0;z-index:40;background:rgba(31,42,68,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.vela.on{opacity:1;pointer-events:auto}
+.folha{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92svh;overflow-y:auto;overscroll-behavior:contain;background:var(--creme);border-radius:30px 30px 0 0;transform:translateY(102%);transition:transform .34s cubic-bezier(.3,1.3,.5,1);padding-bottom:env(safe-area-inset-bottom)}
+.folha.on{transform:none}
+.pega{width:48px;height:6px;border-radius:3px;background:#E8DCC6;margin:10px auto 0}
+.x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;font:800 22px var(--tit);box-shadow:0 3px 0 #E8DCC6;z-index:2}
+@media (min-width:760px){.folha{left:50%;right:auto;width:460px;bottom:auto;top:50%;border-radius:30px;transform:translate(-50%,-46%) scale(.96);opacity:0;visibility:hidden;transition:transform .25s,opacity .2s,visibility .25s}.folha.on{transform:translate(-50%,-50%);opacity:1;visibility:visible}.pega{display:none}}
+.ficha .foto{margin:14px 14px 0;border-radius:24px;overflow:hidden;aspect-ratio:1/1.05;background:#FFF3DF}
+.ficha .foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.ficha .in,.sacola .in{padding:16px 20px 24px}
+.ficha h3{font-size:30px}
+.ficha .pr{margin-top:4px;font:800 24px var(--tit);color:var(--rosa)}
+.ficha .ds{margin-top:8px;color:var(--suave);font-size:15px}
+.rot{margin-top:16px;font:700 15px var(--tit)}
+.tams{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.tam{min-width:62px;height:48px;padding:0 10px;border-radius:16px;background:#fff;font:700 15px var(--tit);box-shadow:0 3px 0 #E8DCC6}
+.tam small{display:block;font:600 10.5px var(--txt);color:var(--suave);margin-top:-4px}
+.tam[aria-pressed="true"]{background:var(--verde);color:#fff;box-shadow:0 3px 0 #0A6646}
+.tam[aria-pressed="true"] small{color:#D6F0E4}
+.aviso{min-height:20px;margin-top:8px;font-size:13.5px;color:var(--rosa);font-weight:700}
+.ficha .acoes{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.ficha .acoes .bt,.sacola .bt{width:100%}
+.sacola h3{font-size:32px}
+.it{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px dotted #E8DCC6}
+.it img{width:58px;height:62px;object-fit:cover;border-radius:14px}
+.it b{display:block;font:700 16px var(--tit);line-height:1.15}
+.it small{color:var(--suave);font-size:12.5px}
+.qt{display:flex;align-items:center;background:#fff;border-radius:12px;box-shadow:0 2px 0 #E8DCC6}
+.qt button{width:32px;height:34px;font:800 16px var(--tit)}
+.qt span{min-width:18px;text-align:center;font-weight:700}
+.vazio{padding:26px 0;text-align:center;color:var(--suave)}
+.form{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:6px;font:700 13.5px var(--tit);color:var(--suave)}
+.form input,.form select{height:48px;border-radius:14px;border:2px solid #EDE1CB;background:#fff;color:var(--tinta);padding:0 12px;font:600 15px var(--txt)}
+.contas{margin-top:14px;background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.contas div{display:flex;justify-content:space-between}
+.contas .tot{padding-top:8px;border-top:2px dotted #E8DCC6;font:800 19px var(--tit)}
+.sacola .bt{margin-top:16px}
+.nota{display:block;margin-top:12px;text-align:center;font-size:12.5px;color:var(--suave)}
+[hidden]{display:none!important}
+
+.flutuar{animation:flutua 5s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-8px) rotate(6deg)}}
+@media (min-width:760px){.grade{grid-template-columns:repeat(4,1fr);gap:18px}.bolhas{grid-template-columns:repeat(3,1fr)}.capa .bts{flex-direction:row;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração feita pela Vitrinezap · preços ilustrativos · pedidos de teste chegam na Vitrinezap</div>
+
+<header class="topo">
+  <a href="#inicio" aria-label="Domo Kids, início"><img class="logo" src="fotos/logo.png" alt="Domo Kids"></a>
+  <button class="sac" type="button" id="abreSacola" aria-label="Abrir sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Sacola <b id="qtd">0</b></button>
+</header>
+
+<main id="inicio">
+<section class="capa">
+  <svg class="nuvem flutuar" style="left:-6px;top:24px;opacity:.55" width="46" height="46" viewBox="0 0 24 24"><path fill="#F5A623" d="m12 2 2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 16.1l-5.8 3.5 1.6-6.5L2.7 8.7l6.7-.5z"/></svg>
+  <svg class="nuvem flutuar" style="right:6px;top:90px;animation-delay:-2s;opacity:.55" width="46" height="46" viewBox="0 0 24 24"><g fill="#E8336E"><circle cx="12" cy="6" r="4"/><circle cx="18" cy="12" r="4"/><circle cx="12" cy="18" r="4"/><circle cx="6" cy="12" r="4"/></g><circle cx="12" cy="12" r="3.2" fill="#0E8A5F"/></svg>
+    <h1><span class="c1">Pequenos</span> detalhes, <span class="c3">grandes</span> <span class="c4">encantos</span></h1>
+  <p class="sub">Moda infantil de 1 a 10 anos, feita para brincar. Escolha o tamanho, monte a sacola e receba em Recife ou em qualquer canto do Brasil.</p>
+  <div class="bts">
+    <a class="bt bt-azul" href="#vitrine">Ver as roupinhas</a>
+    <a class="bt bt-branco" data-zap="Oi! Vim pelo site da Domo Kids e queria ajuda para escolher.">Ajuda para escolher</a>
+  </div>
+  <div class="trio" aria-hidden="true">
+    <div class="ft"><img src="fotos/conjunto-maracuja.jpg" alt=""></div>
+    <div class="ft"><img src="fotos/conjunto-crocodilo.jpg" alt=""></div>
+    <div class="ft"><img src="fotos/vestido-listrado-floral.jpg" alt=""></div>
+  </div>
+  <div class="selos"><span><i style="background:var(--verde)"></i>1 a 10 anos</span><span><i style="background:var(--verde)"></i>Envio para todo o Brasil</span><span><i style="background:var(--verde)"></i>Pix ou cartão</span></div>
+</section>
+
+<svg class="onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF0DF" d="M0 40c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z"/></svg>
+<section class="vit" id="vitrine">
+  <div class="cx">
+    <div class="cab"><h2>Novidades da Domo</h2><p>Toque na roupinha para ver os tamanhos</p></div>
+    <div class="chips" role="group" aria-label="Categorias" id="chips"></div>
+    <div class="idades" role="group" aria-label="Idade" id="idades"></div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+<svg class="onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="transform:rotate(180deg)"><path fill="#FBF0DF" d="M0 40c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z"/></svg>
+
+<section class="porque">
+  <div class="cx">
+    <div class="cab"><h2>Por que a Domo?</h2></div>
+    <div class="bolhas">
+      <div class="bolha"><span class="ic" style="background:#FFE9F0">🌈</span><div><b>Estampas que alegram</b><p>Bichinhos, frutas e flores em tecidos que acompanham a brincadeira.</p></div></div>
+      <div class="bolha"><span class="ic" style="background:#E3F1FB">📏</span><div><b>Tamanho pela idade</b><p>Do 1 ao 10. Na dúvida, a gente ajuda pelo WhatsApp.</p></div></div>
+      <div class="bolha"><span class="ic" style="background:#E6F6EC">📦</span><div><b>De Recife para o Brasil</b><p>Entrega em Recife e envio para qualquer estado.</p></div></div>
+    </div>
+    <div class="medidas">
+      <h3>Guia de tamanhos</h3>
+      <p>Aqui entra a tabela de medidas da Domo, com altura e busto de cada idade, para a mãe acertar o tamanho sem precisar perguntar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="envio">
+  <div class="cx">
+    <div class="mapa">
+      <h3>Entrega e envio</h3>
+      <p>Você escolhe na sacola. O valor já aparece antes de enviar o pedido.</p>
+      <div class="ops"><div>Recife e Região Metropolitana<span>R$ 10,00</span></div><div>Outros estados<span>pelos Correios</span></div><div>Compras acima de R$ 250 em Recife<span>frete grátis</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="fotos/logo.png" alt="Domo Kids">
+  <p>Copyright Domo Kids - <span id="ano">2026</span>. Todos os direitos reservados</p>
+  <p style="margin-top:4px"><a href="https://instagram.com/loja_domo" target="_blank" rel="noopener">@loja_domo</a></p>
+  <a class="vz" href="https://vitrinezap-recife.vercel.app/?ref=domo" target="_blank" rel="noopener">criado com <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h18l-1.6 4.3a2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.6 0 2.4 2.4 0 0 1-4.6 0Z"/><path d="M5 11v6.2c0 .9.7 1.6 1.6 1.6H9l3 2.9 3-2.9h2.4c.9 0 1.6-.7 1.6-1.6V11"/></svg><b>vitrinezap</b></a>
+</footer>
+
+<a class="flutua" data-zap="Oi! Vim pelo site da Domo Kids." aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a>
+
+<div class="vela" id="vela"></div>
+<aside class="folha ficha" id="ficha" aria-hidden="true" role="dialog" aria-label="Detalhes da roupinha">
+  <div class="pega"></div><button class="x" type="button" data-fecha aria-label="Fechar">×</button>
+  <div class="foto"><img id="fFoto" alt=""></div>
+  <div class="in">
+    <h3 id="fNome"></h3><p class="pr" id="fPreco"></p><p class="ds" id="fDesc"></p>
+    <p class="rot">Qual a idade?</p><div class="tams" id="fTams"></div>
+    <p class="aviso" id="fAviso" aria-live="polite"></p>
+    <div class="acoes"><button class="bt bt-sol" type="button" id="fAdd">Colocar na sacola</button><a class="bt bt-branco" id="fDuvida">Tirar dúvida no WhatsApp</a></div>
+  </div>
+</aside>
+<aside class="folha sacola" id="sacola" aria-hidden="true" role="dialog" aria-label="Sacola">
+  <div class="pega"></div><button class="x" type="button" data-fecha aria-label="Fechar">×</button>
+  <div class="in">
+    <h3>Sua sacola</h3>
+    <div id="itens"></div>
+    <div id="fechar">
+      <div class="form">
+        <label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>
+        <label>Para onde vai?<select id="destino"><option value="rmr">Recife e Região Metropolitana · R$ 10,00</option><option value="br">Outro estado · frete pelos Correios</option></select></label>
+        <label id="lbCep" hidden>CEP<input id="cep" inputmode="numeric" placeholder="00000-000"></label>
+        <label>Endereço<input id="endereco" autocomplete="street-address" placeholder="Rua, número e bairro"></label>
+        <label>Pagamento<select id="pag"><option>Pix</option><option>Cartão de crédito</option></select></label>
+      </div>
+      <div class="contas"><div><span>Roupinhas</span><span id="vSub"></span></div><div><span>Entrega</span><span id="vFrete"></span></div><div class="tot"><span>Total</span><span id="vTot"></span></div></div>
+      <a class="bt bt-zap" id="enviar" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Enviar pedido no WhatsApp</a>
+      <small class="nota">Nada é cobrado aqui. A Domo confirma o pedido e o frete pelo WhatsApp.</small>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var ZAP='5581999565635';
+  var T=['1','2','3','4','6','8','10'];
+  var P=[
+    {n:'Conjunto Maracujá',c:'Meninas',p:89.9,s:'Novo',sc:'rosa',f:'fotos/conjunto-maracuja.jpg',d:'Blusinha de alcinha com laço e shortinho em canelado, com estampa de maracujá.',t:['1','2','3','4','6']},
+    {n:'Conjunto Crocodilo',c:'Meninos',p:84.9,s:'Mais vendido',f:'fotos/conjunto-crocodilo.jpg',d:'Camiseta azul-marinho com bolsinho de crocodilo e bermuda estampada "Have a nice day".',t:T},
+    {n:'Vestido Jardim',c:'Meninas',p:99.9,pa:119.9,s:'Oferta',sc:'verde',f:'fotos/vestido-listrado-floral.jpg',d:'Vestido de babados com listras floridas e alcinha de babado. Fresquinho para o verão.',t:['2','3','4','6','8']},
+    {n:'Conjunto Safari',c:'Meninos',p:79.9,f:'fotos/conjunto-safari.jpg',d:'Camiseta preta com bichinhos no peito e bermuda colorida de girafa, tigre e elefante.',t:T}
+  ];
+  var FR={rmr:10,br:null},GRATIS=250;
+  var $=function(s){return document.querySelector(s)};
+  var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var zap=function(t){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t)};
+  function liga(r){(r||document).querySelectorAll('[data-zap]').forEach(function(a){a.href=zap(a.getAttribute('data-zap'));a.target='_blank';a.rel='noopener'})}
+
+  var cat='Tudo',idade='Todas',sacola=[];
+  var CATS=['Tudo','Meninas','Meninos','Conjuntos','Vestidos'];
+  var IDS=['Todas','1 a 3','4 a 6','7 a 10'];
+  $('#chips').innerHTML=CATS.map(function(c){return '<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+c+'</button>'}).join('');
+  $('#idades').innerHTML=IDS.map(function(c){return '<button class="idade" type="button" data-i="'+c+'" aria-pressed="'+(c===idade)+'">'+(c==='Todas'?'Todas as idades':c+' anos')+'</button>'}).join('');
+  function serve(x){
+    var okC=cat==='Tudo'||x.c===cat||(cat==='Conjuntos'&&/Conjunto/.test(x.n))||(cat==='Vestidos'&&/Vestido/.test(x.n));
+    var faixa={'1 a 3':['1','2','3'],'4 a 6':['4','6'],'7 a 10':['8','10']}[idade];
+    var okI=!faixa||x.t.some(function(t){return faixa.indexOf(t)>=0});
+    return okC&&okI}
+  function desenha(){
+    var l=P.filter(serve);
+    $('#grade').innerHTML=l.length?l.map(function(x){var i=P.indexOf(x);
+      return '<button class="card" type="button" data-k="'+i+'"><div class="ft"><img src="'+x.f+'" alt="'+x.n+'" loading="lazy">'+(x.s?'<span class="tag">'+x.s+'</span>':'')+'</div><h3>'+x.n+'</h3><p class="pr">'+brl(x.p)+(x.pa?'<s>'+brl(x.pa)+'</s>':'')+'</p><p class="id">'+x.t[0]+' a '+x.t[x.t.length-1]+' anos</p></button>'}).join('')
+      :'<p style="grid-column:1/-1;text-align:center;color:var(--suave);padding:20px">Nada nessa combinação por enquanto. Chama no WhatsApp que a gente procura para você.</p>'}
+  $('#chips').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;this.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});desenha()};
+  $('#idades').onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;idade=b.dataset.i;this.querySelectorAll('.idade').forEach(function(x){x.setAttribute('aria-pressed',x===b)});desenha()};
+  desenha();
+
+  var vela=$('#vela'),aberto=null;
+  function abre(el){if(aberto)aberto.classList.remove('on');aberto=el;el.classList.add('on');el.setAttribute('aria-hidden','false');vela.classList.add('on');document.documentElement.style.overflow='hidden';el.querySelector('.x').focus()}
+  function fecha(){if(!aberto)return;aberto.classList.remove('on');aberto.setAttribute('aria-hidden','true');aberto=null;vela.classList.remove('on');document.documentElement.style.overflow=''}
+  vela.onclick=fecha;document.querySelectorAll('[data-fecha]').forEach(function(b){b.onclick=fecha});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
+
+  var atual=null,tam=null;
+  $('#grade').addEventListener('click',function(e){var b=e.target.closest('.card');if(!b)return;atual=+b.dataset.k;tam=null;var x=P[atual];
+    $('#fFoto').src=x.f;$('#fFoto').alt=x.n;$('#fNome').textContent=x.n;$('#fPreco').innerHTML=brl(x.p);$('#fDesc').textContent=x.d;$('#fAviso').textContent='';
+    $('#fTams').innerHTML=x.t.map(function(t){return '<button class="tam" type="button" data-t="'+t+'" aria-pressed="false">'+t+'<small>'+(t==='1'?'ano':'anos')+'</small></button>'}).join('');
+    $('#fDuvida').href=zap('Oi! Tenho uma dúvida sobre o '+x.n+'.');$('#fDuvida').target='_blank';$('#fAdd').textContent='Colocar na sacola';abre($('#ficha'))});
+  $('#fTams').onclick=function(e){var b=e.target.closest('.tam');if(!b)return;tam=b.dataset.t;this.querySelectorAll('.tam').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#fAviso').textContent=''};
+  $('#fAdd').onclick=function(){if(!tam){$('#fAviso').textContent='Escolha a idade primeiro.';return}
+    var s=sacola.find(function(s){return s.i===atual&&s.t===tam});if(s)s.q++;else sacola.push({i:atual,t:tam,q:1});
+    conta();this.textContent='Na sacola! 🎉';setTimeout(function(){abre($('#sacola'))},500)};
+
+  function sub(){return sacola.reduce(function(a,s){return a+s.q*P[s.i].p},0)}
+  function frete(){var d=$('#destino').value;if(d==='br')return null;return sub()>=GRATIS?0:FR.rmr}
+  function conta(){
+    var q=sacola.reduce(function(a,s){return a+s.q},0);$('#qtd').textContent=q;
+    $('#itens').innerHTML=sacola.length?sacola.map(function(s,k){var x=P[s.i];return '<div class="it"><img src="'+x.f+'" alt=""><div><b>'+x.n+'</b><small>'+s.t+(s.t==='1'?' ano':' anos')+' · '+brl(x.p)+'</small></div><div class="qt"><button type="button" data-q="'+k+'" data-d="-1" aria-label="Tirar um">−</button><span>'+s.q+'</span><button type="button" data-q="'+k+'" data-d="1" aria-label="Pôr mais um">+</button></div></div>'}).join(''):'<p class="vazio">Sua sacola está vazia. Escolha uma roupinha para começar.</p>';
+    $('#fechar').hidden=!sacola.length;$('#lbCep').hidden=$('#destino').value!=='br';
+    var f=frete();$('#vSub').textContent=brl(sub());$('#vFrete').textContent=f==null?'a calcular':(f?brl(f):'grátis');$('#vTot').textContent=brl(sub()+(f||0))+(f==null?' + frete':'')}
+  $('#itens').onclick=function(e){var b=e.target.closest('[data-q]');if(!b)return;var s=sacola[+b.dataset.q];s.q+=+b.dataset.d;if(s.q<=0)sacola.splice(+b.dataset.q,1);conta()};
+  $('#destino').onchange=conta;
+  $('#abreSacola').onclick=function(){conta();abre($('#sacola'))};
+  $('#enviar').onclick=function(e){e.preventDefault();
+    var f=frete(),l=sacola.map(function(s){var x=P[s.i];return '• '+s.q+'x '+x.n+' ('+s.t+(s.t==='1'?' ano':' anos')+') — '+brl(s.q*x.p)});
+    var dest=$('#destino').value==='br'?'Envio para outro estado'+($('#cep').value.trim()?' · CEP '+$('#cep').value.trim():'')+' (frete a calcular)':'Entrega em Recife/RMR ('+(f?brl(f):'grátis')+')';
+    var end=$('#endereco').value.trim(),nome=$('#nome').value.trim();
+    window.open(zap('Oi! Quero fazer um pedido na Domo Kids:\n\n'+l.join('\n')+'\n\nRoupinhas: '+brl(sub())+'\n'+dest+(end?'\nEndereço: '+end:'')+'\nTotal: '+brl(sub()+(f||0))+(f==null?' + frete':'')+'\nPagamento: '+$('#pag').value+(nome?'\nNome: '+nome:'')),'_blank','noopener')};
+  conta();liga();$('#ano').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
