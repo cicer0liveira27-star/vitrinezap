@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Proposta Connceito · Vitrinezap</title>
-<meta name="theme-color" content="#161616">
+<meta name="theme-color" content="#F6F4F0">
 <link rel="icon" type="image/jpeg" href="loja/fotos/icone.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--grafite:#161616;--pedra:#ECE8E1;--papel:#F7F5F1;--ouro:#FFE400;--tinta:#161616;--suave:#6B665E;--linha:#D8D2C7;--zap:#1FA060;--tit:Oswald,"Anton","Arial Narrow",sans-serif;--txt:Manrope,"Geist",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -75,13 +75,44 @@ h2{font-size:clamp(32px,8vw,48px)}
 .lnk{display:none}
 @media (min-width:700px){.fatos{grid-template-columns:repeat(4,1fr)}.fim .acoes{grid-template-columns:1fr 1fr;max-width:520px}}
 @media print{body{font-size:13px}section{padding:22px 0;break-inside:avoid}.bt{display:none}.lnk{display:block;margin-top:10px;font-weight:700;color:var(--ouro)}.fim .acoes{display:none}}
+
+/* versão leve */
+:root{--grafite:#1B1B1B;--pedra:#F6F4F0;--papel:#FFFFFF;--linha:#E6E1D8;--tit:Outfit,"Geist",system-ui,sans-serif}
+h1,h2,h3{text-transform:none;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.capa{background:var(--pedra);color:var(--tinta);border-bottom:1px solid var(--linha)}
+.capa small{color:var(--suave);letter-spacing:.14em}
+.capa h1{color:var(--tinta)}
+.capa p{color:var(--suave)}
+.assina{border-color:var(--linha);color:var(--suave);border-radius:999px;background:#fff}
+.assina b{color:var(--tinta)}
+.num{letter-spacing:.14em}
+.fatos{border-radius:18px;overflow:hidden}
+.fato b{font-weight:600;font-size:30px}
+.hoje{background:#fff;color:var(--tinta);border-radius:20px;border-left:4px solid var(--ouro)}
+.hoje h3{color:var(--tinta);font-size:22px}
+.hoje ul{color:var(--suave)}
+.coment span{background:var(--pedra);color:var(--tinta);border-radius:999px}
+.coment span b{color:var(--suave)}
+.itens{border-radius:18px;overflow:hidden}
+.demo{background:#fff;color:var(--tinta);border-radius:20px}
+.demo .fotos img{border-radius:12px}
+.demo p{color:var(--suave)}
+.bt{border-radius:999px;text-transform:none;letter-spacing:.01em;font-size:15px}
+.bt-ouro{background:var(--grafite);color:#fff}
+.bt-claro{border-color:var(--linha)}
+.preco{border-radius:20px;border-top:0;border-left:4px solid var(--ouro)}
+.preco small{letter-spacing:.12em}
+.preco .v{border-radius:14px;overflow:hidden}
+.preco .v b{font-weight:600;font-size:32px}
+.crono b{font-weight:600}
+@media print{.lnk{color:var(--tinta)}}
 </style>
 </head>
 <body>
 <main>
 <header class="capa">
   <div class="cx">
-    <img src="loja/fotos/logo-amarelo.png" alt="Connceito Moda Masculina">
+    <img src="loja/fotos/logo-preto.png" alt="Connceito Moda Masculina">
     <small>Proposta comercial · dezembro de 2026</small>
     <h1>A loja online da Connceito</h1>
     <p>Para quem vê o look no Instagram escolher o tamanho, montar a sacola e fechar o pedido sozinho, sem precisar perguntar o preço.</p>
