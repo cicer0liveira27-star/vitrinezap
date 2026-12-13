@@ -1,0 +1,123 @@
+// Painel do administrador da Vitrinezap.
+// POST {acao:'entrar', senha} -> {token}. Com o token: GET -> lojas, cobrança e atividade;
+// POST {acao:'salvar'|'cobrar'|'baixa'|'cancelar'|'desfazer', a, ...}.
+import { readdir } from 'node:fs/promises';
+import { list } from '@vercel/blob';
+import {
+  cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
+  ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
+  criaLinkCobranca, daBaixa, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+} from './_lib.js';
+
+const txt = (v, max = 120) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
+const dinheiro = (v) => { const n = Math.round(Number(String(v).replace(',', '.')) * 100) / 100; return n >= 0 && n < 100000 ? n : 0; };
+const data = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null);
+const PLANOS = { Vitrine: [49, 297], Agenda: [89, 497], 'Catálogo': [99, 597], Completo: [149, 997] };
+
+async function apelidos(base) {
+  const s = new Set(Object.keys(base.clientes));
+  try { (await readdir(new URL('./_lojas/', import.meta.url))).forEach((f) => f.endsWith('.json') && s.add(f.slice(0, -5))); } catch { /* sem sementes */ }
+  try {
+    const { blobs } = await list({ prefix: 'lojas/', limit: 1000 });
+    blobs.forEach((b) => { const m = b.pathname.match(/^lojas\/([a-z0-9-]+)\/dados\.json$/); if (m) s.add(m[1]); });
+  } catch { /* segue */ }
+  return [...s].filter((a) => APELIDO.test(a)).sort();
+}
+
+async function resumo(a, base) {
+  const [d, ct, log] = await Promise.all([dadosInternos(a), conta(a).catch(() => null), atividade(a, 80).catch(() => [])]);
+  const c = base.clientes[a] || null;
+  const ult = (ev) => (log.find((x) => x.ev === ev) || {}).t || null;
+  const trinta = Date.now() - 30 * 86400000;
+  return {
+    a,
+    nome: (c && c.nome) || (d && d.nome) || a,
+    site: SITE + '/clientes/' + a + '/',
+    produtos: d && d.produtos ? d.produtos.length : 0,
+    atualizado: (d && d.atualizado) || null,
+    whatsappLoja: (d && d.whatsapp) || '',
+    checkout: !!(d && d.infinitetag),
+    acesso: ct ? { email: ct.email } : null,
+    ultimoLogin: ult('entrar'),
+    ultimaEdicao: ult('salvou'),
+    logins30: log.filter((x) => x.ev === 'entrar' && Date.parse(x.t) > trinta).length,
+    pedidos30: log.filter((x) => x.ev === 'pedido-online' && Date.parse(x.t) > trinta).length,
+    atividade: log.slice(0, 40),
+    cobranca: c,
+    ...situacao(c),
+  };
+}
+
+export default async function handler(req, res) {
+  cors(res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  res.setHeader('Cache-Control', 'no-store');
+  const b = req.method === 'POST' ? corpo(req) : {};
+
+  if (b.acao === 'entrar') {
+    await espera(700);
+    if (!process.env.ADMIN_SENHA) return responde(res, 503, { erro: 'Falta criar a variável ADMIN_SENHA na Vercel.' });
+    if (!confereAdmin(b.senha || '')) return responde(res, 401, { erro: 'Senha não confere.' });
+    return responde(res, 200, { token: criaTokenAdmin() });
+  }
+  if (!ehAdmin(req)) return responde(res, 401, { erro: 'Entre de novo.' });
+
+  const base = await leCobranca();
+
+  if (req.method === 'GET') {
+    const lojas = await Promise.all((await apelidos(base)).map((a) => resumo(a, base)));
+    return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, lojas });
+  }
+  if (req.method !== 'POST') return responde(res, 405, { erro: 'Método não aceito.' });
+
+  const a = String(b.a || '');
+  if (!APELIDO.test(a)) return responde(res, 400, { erro: 'Loja inválida.' });
+  const c = base.clientes[a] || (base.clientes[a] = { criado: new Date().toISOString(), pagamentos: [], cobrancas: [] });
+
+  try {
+    if (b.acao === 'salvar') {
+      const n = b.dados || {};
+      c.nome = txt(n.nome, 60);
+      c.contato = txt(n.contato, 60);
+      c.whatsapp = String(n.whatsapp || '').replace(/\D/g, '').slice(0, 15);
+      if (c.whatsapp && c.whatsapp.length <= 11) c.whatsapp = '55' + c.whatsapp;
+      c.plano = PLANOS[n.plano] ? n.plano : txt(n.plano, 30);
+      c.mensal = dinheiro(n.mensal);
+      c.implantacao = dinheiro(n.implantacao);
+      c.inicio = data(n.inicio) || c.inicio || hojeISO();
+      c.vence = data(n.vence) || c.vence || somaMes(c.inicio, 1);
+      c.dia = Number(c.vence.slice(8, 10));
+      c.cortesia = !!n.cortesia;
+      c.obs = txt(n.obs, 300);
+    } else if (b.acao === 'cobrar') {
+      if (!(c.mensal > 0) && b.tipo !== 'avulsa') throw new Error('Salve o valor da mensalidade antes de cobrar.');
+      const tipo = b.tipo === 'avulsa' ? 'avulsa' : 'mensal';
+      if (tipo === 'mensal') {
+        const aberta = (c.cobrancas || []).find((x) => x.status === 'aberta' && x.tipo === 'mensal' && x.ref === (c.vence || null));
+        if (aberta) { await salvaCobranca(base); return responde(res, 200, { ok: true, cobranca: aberta, loja: await resumo(a, base) }); }
+      }
+      const cob = await criaLinkCobranca(a, c, { tipo, valor: tipo === 'avulsa' ? dinheiro(b.valor) : c.mensal, descricao: tipo === 'avulsa' ? txt(b.descricao, 60) || 'Vitrinezap' : null });
+      await salvaCobranca(base);
+      return responde(res, 200, { ok: true, cobranca: cob, loja: await resumo(a, base) });
+    } else if (b.acao === 'baixa') {
+      const nsu = b.nsu && (c.cobrancas || []).some((x) => x.nsu === b.nsu && x.status === 'aberta') ? b.nsu : null;
+      daBaixa(a, c, { nsu, valor: dinheiro(b.valor) || c.mensal, via: txt(b.via, 20) || 'manual' });
+    } else if (b.acao === 'cancelar') {
+      const cob = (c.cobrancas || []).find((x) => x.nsu === b.nsu);
+      if (cob && cob.status === 'aberta') cob.status = 'cancelada';
+    } else if (b.acao === 'desfazer') {
+      const p = (c.pagamentos || [])[0];
+      if (!p) throw new Error('Não há pagamento para desfazer.');
+      c.pagamentos.shift();
+      if (p.tipo === 'mensal' && p.ref) c.vence = p.ref;
+      const cob = (c.cobrancas || []).find((x) => x.nsu && x.nsu === p.nsu);
+      if (cob) { cob.status = 'aberta'; delete cob.paga; }
+    } else {
+      return responde(res, 400, { erro: 'Ação desconhecida.' });
+    }
+  } catch (e) {
+    return responde(res, 400, { erro: e.message || 'Não deu certo.' });
+  }
+  await salvaCobranca(base);
+  return responde(res, 200, { ok: true, loja: await resumo(a, base) });
+}

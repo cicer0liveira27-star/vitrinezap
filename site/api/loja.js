@@ -1,5 +1,5 @@
 // GET /api/loja?a=apelido -> dados públicos da loja. PUT /api/loja (com login) -> salva.
-import { cors, responde, corpo, dadosInternos, publico, salvaDados, lojaDoToken } from './_lib.js';
+import { cors, responde, corpo, dadosInternos, publico, salvaDados, lojaDoToken, registra } from './_lib.js';
 
 const txt = (v, max = 300) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
 const longo = (v, max = 900) => (v == null ? '' : String(v).trim().slice(0, max));
@@ -71,6 +71,7 @@ export default async function handler(req, res) {
     const d = limpa(corpo(req), antigo);
     if (!d.produtos.length) return responde(res, 400, { erro: 'Cadastre pelo menos um produto com nome e preço.' });
     await salvaDados(a, d);
+    await registra(a, 'salvou');
     return responde(res, 200, { ok: true, dados: publico(d) });
   }
   return responde(res, 405, { erro: 'Método não aceito.' });

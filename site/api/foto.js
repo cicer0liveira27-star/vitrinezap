@@ -1,6 +1,6 @@
 // POST /api/foto {imagem: "data:image/jpeg;base64,..."} com login -> {url}
 import { put } from '@vercel/blob';
-import { cors, responde, corpo, lojaDoToken } from './_lib.js';
+import { cors, responde, corpo, lojaDoToken, registra } from './_lib.js';
 
 export default async function handler(req, res) {
   cors(res);
@@ -16,5 +16,6 @@ export default async function handler(req, res) {
   const b = await put('lojas/' + a + '/fotos/foto.' + ext, buf, {
     access: 'public', addRandomSuffix: true, contentType: 'image/' + m[1],
   });
+  await registra(a, 'foto');
   return responde(res, 200, { url: b.url });
 }

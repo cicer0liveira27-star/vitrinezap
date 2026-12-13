@@ -1,6 +1,6 @@
 // POST /api/checkout {a, itens:[{i,tam,q}], nome, volta} -> {url} do checkout da InfinitePay.
 // Os preços vêm do cadastro da loja, não do navegador.
-import { cors, responde, corpo, dadosInternos } from './_lib.js';
+import { cors, responde, corpo, dadosInternos, registra } from './_lib.js';
 
 export default async function handler(req, res) {
   cors(res);
@@ -47,5 +47,6 @@ export default async function handler(req, res) {
       : 'Não deu para abrir o pagamento agora. Envie o pedido pelo WhatsApp.';
     return responde(res, 502, { erro: msg });
   }
+  await registra(d.apelido, 'pedido-online');
   return responde(res, 200, { url, pedido: pedido.order_nsu });
 }

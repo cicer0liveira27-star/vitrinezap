@@ -1,5 +1,5 @@
 // POST /api/entrar {a, email, senha} -> {token}
-import { cors, responde, corpo, conta, confereSenha, criaToken, espera, APELIDO } from './_lib.js';
+import { cors, responde, corpo, conta, confereSenha, criaToken, espera, APELIDO, registra } from './_lib.js';
 
 export default async function handler(req, res) {
   cors(res);
@@ -12,7 +12,9 @@ export default async function handler(req, res) {
   const c = await conta(ap);
   if (!c) return responde(res, 404, { erro: 'Essa loja ainda não tem acesso criado. Use "Primeiro acesso".' });
   if (String(email || '').trim().toLowerCase() !== c.email || !confereSenha(senha || '', c)) {
+    await registra(ap, 'entrar-erro');
     return responde(res, 401, { erro: 'E-mail ou senha não conferem.' });
   }
+  await registra(ap, 'entrar');
   return responde(res, 200, { token: criaToken(ap), a: ap });
 }

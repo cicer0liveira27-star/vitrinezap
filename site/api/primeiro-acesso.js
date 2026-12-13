@@ -1,5 +1,5 @@
 // POST /api/primeiro-acesso {a, convite, email, senha} -> cria a conta da dona com o código de convite.
-import { cors, responde, corpo, conta, salvaConta, semente, hashSenha, sha256, criaToken, espera, APELIDO } from './_lib.js';
+import { cors, responde, corpo, conta, salvaConta, semente, hashSenha, sha256, criaToken, espera, APELIDO, registra } from './_lib.js';
 
 export default async function handler(req, res) {
   cors(res);
@@ -20,5 +20,6 @@ export default async function handler(req, res) {
   // Um convite só cria a conta uma vez; um convite novo (trocado pela Vitrinezap) permite refazer o acesso.
   if (atual && atual.convite === d.conviteHash) return responde(res, 409, { erro: 'Esse convite já foi usado. Entre com seu e-mail e senha.' });
   await salvaConta(ap, { email: em, ...hashSenha(senha), convite: d.conviteHash, criada: new Date().toISOString() }, atual ? atual._urls : []);
+  await registra(ap, 'primeiro-acesso');
   return responde(res, 200, { token: criaToken(ap), a: ap });
 }

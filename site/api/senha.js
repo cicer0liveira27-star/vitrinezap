@@ -1,5 +1,5 @@
 // POST /api/senha {atual, nova} com login -> troca a senha.
-import { cors, responde, corpo, conta, salvaConta, confereSenha, hashSenha, lojaDoToken } from './_lib.js';
+import { cors, responde, corpo, conta, salvaConta, confereSenha, hashSenha, lojaDoToken, registra } from './_lib.js';
 
 export default async function handler(req, res) {
   cors(res);
@@ -12,5 +12,6 @@ export default async function handler(req, res) {
   const c = await conta(a);
   if (!c || !confereSenha(atual || '', c)) return responde(res, 401, { erro: 'A senha atual não confere.' });
   await salvaConta(a, { ...c, ...hashSenha(nova) }, c._urls);
+  await registra(a, 'senha');
   return responde(res, 200, { ok: true });
 }

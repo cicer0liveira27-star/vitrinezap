@@ -76,6 +76,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--boia2);outline-offs
 .lin{display:grid;grid-template-columns:1fr 110px auto;gap:8px;margin-top:8px}.lin.u{grid-template-columns:1fr 1.4fr auto}.lin input{margin:0}
 @media(max-width:560px){.lin.u{grid-template-columns:1fr auto}.lin.u input[data-uk=endereco]{grid-column:1}.dupla{grid-template-columns:1fr}.prod{grid-template-columns:1fr}.ft{width:100%;max-width:200px}}
 @media (min-width:760px){.topo{max-width:900px;margin:14px auto 0}}
+.mensal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;padding:12px 16px;border-radius:18px;background:rgba(11,43,38,.06);color:var(--abismo);font:500 14.5px Geist,sans-serif}
+.mensal.forte{background:var(--abismo);color:var(--espuma);padding:14px 16px}
+.mensal.atraso{background:var(--boia2);color:#fff}
+.mensal .bt{min-height:42px;padding:0 18px}
+.mensal.forte .bt{background:linear-gradient(180deg,var(--boia),var(--boia2))}
+.mensal.atraso .bt{background:#fff;color:var(--boia2)}
 </style>
 </head>
 <body>
@@ -116,9 +122,28 @@ function telaEntrar(primeiro){
     chama(primeiro?'/primeiro-acesso/':'/entrar/','POST',dados).then(guarda,function(e){$('#er').textContent=e.message;b.disabled=false})};
 }
 
+function mensalidade(){
+  if(API!=='/api')return;
+  var dm=function(iso){var p=String(iso||'').split('-');return p[2]+'/'+p[1]};
+  var brl=function(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  chama('/minha-conta/','GET').then(function(m){
+    if(!m||!m.st||m.st==='cortesia'||m.st==='sem-plano')return;
+    var txt,forte=m.st!=='em-dia';
+    if(m.st==='atrasado')txt='Sua mensalidade de '+brl(m.mensal)+' venceu em '+dm(m.vence)+'. Pague pelo link, no Pix ou no cartão.';
+    else if(m.st==='vence-logo')txt='Sua mensalidade de '+brl(m.mensal)+(m.dias===0?' vence hoje.':' vence em '+m.dias+(m.dias===1?' dia':' dias')+' ('+dm(m.vence)+').');
+    else txt='Mensalidade em dia. Próximo vencimento: '+dm(m.vence)+'.';
+    var el=document.createElement('div');el.className='mensal'+(forte?' forte':'')+(m.st==='atrasado'?' atraso':'');
+    el.setAttribute('role','status');
+    el.innerHTML='<span>'+esc(txt)+'</span>'+(forte?'<button class="bt bt-p" type="button" id="pagar">Pagar agora</button>':'');
+    var alvo=$('#app .cx')||$('#app');alvo.insertBefore(el,alvo.firstChild);
+    var b=$('#pagar');if(b)b.onclick=function(){b.disabled=true;b.textContent='Abrindo…';
+      chama('/minha-conta/','POST',{}).then(function(r){if(r.link)location.href=r.link;else throw new Error('Link indisponível.')}).catch(function(e){b.disabled=false;b.textContent='Pagar agora';alert(e.message)})};
+  },function(){});
+}
+
 function abreEditor(){
   $('#app').innerHTML='<div class="cx"><p>Carregando sua loja…</p></div>';
-  fetch(API+'/loja/?painel=1&a='+encodeURIComponent(sessao.a)).then(function(r){return r.json()}).then(function(d){D=d;if(!D.produtos)D.produtos=[];editor()},function(){$('#app').innerHTML='<div class="cx"><p>Não deu para abrir sua loja. Recarregue a página.</p></div>'});
+  fetch(API+'/loja/?painel=1&a='+encodeURIComponent(sessao.a)).then(function(r){return r.json()}).then(function(d){D=d;if(!D.produtos)D.produtos=[];editor();mensalidade()},function(){$('#app').innerHTML='<div class="cx"><p>Não deu para abrir sua loja. Recarregue a página.</p></div>'});
 }
 
 var linhas=function(a){return (a||[]).join('\n')};
