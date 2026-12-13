@@ -5,173 +5,343 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Proposta Concept Moda Fitness · Vitrinezap</title>
-<meta name="theme-color" content="#2E1A4F">
+<meta name="theme-color" content="#1C0838">
 <link rel="icon" type="image/jpeg" href="loja/fotos/icone.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@300;400;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{--roxo:#65439D;--uva:#2E1A4F;--lilas:#EEE7F8;--lilas2:#DCCEF0;--rosa:#E85AA8;--tinta:#1F1630;--suave:#6E6480;--linha:#E7E0F0;--zap:#1FA060;--disp:"Josefin Sans","Geist",system-ui,sans-serif;--txt:"DM Sans","Geist",system-ui,sans-serif}
+:root{--roxo:#570BA6;--roxo2:#7B3FD0;--noite:#1C0838;--noite2:#2A0F52;--lilas:#F3ECFC;--lilas2:#E2D3F7;--rosa:#E85AA8;--tinta:#1A1028;--suave:#6B5F7E;--linha:#E9E0F5;--zap:#1FA060;
+  --serif:"Marcellus","Cormorant",Georgia,serif;--larga:"Josefin Sans",system-ui,sans-serif;--txt:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 body{margin:0;background:#fff;color:var(--tinta);font:400 16px/1.6 var(--txt);-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-family:var(--disp);font-weight:300;line-height:1.08;color:var(--uva)}
-p{margin:0}a{color:inherit}
-a:focus-visible{outline:2px solid var(--roxo);outline-offset:3px;border-radius:8px}
-.cx{max-width:720px;margin:0 auto;padding:0 20px}
-.capa{position:relative;background:var(--uva);color:#fff;text-align:center;overflow:hidden;padding:44px 0 0}
-.capa .logo{width:min(320px,78%);margin:0 auto;display:block}
-.capa small{display:block;margin-top:24px;font:600 12px var(--txt);letter-spacing:.2em;text-transform:uppercase;color:#CFC2E6}
-.capa h1{margin-top:10px;color:#fff;font-size:clamp(38px,10vw,62px)}
-.capa p{margin:14px auto 0;max-width:500px;color:#CFC2E6}
-.assina{margin-top:22px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px 8px 8px;font:500 13.5px var(--txt);color:#CFC2E6}
-.assina img{width:28px;height:28px}
-.assina b{color:#fff}
-.capa .fotos{margin-top:34px;display:flex;justify-content:center;gap:10px;padding:0 10px}
-.capa .fotos img{width:31%;max-width:200px;aspect-ratio:3/4.2;object-fit:cover;object-position:center 25%;border-radius:20px 20px 0 0}
-section{padding:46px 0}
-.num{display:block;font:600 11.5px var(--txt);letter-spacing:.2em;text-transform:uppercase;color:var(--rosa);margin-bottom:8px}
-h2{font-size:clamp(30px,8vw,44px)}
-.lead{margin-top:12px;color:var(--suave)}
-.hoje{margin-top:20px;background:var(--lilas);border-radius:22px;padding:22px}
-.hoje h3{font-size:24px}
-.hoje ul{margin:12px 0 0;padding-left:18px;display:grid;gap:8px;color:var(--suave);font-size:15.5px}
-.itens{margin-top:20px;display:grid;gap:10px}
-.item{display:grid;grid-template-columns:46px 1fr;gap:14px;background:#fff;border:1px solid var(--linha);border-radius:20px;padding:16px}
-.item i{width:46px;height:46px;border-radius:50%;background:var(--lilas);display:grid;place-items:center;font:300 22px var(--disp);font-style:normal;color:var(--roxo)}
-.item b{display:block;font-weight:600}
-.item span{display:block;margin-top:2px;color:var(--suave);font-size:15px}
-.demo{margin-top:20px;background:var(--uva);color:#fff;border-radius:26px;padding:22px;text-align:center}
-.demo .cel{width:min(240px,70%);margin:0 auto 18px;aspect-ratio:9/19;border-radius:36px;border:8px solid #120A22;overflow:hidden;background:#fff}
-.demo .cel iframe{width:390px;height:844px;border:0;transform:scale(.574);transform-origin:0 0;pointer-events:none}
-.demo p{color:#CFC2E6}
-.bt{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:999px;font:600 15px var(--txt);text-decoration:none}
-.bt-branco{background:#fff;color:var(--uva)}
-.bt-roxo{background:var(--roxo);color:#fff}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:.005em}
+p{margin:0}a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rosa);outline-offset:3px;border-radius:10px}
+.cx{max-width:760px;margin:0 auto;padding:0 22px}
+.rot{display:block;font:400 12.5px var(--larga);letter-spacing:.34em;text-transform:uppercase;color:var(--roxo);margin-bottom:14px}
+h2{font-size:clamp(34px,9vw,54px);color:var(--noite)}
+.lead{margin-top:14px;color:var(--suave);font-size:17px;max-width:520px}
+section{padding:72px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* capa */
+.capa{position:relative;isolation:isolate;min-height:100svh;background:var(--noite);color:#fff;overflow:hidden;padding:40px 0 0;display:flex;flex-direction:column}
+.capa::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 45% at 50% 8%,rgba(123,63,208,.55),transparent 70%),radial-gradient(50% 40% at 90% 85%,rgba(232,90,168,.25),transparent 70%)}
+.capa::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.capa .topo{display:flex;justify-content:space-between;align-items:center;font:400 11.5px var(--larga);letter-spacing:.28em;text-transform:uppercase;color:#C9B6EA}
+.capa .topo img{width:26px;height:26px;border-radius:50%}
+.capa .marca{width:min(560px,88%);margin:56px auto 0;opacity:0;animation:surge 1.2s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.capa h1{margin:30px auto 0;max-width:560px;text-align:center;font-size:clamp(30px,8vw,46px);color:#fff;opacity:0;animation:sobe .9s cubic-bezier(.2,.8,.2,1) .55s forwards}
+.capa .sub{margin:14px auto 0;max-width:420px;text-align:center;color:#C9B6EA;font-size:16.5px;opacity:0;animation:sobe .9s cubic-bezier(.2,.8,.2,1) .7s forwards}
+.leque{position:relative;margin-top:auto;height:330px;padding-top:40px}
+.leque img{position:absolute;bottom:-40px;left:50%;width:min(210px,44vw);aspect-ratio:3/4.3;object-fit:cover;object-position:center 22%;border-radius:22px;border:5px solid rgba(255,255,255,.95);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);opacity:0}
+.leque .f1{transform:translateX(-50%);z-index:3;animation:f1 1s cubic-bezier(.2,.9,.2,1) .85s forwards}
+.leque .f2{transform:translateX(-118%) rotate(-9deg);z-index:2;animation:f2 1.1s cubic-bezier(.3,1.3,.5,1) 1.05s forwards}
+.leque .f3{transform:translateX(18%) rotate(9deg);z-index:2;animation:f3 1.1s cubic-bezier(.3,1.3,.5,1) 1.05s forwards}
+@keyframes surge{from{opacity:0;filter:blur(8px);transform:scale(.96)}to{opacity:1;filter:none;transform:none}}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes f1{from{opacity:0;transform:translateX(-50%) translateY(90px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes f2{from{opacity:0;transform:translateX(-50%) translateY(60px) rotate(0)}to{opacity:1;transform:translateX(-118%) rotate(-9deg)}}
+@keyframes f3{from{opacity:0;transform:translateX(-50%) translateY(60px) rotate(0)}to{opacity:1;transform:translateX(18%) rotate(9deg)}}
+
+/* faixa de fotos */
+.faixa{background:var(--noite);padding:56px 0 18px;overflow:hidden}
+.faixa .trilho{display:flex;gap:12px;width:max-content;animation:roda 48s linear infinite}
+.faixa img{width:150px;height:200px;object-fit:cover;object-position:center 25%;border-radius:16px}
+@keyframes roda{to{transform:translateX(-50%)}}
+.faixa p{margin-top:16px;text-align:center;font:400 12px var(--larga);letter-spacing:.3em;text-transform:uppercase;color:#9C86C4}
+
+/* o que vimos: posts */
+.posts{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.post{margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--linha),0 18px 34px -26px rgba(28,8,56,.5)}
+.post img{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:center 25%}
+.post div{padding:12px 13px 14px}
+.post q{display:block;font:500 13.5px/1.4 var(--txt);color:var(--tinta);quotes:"“" "”"}
+.post small{display:block;margin-top:6px;font-size:12px;color:var(--suave)}
+.post.alto{grid-row:span 2}
+.post.alto img{aspect-ratio:1/1.55}
+.leitura{margin-top:26px;border-left:3px solid var(--roxo);padding:4px 0 4px 18px;font:400 21px/1.4 var(--serif);color:var(--noite)}
+
+/* antes e depois */
+.troca{background:var(--lilas)}
+.lados{margin-top:30px;display:grid;gap:16px}
+.lado{border-radius:26px;padding:22px;background:#fff;box-shadow:0 0 0 1px var(--linha)}
+.lado h3{font:600 12px var(--larga);letter-spacing:.26em;text-transform:uppercase;color:var(--suave)}
+.dms{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.dm{align-self:flex-start;background:#F1EEF5;border-radius:18px 18px 18px 5px;padding:8px 13px;font-size:14.5px;color:var(--tinta)}
+.dm:nth-child(even){margin-left:20px}
+.dm small{display:block;font-size:11px;color:var(--suave)}
+.lado.depois{background:var(--noite);color:#fff;box-shadow:none}
+.lado.depois h3{color:#C9B6EA}
+.zap{margin-top:14px;background:#DCF8C6;color:#1B2A1B;border-radius:18px 18px 5px 18px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+.zap small{display:block;text-align:right;font-size:11px;color:#5C735C;margin-top:4px}
+.lado.depois p{margin-top:12px;color:#C9B6EA;font-size:14.5px}
+
+/* loja ao vivo */
+.ao-vivo{position:relative;background:var(--noite);color:#fff;overflow:hidden;isolation:isolate}
+.ao-vivo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 40% at 50% 55%,rgba(123,63,208,.5),transparent 70%)}
+.ao-vivo h2{color:#fff}
+.ao-vivo .lead{color:#C9B6EA}
+.palco{margin-top:34px;display:grid;justify-items:center;gap:22px}
+.cel{position:relative;width:272px;height:588px;border-radius:46px;padding:10px;background:linear-gradient(145deg,#3A1A66,#12051F);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 50px 80px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(123,63,208,.6)}
+.cel .tela{width:100%;height:100%;border-radius:37px;overflow:hidden;background:#fff}
+.cel iframe{width:390px;height:813px;border:0;transform:scale(.6462);transform-origin:0 0}
+.dicas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
+.dicas li{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 14px;font-size:13.5px;color:#E7DCF8}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 26px;border-radius:999px;font:600 15.5px var(--txt);transition:transform .15s}
+.bt:active{transform:scale(.97)}
+.bt-branco{background:#fff;color:var(--noite)}
 .bt-zap{background:var(--zap);color:#fff}
-.bt-linha{border:1.5px solid var(--lilas2);color:var(--uva)}
-.demo .bt{margin-top:16px;width:100%}
-.preco{margin-top:20px;border-radius:24px;padding:24px 22px;background:var(--lilas)}
-.preco small{font:600 11.5px var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
-.preco h3{margin-top:4px;font-size:30px}
-.preco .v{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.preco .v div{background:#fff;border-radius:16px;padding:14px}
-.preco .v b{display:block;font:700 30px var(--txt);color:var(--roxo);letter-spacing:-.02em}
-.preco .v span{display:block;margin-top:4px;font-size:13.5px;color:var(--suave)}
-.preco ul{margin:16px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px}
-.preco .obs{margin-top:14px;font-size:13.5px;color:var(--suave)}
-.crono{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.crono li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
-.crono b{color:var(--roxo)}
-.fim{text-align:center;padding-bottom:60px}
-.fim .acoes{margin:22px auto 0;display:grid;gap:10px;max-width:380px}
-.fim .quem{margin-top:24px;font-size:14px;color:var(--suave)}
-.fim .quem img{width:40px;display:block;margin:0 auto 6px}
-.fim .quem b{color:var(--tinta)}
+.bt-linha{box-shadow:inset 0 0 0 1.5px var(--lilas2);color:var(--noite)}
+
+/* recursos */
+.rec{margin-top:30px;display:grid;gap:14px}
+.r{border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--linha);padding:22px;overflow:hidden}
+.r h3{font-size:25px;color:var(--noite)}
+.r p{margin-top:6px;color:var(--suave);font-size:15px}
+.r .ui{margin-top:18px}
+.r.escuro{background:var(--roxo);box-shadow:none;color:#fff}
+.r.escuro h3{color:#fff}.r.escuro p{color:#E2D3F7}
+.bolas{display:flex;gap:12px}
+.bolas span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--suave)}
+.bolas i{width:58px;height:58px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--roxo),var(--rosa),#B79AE6,var(--roxo))}
+.bolas img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 22%;border:3px solid #fff}
+.cores{display:flex;align-items:center;gap:14px}
+.cores .foto{width:110px;height:130px;border-radius:16px;background:url(loja/fotos/gringa-cores.jpg) no-repeat;background-size:250%;background-position:0% 45%;animation:cores 8s steps(1) infinite}
+@keyframes cores{0%{background-position:0% 45%}25%{background-position:31% 45%}50%{background-position:63% 45%}75%{background-position:98% 45%}}
+.cores .bs{display:flex;gap:8px;flex-wrap:wrap}
+.cores .bs i{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--lilas2)}
+.frete{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:14px}
+.frete .barra{margin-top:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+.frete .barra i{display:block;height:100%;width:64%;border-radius:4px;background:linear-gradient(90deg,#fff,var(--rosa))}
+.painel{display:grid;gap:8px}
+.painel>div{display:flex;align-items:center;gap:10px;background:var(--lilas);border-radius:14px;padding:8px}
+.painel img{width:40px;height:46px;border-radius:9px;object-fit:cover;object-position:center 20%}
+.painel b{font-size:13.5px;display:block}.painel span{display:block;font-size:12px;color:var(--suave)}
+.painel em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;background:#fff;border-radius:8px;padding:4px 8px}
+.painel em.off{color:#B3245E}
+
+/* investimento */
+.inv{background:var(--lilas)}
+.preco{margin-top:30px;position:relative;isolation:isolate;overflow:hidden;border-radius:30px;background:var(--noite);color:#fff;padding:30px 24px 26px}
+.preco::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 100% 0%,rgba(123,63,208,.6),transparent 70%)}
+.preco small{font:400 12px var(--larga);letter-spacing:.3em;text-transform:uppercase;color:#C9B6EA}
+.preco h3{margin-top:6px;font-size:32px}
+.valores{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid rgba(255,255,255,.16);padding:18px 0}
+.valores b{display:block;font:400 clamp(40px,11vw,58px)/1 var(--serif);letter-spacing:-.01em}
+.valores span{display:block;margin-top:6px;font-size:13.5px;color:#C9B6EA}
+.preco ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
+.preco li{display:flex;gap:10px}
+.preco li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--rosa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.preco .obs{margin-top:18px;font-size:13.5px;color:#C9B6EA}
+
+/* prazo */
+.linha-tempo{margin:30px 0 0;padding:0;list-style:none;position:relative}
+.linha-tempo::before{content:"";position:absolute;left:21px;top:8px;bottom:30px;width:2px;background:linear-gradient(var(--roxo),var(--rosa))}
+.linha-tempo li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:22px}
+.linha-tempo i{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--roxo);display:grid;place-items:center;font:400 18px var(--serif);font-style:normal;color:var(--roxo)}
+.linha-tempo b{display:block;font:600 12px var(--larga);letter-spacing:.24em;text-transform:uppercase;color:var(--roxo);padding-top:4px}
+.linha-tempo span{display:block;margin-top:3px;color:var(--tinta)}
+
+/* fim */
+.fim{position:relative;isolation:isolate;background:var(--noite);color:#fff;text-align:center;overflow:hidden;padding:80px 0 70px}
+.fim::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 50% 0%,rgba(123,63,208,.55),transparent 70%)}
+.fim .marca{width:min(300px,70%);margin:0 auto 30px}
+.fim h2{color:#fff}
+.fim .lead{margin:14px auto 0;color:#C9B6EA}
+.fim .acoes{margin:28px auto 0;display:grid;gap:10px;max-width:380px}
+.fim .bt-linha{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);color:#fff}
+.quem{margin-top:36px;display:inline-flex;align-items:center;gap:12px;text-align:left;font-size:14px;color:#C9B6EA}
+.quem img{width:44px;height:44px}
+.quem b{display:block;color:#fff}
 .lnk{display:none}
-@media (min-width:700px){.fim .acoes{grid-template-columns:1fr 1fr;max-width:520px}}
-@media print{body{font-size:13px}section{padding:22px 0;break-inside:avoid}.bt,.demo .cel{display:none}.lnk{display:block;margin-top:10px;font-weight:700;color:#fff}.fim .acoes{display:none}}
+
+@media (min-width:760px){
+  .posts{grid-template-columns:repeat(3,1fr)}
+  .lados{grid-template-columns:1fr 1fr}
+  .rec{grid-template-columns:1fr 1fr}
+  .leque{height:400px}
+  .leque img{width:240px}
+  .fim .acoes{grid-template-columns:1fr 1fr;max-width:520px}
+}
+@media print{
+  @page{margin:0}
+  *{animation:none!important}
+  .capa .marca,.capa h1,.capa .sub,.leque img{opacity:1}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .capa{min-height:auto;padding-bottom:0}.leque{height:300px}
+  .faixa{display:none}
+  section{padding:40px 0}
+  .r,.post,.lado,.preco,.linha-tempo li{break-inside:avoid}
+  .cel,.bt,.dicas,.fim .acoes{display:none}
+  .lnk{display:block;margin-top:6px;font-weight:600;color:#fff;font-size:15px}
+}
 </style>
 </head>
 <body>
 <main>
 <header class="capa">
-  <div class="cx">
-    <img class="logo" src="loja/fotos/logo-branco.png" alt="Concept Moda Fitness">
-    <small>Proposta comercial · dezembro de 2026</small>
+  <div class="cx" style="width:100%">
+    <div class="topo"><span>Proposta · Dezembro 2026</span><img src="/assets/logo-3d-96.webp" alt="Vitrinezap"></div>
+    <img class="marca" src="loja/fotos/logo-branco.png" alt="Concept Moda Fitness">
     <h1>A loja online da Concept</h1>
-    <p>Para quem se apaixona pelo conjunto no Instagram escolher a cor e o tamanho, montar a sacola e finalizar no WhatsApp, sem esperar resposta.</p>
-    <span class="assina"><img src="/assets/logo-3d-96.webp" alt="">Preparada por <b>Vitrinezap</b> · Recife</span>
+    <p class="sub">Para a cliente que se apaixona pelo conjunto no Instagram escolher a cor, o tamanho e finalizar no WhatsApp sem esperar resposta.</p>
   </div>
-  <div class="fotos" aria-hidden="true"><img src="loja/fotos/pink-power.jpg" alt=""><img src="loja/fotos/move-summer.jpg" alt=""><img src="loja/fotos/manteiga.jpg" alt=""></div>
+  <div class="leque" aria-hidden="true">
+    <img class="f2" src="loja/fotos/pink-power.jpg" alt="">
+    <img class="f3" src="loja/fotos/manteiga.jpg" alt="">
+    <img class="f1" src="loja/fotos/move-summer.jpg" alt="">
+  </div>
 </header>
 
+<div class="faixa" aria-hidden="true">
+  <div class="trilho" id="trilho"></div>
+  <p>Peças do feed da Concept</p>
+</div>
+
 <section>
   <div class="cx">
-    <span class="num">O que vimos</span>
-    <h2>Os conjuntos já fazem sucesso. Falta um lugar para comprar.</h2>
-    <div class="hoje">
-      <h3>No feed de vocês</h3>
-      <ul>
-        <li>O Gringa sai em quatro cores e o casaco em três, mas a cliente precisa perguntar qual tem no tamanho dela.</li>
-        <li>Pink Power, Poliana, Manteiga, Macaquinho Deusa: cada lançamento vira um post que desce no feed em poucos dias.</li>
-        <li>Preço, cor e tamanho só saem quando alguém responde o direct.</li>
-      </ul>
+    <span class="rot">O que vimos</span>
+    <h2>Os conjuntos já fazem sucesso.</h2>
+    <p class="lead">As legendas de vocês dizem isso melhor que a gente.</p>
+    <div class="posts">
+      <figure class="post alto"><img src="loja/fotos/gringa-cores.jpg" alt="Conjunto Gringa em quatro cores" loading="lazy"><div><q>Conjunto das gringas disponível na Concept</q><small>21 de novembro</small></div></figure>
+      <figure class="post"><img src="loja/fotos/manteiga.jpg" alt="Conjunto amarelo manteiga" loading="lazy"><div><q>Nosso amarelo manteiga é sucesso por aqui!</q><small>25 de setembro</small></div></figure>
+      <figure class="post"><img src="loja/fotos/poliana.jpg" alt="Conjunto Poliana" loading="lazy"><div><q>O nosso conjunto Poliana é SUCESSO!</q><small>2 de dezembro</small></div></figure>
+      <figure class="post"><img src="loja/fotos/casaco.jpg" alt="Casaco importado" loading="lazy"><div><q>Nosso casaco importado é sucesso</q><small>24 de setembro</small></div></figure>
+      <figure class="post"><img src="loja/fotos/macaquinho-deusa.jpg" alt="Macaquinho Deusa" loading="lazy"><div><q>Macaquinho deuso disponível em loja esse sábado</q><small>6 de novembro</small></div></figure>
+    </div>
+    <p class="leitura">A vontade de comprar já existe. Falta um lugar onde a cliente veja preço, cor e tamanho e compre na hora.</p>
+  </div>
+</section>
+
+<section class="troca">
+  <div class="cx">
+    <span class="rot">O que muda</span>
+    <h2>Do direct ao pedido pronto.</h2>
+    <div class="lados">
+      <div class="lado">
+        <h3>Hoje</h3>
+        <div class="dms">
+          <span class="dm">Quanto tá o Gringa? <small>direct</small></span>
+          <span class="dm">Tem o rosa no M? <small>direct</small></span>
+          <span class="dm">E o casaco, tem preto? <small>direct</small></span>
+          <span class="dm">Qual o Pix? <small>direct</small></span>
+        </div>
+      </div>
+      <div class="lado depois">
+        <h3>Com a loja</h3>
+        <div class="zap">Oi! Quero fazer um pedido na Concept Moda Fitness:<br>• 1x Conjunto Gringa (Rosa) · M<br>• 1x Casaco importado (Preto) · M<br><b>Total: R$ 359,80</b><br>Retirada na loja · Pix<small>agora ✓✓</small></div>
+        <p>A cliente escolhe sozinha. Vocês só confirmam e separam a peça.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section style="background:var(--lilas)">
-  <div class="cx">
-    <span class="num">O que vamos entregar</span>
-    <h2>Uma loja com o jeito da Concept.</h2>
-    <div class="itens">
-      <div class="item"><i>1</i><div><b>Looks em stories</b><span>Os lançamentos abrem em tela cheia, como no Instagram, com o botão "Quero esse look" em cada um.</span></div></div>
-      <div class="item"><i>2</i><div><b>A cor é sua</b><span>A cliente toca na cor e a foto mostra o conjunto naquela cor. Perfeito para o Gringa e os casacos.</span></div></div>
-      <div class="item"><i>3</i><div><b>Sacola que finaliza no WhatsApp</b><span>Peças, cores, tamanhos e total chegam numa mensagem só. A Concept confirma e combina o pagamento.</span></div></div>
-      <div class="item"><i>4</i><div><b>Barra de frete grátis</b><span>"Faltam R$ 40 para o frete grátis": a cliente vê quanto falta e leva mais uma peça. Vocês definem o valor.</span></div></div>
-      <div class="item"><i>5</i><div><b>Favoritos</b><span>A cliente guarda as peças com um coração e volta depois para fechar.</span></div></div>
-      <div class="item"><i>6</i><div><b>Painel no celular e link da bio</b><span>Vocês cadastram lançamentos, trocam fotos e preços e escondem o que esgotou. O link da bio abre a loja.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="cx">
-    <span class="num">Veja funcionando</span>
-    <h2>Montamos uma amostra com as peças de vocês.</h2>
-    <div class="demo">
-      <div class="cel"><iframe src="loja/" title="Loja de demonstração da Concept" loading="lazy" tabindex="-1"></iframe></div>
-      <p>Abra no celular: toque nos stories, troque a cor do Gringa, favorite uma peça e monte a sacola. Os preços são ilustrativos e os pedidos de teste chegam na Vitrinezap.</p>
-      <a class="bt bt-branco" href="loja/">Abrir a loja de demonstração</a>
+<section class="ao-vivo">
+  <div class="cx" style="text-align:center">
+    <span class="rot" style="color:#C9B6EA">Veja funcionando</span>
+    <h2>A loja já está montada.</h2>
+    <p class="lead" style="margin-inline:auto">Com as peças de vocês. Toque e navegue aqui mesmo, ou abra em tela cheia.</p>
+    <div class="palco">
+      <div class="cel"><div class="tela"><iframe src="loja/" title="Loja de demonstração da Concept" loading="lazy"></iframe></div></div>
+      <ul class="dicas"><li>Toque nos stories</li><li>Troque a cor do Gringa</li><li>Favorite uma peça</li><li>Monte a sacola</li></ul>
+      <a class="bt bt-branco" href="loja/">Abrir em tela cheia</a>
       <span class="lnk">vitrinezap-recife.vercel.app/propostas/concept/loja</span>
+      <p style="font-size:13px;color:#9C86C4">Preços ilustrativos. Pedidos de teste chegam na Vitrinezap.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="cx">
-    <span class="num">Investimento</span>
+    <span class="rot">O que vamos entregar</span>
+    <h2>Uma loja com o jeito da Concept.</h2>
+    <div class="rec">
+      <article class="r">
+        <h3>Looks em stories</h3>
+        <p>Os lançamentos abrem em tela cheia, como no Instagram, com o botão "Quero esse look".</p>
+        <div class="ui bolas" aria-hidden="true"><span><i><img src="loja/fotos/move-summer.jpg" alt=""></i>Lançamentos</span><span><i><img src="loja/fotos/gringa.jpg" alt=""></i>Gringa</span><span><i><img src="loja/fotos/pink-power.jpg" alt=""></i>Pink</span><span><i><img src="loja/fotos/sport-listras.jpg" alt=""></i>Sport</span></div>
+      </article>
+      <article class="r">
+        <h3>A cor é sua</h3>
+        <p>A cliente toca na cor e a foto mostra o conjunto naquela cor.</p>
+        <div class="ui cores" aria-hidden="true"><div class="foto"></div><div class="bs"><i style="background:#5B3A2B"></i><i style="background:#1D1B20"></i><i style="background:#E9E4D8"></i><i style="background:#F2A6C4"></i></div></div>
+      </article>
+      <article class="r escuro">
+        <h3>Frete grátis que vende mais</h3>
+        <p>A cliente vê quanto falta e leva mais uma peça. Vocês definem o valor.</p>
+        <div class="ui frete" aria-hidden="true">Faltam <b>R$ 109,10</b> para o frete grátis<div class="barra"><i></i></div></div>
+      </article>
+      <article class="r">
+        <h3>Painel no celular</h3>
+        <p>Vocês cadastram lançamentos, trocam preços e escondem o que esgotou.</p>
+        <div class="ui painel" aria-hidden="true">
+          <div><img src="loja/fotos/poliana.jpg" alt=""><div><b>Conjunto Poliana</b><span>P, M, G, GG</span></div><em>R$ 139,90</em></div>
+          <div><img src="loja/fotos/bloom-rosa.jpg" alt=""><div><b>Conjunto Bloom</b><span>M, G</span></div><em class="off">Esgotado</em></div>
+        </div>
+      </article>
+    </div>
+    <p class="lead" style="margin-top:22px">Também entram favoritos com coração, retirada na loja ou entrega, e o link da bio abrindo a loja.</p>
+  </div>
+</section>
+
+<section class="inv">
+  <div class="cx">
+    <span class="rot">Investimento</span>
     <h2>Preço fechado, sem taxa por venda.</h2>
     <div class="preco">
       <small>Plano Catálogo</small>
       <h3>Loja online Concept</h3>
-      <div class="v"><div><b>R$ 597</b><span>implantação, em 2x de R$ 298,50</span></div><div><b>R$ 99</b><span>por mês, a partir da entrega</span></div></div>
+      <div class="valores"><div><b>R$ 597</b><span>implantação, em 2x de R$ 298,50</span></div><div><b>R$ 99</b><span>por mês, a partir da entrega</span></div></div>
       <ul>
         <li>Loja com stories, cores, favoritos e barra de frete grátis</li>
-        <li>Cadastro inicial das peças a partir das fotos e preços que vocês mandarem</li>
+        <li>Cadastro inicial das peças com as fotos e preços que vocês mandarem</li>
         <li>Sacola que finaliza no WhatsApp, com retirada ou entrega</li>
         <li>Painel com login para cadastrar e editar</li>
-        <li>Hospedagem, suporte e ajustes pelo WhatsApp inclusos na mensalidade</li>
+        <li>Hospedagem, suporte e ajustes inclusos na mensalidade</li>
       </ul>
-      <p class="obs">Primeira parcela na aprovação e segunda na entrega. Fidelidade de 6 meses; depois, cancela avisando com 30 dias. Domínio próprio (como conceptfitness.com.br) opcional: R$ 80 mais a taxa anual do registro, no nome de vocês. Se quiserem receber pelo site também, o checkout da InfinitePay (Pix e cartão em até 12x) pode ser ligado depois.</p>
+      <p class="obs">Primeira parcela na aprovação e segunda na entrega. Fidelidade de 6 meses; depois, cancela avisando com 30 dias. Domínio próprio opcional: R$ 80 mais a taxa anual do registro, no nome de vocês. O checkout da InfinitePay (Pix e cartão em até 12x) pode ser ligado depois.</p>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section>
   <div class="cx">
-    <span class="num">Prazo</span>
-    <h2>Loja no ar em 7 a 10 dias úteis.</h2>
-    <ol class="crono">
-      <li><b>Dia 1</b><span>Aprovação, primeira parcela e envio das fotos, cores, preços e tamanhos.</span></li>
-      <li><b>Dias 2 a 5</b><span>Montamos a loja, os stories e as cores de cada conjunto.</span></li>
-      <li><b>Dias 6 a 8</b><span>Vocês testam no celular e pedem os ajustes.</span></li>
-      <li><b>Dias 7 a 10</b><span>Loja no ar, link na bio e treinamento rápido do painel.</span></li>
+    <span class="rot">Prazo</span>
+    <h2>No ar em 7 a 10 dias úteis.</h2>
+    <ol class="linha-tempo">
+      <li><i>1</i><div><b>Dia 1</b><span>Aprovação, primeira parcela e envio das fotos, cores, preços e tamanhos.</span></div></li>
+      <li><i>2</i><div><b>Dias 2 a 5</b><span>Montamos a loja, os stories e as cores de cada conjunto.</span></div></li>
+      <li><i>3</i><div><b>Dias 6 a 8</b><span>Vocês testam no celular e pedem os ajustes.</span></div></li>
+      <li><i>4</i><div><b>Dias 7 a 10</b><span>Loja no ar, link na bio e treinamento rápido do painel.</span></div></li>
     </ol>
   </div>
 </section>
 
 <section class="fim">
   <div class="cx">
+    <img class="marca" src="loja/fotos/logo-branco.png" alt="Concept Moda Fitness">
     <h2>Vamos colocar a Concept na vitrine?</h2>
     <p class="lead">Proposta válida até 23 de dezembro de 2026.</p>
     <div class="acoes">
       <a class="bt bt-zap" href="https://wa.me/5581999565635?text=Oi!%20Vi%20a%20proposta%20da%20loja%20online%20da%20Concept.">Falar com a Vitrinezap</a>
-      <a class="bt bt-linha" href="loja/">Ver a loja de demonstração</a>
+      <a class="bt bt-linha" href="loja/">Ver a loja</a>
     </div>
-    <p class="quem"><img src="/assets/logo-3d-96.webp" alt=""><b>Cícero Silva · Vitrinezap</b><br>(81) 99956-5635 · @vitrinezap.hub</p>
+    <div class="quem"><img src="/assets/logo-3d-96.webp" alt=""><div><b>Cícero Silva · Vitrinezap</b>(81) 99956-5635 · @vitrinezap.hub</div></div>
   </div>
 </section>
 </main>
+<script>
+(function(){
+  var f=['gringa','move-summer','pink-power','sport-listras','manteiga','poliana','macaquinho-deusa','casaco','bloom-rosa','gringa-cores'];
+  var h=f.map(function(n){return '<img src="loja/fotos/'+n+'.jpg" alt="" loading="lazy">'}).join('');
+  document.getElementById('trilho').innerHTML=h+h;
+})();
+</script>
 </body>
 </html>
