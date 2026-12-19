@@ -121,17 +121,17 @@
   addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('dialog[open]')) { e.preventDefault(); abreBusca(); } });
 
   /* ---------- coração líquido ---------- */
-  var nota = 0, nivel = 0, alvo = 0, agito = 0, sobreOp = 'atendimento', enviando = false, feito = false, SOBRE = [['atendimento', 'Atendimento'], ['textos', 'Textos'], ['kit', 'Kit'], ['site', 'Site']];
+  var nota = 0, nivel = .2, alvo = .2, agito = 0, sobreOp = 'atendimento', enviando = false, feito = false, SOBRE = [['atendimento', 'Atendimento'], ['textos', 'Textos'], ['kit', 'Kit'], ['site', 'Site']];
   var PAL = ['Arraste para cima', 'Não gostei', 'Pode melhorar', 'Foi bom', 'Gostei muito', 'Amei'];
-  function poeNota(n) { n = Math.max(0, Math.min(5, n)); if (n !== nota) agito = 1; nota = n; alvo = n / 5; $('#nota').value = n; $('#nota').setAttribute('aria-valuetext', n ? PAL[n] : 'Sem nota'); $('#cout').textContent = PAL[n]; $('#cora').style.setProperty('--n', n / 5); $('#cout').style.color = n >= 3 ? 'var(--terra)' : 'var(--sol)'; botaoOp(); if (!raf && vis) raf = requestAnimationFrame(onda); }
+  function poeNota(n) { n = Math.max(0, Math.min(5, n)); if (n !== nota) agito = 1; nota = n; alvo = n ? .12 + n / 5 * .88 : .2; $('#nota').value = n; $('#nota').setAttribute('aria-valuetext', n ? PAL[n] : 'Sem nota'); $('#cout').textContent = PAL[n]; $('#cora').style.setProperty('--n', n / 5); $('#cout').style.color = n >= 3 ? 'var(--terra)' : '#FFF6CF'; $('#cout').style.textShadow = n >= 3 ? '0 1px 0 rgba(255,255,255,.45)' : '0 2px 10px rgba(60,25,5,.7)'; botaoOp(); if (!raf && vis) raf = requestAnimationFrame(onda); }
   function botaoOp() { if (enviando) return; $('#bop').style.setProperty('--p', 0); T.rotulo($('#bop'), feito ? 'Chegou, obrigada' : nota ? 'Enviar minha opinião' : 'Encha o coração'); }
   var raf = 0, vis = false; function onda(t) {
-    raf = 0; nivel += (alvo - nivel) * .07; agito *= .975; var y = 178 - nivel * 172, A = nivel < .01 ? 0 : 2.2 + agito * 9, s = t / 1000;
-    [['#o1', 1.9, 0], ['#o2', -1.5, 2]].forEach(function (o) { var d = 'M0 190'; for (var x = 0; x <= 200; x += 10) d += 'L' + x + ' ' + (y - (o[2] ? 4 : 0) + Math.sin(x / 28 + s * o[1] * 1.6 + o[2]) * A).toFixed(1); $(o[0]).setAttribute('d', d + 'L200 190Z'); });
+    raf = 0; nivel += (alvo - nivel) * .07; agito *= .975; var y = 180 - nivel * 176, A = 2.8 + agito * 9, s = t / 1000;
+    [['#o1', 1.9, 0], ['#o2', -1.5, 2]].forEach(function (o) { var d = 'M0 192'; for (var x = 0; x <= 200; x += 10) d += 'L' + x + ' ' + (y - (o[2] ? 4 : 0) + Math.sin(x / 28 + s * o[1] * 1.6 + o[2]) * A).toFixed(1); $(o[0]).setAttribute('d', d + 'L200 192Z'); });
     if (vis && (!T.calmo || Math.abs(alvo - nivel) > .004)) raf = requestAnimationFrame(onda);
   }
   new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(onda); }).observe($('#cora'));
-  var mexe = function (e) { var r = $('#cora').getBoundingClientRect(); poeNota(Math.max(1, Math.ceil((1 - (e.clientY - r.top) / r.height) * 5))); };
+  var mexe = function (e) { var r = $('#cora').getBoundingClientRect(); poeNota(Math.max(1, Math.ceil((1 - (e.clientY - r.top) / r.height * 1.04) * 5 + .12))); };
   $('#cora').addEventListener('pointerdown', function (e) { if (enviando) return; feito = false; this.classList.add('pega'); this.setPointerCapture(e.pointerId); $('#nota').focus({ preventScroll: true }); mexe(e); }); $('#cora').addEventListener('pointermove', function (e) { if (this.hasPointerCapture(e.pointerId)) mexe(e); });
   ['pointerup', 'pointercancel'].forEach(function (k) { $('#cora').addEventListener(k, function () { this.classList.remove('pega'); if (nota > 2) folhinhas(nota * 2); }); });
   function folhinhas(n) {
