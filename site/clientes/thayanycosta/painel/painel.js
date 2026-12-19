@@ -5,7 +5,7 @@
   var copia = function (x) { return JSON.parse(JSON.stringify(x)); }, espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
   /* ---------- entrada: primeiro a planta sozinha; ao tocar, o botão cresce e vira o formulário ---------- */
-  var P3 = null; import(new URL('../planta3d.js', document.baseURI).href).then(function (m) { P3 = m.planta($('#planta'), { longe: 8.6, folhas: 10, caule: 0xb8956f }); if (T.calmo) { P3.quadro(3); P3.quadro(9); } else P3.vive(); }).catch(function () {});
+  var P3 = null; import(new URL('../planta3d.js', document.baseURI).href).then(function (m) { P3 = m.planta($('#planta'), { longe: 8.6, folhas: 10, caule: 0xde9b45 }); if (T.calmo) { P3.quadro(3); P3.quadro(9); } else P3.vive(); }).catch(function () {});
   function abreForm(criar) {
     var b = $('#vaientrar').getBoundingClientRect(); primeiro = criar; modo(); $('#porta').classList.add('aberta'); var f = $('#porta form'), r = f.getBoundingClientRect();
     if (!T.calmo && f.animate) f.animate([{ clipPath: 'inset(' + Math.max(0, b.top - r.top) + 'px ' + (r.right - b.right) + 'px ' + Math.max(0, r.bottom - b.bottom) + 'px ' + (b.left - r.left) + 'px round 31px)', background: '#FFF9C7' }, { clipPath: 'inset(0 0 0 0 round 34px 34px 0 0)' }], { duration: 620, easing: 'cubic-bezier(.3,1.2,.4,1)' });

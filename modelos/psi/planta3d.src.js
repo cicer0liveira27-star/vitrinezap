@@ -8,12 +8,12 @@ export function planta(canvas, o = {}) {
   const r = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   r.setPixelRatio(Math.min(o.dpr || 1.75, devicePixelRatio || 1)); r.outputColorSpace = SRGBColorSpace;
   const s = new Scene(), cam = new PerspectiveCamera(30, 1, .1, 60); cam.position.z = o.longe || 8.7;
-  s.add(new HemisphereLight(0xffffff, 0xc9a77c, 1.9));
+  s.add(new HemisphereLight(0xffffff, 0xe0a050, 1.9));
   const luz = new DirectionalLight(0xffffff, 2.7), brilho = new PointLight(0xfff3a0, 16, 12); luz.position.set(-3, 5, 6); brilho.position.set(2, 1, 3.4); s.add(luz, brilho);
   const vento = { value: 0 }, vz = { value: 0 };
-  const casca = new MeshStandardMaterial({ color: o.caule || 0x725840, roughness: .36, metalness: .05 });
+  const casca = new MeshStandardMaterial({ color: o.caule || 0x85501f, roughness: .36, metalness: .05 });
   casca.onBeforeCompile = (h) => { h.uniforms.vento = vento; h.uniforms.vz = vz; h.vertexShader = 'uniform float vento,vz;\n' + h.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=vec3(position);float kk=(position.y+2.01)/4.;kk*=kk;transformed.x+=vento*kk;transformed.z+=vz*kk;'); };
-  const borda = new MeshStandardMaterial({ color: o.caule || 0x725840, roughness: .4 }), folha = new MeshStandardMaterial({ color: 0xffee92, roughness: .42 }), folha2 = new MeshStandardMaterial({ color: 0xd9b98c, roughness: .5 });
+  const borda = new MeshStandardMaterial({ color: o.caule || 0x85501f, roughness: .4 }), folha = new MeshStandardMaterial({ color: 0xffd52e, roughness: .42 }), folha2 = new MeshStandardMaterial({ color: 0xe9a24a, roughness: .5 });
   const g = new Group(); s.add(g); const R = .085, caules = [], folhas = [];
   const tubo = (c, ini, dur) => { const geo = new TubeGeometry(c, 60, R, 14), m = new Mesh(geo, casca), bola = () => new Mesh(new SphereGeometry(R, 14, 10), borda), pa = bola(), pb = bola(); g.add(m, pa, pb); caules.push({ c, geo, n: geo.index.count, pa, pb, ini, dur }); };
   const V = (x, y) => new Vector3(X(x), Y(y), 0);

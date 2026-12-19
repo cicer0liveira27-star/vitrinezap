@@ -9,16 +9,16 @@
   /* ---------- fuso de cada estado ---------- */
   var UF = { AC: ['do Acre', 'Rio_Branco'], AL: ['de Alagoas', 'Maceio'], AP: ['do Amapá', 'Belem'], AM: ['do Amazonas', 'Manaus'], BA: ['da Bahia', 'Bahia'], CE: ['do Ceará', 'Fortaleza'], DF: ['do Distrito Federal', 'Sao_Paulo'], ES: ['do Espírito Santo', 'Sao_Paulo'], GO: ['de Goiás', 'Sao_Paulo'], MA: ['do Maranhão', 'Fortaleza'], MT: ['de Mato Grosso', 'Cuiaba'], MS: ['de Mato Grosso do Sul', 'Campo_Grande'], MG: ['de Minas Gerais', 'Sao_Paulo'], PA: ['do Pará', 'Belem'], PB: ['da Paraíba', 'Fortaleza'], PR: ['do Paraná', 'Sao_Paulo'], PE: ['de Pernambuco', 'Recife'], PI: ['do Piauí', 'Fortaleza'], RJ: ['do Rio de Janeiro', 'Sao_Paulo'], RN: ['do Rio Grande do Norte', 'Fortaleza'], RS: ['do Rio Grande do Sul', 'Sao_Paulo'], RO: ['de Rondônia', 'Porto_Velho'], RR: ['de Roraima', 'Boa_Vista'], SC: ['de Santa Catarina', 'Sao_Paulo'], SP: ['de São Paulo', 'Sao_Paulo'], SE: ['de Sergipe', 'Maceio'], TO: ['do Tocantins', 'Araguaina'] };
   function hora(z) { var p = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/' + z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':'); return [+p[0], +p[1]]; }
-  function dif(uf) { var a = hora(UF[uf][1]), b = hora('Recife'), d = a[0] - b[0]; return d > 12 ? d - 24 : d < -12 ? d + 24 : d; }
+  function dif(uf) { var a = hora(UF[uf][1]), b = hora('Sao_Paulo'), d = a[0] - b[0]; return d > 12 ? d - 24 : d < -12 ? d + 24 : d; }
   function ponteiros(s, h) { $('.hh', s).style.transform = 'rotate(' + (h[0] % 12 * 30 + h[1] / 2) + 'deg)'; $('.mm', s).style.transform = 'rotate(' + h[1] * 6 + 'deg)'; }
   var dois = function (n) { return (n < 10 ? '0' : '') + n; }, fala = function (h) { return dois(h[0]) + 'h' + dois(h[1]); };
   $('#auf').innerHTML = '<option value="" disabled selected>de qual estado?</option>' + Object.keys(UF).map(function (k) { return '<option value="' + k + '">' + UF[k][0] + '</option>'; }).join('');
   function fuso() {
-    var r = hora('Recife'), rs = $$('.relogios svg'), uf = $('#auf').value; ponteiros(rs[0], r);
+    var r = hora('Sao_Paulo'), rs = $$('.relogios svg'), uf = $('#auf').value; ponteiros(rs[0], r);
     $('#h1').style.cssText = 'transform-origin:20px 20px;transform:rotate(' + (r[0] % 12 * 30 + r[1] / 2) + 'deg)'; $('#m1').style.cssText = 'transform-origin:20px 20px;transform:rotate(' + r[1] * 6 + 'deg)';
-    var d = uf ? dif(uf) : 0, t = 'Agora são ' + fala(r) + ' no Recife, onde a Thayany atende.';
-    $('#rel2').toggleAttribute('hidden', !d);
-    if (uf && d) { var l = hora(UF[uf][1]); ponteiros(rs[1], l); var n = Math.abs(d); t = 'Aí são ' + fala(l) + ' e no Recife, ' + fala(r) + '. ' + (n === 1 ? 'A diferença de 1 hora' : 'A diferença de ' + n + ' horas') + ' já vai escrita na mensagem.'; } else if (uf) t = 'Aí e no Recife o horário é o mesmo: ' + fala(r) + '.';
+    var d = uf ? dif(uf) : 0, n = Math.abs(d), t = 'Atendo por vídeo em todo o Brasil.';
+    $('.relogios').toggleAttribute('hidden', !d); $('#rel2').toggleAttribute('hidden', !d);
+    if (d) { ponteiros(rs[1], hora(UF[uf][1])); t = 'Seu relógio está ' + n + (n > 1 ? ' horas ' : ' hora ') + (d < 0 ? 'atrás' : 'à frente') + ' de Brasília. Já vai escrito na mensagem, para a gente marcar no seu horário.'; }
     if ($('#fuso').textContent !== t) $('#fuso').textContent = t;
   }
   function agenda(tocou) {
@@ -30,11 +30,11 @@
   $('#fagenda').addEventListener('submit', function (e) {
     e.preventDefault(); var falta = agenda(); if (falta) { falta.focus(); return; }
     var u = $('#auf').value, d = dif(u), n = Math.abs(d);
-    T.abre(wa('Oi, Thayany! Meu nome é ' + $('#anome').value.trim() + ', falo ' + UF[u][0] + ' e quero marcar uma conversa por vídeo. Prefiro ' + $('#adia').value + ', ' + $('#aper').value + (d ? ' no meu horário (aqui são ' + n + (n > 1 ? ' horas' : ' hora') + (d < 0 ? ' a menos' : ' a mais') + ' que no Recife)' : '') + '. Quais horários você tem?'));
+    T.abre(wa('Oi, Thayany! Meu nome é ' + $('#anome').value.trim() + ', falo ' + UF[u][0] + ' e quero marcar uma conversa por vídeo. Prefiro ' + $('#adia').value + ', ' + $('#aper').value + (d ? ' no meu horário (aqui são ' + n + (n > 1 ? ' horas' : ' hora') + (d < 0 ? ' a menos' : ' a mais') + ' que em Brasília)' : '') + '. Quais horários você tem?'));
   });
   setInterval(fuso, 20000);
 
-  var hs = hora('Recife')[0]; $('#sauda').textContent = hs < 5 || hs >= 18 ? 'Boa noite' : hs < 12 ? 'Bom dia' : 'Boa tarde';
+  var hs = hora('Sao_Paulo')[0]; $('#sauda').textContent = hs < 5 || hs >= 18 ? 'Boa noite' : hs < 12 ? 'Bom dia' : 'Boa tarde';
   $('#fagenda').addEventListener('change', function (e) { var c = e.target; c.classList.remove('pulou'); void c.offsetWidth; c.classList.add('pulou'); });
 
   /* ---------- fita de mensagens e paralaxe ---------- */
