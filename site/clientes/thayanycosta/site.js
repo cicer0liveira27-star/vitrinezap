@@ -158,7 +158,7 @@
     var p = passo[id], b = $('#esperto'); b.classList.toggle('vis', !!p && innerWidth < 1161); b.tabIndex = p ? 0 : -1; if (p) { T.rotulo(b, p[0]); if (p[1] === 'kit') { b.href = $('#kb').href; b.target = '_blank'; b.rel = 'noopener'; } else { b.href = p[1]; b.removeAttribute('target'); } }
   }
   addEventListener('scroll', rola, { passive: true });
-  function mede() { var w = innerWidth, e = w > 1100 ? Math.min(1.08, Math.max(.86, innerHeight / 880)) : w > 640 ? .86 : Math.max(.6, Math.min(.7, w / 580)); $('#palco').style.setProperty('--e', e); atual = null; rola(); }
+  function mede() { var w = innerWidth, e = w > 1100 ? Math.min(1.08, Math.max(.86, innerHeight / 880)) : w > 640 ? .86 : Math.max(.6, Math.min(.7, w / 580)); $('#palco').style.setProperty('--e', e); $('#atendimento').style.setProperty('--pe', e); atual = null; rola(); }
   addEventListener('resize', mede); mede(); desenha(); poeNota(0); document.fonts && document.fonts.ready.then(mede);
 
   /* ---------- a planta em 3D: abre o site e voa para o topo; depois sobram só folhas soltas na capa ---------- */
