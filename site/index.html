@@ -154,27 +154,42 @@ img{max-width:100%}
 .planos-sec .cx{position:relative}
 .planos-sec h2{color:#fff;font-size:clamp(30px,5vw,46px);font-weight:700}
 .planos-sec .lead{margin-top:14px;color:rgba(243,246,244,.8);font-size:18px;max-width:46ch}
-.planos{margin-top:40px;display:grid;grid-template-columns:1fr;gap:14px}
-.plano{display:flex;flex-direction:column;border-radius:22px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:24px}
-.plano.dest{background:#fff;color:var(--tinta);box-shadow:0 30px 60px -28px rgba(0,0,0,.6)}
-.plano .tag{align-self:flex-start;font:700 11.5px var(--txt);letter-spacing:.08em;text-transform:uppercase;background:var(--vm);color:#fff;border-radius:999px;padding:5px 11px;margin-bottom:12px}
-.plano h3{color:inherit;font-size:24px;font-weight:700}
-.plano.dest h3{color:var(--verde)}
-.plano .pub{margin-top:4px;font-size:13.5px;color:rgba(243,246,244,.7)}
-.plano.dest .pub{color:var(--suave)}
-.plano .preco{margin-top:16px;display:flex;align-items:baseline;gap:6px}
-.plano .preco b{font:800 40px var(--disp);letter-spacing:-.04em}
-.plano .preco span{font-size:14px;opacity:.8}
-.plano .imp{margin-top:4px;font-size:13.5px;opacity:.72}
-.plano ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;font-size:14.5px}
-.plano li{display:flex;gap:9px;align-items:flex-start}
-.plano li svg{flex:none;margin-top:3px}
-.plano .bt{margin-top:20px;width:100%}
-.plano .bt-ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);color:#fff;background:transparent}
+.planos-box{margin-top:34px;max-width:620px}
+.periodo{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.periodo button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font:600 15.5px var(--txt);color:rgba(243,246,244,.8)}
+.periodo button[aria-pressed="true"]{background:#fff;color:var(--verde)}
+.periodo button:focus-visible,.abas button:focus-visible{outline:2px solid #F6A33B;outline-offset:2px}
+.periodo em{font-style:normal;font-size:13px;font-weight:700;color:#0E6B3B;background:#D8F5E3;border-radius:999px;padding:3px 9px}
+.cartao{margin-top:18px;background:#fff;color:var(--tinta);border-radius:26px;padding:26px 22px 24px;box-shadow:0 30px 60px -28px rgba(0,0,0,.6)}
+.cartao h3{font-size:21px;font-weight:700;color:var(--tinta)}
+.abas{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border-radius:16px;background:var(--nevoa);box-shadow:inset 0 0 0 1px var(--linha)}
+.abas button{all:unset;cursor:pointer;text-align:center;height:42px;border-radius:12px;font:600 14.5px var(--txt);color:var(--suave)}
+.abas button[aria-selected="true"]{background:#fff;color:var(--verde);box-shadow:0 2px 8px -3px rgba(11,43,38,.25)}
+.cartao .pub{margin-top:16px;font-size:14.5px;color:var(--suave)}
+.cartao .pub b{color:var(--vm);font-weight:700}
+.valor{margin-top:6px;display:flex;align-items:baseline;flex-wrap:wrap;font-family:var(--disp);color:var(--verde);letter-spacing:-.04em}
+.valor .rs{font:800 clamp(52px,13vw,68px)/1 var(--disp)}
+.valor .cc{font:800 clamp(24px,6vw,30px) var(--disp)}
+.valor .per{margin-left:8px;font:400 17px var(--txt);letter-spacing:0;color:var(--apag)}
+.valor .de{width:100%;font:500 15px var(--txt);letter-spacing:0;color:var(--apag);text-decoration:line-through;margin-bottom:2px}
+.equiv{margin-top:6px;font-size:15.5px;color:var(--suave)}
+.equiv b{color:var(--tinta)}
+.cartao ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px;font-size:15.5px}
+.cartao li{display:flex;gap:11px;align-items:flex-start}
+.cartao li svg{flex:none;margin-top:4px}
+.cartao li b{font-weight:600}
+.cartao .imp{margin-top:20px;padding:14px 16px;border-radius:14px;background:var(--nevoa);font-size:14px;color:var(--suave)}
+.cartao .imp b{color:var(--tinta)}
+.cartao .bt{margin-top:16px;width:100%}
+.pagto{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--suave)}
+.ent{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.ent p{margin:0;font-size:15px;color:rgba(243,246,244,.8)}
+.ent p b{display:block;color:#fff;font:700 18px var(--disp);letter-spacing:-.02em}
+.ent .bt{height:46px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);color:#fff;background:transparent}
+@media(max-width:420px){.cartao{padding:24px 16px}.abas button{font-size:13.5px}}
+@media(min-width:980px){.planos-sec .cx{display:grid;grid-template-columns:1fr 620px;gap:56px;align-items:start}.planos-box{margin-top:0}.planos-sec .cx>.cab{position:sticky;top:110px}}
 .condic{margin-top:22px;color:rgba(243,246,244,.72);font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 20px}
 .condic b{color:#fff;font-weight:600}
-@media(min-width:720px){.planos{grid-template-columns:1fr 1fr}}
-@media(min-width:1080px){.planos{grid-template-columns:repeat(5,1fr);align-items:start}.plano .preco b{font-size:32px}}
 
 /* passos */
 .passos{display:grid;grid-template-columns:1fr;gap:12px;margin-top:40px}
@@ -312,15 +327,31 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
 
 <section class="sec planos-sec" id="planos">
   <div class="cx">
-    <span class="rot" style="color:#F6A33B">Planos</span>
-    <h2 style="margin-top:14px">Preço fechado, sem taxa por venda.</h2>
-    <p class="lead">Você paga a implantação uma vez, em duas parcelas, e uma mensalidade que cobre hospedagem, suporte e ajustes. Escolha pelo tamanho do seu negócio.</p>
-    <div class="planos" id="lista-planos"></div>
-    <div class="condic">
-      <span><b>Implantação em 2x</b></span>
-      <span>Fidelidade de 6 meses, depois cancela com 30 dias</span>
-      <span>Pix ou cartão</span>
-      <span>Não precisa de CNPJ</span>
+    <div class="cab">
+      <span class="rot" style="color:#F6A33B">Planos</span>
+      <h2 style="margin-top:14px">Preço fechado, sem taxa por venda.</h2>
+      <p class="lead">A mensalidade cobre hospedagem, suporte e ajustes. No anual você paga 30% a menos e pode parcelar no cartão de crédito.</p>
+      <div class="condic">
+        <span><b>Pix ou cartão de crédito</b></span>
+        <span>Anual em até 12x no cartão</span>
+        <span>Mensal com fidelidade de 6 meses</span>
+        <span>Não precisa de CNPJ</span>
+      </div>
+    </div>
+    <div class="planos-box">
+      <div class="periodo" role="group" aria-label="Forma de cobrança">
+        <button type="button" data-per="m" aria-pressed="true">Mensal</button>
+        <button type="button" data-per="a" aria-pressed="false">Anual <em>-30%</em></button>
+      </div>
+      <div class="cartao">
+        <h3>Qual o seu negócio?</h3>
+        <div class="abas" role="tablist" aria-label="Planos" id="abas-planos"></div>
+        <div id="plano-atual" aria-live="polite"></div>
+      </div>
+      <div class="ent">
+        <p><b>Rede ou franquia?</b>Várias unidades, acessos por função e suporte prioritário. Preço sob consulta.</p>
+        <a class="bt" data-zap="Oi! Tenho uma rede/franquia e quero conhecer o plano Enterprise da Vitrinezap.">Falar com vendas</a>
+      </div>
     </div>
   </div>
 </section>
@@ -415,23 +446,38 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
   // ---------- planos ----------
   var check=function(cor){return '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="'+cor+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
   var PLANOS=[
-    {n:'Vitrine',pub:'Autônomos e prestadores',m:'49',i:'297',it:['Site de uma página com seus serviços','Botão de WhatsApp e Pix na página','Seu negócio no Google']},
-    {n:'Agenda',pub:'Salões, estética e consultórios',m:'89',i:'497',it:['Tudo do Vitrine','Agendamento online 24h','Lembrete automático no WhatsApp','Painel no celular']},
-    {n:'Catálogo',d:1,pub:'Moda, doces e lojas',m:'99',i:'597',it:['Tudo do Vitrine','Produtos com foto, preço e tamanho','Carrinho que fecha no WhatsApp','Pix e cartão no pedido']},
-    {n:'Completo',pub:'Negócios com equipe',m:'149',i:'997',it:['Agenda e Catálogo juntos','Vários atendentes e relatórios','Cadastro de clientes','Assinaturas e cobrança recorrente']},
-    {n:'Enterprise',ent:1,pub:'Redes e franquias',m:null,it:['Várias lojas e unidades','Acessos por função','Relatórios por unidade','Suporte prioritário e treinamento']}
+    {n:'Vitrine',pub:'autônomos e prestadores de serviço',m:49,i:297,it:['<b>Site com a sua marca</b> e domínio próprio','Serviços, fotos e preços na página','Botão de WhatsApp em todo o site','Chave Pix na página','Link pronto para a bio do Instagram','Seu negócio no Google','Hospedagem e certificado de segurança','Ajustes pelo WhatsApp em até 2 dias úteis','Suporte humanizado']},
+    {n:'Agenda',pub:'salões, estética, psicólogos e consultórios',m:89,i:497,it:['<b>Tudo do Vitrine</b>','Agendamentos <b>ilimitados</b>','Link de agendamento com a sua marca','O cliente escolhe o serviço e o horário','Lembretes automáticos via WhatsApp','Agenda do dia e do mês no painel','Painel no celular para mudar horários','Suporte humanizado']},
+    {n:'Catálogo',d:1,pub:'lojas de moda, doces e produtos',m:99,i:597,it:['<b>Tudo do Vitrine</b>','Produtos com foto, preço, tamanho e cor','Sacola que fecha o pedido no WhatsApp','Entrega por região ou retirada','Pix e cartão combinados no pedido','Painel no celular para trocar fotos e preços','Destaques, promoções e favoritos','Suporte humanizado']},
+    {n:'Completo',pub:'negócios com equipe',m:149,i:997,it:['<b>Agenda e Catálogo juntos</b>','Vários atendentes no mesmo painel','Relatórios do mês','Cadastro de clientes','Assinaturas e cobrança recorrente','Lembretes automáticos via WhatsApp','Suporte humanizado com prioridade']}
   ];
-  $('#lista-planos').innerHTML=PLANOS.map(function(p){
-    var c=check(p.d?'#0B2B26':'#F6A33B');
-    var preco=p.ent?'<div class="preco"><b style="font-size:30px">Sob consulta</b></div><p class="imp">Montado para o tamanho da sua operação</p>'
-      :'<div class="preco"><b>R$ '+p.m+'</b><span>/mês</span></div><p class="imp">+ R$ '+p.i+' de implantação, em 2x</p>';
-    var zap=p.ent?'Oi! Tenho uma rede/franquia e quero conhecer o plano Enterprise da Vitrinezap.':'Oi! Tenho interesse no plano '+p.n+(p.m?' (R$ '+p.m+'/mês)':'')+' da Vitrinezap.';
-    var btn=p.d?'bt-zap':p.ent?'bt-verde':'bt-ghost';
-    return '<article class="plano'+(p.d?' dest':'')+'">'+(p.d?'<span class="tag">Mais escolhido</span>':'')+
-      '<h3>'+p.n+'</h3><p class="pub">'+p.pub+'</p>'+preco+
+  var brl=function(v){return v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+  var estado={per:'m',p:2};
+  var abas=$('#abas-planos');
+  abas.innerHTML=PLANOS.map(function(p,k){return '<button type="button" role="tab" data-k="'+k+'">'+p.n+'</button>'}).join('');
+  function desenha(){
+    var p=PLANOS[estado.p],anual=estado.per==='a';
+    var mes=anual?Math.round(p.m*0.7*100)/100:p.m, partes=brl(mes).split(',');
+    abas.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-selected',k===estado.p)});
+    document.querySelectorAll('.periodo button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.per===estado.per)});
+    var equiv=anual?'<b>R$ '+brl(mes*12)+'</b> cobrados anualmente, em até 12x no cartão.'
+      :'Equivale a <b>R$ '+brl(Math.round(p.m/30*100)/100)+'</b> por dia.';
+    var zap='Oi! Quero o plano '+p.n+' da Vitrinezap no '+(anual?'anual (R$ '+brl(mes*12)+'/ano)':'mensal (R$ '+brl(mes)+'/mês)')+'.';
+    var c=check('#1FA060');
+    $('#plano-atual').innerHTML=
+      '<p class="pub">Para '+p.pub+(p.d?' · <b>mais escolhido</b>':'')+'</p>'+
+      '<div class="valor">'+(anual?'<span class="de">R$ '+brl(p.m)+'/mês</span>':'')+'<span class="rs">R$'+partes[0]+'</span><span class="cc">,'+partes[1]+'</span><span class="per">/ mês</span></div>'+
+      '<p class="equiv">'+equiv+'</p>'+
       '<ul>'+p.it.map(function(x){return '<li>'+c+'<span>'+x+'</span></li>'}).join('')+'</ul>'+
-      '<a class="bt '+btn+'" data-zap="'+zap+'">'+(p.ent?'Falar com vendas':'Escolher '+p.n)+'</a></article>';
-  }).join('');
+      '<p class="imp">Implantação: <b>R$ '+brl(p.i)+'</b>, paga uma vez, em 2x no Pix ou em até 12x no cartão.</p>'+
+      '<a class="bt bt-zap" data-zap="'+zap+'">'+LG.zap+'<span>Quero o plano '+p.n+'</span></a>'+
+      '<p class="pagto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Pague no Pix ou no cartão de crédito</p>';
+    LG.liga($('#plano-atual'));
+  }
+  abas.addEventListener('click',function(e){var b=e.target.closest('button');if(b){estado.p=+b.dataset.k;desenha()}});
+  abas.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){estado.p=(estado.p+d+4)%4;desenha();abas.querySelectorAll('button')[estado.p].focus()}});
+  document.querySelectorAll('.periodo button').forEach(function(b){b.addEventListener('click',function(){estado.per=b.dataset.per;desenha()})});
+  desenha();
 
   // ---------- exemplos interativos ----------
   var T1='linear-gradient(150deg,#123B34,#061A17)',T2='linear-gradient(150deg,#0B2B26,#123B34 60%,#061A17)',T3='linear-gradient(150deg,#1b4e44,#0B2B26)';
