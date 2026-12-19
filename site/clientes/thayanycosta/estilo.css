@@ -46,7 +46,7 @@ svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;
 .aviso{position:fixed;z-index:120;left:50%;top:86px;transform:translate(-50%,-160px);background:var(--terra);color:var(--sol);padding:12px 22px;border-radius:24px;font-weight:500;transition:transform .45s var(--solta);max-width:calc(100vw - 32px)}.aviso.vis{transform:translate(-50%,0)}
 summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:500;font-size:1.06rem;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary svg{transition:transform .35s var(--solta)}details[open] summary svg{transform:rotate(45deg)}
-.cred{text-align:center;font-size:.88rem;line-height:1.5}.cred a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none}.cred svg{width:22px;height:22px}.cred b{font-weight:600;font-size:1.05rem;letter-spacing:-.03em}
+.cred{text-align:center;font-size:.88rem;line-height:1.5}.cred a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}.cred b{font-weight:600;font-size:1.05rem;letter-spacing:-.03em}
 dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none}dialog::backdrop{background:rgba(78,59,43,.6);animation:surge .3s}
 @keyframes surge{from{opacity:0}}
 /* chegada com mola; cada bloco entra uma vez */
