@@ -20,6 +20,14 @@
   },
   "rewrites": [
     {
+      "source": "/thayanycosta/",
+      "destination": "/clientes/thayanycosta"
+    },
+    {
+      "source": "/thayanycosta/:pagina(bio|painel)/",
+      "destination": "/clientes/thayanycosta/:pagina"
+    },
+    {
       "source": "/thayanycosta/:caminho*",
       "destination": "/clientes/thayanycosta/:caminho*"
     }
