@@ -161,7 +161,7 @@
   function mede() { var w = innerWidth, e = w > 1100 ? Math.min(1.08, Math.max(.86, innerHeight / 880)) : w > 640 ? .86 : Math.max(.6, Math.min(.7, w / 580)); $('#palco').style.setProperty('--e', e); atual = null; rola(); }
   addEventListener('resize', mede); mede(); desenha(); poeNota(0); document.fonts && document.fonts.ready.then(mede);
 
-  /* ---------- a planta em 3D: abre o site e depois fica viva atrás da Thayany ---------- */
+  /* ---------- a planta em 3D: abre o site e voa para o topo; depois sobram só folhas soltas na capa ---------- */
   var E = $('#entrada'), html = document.documentElement, cv = $('#planta'), vista = false; try { vista = sessionStorage.getItem('thayany-entrada'); } catch (e) {}
   var abre3d = !T.calmo && !vista && !/[?&]still/.test(location.search) && !location.hash, saiu = !abre3d, nm = $('.nome', E), P3 = null;
   if (abre3d) {
@@ -170,14 +170,14 @@
     E.hidden = false; html.classList.add('entrando'); nm.innerHTML = Array.from('Thayany Costa').map(function (c, i) { return '<b style="--n:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</b>'; }).join('');
   }
   function sai() {
-    if (saiu) return; saiu = true; try { sessionStorage.setItem('thayany-entrada', 1); } catch (e) {} E.classList.add('sai', 'anda'); html.classList.add('indo', 'chegou'); html.classList.remove('entrando'); $('.marca').style.opacity = 0;
+    if (saiu) return; saiu = true; try { sessionStorage.setItem('thayany-entrada', 1); } catch (e) {} E.classList.add('sai', 'anda'); var rp = cv.getBoundingClientRect(), t0 = $('.marca svg').getBoundingClientRect(), kb = +cv.style.getPropertyValue('--ek') || 1, cx = rp.left + rp.width / 2 - parseFloat(cv.style.getPropertyValue('--ex')), cy = rp.top + rp.height / 2 - parseFloat(cv.style.getPropertyValue('--ey')); cv.style.setProperty('--hx', t0.left + t0.width / 2 - cx + 'px'); cv.style.setProperty('--hy', t0.top + t0.height / 2 - cy + 'px'); cv.style.setProperty('--hk', t0.height / (rp.height / kb * .83)); html.classList.add('indo', 'chegou'); html.classList.remove('entrando'); $('.marca').style.opacity = 0;
     var x = nm.getBoundingClientRect(), y = $('.mn').getBoundingClientRect(), k = y.height / x.height; nm.style.transform = 'translate(' + (y.left - x.left) + 'px,' + (y.top - x.top) + 'px) scale(' + k + ')';
-    if (P3) P3.sopra(2); setTimeout(function () { $('.marca').style.opacity = ''; E.remove(); }, 800); setTimeout(function () { html.classList.remove('indo', 'chegou'); html.classList.add('parou'); }, 2600);
+    setTimeout(function () { $('.marca').style.opacity = ''; E.remove(); if (P3) P3.soFolhas(); html.classList.remove('indo'); }, 800); setTimeout(function () { html.classList.remove('chegou'); html.classList.add('parou'); }, 2600);
   }
   if (abre3d) { E.addEventListener('pointerdown', sai); addEventListener('keydown', sai, { once: true }); }
   var lim = setTimeout(sai, 4500);
   import(new URL('planta3d.js', document.baseURI).href).then(function (m) {
-    P3 = m.planta(cv, { longe: 9.4, folhas: innerWidth < 640 ? 9 : 16 }); clearTimeout(lim); E.classList.add('anda');
+    P3 = m.planta(cv, { longe: 9.4, folhas: innerWidth < 640 ? 9 : 16 }); clearTimeout(lim); E.classList.add('anda'); if (saiu) P3.soFolhas();
     if (T.calmo) { P3.quadro(3); P3.quadro(9); addEventListener('resize', function () { P3.quadro(9); }); } else P3.vive(function (t) { if (t > 2.7) sai(); });
   }).catch(sai);
   var abreHash = function () { var m = /^#h-([\w-]+)$/.exec(location.hash); if (m) abre(m[1]); };

@@ -33,6 +33,7 @@ export function planta(canvas, o = {}) {
   const tam = () => { const w = canvas.clientWidth || 300, h = canvas.clientHeight || 300; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); larg = alt * w / h; }; tam(); new ResizeObserver(tam).observe(canvas);
   const api = {
     aponta(x, y) { ax = Math.max(-1, Math.min(1, x)); ay = Math.max(-1, Math.min(1, y)); },
+    soFolhas() { g.visible = false; },
     sopra(f) { raj = Math.max(-2.4, Math.min(2.4, raj + f)); },
     toca() { vg += 9.5; pulo = 1; raj = 1.6; soltas.forEach((p, i) => { p.ex += Math.cos(i * 2.4) * 3.4; p.ey += 2 + Math.sin(i * 1.3) * 2; }); },
     fase(f) { fase = f; if (f === 'feito') { festa = 1; api.toca(); } },

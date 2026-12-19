@@ -110,7 +110,7 @@ mensagens, cupons, kit, dúvidas e lê as opiniões). Dados com `"tipo": "psi"`:
 1. Mudou `modelos/clientes/thayanycosta.json`? Rode `python3 modelos/psi.py modelos/clientes/thayanycosta.json`.
 2. Acesso dela: `python3 modelos/convite.py modelos/clientes/thayanycosta.json`, depois commit, push e publicar.
 3. Para mostrar sem servidor, abra com `?demo` no fim do endereço: o painel salva só naquele navegador.
-4. Planta em 3D (entrada, capa e painel): a fonte está em `modelos/psi/planta3d.src.js` (three.js + esbuild gera `planta3d.js`).
-5. Na capa, a foto da Thayany fica sempre por cima do anel: os cartões passam atrás dela.
+4. Planta em 3D (abertura do site, folhas soltas da capa e painel): a fonte está em `modelos/psi/planta3d.src.js` (three.js + esbuild gera `planta3d.js`).
+5. Na capa, os cartões giram em volta do corpo da Thayany, sempre abaixo do rosto, e a logo não fica atrás dela.
 
 Opinião sobre atendimento nunca vai para o site (sigilo e regras do CFP). Só as do kit e dos textos podem ser mostradas.
