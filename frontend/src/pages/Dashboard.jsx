@@ -7,6 +7,7 @@ import { dBR } from "../lib/dates";
 import { tenantNow, siteHost, useTenant } from "../contexts/TenantContext";
 
 import ChargeAllModal from "../components/ChargeAllModal";
+import { EquipeCards, KpiCards } from "../components/PainelCards";
 import Icon3D from "../components/Icon3D";
 import Desempenho from "../components/Desempenho";
 import {
@@ -171,10 +172,10 @@ export default function Dashboard({ onGo }) {
         )}
       </div>
 
-      <div className="inline-flex p-1.5 rounded-2xl bg-[#17181B] border border-white/[0.06] gap-1">
+      <div className="flex w-fit max-w-full overflow-x-auto scrollbar-hide p-1.5 rounded-2xl bg-[#17181B] border border-white/[0.06] gap-1">
         {[["hoje", "Hoje", Clock], ["desempenho", "Desempenho", BarChart3], ["crescimento", "Crescimento", TrendingUp]].map(([k, l, I]) => (
           <button key={k} onClick={() => setTab(k)} data-testid={`dash-${k}`}
-            className={`px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors ${tab === k ? "bg-brand text-black shadow" : "text-neutral-400 hover:text-white"}`}>
+            className={`shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors ${tab === k ? "bg-brand text-black shadow" : "text-neutral-400 hover:text-white"}`}>
             <I size={16} /> {l}
           </button>
         ))}
@@ -202,16 +203,15 @@ function Hoje({ d, isMaster, onGo }) {
   const f = d.faturamento;
   const [cobrar, setCobrar] = useState(false);
   const kpis = [
-    { icon: DollarSign, tone: "green", label: "Faturamento do mês", value: BRL(f.mes),
-      chips: f.variacao != null ? [{ up: f.variacao >= 0, text: `${f.variacao >= 0 ? "+" : ""}${PCT(f.variacao)}` }] : null,
-      foot: [["Mês passado", BRL(f.mes_anterior)], ["Acumulado no ano", BRL(f.ano)]] },
-    { icon: CalendarCheck, tone: "blue", label: "Ocupação da equipe hoje", value: PCT(d.ocupacao.pct),
+    { icon: DollarSign, label: "Faturamento do mês", num: f.mes, fmt: BRL,
+      chips: f.variacao != null ? [{ up: f.variacao >= 0, text: `${f.variacao >= 0 ? "+" : ""}${PCT(f.variacao)} sobre o mês passado` }] : null,
+      compara: [["Este mês", f.mes], ["Mês passado", f.mes_anterior]], foot: [["Acumulado no ano", BRL(f.ano)]] },
+    { icon: CalendarCheck, label: "Ocupação da equipe hoje", num: d.ocupacao.pct, fmt: PCT,
       bar: { pct: d.ocupacao.pct, meta: d.ocupacao.meta }, foot: [["Meta", `${d.ocupacao.meta}%`], ["Na fila agora", NUM(d.fila_agora)]] },
-    { icon: Crown, tone: "violet", label: "Planos ativos", value: NUM(d.planos.ativos),
-      chips: [{ up: true, text: d.planos.vendidos_mes }, { up: false, text: d.planos.cancelados_mes }],
-      foot: [["Vendidos · cancelados no mês", `${d.planos.vendidos_mes} · ${d.planos.cancelados_mes}`]] },
-    { icon: Tag, tone: "amber", label: "Ticket médio", value: BRL(d.ticket.valor), foot: [["Comandas pagas no mês", NUM(d.ticket.comandas)]] },
-    { icon: Receipt, tone: "gray", label: "Comandas abertas", value: NUM(d.comandas.abertas),
+    { icon: Crown, label: "Planos ativos", num: d.planos.ativos, fmt: NUM,
+      foot: [["Vendidos", NUM(d.planos.vendidos_mes)], ["Cancelados", NUM(d.planos.cancelados_mes)]] },
+    { icon: Tag, label: "Ticket médio", num: d.ticket.valor, fmt: BRL, foot: [["Comandas pagas", NUM(d.ticket.comandas)]] },
+    { icon: Receipt, label: "Comandas abertas", num: d.comandas.abertas, fmt: NUM,
       link: onGo ? { text: "Ver comandas", go: () => onGo("comandas") } : null },
   ];
   const ativos = d.equipe.filter(b => b.trabalha_hoje);
@@ -221,58 +221,12 @@ function Hoje({ d, isMaster, onGo }) {
     <div className="space-y-10">
       <section>
         <SectionTitle dot="bg-sky-500" title="Saúde do negócio" sub="como a barbearia está agora" />
-        <div className="grid sm:grid-cols-2 xl:grid-cols-5 gap-4">
-          {kpis.map(k => (
-            <Card key={k.label} className="p-5 flex flex-col">
-              <div className="flex items-start justify-between gap-2">
-                <IconTile icon={k.icon} tone={k.tone} />
-                {k.chips && <div className="flex flex-wrap justify-end gap-1.5">{k.chips.map((c, i) => <Chip key={i} up={c.up}>{c.text}</Chip>)}</div>}
-              </div>
-              <div className="text-sm text-neutral-400 mt-4">{k.label}</div>
-              <div className="text-3xl font-bold text-white mt-1 tracking-tight">{k.value}</div>
-              {k.bar && (
-                <div className="mt-4 h-2 rounded-full bg-white/5 relative overflow-hidden">
-                  <div className={`h-full rounded-full ${k.bar.pct >= k.bar.meta ? "bg-emerald-400" : "bg-sky-400"}`} style={{ width: `${Math.min(100, k.bar.pct)}%` }} />
-                  <div className="absolute top-0 h-full w-0.5 bg-white/40" style={{ left: `${k.bar.meta}%` }} />
-                </div>
-              )}
-              <div className="mt-auto pt-4 space-y-1.5">
-                {(k.foot || []).map(([a, b]) => (
-                  <div key={a} className="flex justify-between gap-2 text-xs border-t border-white/[0.06] pt-2"><span className="text-neutral-500">{a}</span><span className="text-neutral-200 font-medium">{b}</span></div>
-                ))}
-                {k.link && <button onClick={k.link.go} className="text-sm font-semibold text-brand hover:text-brandlight inline-flex items-center gap-1">{k.link.text} <ChevronRight size={14} /></button>}
-              </div>
-            </Card>
-          ))}
-        </div>
+        <KpiCards kpis={kpis} />
       </section>
 
       <section>
         <SectionTitle dot="bg-brand" title="Equipe hoje" sub={`${ativos.length} barbeiro(s) na escala${folga.length ? ` · ${folga.length} de folga` : ""}`} />
-        {d.equipe.length === 0 ? <Card><Empty text="Nenhum barbeiro cadastrado." /></Card> : (
-          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-            {[...ativos, ...folga].map(b => (
-              <Card key={b.id} className={`p-5 flex flex-col items-center text-center ${b.trabalha_hoje ? "" : "opacity-50"}`}>
-                <Avatar name={b.name} photo={b.photo} size={76} ring={!!b.atendendo} live={!!b.atendendo} />
-                <div className="mt-3 font-semibold text-white leading-tight">{b.name.split(" ").slice(0, 2).join(" ")}</div>
-                <div className="text-[11px] text-neutral-500">{b.unit_name || "-"}</div>
-                {b.atendendo
-                  ? <div className="mt-2 text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 truncate max-w-full">Atendendo {firstName(b.atendendo)}</div>
-                  : <div className="mt-2 text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-neutral-400">{b.trabalha_hoje ? "Livre" : "Folga"}</div>}
-                <div className="grid grid-cols-2 gap-2 w-full mt-4">
-                  <div className="rounded-xl bg-white/[0.03] py-2"><div className="text-lg font-bold text-white">{b.atendimentos_hoje}</div><div className="text-[10px] text-neutral-500">atendidos</div></div>
-                  <div className="rounded-xl bg-white/[0.03] py-2"><div className="text-lg font-bold text-white">{b.agendados_hoje}</div><div className="text-[10px] text-neutral-500">na agenda</div></div>
-                </div>
-                {b.trabalha_hoje && (
-                  <div className="w-full mt-3">
-                    <div className="flex justify-between text-[10px] text-neutral-500 mb-1"><span>Ocupação</span><span>{PCT(b.ocupacao)}</span></div>
-                    <div className="h-1.5 rounded-full bg-white/5"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.min(100, b.ocupacao)}%` }} /></div>
-                  </div>
-                )}
-              </Card>
-            ))}
-          </div>
-        )}
+        {d.equipe.length === 0 ? <Card><Empty text="Nenhum barbeiro cadastrado." /></Card> : <EquipeCards equipe={[...ativos, ...folga]} Avatar={Avatar} pct={PCT} />}
       </section>
 
       <section>

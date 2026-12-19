@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/glass.css">
+<script src="/assets/entrada3d.js?v=1"></script>
 <style>
 body{background:var(--espuma)}
 .cx{max-width:1080px;margin:0 auto;padding:0 18px}
@@ -37,11 +38,12 @@ button{font:inherit;cursor:pointer}
 .topo .acoes{display:flex;gap:6px}
 .lnk{background:none;border:0;color:var(--abismo);font:600 14px Geist,sans-serif;padding:10px 8px}
 
-/* entrar */
-.entrada{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 40% at 50% 0%,rgba(11,43,38,.14),transparent 70%)}
-.cartao{width:100%;max-width:380px;border-radius:28px;padding:28px 24px;background:var(--branco);box-shadow:0 0 0 1px var(--linha),0 30px 60px -36px rgba(11,43,38,.6)}
-.cartao h1{font-size:26px}
-.cartao p{color:var(--suave);margin:6px 0 18px}
+/* entrar: a animação fica em /assets/entrada3d.js */
+entrada-3d{--e-cor:#E8412F;--e-destaque:#FF6A57;--e-fundo:#061A17;--e-luz1:rgba(34,122,103,.75);--e-luz2:rgba(232,65,47,.34);--e-folha:var(--espuma);--e-folha-texto:var(--abismo);--e-botao:#F3F6F4;--e-botao-texto:#0B2B26;--e-fonte:Sora,sans-serif}
+entrada-3d form h1{font-size:34px}
+entrada-3d form p{color:var(--suave);margin:6px 0 22px}
+entrada-3d input:not([type=checkbox]){height:54px;font-size:16px;border-radius:16px}
+entrada-3d .bt{width:100%;min-height:54px;margin-top:8px;font-size:16px}
 label{display:grid;gap:6px;font:600 13px Geist,sans-serif;color:var(--suave)}
 input,select,textarea{height:46px;border-radius:14px;border:1.5px solid var(--linha);background:var(--branco);color:var(--abismo);padding:0 12px;font:500 15px Geist,sans-serif;width:100%}
 textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
@@ -52,15 +54,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--abismo)}
 .ola{padding:26px 0 6px}
 .ola h1{font-size:clamp(26px,6vw,34px)}
 .ola p{color:var(--suave);margin-top:4px}
-.kpis{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{border-radius:22px;padding:16px;background:var(--branco);box-shadow:0 0 0 1px var(--linha)}
-.kpi small{display:block;font:600 12.5px Geist,sans-serif;color:var(--suave)}
-.kpi b{display:block;margin-top:6px;font:700 26px/1 Sora,sans-serif;letter-spacing:-.04em;color:var(--abismo)}
-.kpi span{display:block;margin-top:6px;font-size:13px;color:var(--suave)}
-.kpi.escuro{background:var(--abismo);box-shadow:none}
-.kpi.escuro small,.kpi.escuro span{color:rgba(243,246,244,.72)}.kpi.escuro b{color:var(--espuma)}
-.kpi.alerta{background:var(--boia2);box-shadow:none}
-.kpi.alerta small,.kpi.alerta span{color:rgba(255,255,255,.85)}.kpi.alerta b{color:#fff}
+.kpis{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;perspective:1400px}
+.kpi{position:relative;min-width:0;display:flex;flex-direction:column;border-radius:24px;padding:18px;background:linear-gradient(165deg,#fff,#F8FAF9);box-shadow:0 0 0 1px var(--linha),0 20px 34px -28px rgba(11,43,38,.6);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--suave-ease);animation:nasce .7s calc(var(--i,0)*70ms) cubic-bezier(.2,1.15,.35,1) backwards}
+@keyframes nasce{from{opacity:0;transform:translateY(34px) rotateX(-22deg) scale(.96)}}
+@keyframes enche{from{transform:scaleX(0)}}
+.kpi small{display:block;font:600 14px Geist,sans-serif;color:var(--suave)}
+.kpi b{display:block;margin-top:10px;font:700 clamp(21px,6vw,28px)/1.05 Sora,sans-serif;letter-spacing:-.04em;color:var(--abismo);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:auto;padding-top:10px;font-size:13.5px;color:var(--suave)}
+.kpi.escuro{grid-column:1/-1;padding:22px;background:radial-gradient(110% 130% at 100% 0,#1F7A68,transparent 62%),linear-gradient(160deg,var(--abismo2),var(--abismo3));box-shadow:0 26px 44px -30px var(--abismo3)}
+.kpi.escuro small,.kpi.escuro span{color:rgba(243,246,244,.82)}.kpi.escuro b{color:var(--espuma);font-size:clamp(36px,11vw,54px)}
+.kpi.alerta{background:linear-gradient(160deg,var(--boia),var(--boia2));box-shadow:0 22px 36px -26px var(--boia2)}
+.kpi.alerta small,.kpi.alerta span{color:rgba(255,255,255,.92)}.kpi.alerta b{color:#fff}
+.receb{margin-top:20px;font:500 14px Geist,sans-serif;color:var(--espuma)}
+.receb div{display:flex;justify-content:space-between;gap:10px}
+.receb i{display:block;height:10px;margin-top:8px;border-radius:9px;background:rgba(243,246,244,.18);overflow:hidden}
+.receb i::after{content:"";display:block;height:100%;width:var(--p);border-radius:inherit;background:var(--boia);transform-origin:left;animation:enche 1s .3s var(--suave-ease) backwards}
 
 .filtros{margin:22px -18px 12px;padding:0 18px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
@@ -71,6 +79,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--abismo)}
 /* lista */
 .lojas{display:grid;gap:10px;padding-bottom:60px}
 .loja{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;width:100%;text-align:left;border:0;border-radius:22px;padding:16px;background:var(--branco);box-shadow:0 0 0 1px var(--linha);color:var(--abismo);transition:transform .35s var(--mola),box-shadow .2s}
+.loja{animation:nasce .6s calc(var(--i,0)*45ms) cubic-bezier(.2,1.15,.35,1) backwards}
+.loja .cabeca{display:flex;align-items:center;gap:12px;min-width:0}.loja .ini{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;font:700 16px Sora,sans-serif;color:var(--espuma);background:linear-gradient(150deg,#1F7A68,var(--abismo))}
+.loja .num{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.loja .num span{display:block;border-radius:14px;padding:10px;background:var(--espuma);font-size:12.5px;color:var(--suave)}.loja .num b{display:block;font:600 15px Geist,sans-serif;color:var(--abismo);overflow-wrap:anywhere}
 .loja:hover{box-shadow:0 0 0 1.5px var(--abismo)}
 .loja h3{font-size:18px}
 .loja .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--suave)}
@@ -130,10 +141,11 @@ input,select,textarea{min-width:0}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.ruim{background:var(--boia2)}
 @media (min-width:760px){
-  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpis{grid-template-columns:1.9fr 1fr 1fr;gap:14px}.kpi.escuro{grid-column:auto;grid-row:span 2;padding:26px}.kpis .kpi:last-child{grid-column:span 2!important}
+  .lojas{gap:14px}
   .lojas{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -171,14 +183,16 @@ $('#sair').onclick=sair;
 $('#atualiza').onclick=function(){carrega(true)};
 
 function telaEntrar(){
-  $('#app').innerHTML='<div class="entrada"><form class="cartao" id="f"><h1>Painel Vitrinezap</h1><p>Clientes, uso das lojas e cobranças.</p>'+
+  $('#app').innerHTML='<entrada-3d fixa logo="/assets/marca.svg" nome="vitrine" destaque="zap" frase="Clientes, uso das lojas e cobranças no mesmo lugar."><form id="f"><h1>Entrar</h1><p>Painel do administrador.</p>'+
     '<label>Senha de administrador<input name="senha" type="password" required autocomplete="current-password"></label>'+
-    '<label class="check" style="margin-top:12px"><input type="checkbox" name="lembrar"> Manter conectado neste aparelho</label>'+
-    '<div class="erro" id="er" role="alert"></div><button class="bt bt-a" style="width:100%;margin-top:6px">Entrar</button></form></div>';
-  $('#f').onsubmit=function(e){e.preventDefault();var f=e.target,b=$('button',f);b.disabled=true;$('#er').textContent='';
+    '<label class="check" style="margin-top:14px"><input type="checkbox" name="lembrar"> Manter conectado neste aparelho</label>'+
+    '<div class="erro" id="er" role="alert"></div><button class="bt bt-a">Entrar</button></form></entrada-3d>';
+  var en=$('entrada-3d');
+  $('#f').onsubmit=function(e){e.preventDefault();var f=e.target,b=$('button',f);b.disabled=true;$('#er').textContent='';en.setAttribute('fase','entrando');
     chama('POST',{acao:'entrar',senha:f.senha.value}).then(function(j){token=j.token;
-      try{(f.lembrar.checked?localStorage:sessionStorage).setItem('vz-admin',token)}catch(e){}carrega()},
-      function(e){$('#er').textContent=e.message;b.disabled=false})};
+      try{(f.lembrar.checked?localStorage:sessionStorage).setItem('vz-admin',token)}catch(e){}
+      en.setAttribute('ola','Tudo certo!');en.setAttribute('frase','Abrindo seus clientes.');en.setAttribute('fase','feito');setTimeout(carrega,1300)},
+      function(e){en.setAttribute('fase','solta');$('#er').textContent=e.message;b.disabled=false})};
 }
 
 function carrega(aviso){
@@ -209,18 +223,21 @@ function painel(){
   lista.sort(function(x,y){return (ordem[x.st]-ordem[y.st])||((x.dias==null?999:x.dias)-(y.dias==null?999:y.dias))});
   $('#app').innerHTML='<div class="cx"><div class="ola"><h1>Seus clientes</h1><p>'+L.length+(L.length===1?' loja':' lojas')+' · hoje, '+dm(R.hoje)+'</p></div>'+
     '<div class="kpis">'+
-      '<div class="kpi escuro"><small>Receita mensal</small><b>'+brl(mrr)+'</b><span>'+pagantes.length+(pagantes.length===1?' cliente pagante':' clientes pagantes')+'</span></div>'+
-      '<div class="kpi"><small>Recebido este mês</small><b>'+brl(recebido)+'</b><span>pela InfinitePay e manual</span></div>'+
-      '<div class="kpi'+(atras.length?' alerta':'')+'"><small>Em atraso</small><b>'+atras.length+'</b><span>'+brl(atras.reduce(function(t,l){return t+(l.cobranca.mensal||0)},0))+' a receber</span></div>'+
-      '<div class="kpi"><small>Vencem em 5 dias</small><b>'+logo.length+'</b><span>'+brl(logo.reduce(function(t,l){return t+(l.cobranca.mensal||0)},0))+'</span></div>'+
+      '<div class="kpi escuro" style="--i:0"><small>Receita mensal</small><b>'+brl(mrr)+'</b><div class="receb"><div><span style="padding:0;margin:0">Recebido este mês</span><strong>'+brl(recebido)+'</strong></div><i style="--p:'+(mrr?Math.min(100,recebido/mrr*100):0)+'%"></i></div><span>'+pagantes.length+(pagantes.length===1?' cliente pagante':' clientes pagantes')+'. Recebido soma InfinitePay e manual.</span></div>'+
+      '<div class="kpi'+(atras.length?' alerta':'')+'" style="--i:1"><small>Em atraso</small><b>'+atras.length+'</b><span>'+brl(atras.reduce(function(t,l){return t+(l.cobranca.mensal||0)},0))+' a receber</span></div>'+
+      '<div class="kpi" style="--i:2"><small>Vencem em 5 dias</small><b>'+logo.length+'</b><span>'+brl(logo.reduce(function(t,l){return t+(l.cobranca.mensal||0)},0))+'</span></div>'+
+      '<div class="kpi" style="--i:3;grid-column:1/-1"><small>Pedidos online em 30 dias</small><b>'+L.reduce(function(t,l){return t+(l.pedidos30||0)},0)+'</b><span>somando todas as lojas</span></div>'+
     '</div>'+
     '<div class="filtros" role="group" aria-label="Filtrar">'+F.map(function(f){return '<button class="chip" type="button" data-f="'+f[0]+'" aria-pressed="'+(filtro===f[0])+'">'+f[1]+'<em>'+cont(f[0])+'</em></button>'}).join('')+'</div>'+
-    '<div class="lojas">'+(lista.length?lista.map(function(l){
+    '<div class="lojas">'+(lista.length?lista.map(function(l,i){
       var c=l.cobranca||{};
-      return '<button class="loja" type="button" data-a="'+esc(l.a)+'"><div><h3>'+esc(l.nome)+'</h3></div>'+pill(l)+
-        '<div class="meta"><span>'+(c.plano?esc(c.plano)+(c.mensal?' · '+brl(c.mensal)+'/mês':''):'Plano não definido')+'</span>'+
-        '<span>Último acesso: '+quando(l.ultimoLogin)+'</span><span>'+l.produtos+' produtos</span>'+(l.pedidos30?'<span>'+l.pedidos30+' pedidos online (30d)</span>':'')+'</div></button>'}).join('')
+      return '<button class="loja" type="button" style="--i:'+Math.min(i,10)+'" data-a="'+esc(l.a)+'"><div class="cabeca"><span class="ini" aria-hidden="true">'+esc((l.nome||'?').split(' ').slice(0,2).map(function(x){return x.charAt(0)}).join('').toUpperCase())+'</span><h3>'+esc(l.nome)+'</h3></div>'+pill(l)+
+        '<div class="meta"><span>'+(c.plano?esc(c.plano)+(c.mensal?', '+brl(c.mensal)+' por mês':''):'Plano não definido')+'</span></div>'+
+        '<div class="num"><span><b>'+quando(l.ultimoLogin)+'</b>acesso</span><span><b>'+l.produtos+'</b>produtos</span><span><b>'+(l.pedidos30||0)+'</b>pedidos (30d)</span></div></button>'}).join('')
       :'<p class="vazio">Nenhuma loja nesse filtro.</p>')+'</div></div>';
+  if(matchMedia('(hover:hover)').matches)[].forEach.call(document.querySelectorAll('.kpi'),function(k){
+    k.onpointermove=function(e){var r=k.getBoundingClientRect();k.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');k.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')};
+    k.onpointerleave=function(){k.style.removeProperty('--rx');k.style.removeProperty('--ry')}});
   [].forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){filtro=b.dataset.f;painel()}});
   [].forEach.call(document.querySelectorAll('.loja'),function(b){b.onclick=function(){abre(b.dataset.a)}});
 }

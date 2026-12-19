@@ -21,8 +21,10 @@ export default function WhatsFlutuante() {
   if (FORA.some(p => pathname.startsWith(p))) return null;
   const href = waLink(tenant.whatsapp, mensagemWhats(tenant, pathname));
   if (!href) return null;
+  // No login ele sobe para o topo, na frente da entrada 3D: dá para pedir ajuda sem ter conta.
+  const noLogin = pathname === "/login" ? { top: "calc(env(safe-area-inset-top, 0px) + 14px)", left: 16, right: "auto", bottom: "auto", zIndex: 65 } : undefined;
   return (
-    <a className="vz-whats" href={href} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" data-testid="vz-whats">
+    <a className="vz-whats" style={noLogin} href={href} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" data-testid="vz-whats">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z" />
       </svg>

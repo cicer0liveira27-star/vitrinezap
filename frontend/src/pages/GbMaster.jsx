@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { CreditCard, RefreshCw, MessageCircle, Check, X, Lock, Unlock, CalendarPlus, Activity, AlertTriangle, ChevronDown, ChevronUp, Mail, Trash2 } from "lucide-react";
+import { KpiCards } from "../components/PainelCards";
 import { api, formatApiError } from "../lib/api";
 import { waLink } from "../contexts/TenantContext";
 
@@ -15,10 +16,6 @@ const when = (iso) => {
   return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 };
 const STATUS = { assinante: "text-sky-300 border-sky-400/40", ativo: "text-emerald-300 border-emerald-400/40", encerrado: "text-amber-300 border-amber-400/40", bloqueado: "text-red-300 border-red-400/40" };
-
-function Stat({ label, value }) {
-  return <div className="border border-white/5 bg-[#1D1F23] p-5"><div className="font-display text-3xl text-brand">{value}</div><div className="label-eyebrow mt-1 text-neutral-500">{label}</div></div>;
-}
 
 function Requests({ items, onDone }) {
   const [reply, setReply] = useState({});
@@ -281,9 +278,14 @@ export default function GbMaster() {
           <span>O envio de e-mail ainda não está configurado no servidor, então os alertas não chegam por e-mail. Os testes e pedidos aparecem aqui normalmente.</span>
         </div>
       )}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-10">
-        <Stat label="testes" value={resumo.total} /><Stat label="ativos" value={resumo.ativos} /><Stat label="pedidos aguardando" value={resumo.pedidos_pendentes} />
-        <Stat label="assinantes" value={resumo.assinantes || 0} /><Stat label="receita mensal" value={`R$ ${(resumo.mrr || 0).toLocaleString("pt-BR")}`} />
+      <div className="mb-10">
+        <KpiCards kpis={[
+          { icon: CreditCard, label: "Receita mensal", num: resumo.mrr || 0, fmt: v => Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) },
+          { icon: Check, label: "Assinantes", num: resumo.assinantes || 0, fmt: String },
+          { icon: Activity, label: "Testes ativos", num: resumo.ativos || 0, fmt: String },
+          { icon: Mail, label: "Pedidos aguardando", num: resumo.pedidos_pendentes || 0, fmt: String },
+          { icon: CalendarPlus, label: "Testes ao todo", num: resumo.total || 0, fmt: String },
+        ]} />
       </div>
 
       <Requests items={reqs} onDone={load} />

@@ -1,11 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { formatApiError } from "../lib/api";
 import { toast } from "sonner";
 import BlockScreen from "../components/BlockScreen";
-import LoginWelcome from "../components/LoginWelcome";
-import { isMainHost, trialHref } from "../lib/gbHost";
+import EntradaMarca from "../components/EntradaMarca";
+import { useTenant } from "../contexts/TenantContext";
+import { isAdminHost, isMainHost, trialHref } from "../lib/gbHost";
 
 export default function Login() {
   const { login, logout } = useAuth();
@@ -16,6 +17,17 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [block, setBlock] = useState(null);
   const [welcome, setWelcome] = useState(null); // { name, to } depois do login: mostra a animação e segue
+
+  const { tenant } = useTenant();
+  // No endereço do Master aparece a marca do sistema; nos outros, a logo da barbearia (ou as iniciais dela).
+  const entrada = isAdminHost()
+    ? { logo: "/icon-admin-192.png", nome: "Gestor", destaque: "Barber", frase: "Clientes, testes e assinaturas do sistema.", cor: "#8f97a6" }
+    : { logo: tenant.logo, sigla: (tenant.name || "").split(/\s+/).filter(p => p.length > 2).slice(0, 2).map(p => p[0]).join(""), nome: tenant.name, frase: tenant.slogan };
+  useEffect(() => {
+    if (!welcome) return undefined;
+    const t = setTimeout(() => navigate(welcome.to, { replace: true }), window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 500 : 1700);
+    return () => clearTimeout(t);
+  }, [welcome, navigate]);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -39,44 +51,46 @@ export default function Login() {
     }
   };
 
-  if (welcome) return <LoginWelcome name={welcome.name} onDone={() => navigate(welcome.to, { replace: true })} />;
   if (block) return <BlockScreen block={block} onExit={() => setBlock(null)} exitLabel="Voltar" />;
 
+  const primeiro = (welcome?.name || "").trim().split(/\s+/)[0];
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-6 py-16">
-      <div data-testid="login-card" className="gb-rise w-full max-w-md border border-white/5 bg-[#1D1F23] p-10">
-        <div className="label-eyebrow mb-3">Área do Cliente</div>
-        <h1 className="font-display text-3xl mb-2">Entrar</h1>
-        <p className="text-sm text-neutral-400 mb-8">Acesse sua conta para agendar e ver seus horários.</p>
-        <form onSubmit={submit} className="space-y-5">
+    <EntradaMarca {...entrada} aberta={!!email && !loading && !welcome && new URLSearchParams(location.search).has("email")}
+      fase={welcome ? "feito" : loading ? "entrando" : "solta"} ola={welcome ? (primeiro ? `Bem-vindo, ${primeiro}!` : "Bem-vindo de volta!") : ""}
+      onCriar={() => navigate("/register", { state: location.state })}
+      topo={<Link to="/" className="inline-flex items-center min-h-[44px] px-3 text-sm font-semibold text-white/90 hover:text-white">Voltar ao site</Link>}>
+      <div data-testid="login-card">
+        <h1 className="font-display text-4xl mb-2">Entrar</h1>
+        <p className="text-neutral-400">Use o e-mail e a senha da sua conta.</p>
+        <form onSubmit={submit} className="space-y-5 mt-7">
           <div>
-            <label className="label-eyebrow text-neutral-400">E-mail</label>
+            <label htmlFor="login-e" className="block text-sm font-medium text-neutral-300">E-mail</label>
             <input
-              data-testid="login-email"
+              id="login-e" autoComplete="username" data-testid="login-email"
               required type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-              className="input-dark w-full mt-2 px-4 py-3 rounded"
+              className="input-dark w-full mt-2 px-4 min-h-[52px] rounded-2xl text-base"
             />
           </div>
           <div>
-            <label className="label-eyebrow text-neutral-400">Senha</label>
+            <label htmlFor="login-s" className="block text-sm font-medium text-neutral-300">Senha</label>
             <input
-              data-testid="login-password"
+              id="login-s" autoComplete="current-password" data-testid="login-password"
               required type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              className="input-dark w-full mt-2 px-4 py-3 rounded"
+              className="input-dark w-full mt-2 px-4 min-h-[52px] rounded-2xl text-base"
             />
           </div>
           <div className="text-right -mt-2">
-            <Link to="/esqueci-senha" data-testid="login-forgot" className="text-xs text-brand hover:underline">Esqueci minha senha</Link>
+            <Link to="/esqueci-senha" data-testid="login-forgot" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-brand hover:underline">Esqueci minha senha</Link>
           </div>
-          <button data-testid="login-submit" disabled={loading}
-            className="btn-gold w-full py-3 rounded text-sm disabled:opacity-60">
+          <button data-testid="login-submit" disabled={loading || !!welcome}
+            className="btn-gold w-full min-h-[54px] rounded-full text-base disabled:opacity-60">
             {loading ? "Entrando..." : "Entrar"}
           </button>
         </form>
-        <div className="mt-6 text-sm text-neutral-400">
-          Novo por aqui? <Link to="/register" state={location.state} data-testid="login-to-register" className="text-brand hover:underline">Criar conta</Link>
-        </div>
+        <p className="mt-6 text-sm text-neutral-400">
+          Novo por aqui? <Link to="/register" state={location.state} data-testid="login-to-register" className="inline-flex items-center min-h-[44px] font-semibold text-brand hover:underline">Criar conta</Link>
+        </p>
       </div>
-    </div>
+    </EntradaMarca>
   );
 }

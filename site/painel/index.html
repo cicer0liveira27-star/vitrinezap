@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/glass.css">
+<script src="/assets/entrada3d.js?v=1"></script>
 <style>
 /* painel: mesmas 3 cores do site. --suave e --erro são usados pelo script */
 :root{--erro:var(--boia2);--fundo:var(--espuma)}
@@ -53,9 +54,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--boia2);outline-offs
 @media (hover:hover){.bt-sol:hover{background:var(--boia2)}}
 .bt:disabled{opacity:.6;cursor:wait}
 .erro{color:var(--boia2);font-size:14.5px;font-weight:600;min-height:20px;margin-top:10px}
-.entrada{max-width:440px;margin:48px auto;padding:0 14px}
-.entrada .cartao{padding:30px 26px}
-.entrada h1{font-size:32px;margin-bottom:6px;font-weight:700}
+entrada-3d{--e-cor:#E8412F;--e-destaque:#FF6A57;--e-fundo:#061A17;--e-luz1:rgba(34,122,103,.75);--e-luz2:rgba(232,65,47,.34);--e-folha:var(--espuma);--e-folha-texto:var(--abismo);--e-botao:#F3F6F4;--e-botao-texto:#0B2B26;--e-fonte:Sora,sans-serif}
+entrada-3d h1{font-size:34px;margin-bottom:6px;font-weight:700}
+entrada-3d form input{min-height:54px;font-size:16px}
+.resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.resumo div{border-radius:22px;padding:16px 14px;background:linear-gradient(165deg,#fff,#F8FAF9);box-shadow:0 0 0 1px var(--linha),0 20px 34px -28px rgba(11,43,38,.6);animation:nasce .7s calc(var(--i,0)*70ms) cubic-bezier(.2,1.15,.35,1) backwards}
+.resumo div:first-child{color:var(--espuma);background:radial-gradient(110% 130% at 100% 0,#1F7A68,transparent 62%),linear-gradient(160deg,var(--abismo2),var(--abismo3))}
+.resumo b{display:block;font:700 clamp(19px,5.6vw,30px)/1.1 Sora,sans-serif;letter-spacing:-.04em}.resumo small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
+@keyframes nasce{from{opacity:0;transform:translateY(34px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.resumo div{animation:none}}
 .troca{background:none;border:0;color:var(--abismo);font:600 15px Geist,sans-serif;cursor:pointer;padding:0;margin-top:18px;text-decoration:underline;text-underline-offset:3px}
 .prod{border-radius:22px;padding:14px;margin-top:14px;display:grid;grid-template-columns:110px 1fr;gap:14px;background:var(--espuma);box-shadow:inset 0 0 0 1px rgba(11,43,38,.1)}
 .prod input,.prod textarea{background:var(--branco)}
@@ -109,9 +116,9 @@ function guarda(j){sessao={token:j.token,a:j.a};try{localStorage.setItem('vz-ses
 function sair(){sessao=null;try{localStorage.removeItem('vz-sessao')}catch(e){}$('#acoes').hidden=true;telaEntrar(false)}
 $('#sair').onclick=sair;
 
-function telaEntrar(primeiro){
+function telaEntrar(primeiro,aberta){
   var q=new URLSearchParams(location.search),lj=q.get('loja')||'';
-  $('#app').innerHTML='<div class="entrada"><div class="cartao">'+
+  $('#app').innerHTML='<entrada-3d fixa'+(aberta?' aberta':'')+' logo="/assets/marca.svg" nome="vitrine" destaque="zap" frase="Sua loja, seus produtos e seus preços na sua mão." criar="Primeiro acesso"><div>'+
     (primeiro?'<h1>Primeiro acesso</h1><p style="color:var(--suave);margin:0 0 6px">Use o código de convite que a Vitrinezap mandou no seu WhatsApp e crie sua senha.</p>':'<h1>Entrar</h1><p style="color:var(--suave);margin:0 0 6px">Acesse para mudar fotos, preços, tamanhos e dados da sua loja.</p>')+
     '<form id="f"><label>Endereço da loja<input name="a" required autocapitalize="none" placeholder="ex.: ejemodafitness" value="'+esc(lj)+'"></label>'+
     (primeiro?'<label>Código de convite<input name="convite" required autocapitalize="characters" placeholder="EJE-XXXX-XXXX-XXXX"></label>':'')+
@@ -119,11 +126,12 @@ function telaEntrar(primeiro){
     '<label>'+(primeiro?'Crie uma senha <small>(mínimo 8 caracteres)</small>':'Senha')+'<input name="senha" type="password" required minlength="'+(primeiro?8:1)+'" autocomplete="'+(primeiro?'new-password':'current-password')+'"></label>'+
     '<div class="erro" id="er" role="alert"></div><button class="bt bt-p" style="width:100%;margin-top:6px">'+(primeiro?'Criar meu acesso':'Entrar')+'</button></form>'+
     '<button class="troca" type="button" id="tr">'+(primeiro?'Já tenho acesso: entrar':'Primeiro acesso? Use seu código de convite')+'</button>'+
-    (primeiro?'':'<p style="font-size:14px;color:var(--suave);margin:16px 0 0">Esqueceu a senha? Fale com a Vitrinezap no WhatsApp (81) 99956-5635 que mandamos um convite novo.</p>')+'</div></div>';
-  $('#tr').onclick=function(){telaEntrar(!primeiro)};
-  $('#f').onsubmit=function(e){e.preventDefault();var f=e.target,b=$('button',f);b.disabled=true;$('#er').textContent='';
+    (primeiro?'':'<p style="font-size:14px;color:var(--suave);margin:16px 0 0">Esqueceu a senha? Fale com a Vitrinezap no WhatsApp (81) 99956-5635 que mandamos um convite novo.</p>')+'</div></entrada-3d>';
+  var en=$('entrada-3d');en.addEventListener('entrada-criar',function(){telaEntrar(true,true)});
+  $('#tr').onclick=function(){telaEntrar(!primeiro,true)};
+  $('#f').onsubmit=function(e){e.preventDefault();var f=e.target,b=$('button',f);b.disabled=true;$('#er').textContent='';en.setAttribute('fase','entrando');
     var dados={a:f.a.value.trim().toLowerCase(),email:f.email.value.trim(),senha:f.senha.value};if(primeiro)dados.convite=f.convite.value;
-    chama(primeiro?'/primeiro-acesso/':'/entrar/','POST',dados).then(guarda,function(e){$('#er').textContent=e.message;b.disabled=false})};
+    chama(primeiro?'/primeiro-acesso/':'/entrar/','POST',dados).then(function(j){en.setAttribute('ola','Tudo certo!');en.setAttribute('frase','Abrindo a sua loja.');en.setAttribute('fase','feito');setTimeout(function(){guarda(j)},1300)},function(e){en.setAttribute('fase','solta');$('#er').textContent=e.message;b.disabled=false})};
 }
 
 function mensalidade(){
@@ -167,6 +175,7 @@ function editor(){
   $('#acoes').hidden=false;$('#versite').href='/clientes/'+sessao.a+'/';
   var px=D.pix||{};
   $('#app').innerHTML='<div class="cx">'+
+  '<div class="resumo" id="resumo"></div>'+
   '<section class="cartao"><h2>Sua loja</h2><p class="l">O que aparece no topo do site.</p>'+
    '<label>Nome da loja<input id="nome" maxlength="60" value="'+esc(D.nome)+'"></label>'+
    '<label>Frase principal<input id="titulo" maxlength="90" value="'+esc(D.titulo)+'"></label>'+
@@ -224,7 +233,10 @@ function editor(){
   document.addEventListener('input',function(){$('#msg').className='msg';$('#msg').textContent='Alterações ainda não salvas.'});
 }
 
+function resumo(){var r=$('#resumo');if(!r)return;var P=D.produtos||[],sf=P.filter(function(p){return !p.foto}).length;
+  r.innerHTML='<div style="--i:0"><b>'+P.length+'</b><small>'+(P.length===1?'produto':'produtos')+'</small></div><div style="--i:1"><b>'+sf+'</b><small>sem foto</small></div><div style="--i:2"><b>'+(D.infinitetag?'Ligado':'Desligado')+'</b><small>pagamento online</small></div>'}
 function desenhaProdutos(){
+  resumo();
   var cats=[];D.produtos.forEach(function(p){if(p.categoria&&cats.indexOf(p.categoria)<0)cats.push(p.categoria)});
   $('#prods').innerHTML='<datalist id="cats">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist>'+D.produtos.map(function(p,i){
     return '<div class="prod" data-i="'+i+'"><div class="ft" style="'+(p.foto?'background-image:url(\''+esc(p.foto)+'\')':'')+'">'+(p.foto?'':'Sem foto')+'<span>Trocar foto</span><input type="file" accept="image/*" aria-label="Trocar a foto de '+esc(p.nome)+'" data-foto="'+i+'"></div><div>'+
