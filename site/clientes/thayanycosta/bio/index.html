@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thayany Costa, psicóloga</title><meta name="description" content="Agende uma conversa ou fale com Thayany Costa, psicóloga, CRP 02/32215. Atendimento online para todo o Brasil.">
+<meta name="theme-color" content="#FFF9C7"><link rel="icon" href="../fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../fotos/icone.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Thayany Costa, psicóloga"><meta property="og:description" content="Terapia online para quem mora em qualquer canto do Brasil."><meta property="og:image" content="https://vitrinezap-hub.vercel.app/thayanycosta/fotos/capa.jpg">
+<link rel="preload" href="../fotos/thayany.webp" as="image"><link rel="stylesheet" href="../estilo.css">
+<style>
+body{min-height:100dvh;background:linear-gradient(var(--sol),#fffdf0 46%,#fff) no-repeat}
+main{max-width:440px;min-height:100dvh;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 24px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{text-align:center}
+.foto{width:186px;height:186px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--linho)}
+.foto img{width:262px;max-width:none;height:auto;margin:8px 0 0 -44px}
+h1{font-size:2.5rem;letter-spacing:-.035em;margin-top:14px}header p{color:var(--casca);margin-top:6px;font-size:.98rem;line-height:1.5}
+.ac{display:grid;gap:10px;margin-top:22px}.ac .bt{min-height:58px;border-radius:29px;box-shadow:none;background-image:none;font-size:1.04rem}.ac .bt-linha{box-shadow:inset 0 0 0 1.5px var(--areia)}
+.lk{margin-top:16px}.lk a{display:flex;align-items:center;gap:16px;min-height:60px;padding:8px 4px;text-decoration:none;border-bottom:1px solid #efe5cb;transition:padding .35s var(--calma)}.lk a:last-child{border:0}
+.lk svg{width:22px;height:22px;color:var(--casca)}.lk b{display:block;font-weight:500;line-height:1.35}.lk small{display:block;font-size:.88rem;line-height:1.35;color:var(--casca)}
+@media(hover:hover){.lk a:hover{padding-left:12px}.ac .bt-linha:hover{background:var(--sol);color:var(--terra)}}.lk a:active{opacity:.6}
+footer{margin-top:auto;padding-top:20px;text-align:center;color:var(--casca)}footer>p{font-size:.86rem;line-height:1.5;margin-bottom:14px}footer a{color:inherit}
+.js main>*{animation:chega-bio .7s var(--calma) both}.js main>:nth-child(2){animation-delay:.08s}.js main>:nth-child(3){animation-delay:.16s}.js main>:nth-child(4){animation-delay:.24s}@keyframes chega-bio{from{opacity:0;transform:translateY(14px)}}
+</style></head>
+<body><main>
+<header><div class="foto"><img id="foto" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p>Psicóloga, CRP <span id="crp">02/32215</span><br>Atendimento online para todo o Brasil</p></header>
+<div class="ac"><a class="bt" id="ag">Agendar uma conversa</a><a class="bt bt-linha" id="zp" target="_blank" rel="noopener"></a></div>
+<nav class="lk" id="lk" aria-label="Mais links"></nav>
+<footer><p>Em crise, ligue 188 (CVV) ou 192 (SAMU).</p><div id="cred"></div></footer>
+</main>
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script>
+<script src="../comum.js"></script><script src="../dados.js"></script>
+<script>
+(function(){var T=TH,D=window.SEED,$=T.$;T.base='../';$('#cred').innerHTML=T.credito();
+function site(h){return T.demo?'../index.html'+(h||''):'../'+(h||'')}
+function desenha(){
+ $('#ag').href=site('#agendar');$('#zp').href=T.wa(D,'Oi, Thayany! Vim pelo link da sua bio.');$('#zp').innerHTML=T.ic('zap')+'Falar no WhatsApp';$('#crp').textContent=D.crp;
+ var l=[];if((D.historias||[]).some(function(x){return x.publicada!==false}))l.push(['livro','Textos e mensagens','Para ler com calma',site('#ler')]);
+ var c=(D.cupons||[]).filter(T.valeCupom);if(c.length)l.push(['ticket','Cupons',c.map(function(x){return x.marca}).slice(0,3).join(', '),site('#cupons')]);
+ if(D.kit&&D.kit.ativo!==false&&(D.kit.itens||[]).length)l.push(['papel','Kit para psicólogas','Documentos editáveis no Canva',site('#psis')]);
+ l.push(['folha','Conhecer o site','Como funciona o atendimento',site()],['insta','@'+D.instagram,'','https://www.instagram.com/'+encodeURIComponent(D.instagram)+'/']);
+ $('#lk').innerHTML=l.map(function(x){return '<a href="'+T.esc(x[3])+'"'+(/^https/.test(x[3])?' target="_blank" rel="noopener"':'')+'>'+T.ic(x[0])+'<span><b>'+T.esc(x[1])+'</b>'+(x[2]?'<small>'+T.esc(x[2])+'</small>':'')+'</span></a>'}).join('');
+ var f=T.url(D.foto);if(f&&$('#foto').getAttribute('src')!==f){$('#foto').removeAttribute('height');$('#foto').src=f}}
+desenha();T.dados().then(function(d){if(d&&d.tipo==='psi'&&JSON.stringify(d)!==JSON.stringify(D)){D=d;desenha()}});
+})();
+</script></body></html>

@@ -1,0 +1,44 @@
+// Limpeza dos dados do site de psicóloga (tipo "psi"). Só entra o que a página usa, com limite de tamanho.
+const txt = (v, max = 300) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
+const longo = (v, max = 900) => (v == null ? '' : String(v).replace(/\r/g, '').trim().slice(0, max));
+const lista = (v, max, tam) => (Array.isArray(v) ? v : []).map((x) => txt(x, tam)).filter(Boolean).slice(0, max);
+const linhas = (v, max) => (Array.isArray(v) ? v : []).filter((x) => x && typeof x === 'object').slice(0, max);
+const foto = (v) => { const s = txt(v, 600); return /^https:\/\/[^\s'"()<>\\]+$/.test(s) || /^fotos\/[\w.-]+$/.test(s) ? s : ''; };
+const link = (v) => { const s = txt(v, 500); return /^https:\/\/[^\s'"<>\\]+$/.test(s) ? s : ''; };
+const dia = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '');
+const id = (v, i) => (/^[a-z0-9-]{1,80}$/.test(v || '') ? v : 'texto-' + (i + 1));
+export const SOBRE = ['atendimento', 'textos', 'kit', 'site'];
+
+export function limpaPsi(n, antigo) {
+  const d = { ...antigo, tipo: 'psi' };
+  d.nome = txt(n.nome, 60) || antigo.nome;
+  d.crp = txt(n.crp, 12).replace(/[^\d/]/g, '') || antigo.crp; // o registro não pode ficar vazio
+  let w = String(n.whatsapp || '').replace(/\D/g, '').slice(0, 15);
+  if (w && w.length <= 11) w = '55' + w;
+  d.whatsapp = w.length >= 12 ? w : antigo.whatsapp;
+  d.instagram = txt(n.instagram, 40).replace(/^@/, '').replace(/[^\w.]/g, '') || antigo.instagram;
+  d.titulo1 = txt(n.titulo1, 40) || antigo.titulo1;
+  d.titulo2 = txt(n.titulo2, 40) || antigo.titulo2;
+  d.sub = txt(n.sub, 160);
+  d.foto = foto(n.foto) || antigo.foto;
+  d.sobre = longo(n.sobre, 1200);
+  for (const k of ['formacao', 'abordagem', 'publico', 'duracao', 'horarios', 'endereco']) d[k] = txt(n[k], 200);
+  d.roda = linhas(n.roda, 10).map((x) => ({ foto: foto(x.foto), legenda: txt(x.legenda, 90) })).filter((x) => x.foto);
+  d.historias = linhas(n.historias, 60).map((x, i) => ({ id: id(x.id, i), titulo: txt(x.titulo, 90), resumo: txt(x.resumo, 180), foto: foto(x.foto), data: dia(x.data), publicada: x.publicada !== false, texto: longo(x.texto, 8000) })).filter((x) => x.titulo);
+  d.mensagens = lista(n.mensagens, 60, 160);
+  d.cupons = linhas(n.cupons, 40).map((x) => ({ marca: txt(x.marca, 50), beneficio: txt(x.beneficio, 80), codigo: txt(x.codigo, 40), link: link(x.link), validade: dia(x.validade), ativo: x.ativo !== false })).filter((x) => x.marca);
+  const k = n.kit || {};
+  d.kit = { ativo: k.ativo !== false, titulo: txt(k.titulo, 80), texto: txt(k.texto, 300), itens: lista(k.itens, 30, 60), bonus: lista(k.bonus, 8, 80), link: link(k.link) };
+  d.perguntas = linhas(n.perguntas, 20).map((x) => ({ p: txt(x.p, 120), r: longo(x.r, 600) })).filter((x) => x.p && x.r);
+  const o = n.opinioes || {};
+  // Relato sobre atendimento nunca vai para o site: só opiniões do kit e dos textos.
+  d.opinioes = { ativo: o.ativo !== false, publicas: linhas(o.publicas, 12).filter((x) => x.sobre === 'kit' || x.sobre === 'textos').map((x) => ({ id: txt(x.id, 60), sobre: x.sobre, nome: txt(x.nome, 30), texto: txt(x.texto, 500) })).filter((x) => x.texto) };
+  d.atualizado = new Date().toISOString();
+  return d;
+}
+
+export function limpaOpiniao(b) {
+  const nota = Math.round(Number(b.nota));
+  if (!(nota >= 1 && nota <= 5) || !SOBRE.includes(b.sobre)) return null;
+  return { em: new Date().toISOString(), nota, sobre: b.sobre, texto: longo(b.texto, 500), nome: txt(b.nome, 30) };
+}

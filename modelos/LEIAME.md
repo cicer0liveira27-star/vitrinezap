@@ -99,3 +99,18 @@ O arquivo `render-lojas.yaml` cria na Render o site estático (grátis) e a API 
 com os dados no MongoDB Atlas (banco `vitrinezap_lojas`; fotos no GridFS). O convite de cada loja fica em
 `lojas-api/lojas/<apelido>.json` (só o hash do código). Depois de criar, o `api` de cada cliente em
 `modelos/clientes/<apelido>.json` passa a ser `https://vitrinezap-lojas-api.onrender.com/api`.
+
+## Site de psicóloga (Thayany Costa)
+
+Endereço curto: vitrinezap-hub.vercel.app/thayanycosta/ (regra em `site/vercel.json`).
+Página própria em `site/clientes/thayanycosta/`, com `bio/` (link da bio) e `painel/` (ela troca fotos do anel, histórias,
+mensagens, cupons, kit, dúvidas e lê as opiniões). Dados com `"tipo": "psi"`: a API usa `site/api/_psi.js` para limpar e
+`site/api/opiniao.js` para as opiniões. Só funciona com a API da Vercel (a `lojas-api` da Render ainda não tem essas rotas).
+
+1. Mudou `modelos/clientes/thayanycosta.json`? Rode `python3 modelos/psi.py modelos/clientes/thayanycosta.json`.
+2. Acesso dela: `python3 modelos/convite.py modelos/clientes/thayanycosta.json`, depois commit, push e publicar.
+3. Para mostrar sem servidor, abra com `?demo` no fim do endereço: o painel salva só naquele navegador.
+4. Planta em 3D (entrada, capa e painel): a fonte está em `modelos/psi/planta3d.src.js` (three.js + esbuild gera `planta3d.js`).
+5. Na capa, a foto da Thayany fica sempre por cima do anel: os cartões passam atrás dela.
+
+Opinião sobre atendimento nunca vai para o site (sigilo e regras do CFP). Só as do kit e dos textos podem ser mostradas.

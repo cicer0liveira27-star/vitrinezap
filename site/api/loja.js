@@ -1,5 +1,6 @@
 // GET /api/loja?a=apelido -> dados públicos da loja. PUT /api/loja (com login) -> salva.
 import { cors, responde, corpo, dadosInternos, publico, salvaDados, lojaDoToken, registra } from './_lib.js';
+import { limpaPsi } from './_psi.js';
 
 const txt = (v, max = 300) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
 const longo = (v, max = 900) => (v == null ? '' : String(v).trim().slice(0, max));
@@ -68,8 +69,9 @@ export default async function handler(req, res) {
     if (!a) return responde(res, 401, { erro: 'Entre de novo no painel.' });
     const antigo = await dadosInternos(a);
     if (!antigo) return responde(res, 404, { erro: 'Loja não encontrada.' });
-    const d = limpa(corpo(req), antigo);
-    if (!d.produtos.length) return responde(res, 400, { erro: 'Cadastre pelo menos um produto com nome e preço.' });
+    const psi = antigo.tipo === 'psi';
+    const d = psi ? limpaPsi(corpo(req), antigo) : limpa(corpo(req), antigo);
+    if (!psi && !d.produtos.length) return responde(res, 400, { erro: 'Cadastre pelo menos um produto com nome e preço.' });
     await salvaDados(a, d);
     await registra(a, 'salvou');
     return responde(res, 200, { ok: true, dados: publico(d) });

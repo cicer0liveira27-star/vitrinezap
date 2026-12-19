@@ -1,0 +1,60 @@
+/* Thayany Costa. Cores e letras vêm do manual da marca: Lora Italic e Poppins. */
+@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(fontes/lora-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Lora;font-style:italic;font-weight:500;font-display:swap;src:url(fontes/lora-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fontes/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fontes/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fontes/poppins-latin-600-normal.woff2) format("woff2")}
+/* --luz e --funda são misturas das cores da marca */
+:root{--mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--luz:color-mix(in oklab,var(--areia) 62%,var(--casca));--funda:color-mix(in oklab,var(--terra) 78%,#2a1d12);--terra:#4E3B2B;--casca:#725840;--areia:#B8956F;--linho:#EADBB9;--sol:#FFF9C7;--branco:#fff;--solta:cubic-bezier(.3,1.35,.5,1);--calma:cubic-bezier(.2,.8,.2,1);--lado:clamp(20px,5vw,72px);--folha:0 46% 0 46%}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Poppins,system-ui,sans-serif;color:var(--terra);background:var(--sol);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}ul,ol{list-style:none;padding:0}[hidden]{display:none!important}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.7rem)}h3{font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.2}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:8px}.escuro :focus-visible{outline-color:var(--sol)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:fixed;left:16px;top:-80px;z-index:200;background:var(--terra);color:var(--sol);padding:12px 18px;border-radius:12px}.pular:focus{top:12px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* botão: o rótulo troca com o estado e o fundo enche como uma folha */
+.bt{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:27px;font-weight:500;text-decoration:none;background:var(--terra);color:var(--sol);transition:transform .25s var(--solta),background .25s,color .25s}
+.bt:active{transform:scale(.93);transition-duration:.1s}
+.bt{box-shadow:inset 0 1.5px 0 rgba(255,249,199,.28),0 12px 22px -14px rgba(78,59,43,.9);background-image:linear-gradient(rgba(184,149,111,.34),transparent 62%)}.bt-claro{background-image:linear-gradient(#fff,transparent 70%)}.bt-linha{background-image:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.bt::after{content:"";position:absolute;z-index:-1;left:var(--mx,50%);top:var(--my,50%);width:170px;height:170px;margin:-85px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,249,199,.5),transparent);opacity:0;transform:scale(.4);transition:opacity .35s,transform .5s var(--calma)}
+@media(hover:hover){.bt:hover::after{opacity:1;transform:none}.bt:hover svg.i{animation:acena .5s var(--mola)}}@keyframes acena{40%{transform:rotate(-14deg) scale(1.2)}}
+.bt-claro{background:var(--sol);color:var(--terra)}.bt-linha{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+@media(hover:hover){.bt:hover{background:var(--casca)}.bt-claro:hover{background:#fff}.bt-linha:hover{background:var(--terra);color:var(--sol)}}
+.bt .enche{position:absolute;inset:0;z-index:-1;background:var(--casca);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .5s var(--calma)}
+.bt .rot{display:inline-grid}.bt .rot>*{grid-area:1/1;transition:transform .7s var(--mola),opacity .25s}
+.bt .rot>.sai{transform:translateY(-110%);opacity:0}.bt .rot>.entra{transform:translateY(110%);opacity:0}
+
+/* texto que chega: as barras têm o tamanho exato das palavras e viram o texto */
+.chega{color:transparent;background:var(--barra,#e9dcc0);border-radius:.4em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .5s,background-color .6s;animation:pulsa 1s ease-in-out infinite alternate}
+.chega.pronto{color:inherit;background-color:transparent;animation:none}
+@keyframes pulsa{to{opacity:.62}}
+
+/* abas deslizantes */
+.abas{position:relative;display:flex;gap:2px;width:max-content;max-width:100%;padding:5px;border-radius:30px;background:var(--trilho,rgba(78,59,43,.1));overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button{position:relative;z-index:1;min-height:46px;padding:0 20px;border-radius:23px;font-weight:500;white-space:nowrap;color:var(--fora,var(--terra));transition:color .25s}
+.abas button[aria-selected=true]{color:var(--dentro,var(--sol))}
+.abas .gota{position:absolute;z-index:0;top:5px;bottom:5px;left:0;border-radius:23px;background:var(--gota,var(--terra));will-change:transform,width}
+.paineis{display:flex;align-items:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .4s var(--calma);overflow-y:hidden}
+.paineis::-webkit-scrollbar{display:none}.paineis>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.aviso{position:fixed;z-index:120;left:50%;top:86px;transform:translate(-50%,-160px);background:var(--terra);color:var(--sol);padding:12px 22px;border-radius:24px;font-weight:500;transition:transform .45s var(--solta);max-width:calc(100vw - 32px)}.aviso.vis{transform:translate(-50%,0)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:500;font-size:1.06rem;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .35s var(--solta)}details[open] summary svg{transform:rotate(45deg)}
+.cred{text-align:center;font-size:.88rem;line-height:1.5}.cred a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none}.cred svg{width:22px;height:22px}.cred b{font-weight:600;font-size:1.05rem;letter-spacing:-.03em}
+dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none}dialog::backdrop{background:rgba(78,59,43,.6);animation:surge .3s}
+@keyframes surge{from{opacity:0}}
+/* chegada com mola; cada bloco entra uma vez */
+.js [data-v]{opacity:0}.js [data-v].la{opacity:1;animation:v-sobe .95s var(--mola) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes v-sobe{from{opacity:0;transform:translateY(46px) scale(.94)}35%{opacity:1}}
+.js [data-v=folha].la{animation-name:v-folha;animation-duration:1.15s}@keyframes v-folha{from{opacity:0;border-radius:0 100% 0 100%;transform:rotate(-9deg) scale(.5)}35%{opacity:1}}
+.js [data-v=pula].la{animation-name:v-pula}@keyframes v-pula{from{opacity:0;transform:scale(.2) rotate(-30deg)}25%{opacity:1}}
+/* manchas de luz que passeiam nos fundos */
+.luz{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}.luz::before,.luz::after{content:"";position:absolute;width:min(1100px,130vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--l1),transparent);animation:passeia 17s ease-in-out infinite alternate}.luz::before{left:-18%;top:-30%}.luz::after{right:-20%;bottom:-38%;background:radial-gradient(closest-side,var(--l2,var(--l1)),transparent);animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes passeia{from{transform:translate(-6%,-4%) scale(.9)}to{transform:translate(16%,14%) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

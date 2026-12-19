@@ -17,5 +17,11 @@
       "includeFiles": "api/_lojas/**",
       "maxDuration": 15
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/thayanycosta/:caminho*",
+      "destination": "/clientes/thayanycosta/:caminho*"
+    }
+  ]
 }
