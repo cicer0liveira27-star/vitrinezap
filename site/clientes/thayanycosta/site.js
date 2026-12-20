@@ -158,6 +158,19 @@
     var p = passo[id], b = $('#esperto'); b.classList.toggle('vis', !!p && innerWidth < 1161); b.tabIndex = p ? 0 : -1; if (p) { T.rotulo(b, p[0]); if (p[1] === 'kit') { b.href = $('#kb').href; b.target = '_blank'; b.rel = 'noopener'; } else { b.href = p[1]; b.removeAttribute('target'); } }
   }
   addEventListener('scroll', rola, { passive: true });
+  /* a barra de cima some na medida em que a pessoa desce e volta na medida em que sobe */
+  (function () {
+    var b = $('.topo'), y0 = scrollY, some = 0, para = 0;
+    function poe(v) { some = v; b.style.setProperty('--some', v.toFixed(3)); b.classList.toggle('sumiu', v > .6); }
+    function assenta(v) { b.classList.add('assenta'); poe(v); }
+    addEventListener('scroll', function () {
+      var y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)), d = y - y0; y0 = y; if (!d) return;
+      clearTimeout(para); b.classList.remove('assenta');
+      poe(b.matches(':has(:focus-visible)') ? 0 : y < 40 ? 0 : Math.max(0, Math.min(1, some + d / (d > 0 ? 260 : 140))));
+      para = setTimeout(function () { if (some > 0 && some < 1) assenta(some > .5 ? 1 : 0); }, 220);
+    }, { passive: true });
+    b.addEventListener('focusin', function () { if (b.matches(':has(:focus-visible)')) assenta(0); });
+  })();
   function mede() { var w = innerWidth, e = w > 1100 ? Math.min(1.08, Math.max(.86, innerHeight / 880)) : w > 640 ? .86 : Math.max(.6, Math.min(.7, w / 580)); $('#palco').style.setProperty('--e', e); $('#atendimento').style.setProperty('--pe', e); atual = null; rola(); }
   addEventListener('resize', mede); mede(); desenha(); poeNota(0); document.fonts && document.fonts.ready.then(mede);
 

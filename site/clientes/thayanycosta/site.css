@@ -12,7 +12,8 @@
 @keyframes nasce{from{opacity:0;translate:0 170px;scale:.86}25%{opacity:1}}@keyframes abre{from{scale:.15;rotate:y -120deg;opacity:0}30%{opacity:1}}@keyframes morro{from{translate:0 260px}}@keyframes cai{from{opacity:0;translate:0 -90px;rotate:14deg}30%{opacity:1}}
 
 /* topo */
-.topo{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top)) var(--lado) 14px;transition:transform .35s var(--calma)}
+.topo{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top)) var(--lado) 14px;--some:0;opacity:calc(1 - var(--some));transform:translateY(calc(var(--some)*-45%));transition:none}
+.topo.assenta{transition:opacity .35s var(--calma),transform .35s var(--calma)}.topo.sumiu,.topo.sumiu *{pointer-events:none}@media(prefers-reduced-motion:reduce){.topo{transform:none}}
 .topo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sol);opacity:0;transition:opacity .3s}.rolou .topo::before{opacity:1}
 .marca{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--casca);font:italic 400 1.5rem/1 Lora,serif;min-height:48px;white-space:nowrap}
 .marca svg{width:38px;height:46px}
