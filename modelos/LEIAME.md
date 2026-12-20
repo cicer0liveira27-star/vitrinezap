@@ -114,3 +114,17 @@ mensagens, cupons, kit, dúvidas e lê as opiniões). Dados com `"tipo": "psi"`:
 5. Na capa, os cartões giram em volta do corpo da Thayany, sempre abaixo do rosto, e a logo não fica atrás dela.
 
 Opinião sobre atendimento nunca vai para o site (sigilo e regras do CFP). Só as do kit e dos textos podem ser mostradas.
+
+### Domínio próprio (psithayanycosta)
+
+O site já reconhece `psithayanycosta.` com qualquer final, com ou sem www (`site/middleware.js` e `site/vercel.json`).
+No dia da troca:
+
+1. Compre o domínio no nome e CPF da Thayany (.com.br no registro.br).
+2. Na Vercel, projeto `vitrinezap`, Settings, Domains: adicione o domínio e o `www` (o `www` redirecionando para o sem www).
+3. No registro.br, em DNS, crie os registros que a Vercel mostrar na tela do domínio. Espere os dois ficarem válidos.
+4. Confira se `https://<dominio>/`, `/bio/` e `/painel/` abrem com cadeado.
+5. Só então rode `python3 modelos/dominio.py modelos/clientes/thayanycosta.json psithayanycosta.com.br`, faça commit, push e
+   publique. O comando troca o endereço oficial (Google, prévia do WhatsApp, mensagens compartilhadas), cria `robots.txt` e
+   `sitemap.xml` e faz o endereço antigo levar ao novo. Para desfazer: `git revert` desse commit.
+6. Troque o link na bio do Instagram. No painel, ela entra de novo uma vez com o mesmo e-mail e senha.

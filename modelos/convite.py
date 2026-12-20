@@ -26,7 +26,7 @@ for destino in (RAIZ / "lojas-api" / "lojas" / f"{ap}.json", RAIZ / "site" / "ap
     if destino.parent.parent.exists():
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
-painel = f"https://vitrinezap-hub.vercel.app/{ap}/painel/?primeiro=1" if d.get("tipo") == "psi" else f"https://vitrinezap-recife.vercel.app/painel/?primeiro=1&loja={ap}"
+painel = f"https://{d['dominio']}/painel/?primeiro=1" if d.get("dominio") else f"https://vitrinezap-hub.vercel.app/{ap}/painel/?primeiro=1" if d.get("tipo") == "psi" else f"https://vitrinezap-recife.vercel.app/painel/?primeiro=1&loja={ap}"
 oque = "fotos, textos, histórias, cupons e lê as opiniões" if d.get("tipo") == "psi" else "fotos, preços, tamanhos, endereço e liga o pagamento pela InfinitePay"
 print(f"""Convite criado para {d['nome']}: {cod}
 

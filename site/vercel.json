@@ -30,6 +30,29 @@
     {
       "source": "/thayanycosta/:caminho*",
       "destination": "/clientes/thayanycosta/:caminho*"
+    },
+    {
+      "source": "/:caminho((?!api/|clientes/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?psithayanycosta\\..+"
+        }
+      ],
+      "destination": "/clientes/thayanycosta/:caminho"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:pagina(admin|comecar|modelos|propostas|pago)/:resto*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?psithayanycosta\\..+"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
