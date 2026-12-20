@@ -123,7 +123,7 @@ No dia da troca:
 1. Compre o domínio no nome e CPF da Thayany (.com.br no registro.br).
 2. Na Vercel, projeto `vitrinezap`, Settings, Domains: adicione o domínio e o `www` (o `www` redirecionando para o sem www).
 3. No registro.br, em DNS, crie os registros que a Vercel mostrar na tela do domínio. Espere os dois ficarem válidos.
-4. Confira se `https://<dominio>/`, `/bio/` e `/painel/` abrem com cadeado.
+4. A regra do domínio só vale depois de publicada: confirme que a versão no ar já tem `site/middleware.js`. Confira se `https://<dominio>/`, `/bio/` e `/painel/` abrem com cadeado.
 5. Só então rode `python3 modelos/dominio.py modelos/clientes/thayanycosta.json psithayanycosta.com.br`, faça commit, push e
    publique. O comando troca o endereço oficial (Google, prévia do WhatsApp, mensagens compartilhadas), cria `robots.txt` e
    `sitemap.xml` e faz o endereço antigo levar ao novo. Para desfazer: `git revert` desse commit.
