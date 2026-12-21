@@ -4,10 +4,27 @@
 // Vale para qualquer final (.com.br, .com, .psc.br) e com ou sem www.
 const DOMINIOS = [[/^(www\.)?psithayanycosta\./, '/clientes/thayanycosta']];
 
-export const config = { matcher: ['/', '/bio/:caminho*', '/painel/:caminho*'] };
+// Fora do ar até o Cícero liberar (21/12/2026): só a Eje fica aberta.
+// ABERTO: caminhos que continuam no ar. O resto responde "Página indisponível" (404).
+// Para liberar tudo de novo, troque LIBERADO para true, faça commit, push e publique.
+const LIBERADO = false;
+const ABERTO = ['/clientes/ejemodafitness/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
+const FORA_API = ['thayanycosta']; // dados que saem do ar também pela API
+
+export const config = { matcher: '/:caminho*' };
+
+function fora(u, host) {
+  if (LIBERADO) return false;
+  const p = u.pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(u.pathname) ? u.pathname : u.pathname + '/', q = u.searchParams;
+  if (/^(www\.)?psithayanycosta\./.test(host)) return true;
+  if (p.startsWith('/api/')) return FORA_API.some((a) => q.get('a') === a || q.get('loja') === a) || p.startsWith('/api/opiniao');
+  return !ABERTO.some((x) => p.startsWith(x));
+}
+const FECHADO = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Página indisponível</title><body style="font:16px system-ui;display:grid;place-items:center;min-height:90vh;color:#555">Página indisponível no momento.</body></html>';
 
 export default function middleware(req) {
   const u = new URL(req.url), host = (req.headers.get('host') || u.host).toLowerCase();
+  if (fora(u, host)) return new Response(u.pathname.startsWith('/api/') ? '{"erro":"indisponível"}' : FECHADO, { status: 404, headers: { 'content-type': u.pathname.startsWith('/api/') ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   const dono = DOMINIOS.find((d) => d[0].test(host));
   if (!dono) return new Response(null, { headers: { 'x-middleware-next': '1' } });
   u.pathname = dono[1] + (u.pathname === '/' ? '/' : u.pathname);
