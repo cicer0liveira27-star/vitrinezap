@@ -182,6 +182,12 @@ img{max-width:100%}
 .cartao .imp b{color:var(--tinta)}
 .cartao .bt{margin-top:16px;width:100%}
 .pagto{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--suave)}
+.niveis{margin-top:14px;background:#fff;color:var(--tinta);border-radius:26px;padding:24px 22px 10px}
+.niveis h3{font-size:21px;font-weight:700}.niveis>p{margin-top:6px;font-size:14.5px;color:var(--suave)}
+.nivel{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--linha)}.niveis>p+.nivel{margin-top:16px}
+.nivel span{font-size:14.5px;line-height:1.5;color:var(--suave)}.nivel b{display:block;font:700 17px var(--disp);letter-spacing:-.02em;color:var(--verde);margin-bottom:3px}
+.nivel strong{font:800 24px/1.1 var(--disp);letter-spacing:-.03em;color:var(--verde);white-space:nowrap;text-align:right}.nivel small{font:400 13px var(--txt);letter-spacing:0;color:var(--apag)}
+@media(hover:hover){.nivel:hover b{color:var(--zap)}}
 .ent{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .ent p{margin:0;font-size:15px;color:rgba(243,246,244,.8)}
 .ent p b{display:block;color:#fff;font:700 18px var(--disp);letter-spacing:-.02em}
@@ -348,6 +354,13 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
         <div class="abas" role="tablist" aria-label="Planos" id="abas-planos"></div>
         <div id="plano-atual" aria-live="polite"></div>
       </div>
+      <div class="niveis">
+        <h3>Qual site é para você?</h3>
+        <p>Três níveis para quem atende ou presta serviço. Comece simples e suba quando precisar.</p>
+        <a class="nivel" data-zap="Oi! Quero só o site (R$ 79/mês) da Vitrinezap."><span><b>Só o site</b>Uma página com a sua marca, serviços, fotos e botão de WhatsApp. É o plano Vitrine.</span><strong data-m="79">R$ 79<small>/mês</small></strong></a>
+        <a class="nivel" data-zap="Oi! Quero o site para Google Ads (R$ 129/mês) da Vitrinezap."><span><b>Site para Google Ads</b>O mesmo site, com texto feito para o anúncio e medição de cliques. A verba dos anúncios é paga direto ao Google.</span><strong data-m="129">R$ 129<small>/mês</small></strong></a>
+        <a class="nivel" data-zap="Oi! Quero o plano Profissional (R$ 289/mês) da Vitrinezap."><span><b>Profissional</b>Site completo, página da bio, painel para você mudar tudo, produtos, depoimentos e domínio próprio incluído.</span><strong data-m="289">R$ 289<small>/mês</small></strong></a>
+      </div>
       <div class="ent">
         <p><b>Rede ou franquia?</b>Várias unidades, acessos por função e suporte prioritário. Preço sob consulta.</p>
         <a class="bt" data-zap="Oi! Tenho uma rede/franquia e quero conhecer o plano Enterprise da Vitrinezap.">Falar com vendas</a>
@@ -382,7 +395,7 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
       <details class="q-item"><summary>Posso mudar preços e fotos depois?<span class="mais"></span></summary><p>Pode. Nos planos Agenda, Catálogo, Completo e Enterprise você muda pelo painel, do celular. No Vitrine, manda no WhatsApp e a gente ajusta em até 2 dias úteis.</p></details>
       <details class="q-item"><summary>Como o cliente paga?<span class="mais"></span></summary><p>Pelo Pix que aparece na página ou pelo checkout com cartão em até 12x. O dinheiro cai direto na sua conta.</p></details>
       <details class="q-item"><summary>O cliente precisa baixar algum aplicativo?<span class="mais"></span></summary><p>Não. Ele abre o link no navegador, escolhe o serviço ou o produto e o pedido chega pronto no seu WhatsApp.</p></details>
-      <details class="q-item"><summary>O domínio fica no meu nome?<span class="mais"></span></summary><p>Fica. Um endereço como seunegocio.com.br é registrado no seu nome, e continua seu mesmo se um dia você sair.</p></details>
+      <details class="q-item"><summary>O domínio fica no meu nome?<span class="mais"></span></summary><p>Fica. Um endereço como seunegocio.com.br é registrado no seu nome, e continua seu mesmo se um dia você sair. No plano Profissional ele já vem incluído; nos outros, é um extra de R$ 80 mais a taxa anual do registro.</p></details>
       <details class="q-item"><summary>E se eu quiser cancelar?<span class="mais"></span></summary><p>O combinado é de 12 meses, porque a criação do site já está diluída na mensalidade. Se sair antes, você acerta só a parte da criação que falta, com o valor informado por escrito antes de começar. Depois dos 12 meses, é só avisar com 30 dias de antecedência.</p></details>
     </div>
   </div>
@@ -437,7 +450,7 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
     ['','<path d="M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l2-3h12l2 3M9 11h6"/>','Entrega por região ou retirada','Você define o frete de cada lugar. O total já sai calculado.'],
     ['','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/>','Painel no seu celular','Troca fotos, preços, horários e Pix na hora, sem depender de ninguém.'],
     ['','<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>','Link da bio e Google','Um link para a bio do Instagram e seu negócio no Google Meu Negócio.'],
-    ['vm','<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','Com a sua cara','Suas cores, sua marca e seu domínio próprio. Nada de template genérico.']
+    ['vm','<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','Com a sua cara','Suas cores, sua marca e, se quiser, seu domínio próprio. Nada de template genérico.']
   ];
   $('#recursos-lista').innerHTML=REC.map(function(r){
     return '<article class="rc '+r[0]+'"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+r[1]+'</svg></div><h3>'+r[2]+'</h3><p>'+r[3]+'</p></article>';
@@ -446,7 +459,7 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
   // ---------- planos ----------
   var check=function(cor){return '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="'+cor+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
   var PLANOS=[
-    {n:'Vitrine',pub:'autônomos e prestadores de serviço',m:79,it:['<b>Site com a sua marca</b> e domínio próprio','Serviços, fotos e preços na página','Botão de WhatsApp em todo o site','Chave Pix na página','Link pronto para a bio do Instagram','Seu negócio no Google','Hospedagem e certificado de segurança','Ajustes pelo WhatsApp em até 2 dias úteis','Suporte humanizado']},
+    {n:'Vitrine',pub:'autônomos e prestadores de serviço',m:79,it:['<b>Site com a sua marca</b>','Serviços, fotos e preços na página','Botão de WhatsApp em todo o site','Chave Pix na página','Link pronto para a bio do Instagram','Seu negócio no Google','Hospedagem e certificado de segurança','Ajustes pelo WhatsApp em até 2 dias úteis','Suporte humanizado']},
     {n:'Agenda',pub:'salões, estética, psicólogos e consultórios',m:139,it:['<b>Tudo do Vitrine</b>','Agendamentos <b>ilimitados</b>','Link de agendamento com a sua marca','O cliente escolhe o serviço e o horário','Lembretes automáticos via WhatsApp','Agenda do dia e do mês no painel','Painel no celular para mudar horários','Suporte humanizado']},
     {n:'Catálogo',d:1,pub:'lojas de moda, doces e produtos',m:159,it:['<b>Tudo do Vitrine</b>','Produtos com foto, preço, tamanho e cor','Sacola que fecha o pedido no WhatsApp','Entrega por região ou retirada','Pix e cartão combinados no pedido','Painel no celular para trocar fotos e preços','Destaques, promoções e favoritos','Suporte humanizado']},
     {n:'Completo',pub:'negócios com equipe',m:239,it:['<b>Agenda e Catálogo juntos</b>','Vários atendentes no mesmo painel','Relatórios do mês','Cadastro de clientes','Assinaturas e cobrança recorrente','Lembretes automáticos via WhatsApp','Suporte humanizado com prioridade']}
@@ -463,6 +476,9 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
     var equiv=anual?'<b>R$ '+brl(mes*12)+'</b> cobrados anualmente, em até 12x no cartão.'
       :'Equivale a <b>R$ '+brl(Math.round(p.m/30*100)/100)+'</b> por dia.';
     var zap='Oi! Quero o plano '+p.n+' da Vitrinezap no '+(anual?'anual (R$ '+brl(mes*12)+'/ano)':'mensal (R$ '+brl(mes)+'/mês)')+'.';
+    document.querySelectorAll('.nivel strong').forEach(function(e){var v=+e.dataset.m;e.innerHTML='R$ '+(anual?brl(Math.round(v*80)/100):v)+'<small>/mês</small>'});
+    document.querySelectorAll('.nivel').forEach(function(e){var v=+e.querySelector('strong').dataset.m,t='Oi! Quero '+{79:'só o site',129:'o site para Google Ads',289:'o plano Profissional'}[v]+' da Vitrinezap no '+(anual?'anual (R$ '+brl(v*9.6)+'/ano)':'mensal (R$ '+v+'/mês)')+'.';e.dataset.zap=t});
+    LG.liga($('.niveis'));
     var c=check('#1FA060');
     $('#plano-atual').innerHTML=
       '<p class="pub">Para '+p.pub+(p.d?' · <b>mais escolhido</b>':'')+'</p>'+

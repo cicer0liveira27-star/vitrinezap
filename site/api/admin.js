@@ -12,7 +12,7 @@ import {
 const txt = (v, max = 120) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
 const dinheiro = (v) => { const n = Math.round(Number(String(v).replace(',', '.')) * 100) / 100; return n >= 0 && n < 100000 ? n : 0; };
 const data = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null);
-const PLANOS = { Vitrine: [79, 0], Agenda: [139, 0], 'Catálogo': [159, 0], Completo: [239, 0], 'Google Ads': [189, 0] };
+const PLANOS = { Vitrine: [79, 0], Agenda: [139, 0], 'Catálogo': [159, 0], Completo: [239, 0], 'Google Ads': [129, 0], Profissional: [289, 0] };
 
 async function apelidos(base) {
   const s = new Set(Object.keys(base.clientes));
