@@ -330,18 +330,18 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
     <div class="cab">
       <span class="rot" style="color:#F6A33B">Planos</span>
       <h2 style="margin-top:14px">Preço fechado, sem taxa por venda.</h2>
-      <p class="lead">A mensalidade cobre hospedagem, suporte e ajustes. No anual você paga 30% a menos e pode parcelar no cartão de crédito.</p>
+      <p class="lead">Sem taxa de implantação. A mensalidade já cobre a criação do site, hospedagem, suporte e ajustes. No anual você paga 20% a menos e pode parcelar no cartão de crédito.</p>
       <div class="condic">
         <span><b>Pix ou cartão de crédito</b></span>
         <span>Anual em até 12x no cartão</span>
-        <span>Mensal com fidelidade de 6 meses</span>
+        <span>Mensal com fidelidade de 12 meses</span>
         <span>Não precisa de CNPJ</span>
       </div>
     </div>
     <div class="planos-box">
       <div class="periodo" role="group" aria-label="Forma de cobrança">
         <button type="button" data-per="m" aria-pressed="true">Mensal</button>
-        <button type="button" data-per="a" aria-pressed="false">Anual <em>-30%</em></button>
+        <button type="button" data-per="a" aria-pressed="false">Anual <em>-20%</em></button>
       </div>
       <div class="cartao">
         <h3>Qual o seu negócio?</h3>
@@ -366,7 +366,7 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
     <ol class="passos" style="list-style:none;padding:0">
       <li class="passo"><span class="n">1</span><h3>Você chama no WhatsApp</h3><p>Conta o que faz, onde atende e manda o link do seu Instagram.</p><span class="q">Hoje</span></li>
       <li class="passo"><span class="n">2</span><h3>Recebe o diagnóstico</h3><p>Um vídeo curto mostrando o que falta no seu Google e no seu Instagram, e qual plano resolve.</p><span class="q">Em até 1 dia útil</span></li>
-      <li class="passo"><span class="n">3</span><h3>Montamos seu site</h3><p>Com as suas fotos, os seus preços e a sua marca, pronto para vender.</p><span class="q">Após a 1ª parcela</span></li>
+      <li class="passo"><span class="n">3</span><h3>Montamos seu site</h3><p>Com as suas fotos, os seus preços e a sua marca, pronto para vender.</p><span class="q">Após a 1ª mensalidade</span></li>
       <li class="passo"><span class="n">4</span><h3>Clientes chegando</h3><p>Pedidos, horários e pagamentos passam a cair direto no seu WhatsApp.</p><span class="q">A partir de 3 dias</span></li>
     </ol>
   </div>
@@ -383,7 +383,7 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
       <details class="q-item"><summary>Como o cliente paga?<span class="mais"></span></summary><p>Pelo Pix que aparece na página ou pelo checkout com cartão em até 12x. O dinheiro cai direto na sua conta.</p></details>
       <details class="q-item"><summary>O cliente precisa baixar algum aplicativo?<span class="mais"></span></summary><p>Não. Ele abre o link no navegador, escolhe o serviço ou o produto e o pedido chega pronto no seu WhatsApp.</p></details>
       <details class="q-item"><summary>O domínio fica no meu nome?<span class="mais"></span></summary><p>Fica. Um endereço como seunegocio.com.br é registrado no seu nome, e continua seu mesmo se um dia você sair.</p></details>
-      <details class="q-item"><summary>E se eu quiser cancelar?<span class="mais"></span></summary><p>Depois dos 6 primeiros meses, é só avisar com 30 dias de antecedência.</p></details>
+      <details class="q-item"><summary>E se eu quiser cancelar?<span class="mais"></span></summary><p>O combinado é de 12 meses, porque a criação do site já está diluída na mensalidade. Se sair antes, você acerta só a parte da criação que falta, com o valor informado por escrito antes de começar. Depois dos 12 meses, é só avisar com 30 dias de antecedência.</p></details>
     </div>
   </div>
 </section>
@@ -446,10 +446,10 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
   // ---------- planos ----------
   var check=function(cor){return '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="'+cor+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
   var PLANOS=[
-    {n:'Vitrine',pub:'autônomos e prestadores de serviço',m:49,i:297,it:['<b>Site com a sua marca</b> e domínio próprio','Serviços, fotos e preços na página','Botão de WhatsApp em todo o site','Chave Pix na página','Link pronto para a bio do Instagram','Seu negócio no Google','Hospedagem e certificado de segurança','Ajustes pelo WhatsApp em até 2 dias úteis','Suporte humanizado']},
-    {n:'Agenda',pub:'salões, estética, psicólogos e consultórios',m:89,i:497,it:['<b>Tudo do Vitrine</b>','Agendamentos <b>ilimitados</b>','Link de agendamento com a sua marca','O cliente escolhe o serviço e o horário','Lembretes automáticos via WhatsApp','Agenda do dia e do mês no painel','Painel no celular para mudar horários','Suporte humanizado']},
-    {n:'Catálogo',d:1,pub:'lojas de moda, doces e produtos',m:99,i:597,it:['<b>Tudo do Vitrine</b>','Produtos com foto, preço, tamanho e cor','Sacola que fecha o pedido no WhatsApp','Entrega por região ou retirada','Pix e cartão combinados no pedido','Painel no celular para trocar fotos e preços','Destaques, promoções e favoritos','Suporte humanizado']},
-    {n:'Completo',pub:'negócios com equipe',m:149,i:997,it:['<b>Agenda e Catálogo juntos</b>','Vários atendentes no mesmo painel','Relatórios do mês','Cadastro de clientes','Assinaturas e cobrança recorrente','Lembretes automáticos via WhatsApp','Suporte humanizado com prioridade']}
+    {n:'Vitrine',pub:'autônomos e prestadores de serviço',m:79,it:['<b>Site com a sua marca</b> e domínio próprio','Serviços, fotos e preços na página','Botão de WhatsApp em todo o site','Chave Pix na página','Link pronto para a bio do Instagram','Seu negócio no Google','Hospedagem e certificado de segurança','Ajustes pelo WhatsApp em até 2 dias úteis','Suporte humanizado']},
+    {n:'Agenda',pub:'salões, estética, psicólogos e consultórios',m:139,it:['<b>Tudo do Vitrine</b>','Agendamentos <b>ilimitados</b>','Link de agendamento com a sua marca','O cliente escolhe o serviço e o horário','Lembretes automáticos via WhatsApp','Agenda do dia e do mês no painel','Painel no celular para mudar horários','Suporte humanizado']},
+    {n:'Catálogo',d:1,pub:'lojas de moda, doces e produtos',m:159,it:['<b>Tudo do Vitrine</b>','Produtos com foto, preço, tamanho e cor','Sacola que fecha o pedido no WhatsApp','Entrega por região ou retirada','Pix e cartão combinados no pedido','Painel no celular para trocar fotos e preços','Destaques, promoções e favoritos','Suporte humanizado']},
+    {n:'Completo',pub:'negócios com equipe',m:239,it:['<b>Agenda e Catálogo juntos</b>','Vários atendentes no mesmo painel','Relatórios do mês','Cadastro de clientes','Assinaturas e cobrança recorrente','Lembretes automáticos via WhatsApp','Suporte humanizado com prioridade']}
   ];
   var brl=function(v){return v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
   var estado={per:'m',p:2};
@@ -457,7 +457,7 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
   abas.innerHTML=PLANOS.map(function(p,k){return '<button type="button" role="tab" data-k="'+k+'">'+p.n+'</button>'}).join('');
   function desenha(){
     var p=PLANOS[estado.p],anual=estado.per==='a';
-    var mes=anual?Math.round(p.m*0.7*100)/100:p.m, partes=brl(mes).split(',');
+    var mes=anual?Math.round(p.m*0.8*100)/100:p.m, partes=brl(mes).split(',');
     abas.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-selected',k===estado.p)});
     document.querySelectorAll('.periodo button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.per===estado.per)});
     var equiv=anual?'<b>R$ '+brl(mes*12)+'</b> cobrados anualmente, em até 12x no cartão.'
@@ -469,7 +469,7 @@ footer .base{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);
       '<div class="valor">'+(anual?'<span class="de">R$ '+brl(p.m)+'/mês</span>':'')+'<span class="rs">R$'+partes[0]+'</span><span class="cc">,'+partes[1]+'</span><span class="per">/ mês</span></div>'+
       '<p class="equiv">'+equiv+'</p>'+
       '<ul>'+p.it.map(function(x){return '<li>'+c+'<span>'+x+'</span></li>'}).join('')+'</ul>'+
-      '<p class="imp">Implantação: <b>R$ '+brl(p.i)+'</b>, paga uma vez, em 2x no Pix ou em até 12x no cartão.</p>'+
+      '<p class="imp"><b>Sem taxa de implantação.</b> '+(anual?'A criação do site já está incluída.':'A criação do site já está incluída, com fidelidade de 12 meses.')+'</p>'+
       '<a class="bt bt-zap" data-zap="'+zap+'">'+LG.zap+'<span>Quero o plano '+p.n+'</span></a>'+
       '<p class="pagto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Pague no Pix ou no cartão de crédito</p>';
     LG.liga($('#plano-atual'));

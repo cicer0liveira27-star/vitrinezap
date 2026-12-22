@@ -17,7 +17,7 @@ Endereço:
     --subdominio       usa <apelido>.vitrinezap.app.br (depois de registrar o domínio)
     --dominio X        usa um domínio próprio do cliente (ex.: agendar.studiobela.com.br)
 
-O plano Vitrine (R$ 49) não usa este sistema: é só uma página, sem painel nem login.
+O plano Vitrine (R$ 79) não usa este sistema: é só uma página, sem painel nem login.
 """
 import argparse
 import csv
