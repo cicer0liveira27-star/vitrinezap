@@ -9,15 +9,15 @@ window.SEED={
  "instagram": "psithayanycosta",
  "titulo1": "Cuidar do que você sente,",
  "titulo2": "no seu tempo.",
- "sub": "Psicoterapia online com Thayany Costa para quem mora em qualquer canto do Brasil.",
+ "sub": "Psicoterapia online para todo o Brasil e presencial na Madalena, em Recife.",
  "foto": "fotos/thayany.webp",
- "sobre": "Sou psicóloga e atendo por vídeo pessoas de todo o Brasil. Aqui no site eu também escrevo, deixo mensagens para os dias mais corridos e divido materiais com colegas de profissão.",
- "formacao": "",
- "abordagem": "",
- "publico": "",
+ "sobre": "Sou psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental (TCC) e Gestão de Pessoas. Minha prática clínica é fundamentada na TCC e integra contribuições das terapias contextuais, considerando a história e as particularidades de cada pessoa.\n\nAtendo crianças, adolescentes e jovens adultos, oferecendo um espaço de escuta, acolhimento e respeito à singularidade de cada um. Realizo atendimentos online para todo o Brasil, acompanhando pacientes em mais de cinco estados, e presencialmente no bairro da Madalena, em Recife.\n\nAcredito que a terapia pode ser um caminho de autoconhecimento, descobertas e construção de novas possibilidades, ajudando cada pessoa a viver uma vida com mais clareza e sentido.",
+ "formacao": "Psicologia clínica e organizacional. Especialista em TCC e em Gestão de Pessoas",
+ "abordagem": "Terapia Cognitivo-Comportamental, com contribuições das terapias contextuais",
+ "publico": "Crianças, adolescentes e jovens adultos",
  "duracao": "",
  "horarios": "",
- "endereco": "",
+ "endereco": "Madalena, Recife (PE). O endereço completo vai pelo WhatsApp",
  "roda": [
   {
    "foto": "fotos/sol.webp",
@@ -126,5 +126,96 @@ window.SEED={
  "opinioes": {
   "ativo": true,
   "publicas": []
- }
+ },
+ "sobreCurto": "Psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental. Atendo crianças, adolescentes e jovens adultos, online para todo o Brasil e presencialmente na Madalena, em Recife.",
+ "sobrePsicoterapia": "A terapia é um espaço seu, com escuta e sem julgamento, para entender o que você sente e construir novas formas de lidar com o dia a dia. As sessões podem ser por vídeo, de qualquer lugar do Brasil, ou presenciais na Madalena, em Recife.",
+ "produtos": [
+  {
+   "id": "retrospectiva",
+   "nome": "Retrospectiva terapêutica",
+   "categoria": "Recurso terapêutico",
+   "resumo": "Para olhar o caminho feito na terapia e o que levar para o próximo ciclo.",
+   "descricao": "Um material para revisar o processo com calma: o que mudou, o que foi aprendido, o que ainda pede cuidado e o que você quer levar adiante. Pode ser usado na última sessão do ano ou em qualquer fechamento de ciclo.",
+   "preco": "",
+   "precoAntes": "",
+   "link": "",
+   "botao": "Quero a retrospectiva",
+   "foto": "",
+   "itens": [],
+   "bonus": [],
+   "ativo": true,
+   "bio": true
+  },
+  {
+   "id": "alta-terapeutica",
+   "nome": "Alta terapêutica",
+   "categoria": "Recurso terapêutico",
+   "resumo": "Para encerrar o processo com cuidado e registrar as conquistas.",
+   "descricao": "Um material para o momento da alta: reconhecer o que foi construído, combinar os cuidados para seguir depois e deixar a porta aberta para voltar quando precisar.",
+   "preco": "",
+   "precoAntes": "",
+   "link": "",
+   "botao": "Quero o material",
+   "foto": "",
+   "itens": [],
+   "bonus": [],
+   "ativo": true,
+   "bio": true
+  },
+  {
+   "id": "planner-2027",
+   "nome": "Planner 2027",
+   "categoria": "Planner",
+   "resumo": "Para organizar o ano com mais clareza, no seu ritmo.",
+   "descricao": "Um planner para o ano todo, com espaço para metas, rotina, hábitos e para registrar como você está ao longo dos meses.",
+   "preco": "",
+   "precoAntes": "",
+   "link": "",
+   "botao": "Quero o planner",
+   "foto": "",
+   "itens": [],
+   "bonus": [],
+   "ativo": true,
+   "bio": true
+  },
+  {
+   "id": "documentos-psi",
+   "nome": "Documentos essenciais no consultório",
+   "categoria": "Para psis",
+   "resumo": "Modelos editáveis no Canva para a rotina do consultório.",
+   "descricao": "Modelos editáveis no Canva para a rotina de quem atende. Você troca os dados, coloca a sua marca e usa.",
+   "preco": "",
+   "precoAntes": "",
+   "link": "",
+   "botao": "Quero o kit",
+   "foto": "",
+   "itens": [
+    "Anamnese geral",
+    "Anamnese infantil",
+    "Contrato terapêutico",
+    "Prontuário psicológico",
+    "Declaração psicológica",
+    "Atestado psicológico",
+    "Encaminhamento",
+    "Relatório psicológico",
+    "Laudo psicológico",
+    "Parecer psicológico",
+    "Informe para reembolso de convênio",
+    "Informe para reembolso, modelo simples"
+   ],
+   "bonus": [
+    "Guia de terapia para o primeiro contato",
+    "Boas-vindas à terapia para o primeiro dia"
+   ],
+   "ativo": true,
+   "bio": true
+  }
+ ],
+ "depoimentos": {
+  "ativo": true,
+  "titulo": "O que dizem sobre os produtos",
+  "sub": "Feedbacks de quem já usou os materiais",
+  "lista": []
+ },
+ "versao": 2
 };

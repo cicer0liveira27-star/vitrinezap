@@ -16,7 +16,7 @@
   function fuso() {
     var r = hora('Sao_Paulo'), rs = $$('.relogios svg'), uf = $('#auf').value; ponteiros(rs[0], r);
     $('#h1').style.cssText = 'transform-origin:20px 20px;transform:rotate(' + (r[0] % 12 * 30 + r[1] / 2) + 'deg)'; $('#m1').style.cssText = 'transform-origin:20px 20px;transform:rotate(' + r[1] * 6 + 'deg)';
-    var d = uf ? dif(uf) : 0, n = Math.abs(d), t = 'Atendo por vídeo em todo o Brasil.';
+    var pres = $('#amod').value === 'presencial', d = uf && !pres ? dif(uf) : 0, n = Math.abs(d), t = pres ? 'O consultório fica na Madalena, em Recife. O endereço completo vai pelo WhatsApp.' : 'Atendo por vídeo em todo o Brasil.';
     $('.relogios').toggleAttribute('hidden', !d); $('#rel2').toggleAttribute('hidden', !d);
     if (d) { ponteiros(rs[1], hora(UF[uf][1])); t = 'Seu relógio está ' + n + (n > 1 ? ' horas ' : ' hora ') + (d < 0 ? 'atrás' : 'à frente') + ' de Brasília. Já vai escrito na mensagem, para a gente marcar no seu horário.'; }
     if ($('#fuso').textContent !== t) $('#fuso').textContent = t;
@@ -29,8 +29,8 @@
   $('#fagenda').addEventListener('input', function () { agenda(); fuso(); });
   $('#fagenda').addEventListener('submit', function (e) {
     e.preventDefault(); var falta = agenda(); if (falta) { falta.focus(); return; }
-    var u = $('#auf').value, d = dif(u), n = Math.abs(d);
-    T.abre(wa('Oi, Thayany! Meu nome é ' + $('#anome').value.trim() + ', falo ' + UF[u][0] + ' e quero marcar uma conversa por vídeo. Prefiro ' + $('#adia').value + ', ' + $('#aper').value + (d ? ' no meu horário (aqui são ' + n + (n > 1 ? ' horas' : ' hora') + (d < 0 ? ' a menos' : ' a mais') + ' que em Brasília)' : '') + '. Quais horários você tem?'));
+    var u = $('#auf').value, pres = $('#amod').value === 'presencial', d = pres ? 0 : dif(u), n = Math.abs(d);
+    T.abre(wa('Oi, Thayany! Meu nome é ' + $('#anome').value.trim() + ', falo ' + UF[u][0] + ' e quero marcar uma conversa ' + (pres ? 'presencial, no consultório da Madalena' : 'por vídeo') + '. Prefiro ' + $('#adia').value + ', ' + $('#aper').value + (d ? ' no meu horário (aqui são ' + n + (n > 1 ? ' horas' : ' hora') + (d < 0 ? ' a menos' : ' a mais') + ' que em Brasília)' : '') + '. Quais horários você tem?'));
   });
   setInterval(fuso, 20000);
 
@@ -56,11 +56,11 @@
   function desenha() {
     ['titulo1', 'titulo2', 'sub', 'crp'].forEach(function (k) { $$('[data-t=' + k + ']').forEach(function (e) { if (D[k] && e.textContent !== D[k]) e.textContent = D[k]; }); });
     var f = T.url(D.foto); if (f && $('#pessoa').getAttribute('src') !== f) { $('#pessoa').removeAttribute('height'); $('#pessoa').src = f; }
-    var c = cup(), k = D.kit || {}, kk = k.ativo !== false && (k.itens || []).length;
-    $$('[data-se-cupons]').forEach(function (e) { e.hidden = !c.length; }); $('#cupons').hidden = !c.length; $$('[data-se-kit]').forEach(function (e) { e.hidden = !kk; });
+    var c = cup(), pr = prods(), kk = pr.length;
+    $$('[data-se-cupons]').forEach(function (e) { e.hidden = !c.length; }); $('#cupons').hidden = !c.length; $$('[data-se-prod]').forEach(function (e) { e.hidden = !kk; });
     var av = [{ t: 'Agendar', s: 'Online, por vídeo', ic: 'agenda', v: '#agendar' }, { t: 'Histórias', s: 'Textos curtos para ler', ic: 'livro', v: '#ler' }];
     if (c.length) av.push({ t: 'Cupons', s: c.length + (c.length > 1 ? ' descontos ativos' : ' desconto ativo'), ic: 'ticket', v: '#cupons' });
-    av.push({ t: 'Mensagens', s: 'Para os dias corridos', ic: 'bilhete', v: 'msg' }); if (kk) av.push({ t: 'Para psis', s: 'Kit de documentos', ic: 'papel', v: '#psis' }); av.push({ t: 'Opinião', s: 'Conte como foi', ic: 'cora', v: '#opiniao' });
+    av.push({ t: 'Mensagens', s: 'Para os dias corridos', ic: 'bilhete', v: 'msg' }); if (kk) av.push({ t: 'Produtos', s: 'Materiais e recursos', ic: 'papel', v: '#produtos' }); av.push({ t: 'Opinião', s: 'Conte como foi', ic: 'cora', v: '#opiniao' });
     $$('[data-fila]>*').forEach(function (x, i) { x.dataset.v = ''; x.style.setProperty('--i', i); });
     if (anel) anel.para(); anel = roda($('#palco'), (D.roda || []).filter(function (x) { return T.url(x.foto); }).slice(0, 10), av, function (a) { if (a.v === 'msg') { abLer.vai(1); a = { v: '#ler' }; } $(a.v).scrollIntoView(); });
     $('#sobre').innerHTML = String(D.sobre || '').split(/\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
@@ -68,26 +68,53 @@
     $('#duvidas').innerHTML = (D.perguntas || []).map(function (q) { return '<details name="d"><summary>' + esc(q.p) + T.ic('mais') + '</summary><p>' + esc(q.r) + '</p></details>'; }).join('');
     $('#hist').innerHTML = pub().map(function (h) { return '<button data-v data-h="' + esc(h.id) + '"><span class="im" style="display:block">' + (T.url(h.foto) ? '<img src="' + esc(T.url(h.foto)) + '" alt="" loading="lazy">' : '') + '</span><span><h3>' + esc(h.titulo) + '</h3><p>' + esc(h.resumo) + '</p></span></button>'; }).join('') || '<p>Os primeiros textos chegam em breve.</p>';
     $('#lcupons').innerHTML = c.map(function (x, i) { return '<div class="cupom" data-v="pula" style="--i:' + i + '"><div><h3>' + esc(x.marca) + '</h3><p>' + esc(x.beneficio) + '</p>' + (T.link(x.link) ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener sponsored">Abrir a loja</a>' : '') + (x.validade ? '<small>Vale até ' + x.validade.split('-').reverse().join('/') + '</small>' : '') + '</div>' + (x.codigo ? '<button data-c="' + i + '" aria-label="Copiar o código ' + esc(x.codigo) + '">' + T.ic('copia') + '<span>' + esc(x.codigo) + '</span></button>' : '') + '</div>'; }).join('');
-    if (kk) {
-      $('#kt').textContent = k.titulo; $('#kx').textContent = k.texto; $('#fl1').textContent = k.itens.length + ' documentos prontos para editar no Canva';
-      $('#docs').innerHTML = k.itens.map(function (x, i) { return '<button aria-pressed="' + !i + '">' + esc(x) + '</button>'; }).join('') + (k.bonus || []).map(function (x) { return '<button class="bonus" aria-pressed="false">Bônus: ' + esc(x) + '</button>'; }).join('');
-      var lk = T.link(k.link); $('#kb').href = lk || wa('Oi, Thayany! Vi no site o kit "' + k.titulo + '" e quero saber como comprar.'); T.rotulo($('#kb'), lk ? 'Quero o kit' : T.ic('zap') + 'Perguntar sobre o kit'); folhas(k.itens[0], k.itens[1], k.itens[2]);
-    }
+    $('#prods').innerHTML = pr.map(function (x, i) {
+      var f = T.url(x.foto), lk = T.link(x.link);
+      return '<article class="prod" data-v style="--i:' + i + '"><button class="pim" data-p="' + i + '" aria-label="Ver detalhes de ' + esc(x.nome) + '">' + (f ? '<img src="' + esc(f) + '" alt="" loading="lazy">' : capinha(x, i)) + '</button><div class="pin">' + (x.categoria ? '<small class="tag">' + esc(x.categoria) + '</small>' : '') + '<h3>' + esc(x.nome) + '</h3><p>' + esc(x.resumo) + '</p>' + preco(x) + '<div class="pa"><a class="bt" href="' + esc(lk || wa('Oi, Thayany! Vi no site "' + x.nome + '" e quero saber mais.')) + '" target="_blank" rel="noopener">' + (lk ? '' : T.ic('zap')) + esc(x.botao || 'Quero este') + '</a><button class="ln" data-p="' + i + '">Ver detalhes</button></div></div></article>';
+    }).join('');
+    depoimentos();
     $('#fzap').href = wa('Oi, Thayany! Vim pelo seu site.'); $('#fzap').innerHTML = T.ic('zap') + 'WhatsApp'; $('#fins').href = 'https://www.instagram.com/' + encodeURIComponent(D.instagram) + '/'; $('#fins').innerHTML = T.ic('insta') + '@' + esc(D.instagram);
-    var op = D.opinioes || {}; $('#opiniao').hidden = op.ativo === false; $('#publicas').innerHTML = (op.publicas || []).map(function (o) { return '<div><blockquote>' + esc(o.texto) + '</blockquote><p>' + esc(o.nome || 'Anônimo') + ', sobre ' + (o.sobre === 'kit' ? 'o kit de documentos' : 'os textos do site') + '</p></div>'; }).join('');
+    var op = D.opinioes || {}; $('#opiniao').hidden = op.ativo === false; $('#publicas').innerHTML = (op.publicas || []).map(function (o) { return '<div><blockquote>' + esc(o.texto) + '</blockquote><p>' + esc(o.nome || 'Anônimo') + ', sobre ' + (o.sobre === 'kit' ? 'os produtos' : 'os textos do site') + '</p></div>'; }).join('');
     var fl = trechos(); $('.fita').hidden = !fl; $('#tf').textContent = fl ? Array(Math.ceil(900 / fl.length) + 1).join(fl) : ''; larguraFita = 0;
     mostraMsg(); agenda(); fuso(); T.vista();
   }
+  function prods() { return (D.produtos || []).filter(function (x) { return x.ativo !== false && x.nome; }); }
+  function preco(x) { return x.preco ? '<p class="preco">' + (x.precoAntes ? '<s>' + esc(x.precoAntes) + '</s> ' : '') + '<b>' + esc(x.preco) + '</b></p>' : ''; }
+  function capinha(x, i) { return '<span class="ph ph' + i % 4 + '">' + T.simbolo('none') + '</span>'; }
+  function abreProd(i) {
+    var x = prods()[i]; if (!x) return; var l = $('#leitor'), f = T.url(x.foto), lk = T.link(x.link);
+    $('#lfoto').hidden = !f; if (f) $('#lfoto').src = f; $('#ltag').textContent = x.categoria || ''; $('#ltit').textContent = x.nome;
+    $('#ltexto').innerHTML = String(x.descricao || x.resumo || '').split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + ((x.itens || []).length ? '<h3>O que vem</h3><ul class="lista">' + x.itens.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + ((x.bonus || []).length ? '<h3>Bônus</h3><ul class="lista">' + x.bonus.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + preco(x);
+    $('#lzap').href = lk || wa('Oi, Thayany! Vi no site "' + x.nome + '" e quero saber mais.'); $('#lzap').innerHTML = (lk ? '' : T.ic('zap')) + esc(x.botao || 'Quero este');
+    l.showModal(); $('.lcx').scrollTop = 0; $('#ltit').focus();
+  }
+  $('#prods').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) abreProd(+b.dataset.p); });
+  /* depoimentos: cartões na horizontal, com setas e pontinhos */
+  var ESTRELA = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+  function depoimentos() {
+    var o = D.depoimentos || {}, l = (o.lista || []).filter(function (x) { return x.ativo !== false && x.nome && x.texto; });
+    $('#depoimentos').hidden = o.ativo === false || !l.length; if ($('#depoimentos').hidden) return;
+    $('#dtit').textContent = o.titulo || 'O que dizem sobre os produtos'; $('#dsub').textContent = o.sub || '';
+    $('#dtrilho').innerHTML = l.map(function (x) { var f = T.url(x.foto), n = +x.estrelas || 5; return '<figure class="dep"><div class="dh"><span class="av">' + (f ? '<img src="' + esc(f) + '" alt="" loading="lazy">' : esc(x.nome.trim()[0] || '')) + '</span><div><b>' + esc(x.nome) + '</b><span class="est" role="img" aria-label="' + n + ' de 5 estrelas">' + [0, 1, 2, 3, 4].map(function (k) { return k < n ? ESTRELA : ESTRELA.replace('<svg', '<svg class="vz"'); }).join('') + '</span></div></div><blockquote>' + esc(x.texto) + '</blockquote>' + (x.produto ? '<figcaption>Sobre ' + esc(x.produto) + '</figcaption>' : '') + '</figure>'; }).join('');
+    pontos();
+  }
+  function porTela() { var t = $('#dtrilho'), c = t.firstElementChild; return c ? Math.max(1, Math.round(t.clientWidth / (c.offsetWidth + 24))) : 1; }
+  function pontos() { var t = $('#dtrilho'), n = Math.ceil(t.children.length / porTela()); $('#dpontos').innerHTML = n > 1 ? Array(n + 1).join('<i></i>') : ''; $('#dant').hidden = $('#dprox').hidden = n < 2; marca(); }
+  function marca() { var t = $('#dtrilho'), m = t.scrollWidth - t.clientWidth, ps = $$('#dpontos i'), k = m > 0 ? Math.round(t.scrollLeft / m * (ps.length - 1)) : 0; ps.forEach(function (p, i) { p.classList.toggle('aqui', i === k); }); $('#dant').disabled = t.scrollLeft < 4; $('#dprox').disabled = t.scrollLeft > m - 4; }
+  $('#dant').innerHTML = '<svg viewBox="0 0 24 24" class="i"><path d="M15 5l-7 7 7 7"/></svg>'; $('#dprox').innerHTML = '<svg viewBox="0 0 24 24" class="i"><path d="M9 5l7 7-7 7"/></svg>';
+  function pula(d) { var t = $('#dtrilho'); t.scrollBy({ left: d * t.clientWidth, behavior: T.calmo ? 'auto' : 'smooth' }); }
+  $('#dant').onclick = function () { pula(-1); }; $('#dprox').onclick = function () { pula(1); }; $('#dtrilho').addEventListener('scroll', marca, { passive: true }); addEventListener('resize', function () { if (!$('#depoimentos').hidden) pontos(); });
+  $('#dtrilho').addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pula(e.key === 'ArrowRight' ? 1 : -1); } });
   var papeis = []; function papel(t) { return '<div class="papel">' + T.simbolo('var(--sol)') + '<h3>' + esc(t) + '</h3><u></u><u style="width:88%"></u><u></u><u style="width:64%"></u></div>'; }
   function folhas(a, b, c) { papeis = [c || a, b || a, a]; $('#pasta').innerHTML = papeis.map(papel).join(''); }
-  $('#docs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $$('button', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var t = b.textContent.replace(/^Bônus: /, ''); if (papeis[2] === t) return; papeis = [papeis[1], papeis[2], t]; $('#pasta').innerHTML = papeis.map(papel).join(''); $('#pasta').lastChild.classList.add('vira'); });
+  if ($('#docs')) $('#docs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $$('button', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var t = b.textContent.replace(/^Bônus: /, ''); if (papeis[2] === t) return; papeis = [papeis[1], papeis[2], t]; $('#pasta').innerHTML = papeis.map(papel).join(''); $('#pasta').lastChild.classList.add('vira'); });
   $('#lcupons').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; var c = cup()[+b.dataset.c]; T.copia(c.codigo).then(function (ok) { if (!ok) return T.aviso('O código é ' + c.codigo); b.classList.add('ok'); b.innerHTML = T.ic('ok') + '<span>Copiado</span>'; setTimeout(function () { b.classList.remove('ok'); b.innerHTML = T.ic('copia') + '<span>' + esc(c.codigo) + '</span>'; }, 2200); }); });
 
   /* ---------- leitor ---------- */
   function abre(id) {
     var h = pub().find(function (x) { return x.id === id; }); if (!h) return; var l = $('#leitor'), f = T.url(h.foto);
     $('#lfoto').hidden = !f; if (f) $('#lfoto').src = f; $('#ltit').textContent = h.titulo; $('#ltexto').innerHTML = String(h.texto).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
-    $('#lzap').href = 'https://wa.me/?text=' + encodeURIComponent(h.titulo + '\n' + T.SITE + '#h-' + h.id);
+    $('#ltag').textContent = ''; $('#lzap').href = 'https://wa.me/?text=' + encodeURIComponent(h.titulo + '\n' + T.SITE + '#h-' + h.id); $('#lzap').textContent = 'Mandar para alguém';
     l.showModal(); $('.lcx').scrollTop = 0; $('#ltit').focus(); T.chega([$('#ltit')].concat($$('#ltexto p')), 150); if (!T.demo) history.replaceState(null, '', '#h-' + h.id);
   }
   $('#hist').addEventListener('click', function (e) { var b = e.target.closest('[data-h]'); if (b) abre(b.dataset.h); });
@@ -102,7 +129,7 @@
     pub().forEach(function (h) { a.push([h.titulo, 'História', function () { abre(h.id); }, h.resumo + ' ' + h.texto]); });
     (D.perguntas || []).forEach(function (q, i) { a.push([q.p, 'Dúvida', function () { abAt.vai(2); $$('#duvidas details')[i].open = true; $('#atendimento').scrollIntoView(); }, q.r]); });
     cup().forEach(function (c) { a.push([c.marca, 'Cupom: ' + c.beneficio, vai('#cupons'), c.codigo + ' desconto cupom']); });
-    if (D.kit && D.kit.ativo !== false) (D.kit.itens || []).concat(D.kit.bonus || []).forEach(function (x, i) { a.push([x, 'Documento do kit para psis', function () { $('#psis').scrollIntoView(); $$('#docs button')[i].click(); }]); });
+    prods().forEach(function (x, i) { a.push([x.nome, 'Produto' + (x.categoria ? ': ' + x.categoria : ''), function () { abreProd(i); }, x.resumo + ' ' + x.descricao + ' ' + (x.itens || []).join(' ')]); (x.itens || []).forEach(function (t) { a.push([t, 'Em ' + x.nome, function () { abreProd(i); }]); }); });
     (D.mensagens || []).forEach(function (m, i) { a.push([m, 'Mensagem', function () { iMsg = i; mostraMsg(); abLer.vai(1); $('#ler').scrollIntoView(); }]); });
     return a;
   }
@@ -121,7 +148,7 @@
   addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('dialog[open]')) { e.preventDefault(); abreBusca(); } });
 
   /* ---------- coração líquido ---------- */
-  var nota = 0, nivel = .2, alvo = .2, agito = 0, sobreOp = 'atendimento', enviando = false, feito = false, SOBRE = [['atendimento', 'Atendimento'], ['textos', 'Textos'], ['kit', 'Kit'], ['site', 'Site']];
+  var nota = 0, nivel = .2, alvo = .2, agito = 0, sobreOp = 'atendimento', enviando = false, feito = false, SOBRE = [['atendimento', 'Atendimento'], ['textos', 'Textos'], ['kit', 'Produtos'], ['site', 'Site']];
   var PAL = ['Arraste para cima', 'Não gostei', 'Pode melhorar', 'Foi bom', 'Gostei muito', 'Amei'];
   function poeNota(n) { n = Math.max(0, Math.min(5, n)); if (n !== nota) agito = 1; nota = n; alvo = n ? .12 + n / 5 * .88 : .2; $('#nota').value = n; $('#nota').setAttribute('aria-valuetext', n ? PAL[n] : 'Sem nota'); $('#cout').textContent = PAL[n]; $('#cora').style.setProperty('--n', n / 5); $('#cout').style.color = n >= 3 ? 'var(--terra)' : '#FFF6CF'; $('#cout').style.textShadow = n >= 3 ? '0 1px 0 rgba(255,255,255,.45)' : '0 2px 10px rgba(60,25,5,.7)'; botaoOp(); if (!raf && vis) raf = requestAnimationFrame(onda); }
   function botaoOp() { if (enviando) return; $('#bop').style.setProperty('--p', 0); T.rotulo($('#bop'), feito ? 'Chegou, obrigada' : nota ? 'Enviar minha opinião' : 'Encha o coração'); }
@@ -150,12 +177,12 @@
   /* ---------- abas, menu e botão esperto ---------- */
   var abAt = T.abas($('#abasAtende')), abLer = T.abas($('#abasLer')); T.abas($('#abasOp'), function (i) { sobreOp = SOBRE[i][0]; });
   var gn = document.createElement('span'), nav = $('.nav'); gn.className = 'gota'; gn.style.transition = 'transform .45s var(--calma),width .45s var(--calma),opacity .3s'; gn.style.opacity = 0; nav.prepend(gn);
-  var passo = { '': null, atendimento: ['Agendar uma conversa', '#agendar'], agendar: null, ler: ['Agendar uma conversa', '#agendar'], cupons: ['Agendar uma conversa', '#agendar'], psis: ['Perguntar sobre o kit', 'kit'], opiniao: null }, atual = null;
+  var passo = { '': null, atendimento: ['Agendar uma conversa', '#agendar'], agendar: null, ler: ['Agendar uma conversa', '#agendar'], cupons: ['Agendar uma conversa', '#agendar'], produtos: null, depoimentos: null, opiniao: null }, atual = null;
   function rola() {
     document.documentElement.classList.toggle('rolou', scrollY > 30); var id = ''; $$('section.s:not([hidden])').forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * .45) id = s.id; });
     if (id === atual) return; atual = id; var l = id && $('.nav a[href="#' + id + '"]:not([hidden])'); $$('.nav a').forEach(function (a) { a.classList.toggle('aqui', a === l); });
     gn.style.opacity = l ? 1 : 0; if (l) { gn.style.transform = 'translateX(' + l.offsetLeft + 'px)'; gn.style.width = l.offsetWidth + 'px'; }
-    var p = passo[id], b = $('#esperto'); b.classList.toggle('vis', !!p && innerWidth < 1161); b.tabIndex = p ? 0 : -1; if (p) { T.rotulo(b, p[0]); if (p[1] === 'kit') { b.href = $('#kb').href; b.target = '_blank'; b.rel = 'noopener'; } else { b.href = p[1]; b.removeAttribute('target'); } }
+    var p = passo[id], b = $('#esperto'); b.classList.toggle('vis', !!p && innerWidth < 1161); b.tabIndex = p ? 0 : -1; if (p) { T.rotulo(b, p[0]); b.href = p[1]; }
   }
   addEventListener('scroll', rola, { passive: true });
   /* a barra de cima some na medida em que a pessoa desce e volta na medida em que sobe */
@@ -194,5 +221,5 @@
     if (T.calmo) { P3.quadro(3); P3.quadro(9); addEventListener('resize', function () { P3.quadro(9); }); } else P3.vive(function (t) { if (t > 2.7) sai(); });
   }).catch(sai);
   var abreHash = function () { var m = /^#h-([\w-]+)$/.exec(location.hash); if (m) abre(m[1]); };
-  T.dados().then(function (d) { if (d && d.tipo === 'psi' && JSON.stringify(d) !== JSON.stringify(D)) { D = d; desenha(); atual = null; rola(); } abreHash(); });
+  T.dados().then(function (d) { if (d && !d.produtos && window.SEED.produtos) ['produtos', 'depoimentos', 'sobreCurto', 'sobrePsicoterapia'].forEach(function (k) { d[k] = window.SEED[k]; }); if (d && d.tipo === 'psi' && JSON.stringify(d) !== JSON.stringify(D)) { D = d; desenha(); atual = null; rola(); } abreHash(); });
 })();

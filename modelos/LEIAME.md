@@ -113,6 +113,9 @@ mensagens, cupons, kit, dúvidas e lê as opiniões). Dados com `"tipo": "psi"`:
 4. Planta em 3D (abertura do site, folhas soltas da capa e painel): a fonte está em `modelos/psi/planta3d.src.js` (three.js + esbuild gera `planta3d.js`).
 5. Na capa, os cartões giram em volta do corpo da Thayany, sempre abaixo do rosto, e a logo não fica atrás dela.
 
+Desde 22/12: produtos (aba Produtos do painel, aparecem no site e na bio), depoimentos sobre produtos em carrossel horizontal (aba Depoimentos)
+e a bio virou mini site (resumo, Quero ser paciente, Sobre a psicoterapia e Meus serviços). Cor predominante: marrom claro.
+
 Opinião sobre atendimento nunca vai para o site (sigilo e regras do CFP). Só as do kit e dos textos podem ser mostradas.
 
 ### Domínio próprio (psithayanycosta)

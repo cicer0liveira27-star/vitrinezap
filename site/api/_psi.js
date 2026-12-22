@@ -29,6 +29,16 @@ export function limpaPsi(n, antigo) {
   d.cupons = linhas(n.cupons, 40).map((x) => ({ marca: txt(x.marca, 50), beneficio: txt(x.beneficio, 80), codigo: txt(x.codigo, 40), link: link(x.link), validade: dia(x.validade), ativo: x.ativo !== false })).filter((x) => x.marca);
   const k = n.kit || {};
   d.kit = { ativo: k.ativo !== false, titulo: txt(k.titulo, 80), texto: txt(k.texto, 300), itens: lista(k.itens, 30, 60), bonus: lista(k.bonus, 8, 80), link: link(k.link) };
+  d.sobreCurto = txt(n.sobreCurto, 320);
+  d.sobrePsicoterapia = longo(n.sobrePsicoterapia, 700);
+  const slug = (v, i) => (/^[a-z0-9-]{1,60}$/.test(v || '') ? v : 'produto-' + (i + 1));
+  d.produtos = linhas(n.produtos, 24).map((x, i) => ({ id: slug(x.id, i), nome: txt(x.nome, 70), categoria: txt(x.categoria, 40), resumo: txt(x.resumo, 160), descricao: longo(x.descricao, 2000),
+    preco: txt(x.preco, 30), precoAntes: txt(x.precoAntes, 30), link: link(x.link), botao: txt(x.botao, 40), foto: foto(x.foto), itens: lista(x.itens, 40, 80), bonus: lista(x.bonus, 10, 90),
+    ativo: x.ativo !== false, bio: x.bio !== false })).filter((x) => x.nome);
+  const dp = n.depoimentos || {};
+  d.depoimentos = { ativo: dp.ativo !== false, titulo: txt(dp.titulo, 70), sub: txt(dp.sub, 120),
+    lista: linhas(dp.lista, 40).map((x) => ({ nome: txt(x.nome, 40), foto: foto(x.foto), estrelas: Math.max(1, Math.min(5, Math.round(Number(x.estrelas) || 5))), texto: txt(x.texto, 400), produto: txt(x.produto, 60), ativo: x.ativo !== false })).filter((x) => x.nome && x.texto) };
+  d.versao = 2;
   d.perguntas = linhas(n.perguntas, 20).map((x) => ({ p: txt(x.p, 120), r: longo(x.r, 600) })).filter((x) => x.p && x.r);
   const o = n.opinioes || {};
   // Relato sobre atendimento nunca vai para o site: só opiniões do kit e dos textos.

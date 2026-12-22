@@ -4,8 +4,8 @@
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fontes/poppins-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fontes/poppins-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fontes/poppins-latin-600-normal.woff2) format("woff2")}
-/* Versão viva da paleta da marca (#4C2A12 #85501F #B8956F #FFD52E #FFF1A3): mesmos matizes, mais saturados. A logo segue o manual. */
-:root{--mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--luz:color-mix(in oklab,var(--areia) 62%,var(--casca));--funda:color-mix(in oklab,var(--terra) 78%,#2a1d12);--terra:#4C2A12;--casca:#85501F;--areia:#DE9B45;--linho:#FFE29A;--sol:#FFF1A3;--vivo:#FFD52E;--branco:#fff;--solta:cubic-bezier(.3,1.35,.5,1);--calma:cubic-bezier(.2,.8,.2,1);--lado:clamp(20px,5vw,72px);--folha:0 46% 0 46%}
+/* Marrom predominante (reunião de 22/12): marrons claros nas superfícies, marrom escuro no texto e nos fundos fortes, amarelo só como luz. Base da paleta da marca (#4C2A12 #85501F #B8956F #FFD52E #FFF1A3): mesmos matizes, mais saturados. A logo segue o manual. */
+:root{--mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--luz:color-mix(in oklab,var(--areia) 62%,var(--casca));--funda:color-mix(in oklab,var(--terra) 78%,#2a1d12);--terra:#4C2A12;--casca:#74431A;--areia:#C48A52;--linho:#EBD5B5;--sol:#FAEEDC;--vivo:#EDBE4E;--caramelo:#B67A45;--doce:#DDBA8E;--branco:#fff;--solta:cubic-bezier(.3,1.35,.5,1);--calma:cubic-bezier(.2,.8,.2,1);--lado:clamp(20px,5vw,72px);--folha:0 46% 0 46%}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.6 Poppins,system-ui,sans-serif;color:var(--terra);background:var(--sol);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -31,7 +31,7 @@ svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;
 .bt .rot>.sai{transform:translateY(-110%);opacity:0}.bt .rot>.entra{transform:translateY(110%);opacity:0}
 
 /* texto que chega: as barras têm o tamanho exato das palavras e viram o texto */
-.chega{color:transparent;background:var(--barra,#ffe6a3);border-radius:.4em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .5s,background-color .6s;animation:pulsa 1s ease-in-out infinite alternate}
+.chega{color:transparent;background:var(--barra,#ead2ad);border-radius:.4em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .5s,background-color .6s;animation:pulsa 1s ease-in-out infinite alternate}
 .chega.pronto{color:inherit;background-color:transparent;animation:none}
 @keyframes pulsa{to{opacity:.62}}
 
