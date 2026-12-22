@@ -38,7 +38,6 @@
 .capa .sub{max-width:33em;margin:16px auto 0;font-size:clamp(1rem,1.3vw,1.13rem);color:var(--casca);text-wrap:balance}
 .acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 .palco{position:relative;height:calc(778px*var(--e,1));margin-top:-18px;z-index:1}
-.morro{position:absolute;left:50%;top:calc(330px*var(--e,1));width:max(150vw,1500px);height:1600px;margin-left:calc(max(150vw,1500px)/-2);border-radius:50%;background:radial-gradient(min(760px,70vw) calc(330px*var(--e,1)) at 50% 70px,var(--luz),transparent),var(--casca);box-shadow:inset 0 3px 0 rgba(255,241,163,.35)}
 #planta{position:absolute;left:50%;top:calc(-68px*var(--e,1));width:calc(1180px*var(--e,1));height:calc(840px*var(--e,1));margin-left:calc(-590px*var(--e,1));cursor:pointer;touch-action:pan-y}
 .cena{position:absolute;left:50%;top:0;width:0;height:760px;transform-origin:0 0;transform:scale(var(--e,1));perspective:1700px;perspective-origin:0 250px}
 /* a Thayany fica no centro do anel: os cartões giram em volta do corpo, por trás e pela frente do tronco, abaixo do rosto */
@@ -137,9 +136,7 @@ footer .m{display:grid;justify-items:start;gap:4px}footer .m svg{width:64px;heig
 
 /* ---- degradês: cada faixa termina na cor em que a próxima começa ---- */
 :root{--brasa:#B8651C;--claro:#FFE36A;--raio:min(980px,92vw)}
-.morro{background:radial-gradient(var(--raio) calc(400px*var(--e,1)) at 50% calc(448px*var(--e,1)) in oklab,var(--claro),var(--areia) 26%,var(--brasa) 52%,transparent),linear-gradient(90deg in oklab,var(--brasa) calc(50% - 50vw),var(--casca) calc(50% - 12vw),var(--casca) calc(50% + 12vw),var(--brasa) calc(50% + 50vw))}
 .pessoa{-webkit-mask:linear-gradient(#000 69%,rgba(0,0,0,.88) 73%,rgba(0,0,0,.6) 78%,rgba(0,0,0,.28) 83%,rgba(0,0,0,.08) 88%,transparent 92%);mask:linear-gradient(#000 69%,rgba(0,0,0,.88) 73%,rgba(0,0,0,.6) 78%,rgba(0,0,0,.28) 83%,rgba(0,0,0,.08) 88%,transparent 92%)}
-.veu{position:absolute;left:-330px;top:590px;width:660px;height:170px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side in oklab,rgba(255,227,106,.6),rgba(222,155,69,.35) 45%,transparent)}
 .capa{background:radial-gradient(42% 40% at 50% 64% in oklab,#fff8d2,transparent),radial-gradient(56% 46% at 14% 78% in oklab,rgba(240,168,60,.8),transparent),radial-gradient(56% 46% at 88% 74% in oklab,rgba(240,168,60,.65),transparent),linear-gradient(in oklab,#FFF6C4,var(--sol) 26%,var(--vivo) 72%,#F3B13E)}
 #atendimento{padding-bottom:clamp(250px,28vw,380px);background:radial-gradient(var(--raio) calc(400px*var(--pe,1)) at 50% 0 in oklab,var(--claro),var(--areia) 26%,var(--brasa) 52%,transparent),linear-gradient(in oklab,transparent calc(100% - 380px),var(--brasa) calc(100% - 210px),var(--areia) calc(100% - 100px),var(--vivo) calc(100% - 30px),var(--claro)),linear-gradient(90deg in oklab,var(--brasa) calc(50% - 50vw),var(--casca) calc(50% - 12vw),var(--casca) calc(50% + 12vw),var(--brasa) calc(50% + 50vw));padding-top:150px}
 #atendimento>.luz{opacity:.55}
@@ -163,8 +160,6 @@ html:not(.entrando):not(.indo) #planta{-webkit-mask:linear-gradient(#000 82%,tra
 .nav{--trilho:rgba(116,67,26,.12)}.lupa{background:rgba(116,67,26,.12)}.lupa:hover{background:var(--doce)}
 .capa{background:radial-gradient(34% 30% at 50% 62% in oklab,rgba(231,185,90,.55),transparent),radial-gradient(40% 36% at 50% 58% in oklab,#F6E6CB,transparent),radial-gradient(56% 46% at 10% 80% in oklab,rgba(182,122,69,.75),transparent),radial-gradient(56% 46% at 92% 76% in oklab,rgba(182,122,69,.6),transparent),linear-gradient(in oklab,#F3E4CC,#E6CBA6 34%,#D3AC80 74%,#BE8D5E)}
 .capa .sub{color:var(--casca)}
-.morro{background:radial-gradient(var(--raio) calc(400px*var(--e,1)) at 50% calc(448px*var(--e,1)) in oklab,#EAC98F,var(--areia) 26%,var(--brasa) 52%,transparent),linear-gradient(90deg in oklab,var(--brasa) calc(50% - 50vw),var(--casca) calc(50% - 12vw),var(--casca) calc(50% + 12vw),var(--brasa) calc(50% + 50vw))}
-.veu{background:radial-gradient(closest-side in oklab,rgba(231,185,90,.45),rgba(196,138,82,.3) 45%,transparent)}
 .fl{background:linear-gradient(160deg,#FFFBF4 40%,#F4E4CB)}
 #atendimento{background:radial-gradient(var(--raio) calc(400px*var(--pe,1)) at 50% 0 in oklab,#EAC98F,var(--areia) 26%,var(--brasa) 52%,transparent),linear-gradient(in oklab,transparent calc(100% - 380px),var(--brasa) calc(100% - 210px),var(--caramelo) calc(100% - 110px),var(--doce) calc(100% - 30px),var(--claro)),linear-gradient(90deg in oklab,var(--brasa) calc(50% - 50vw),var(--casca) calc(50% - 12vw),var(--casca) calc(50% + 12vw),var(--brasa) calc(50% + 50vw))}
 #agendar{background:radial-gradient(55% 46% at 100% 62% in oklab,rgba(231,185,90,.4),transparent),linear-gradient(in oklab,var(--claro),#F4E6D0 40%,#EBD5B5 78%,var(--doce))}
@@ -214,7 +209,6 @@ html:not(.entrando):not(.indo) #planta{-webkit-mask:linear-gradient(#000 82%,tra
 #entrada .nome{color:var(--creme)}
 .capa{color:var(--creme);background:radial-gradient(40% 34% at 50% 60% in oklab,rgba(230,189,114,.6),transparent),radial-gradient(60% 50% at 0 70% in oklab,rgba(201,158,112,.4),transparent),radial-gradient(60% 50% at 100% 66% in oklab,rgba(201,158,112,.4),transparent),linear-gradient(in oklab,var(--noz),var(--canela) 40%,var(--avela) 78%,#B5814F)}
 .capa h1{color:var(--creme)}.capa .sub{color:#F3DFC4}
-.morro{background:radial-gradient(var(--raio) calc(400px*var(--e,1)) at 50% calc(448px*var(--e,1)) in oklab,#D3A468,var(--avela) 24%,var(--noz) 54%,transparent),linear-gradient(90deg in oklab,var(--noz) calc(50% - 50vw),var(--cafe) calc(50% - 10vw),var(--cafe) calc(50% + 10vw),var(--noz) calc(50% + 50vw))}
 .fl{background:linear-gradient(160deg,#FBF1E2,#EBD0AB);color:var(--cafe)}.fl span{color:var(--noz)}
 #atendimento{background:radial-gradient(var(--raio) calc(400px*var(--pe,1)) at 50% 0 in oklab,#D3A468,var(--avela) 24%,var(--noz) 54%,transparent),linear-gradient(in oklab,transparent calc(100% - 380px),var(--canela)),linear-gradient(90deg in oklab,var(--noz) calc(50% - 50vw),var(--cafe) calc(50% - 10vw),var(--cafe) calc(50% + 10vw),var(--noz) calc(50% + 50vw));padding-bottom:clamp(150px,16vw,230px)}
 #servicos{color:var(--creme);background:radial-gradient(50% 60% at 100% 40% in oklab,rgba(230,189,114,.28),transparent),linear-gradient(in oklab,var(--canela),#93603A 55%,var(--canela));padding-top:clamp(40px,5vw,70px)}
@@ -243,3 +237,35 @@ footer{background:linear-gradient(in oklab,var(--cafe),#2E190B)}#produtos:not(:h
 #produtos{background:linear-gradient(in oklab,var(--noz),var(--avela) 220px,var(--latte) 50%,#BF915F)}
 #produtos:not(:has(~#depoimentos:not([hidden]))){background:linear-gradient(in oklab,var(--noz),var(--avela) 220px,var(--latte) calc(100% - 420px),var(--canela) calc(100% - 130px),var(--cafe))}
 body{background:var(--noz)}
+
+/* ---- capa: um degradê só, do claro ao marrom atrás da Thayany, sem emenda com a próxima faixa ---- */
+:root{--areal:#E6CCA6}
+body{background:var(--areal);transition:background-color .4s}.rolou body{background:var(--noz)}
+.capa{color:var(--cafe);background:linear-gradient(in oklab,var(--areal),#DDBE93 24%,#C99E6E 42%,#A87648 58%,#875533 74%,var(--noz) 90%)}
+.capa h1{color:var(--cafe)}.capa .sub{color:#5A3419}
+.capa .acoes .bt:not(.bt-linha){color:var(--creme);background-color:var(--cafe);background-image:linear-gradient(105deg in oklab,var(--cafe),#7A4A28)!important}
+.capa .bt-linha{color:var(--cafe)}.capa .bt-linha:hover{background:var(--cafe);color:var(--creme)}
+#entrada .nome{color:var(--cafe)}
+#atendimento{background:linear-gradient(in oklab,var(--noz),#5F381E 34%,var(--noz) 66%,var(--canela))}#atendimento>.luz{display:none}
+.topo,.marca,.nav a{color:var(--cafe)}.nav{--trilho:rgba(74,42,21,.12)}.lupa{background:rgba(74,42,21,.12)}.lupa:hover{background:rgba(74,42,21,.2)}
+.nav a.aqui{color:var(--cafe)}.topo .bt{color:var(--creme);background-image:linear-gradient(105deg in oklab,var(--cafe),#7A4A28)!important}
+.rolou .topo,.rolou .marca,.rolou .nav a{color:var(--creme)}.rolou .nav{--trilho:rgba(246,231,210,.16)}.rolou .nav a.aqui{color:var(--cafe)}.rolou .lupa{background:rgba(246,231,210,.16)}.rolou .topo .bt{color:var(--cafe);background-image:linear-gradient(105deg in oklab,#FBF1E2,#EFD6B2 60%,#E2B878)!important}
+
+/* ---- fotos sem borda: as beiradas puxam para o marrom e somem no fundo ---- */
+:root{--some-x:linear-gradient(90deg,transparent,rgb(0 0 0/.12) 5%,rgb(0 0 0/.5) 12%,rgb(0 0 0/.88) 19%,#000 26%,#000 74%,rgb(0 0 0/.88) 81%,rgb(0 0 0/.5) 88%,rgb(0 0 0/.12) 95%,transparent);--some-y:linear-gradient(transparent,rgb(0 0 0/.12) 5%,rgb(0 0 0/.5) 12%,rgb(0 0 0/.88) 19%,#000 26%,#000 74%,rgb(0 0 0/.88) 81%,rgb(0 0 0/.5) 88%,rgb(0 0 0/.12) 95%,transparent);--tinge:radial-gradient(closest-side,transparent 48%,rgb(138 88 50/.75) 88%,#8A5832)}
+.retrato,.sim:has(img),.hist .im:has(img),.pim:has(img),.pn:not(.vd){border-radius:0!important;background-color:transparent!important;-webkit-mask-image:var(--some-x),var(--some-y);-webkit-mask-composite:source-in;mask-image:var(--some-x),var(--some-y);mask-composite:intersect}
+.retrato,.sim,.hist .im,.pim{position:relative}
+.retrato::after,.sim:has(img)::after,.hist .im:has(img)::after,.pn:not(.vd)::before{content:"";position:absolute;inset:0;border-radius:0;box-shadow:none;pointer-events:none;background:var(--tinge);mix-blend-mode:color}
+.retrato{width:100%;scale:1.08}.hist button:hover .im{transform:none}
+.pn:not(.vd){--some-x:linear-gradient(90deg,transparent,rgb(0 0 0/.55) 9%,#000 20%,#000 80%,rgb(0 0 0/.55) 91%,transparent);--some-y:linear-gradient(transparent,rgb(0 0 0/.55) 10%,#000 23%,#000 77%,rgb(0 0 0/.55) 90%,transparent)}
+.pn.vd::before{box-shadow:none}.tras .pn:not(.vd)::after{background:var(--canela);opacity:.42}.tras .pn.vd{opacity:.28}.tras .pn.vd::after{background:var(--cafe);opacity:1}
+.lcx>img{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.av:has(img){background:none;border-radius:0}.av img{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.serv:has(img){background:linear-gradient(100deg in oklab,transparent,rgba(74,42,21,.5) 45%)}
+@media(max-width:900px){.retrato{aspect-ratio:1.1;width:100%;max-width:560px;margin:0 auto}}
+@media(max-width:560px){.serv:has(img){background:linear-gradient(in oklab,transparent,rgba(74,42,21,.5) 45%)}}
+#entrada .nome{color:var(--creme);transition:color .7s}#entrada.sai .nome{color:var(--cafe);transition:transform .8s cubic-bezier(.6,0,.2,1),color .7s}
+.sim img{object-position:50% 12%}
+@media(max-width:560px){.sim{aspect-ratio:1.12}}
+#agendar{background:linear-gradient(in oklab,var(--canela),#B98A5B 190px,var(--latte) 50%,#C0925F)}
+#ler{background:linear-gradient(in oklab,#C0925F,var(--avela) 200px,var(--canela) 46%,var(--noz))}

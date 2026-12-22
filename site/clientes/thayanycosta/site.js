@@ -155,7 +155,7 @@
   var gn = document.createElement('span'), nav = $('.nav'); gn.className = 'gota'; gn.style.transition = 'transform .45s var(--calma),width .45s var(--calma),opacity .3s'; gn.style.opacity = 0; nav.prepend(gn);
   var passo = { '': null, atendimento: ['Agendar uma conversa', '#agendar'], agendar: null, ler: ['Agendar uma conversa', '#agendar'], cupons: ['Agendar uma conversa', '#agendar'], produtos: null, depoimentos: null, servicos: null }, atual = null;
   function rola() {
-    document.documentElement.classList.toggle('rolou', scrollY > 30); var id = ''; $$('section.s:not([hidden])').forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * .45) id = s.id; });
+    document.documentElement.classList.toggle('rolou', scrollY > 30); $('meta[name=theme-color]').content = scrollY > 30 ? '#6B4023' : '#E6CCA6'; var id = ''; $$('section.s:not([hidden])').forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * .45) id = s.id; });
     if (id === atual) return; atual = id; var l = id && $('.nav a[href="#' + id + '"]:not([hidden])'); $$('.nav a').forEach(function (a) { a.classList.toggle('aqui', a === l); });
     gn.style.opacity = l ? 1 : 0; if (l) { gn.style.transform = 'translateX(' + l.offsetLeft + 'px)'; gn.style.width = l.offsetWidth + 'px'; }
     var p = passo[id], b = $('#esperto'); b.classList.toggle('vis', !!p && innerWidth < 1161); b.tabIndex = p ? 0 : -1; if (p) { T.rotulo(b, p[0]); b.href = p[1]; }
@@ -193,7 +193,7 @@
   if (abre3d) { E.addEventListener('pointerdown', sai); addEventListener('keydown', sai, { once: true }); }
   var lim = setTimeout(sai, 4500);
   import(new URL('planta3d.js', document.baseURI).href).then(function (m) {
-    P3 = m.planta(cv, { longe: 9.4, folhas: innerWidth < 640 ? 9 : 16, caule: 0xf3e3ce }); clearTimeout(lim); E.classList.add('anda'); if (saiu) P3.soFolhas();
+    P3 = m.planta(cv, { longe: 9.4, folhas: innerWidth < 640 ? 9 : 16, caule: 0x6b4023 }); clearTimeout(lim); E.classList.add('anda'); if (saiu) P3.soFolhas();
     if (T.calmo) { P3.quadro(3); P3.quadro(9); addEventListener('resize', function () { P3.quadro(9); }); } else P3.vive(function (t) { if (t > 2.7) sai(); });
   }).catch(sai);
   var abreHash = function () { var m = /^#h-([\w-]+)$/.exec(location.hash); if (m) abre(m[1]); };
