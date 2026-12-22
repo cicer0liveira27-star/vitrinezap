@@ -132,3 +132,8 @@ No dia da troca:
    publique. O comando troca o endereço oficial (Google, prévia do WhatsApp, mensagens compartilhadas), cria `robots.txt` e
    `sitemap.xml` e faz o endereço antigo levar ao novo. Para desfazer: `git revert` desse commit.
 6. Troque o link na bio do Instagram. No painel, ela entra de novo uma vez com o mesmo e-mail e senha.
+
+### Página da Vitrinezap (desde 22/12)
+
+Uma página só: `site/index.html` (visual da antiga bio). `/bio` leva para ela. Os preços ficam na lista `P` e os cupons em `CUPONS`,
+no script dessa página. Link com cupom: `/?cupom=PSITHAY10#planos`. Se mudar preço, mude também `PLANOS` em `site/api/admin.js`.
