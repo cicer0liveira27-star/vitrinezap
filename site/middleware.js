@@ -26,7 +26,7 @@ export default function middleware(req) {
   const u = new URL(req.url), host = (req.headers.get('host') || u.host).toLowerCase();
   if (fora(u, host)) return new Response(u.pathname.startsWith('/api/') ? '{"erro":"indisponível"}' : FECHADO, { status: 404, headers: { 'content-type': u.pathname.startsWith('/api/') ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   const dono = DOMINIOS.find((d) => d[0].test(host));
-  if (!dono) return new Response(null, { headers: { 'x-middleware-next': '1' } });
+  if (!dono || /^\/(api|clientes)\//.test(u.pathname)) return new Response(null, { headers: { 'x-middleware-next': '1' } });
   u.pathname = dono[1] + (u.pathname === '/' ? '/' : u.pathname);
   return new Response(null, { headers: { 'x-middleware-rewrite': u.toString() } });
 }
