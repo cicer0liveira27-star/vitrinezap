@@ -9,7 +9,7 @@
  "instagram": "psithayanycosta",
  "titulo1": "Cuidar do que você sente,",
  "titulo2": "no seu tempo.",
- "sub": "Psicoterapia online para todo o Brasil e presencial na Madalena, em Recife.",
+ "sub": "Terapia Cognitivo-Comportamental (TCC), online para todo o Brasil e presencial na Madalena, em Recife.",
  "foto": "fotos/thayany.webp",
  "sobre": "Sou psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental (TCC) e Gestão de Pessoas. Minha prática clínica é fundamentada na TCC e integra contribuições das terapias contextuais, considerando a história e as particularidades de cada pessoa.\n\nAtendo crianças, adolescentes e jovens adultos, oferecendo um espaço de escuta, acolhimento e respeito à singularidade de cada um. Realizo atendimentos online para todo o Brasil, acompanhando pacientes em mais de cinco estados, e presencialmente no bairro da Madalena, em Recife.\n\nAcredito que a terapia pode ser um caminho de autoconhecimento, descobertas e construção de novas possibilidades, ajudando cada pessoa a viver uma vida com mais clareza e sentido.",
  "formacao": "Psicologia clínica e organizacional. Especialista em TCC e em Gestão de Pessoas",
@@ -124,11 +124,11 @@
   }
  ],
  "opinioes": {
-  "ativo": true,
+  "ativo": false,
   "publicas": []
  },
- "sobreCurto": "Psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental. Atendo crianças, adolescentes e jovens adultos, online para todo o Brasil e presencialmente na Madalena, em Recife.",
- "sobrePsicoterapia": "A terapia é um espaço seu, com escuta e sem julgamento, para entender o que você sente e construir novas formas de lidar com o dia a dia. As sessões podem ser por vídeo, de qualquer lugar do Brasil, ou presenciais na Madalena, em Recife.",
+ "sobreCurto": "Psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental (TCC). Atendo crianças, adolescentes e jovens adultos, online para todo o Brasil e presencialmente na Madalena, em Recife.",
+ "sobrePsicoterapia": "Minha prática é fundamentada na Terapia Cognitivo-Comportamental (TCC), com contribuições das terapias contextuais. É um espaço de escuta e sem julgamento, para entender como pensamentos, emoções e atitudes se ligam no seu dia a dia e construir novas possibilidades, no seu tempo.",
  "produtos": [
   {
    "id": "retrospectiva",
@@ -218,5 +218,21 @@
   "lista": []
  },
  "versao": 2,
+ "servicos": [
+  {
+   "nome": "Psicoterapia online",
+   "etiqueta": "Por vídeo",
+   "texto": "Sessões em TCC para quem mora em qualquer lugar do Brasil. Você recebe o link e escolhe um canto com privacidade.",
+   "foto": "fotos/trabalho.webp",
+   "ativo": true
+  },
+  {
+   "nome": "Psicoterapia presencial",
+   "etiqueta": "Madalena, Recife",
+   "texto": "Sessões em TCC no consultório, para crianças, adolescentes e jovens adultos.",
+   "foto": "fotos/sol.webp",
+   "ativo": true
+  }
+ ],
  "conviteHash": "7b30128742c038b9bfa228c752615614d025035adb0c4ec4140f4c57fbff49a7"
 }

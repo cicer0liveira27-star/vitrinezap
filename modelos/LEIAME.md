@@ -114,7 +114,8 @@ mensagens, cupons, kit, dúvidas e lê as opiniões). Dados com `"tipo": "psi"`:
 5. Na capa, os cartões giram em volta do corpo da Thayany, sempre abaixo do rosto, e a logo não fica atrás dela.
 
 Desde 22/12: produtos (aba Produtos do painel, aparecem no site e na bio), depoimentos sobre produtos em carrossel horizontal (aba Depoimentos)
-e a bio virou mini site (resumo, Quero ser paciente, Sobre a psicoterapia e Meus serviços). Cor predominante: marrom claro.
+e a bio virou mini site (resumo, Quero ser paciente, Sobre a psicoterapia e Meus serviços). Cor predominante: marrom (fundos), bege só nos cartões. Serviços = atendimentos; Produtos = materiais à venda.
+A parte de opiniões com o coração saiu do site e do painel. Contato da Vitrinezap no rodapé: `comum.js` (T.credito) e `modelos/_credito.html`.
 
 Opinião sobre atendimento nunca vai para o site (sigilo e regras do CFP). Só as do kit e dos textos podem ser mostradas.
 

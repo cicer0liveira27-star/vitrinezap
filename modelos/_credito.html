@@ -2,6 +2,7 @@
 <style>
 .vz-cred{text-align:center;padding:22px 16px 92px;color:var(--suave);font-size:14px;line-height:1.5}
 .vz-cred p{margin:0}
+.vz-cred .vz-ct{margin-top:4px}.vz-cred .vz-ct a{font-size:11.5px;margin:0 5px;min-height:28px;color:inherit}
 .vz-cred a{display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--texto);text-decoration:none;font-size:13.5px;border-radius:8px;padding:2px 4px}
 .vz-cred a:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
 .vz-cred svg{width:26px;height:26px;color:var(--cor);flex:none}
@@ -13,6 +14,6 @@ window.vzCredito=function(nome){
   return '<div class="vz-cred"><p>Copyright '+e(nome)+' - '+new Date().getFullYear()+'. Todos os direitos reservados</p>'+
     '<a href="https://vitrinezap-recife.vercel.app/?ref=site" target="_blank" rel="noopener" aria-label="Site criado com Vitrinezap">criado com '+
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 13.2 2.4 17.9 7.2 14.1 Z"/><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2.1 2.1 0 0 1-4.1 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.3 0Z"/></svg>'+
-    '<b>vitrinezap</b></a></div>';
+    '<b>vitrinezap</b></a><p class="vz-ct"><a href="https://wa.me/5581999565635" target="_blank" rel="noopener">WhatsApp (81) 99956-5635</a> <a href="https://instagram.com/vitrinezap.hub" target="_blank" rel="noopener">@vitrinezap.hub</a> <a href="mailto:cicerosivadevtec@gmail.com">cicerosivadevtec@gmail.com</a></p></div>';
 };
 </script>

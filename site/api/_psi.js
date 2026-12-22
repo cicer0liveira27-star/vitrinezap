@@ -35,6 +35,7 @@ export function limpaPsi(n, antigo) {
   d.produtos = linhas(n.produtos, 24).map((x, i) => ({ id: slug(x.id, i), nome: txt(x.nome, 70), categoria: txt(x.categoria, 40), resumo: txt(x.resumo, 160), descricao: longo(x.descricao, 2000),
     preco: txt(x.preco, 30), precoAntes: txt(x.precoAntes, 30), link: link(x.link), botao: txt(x.botao, 40), foto: foto(x.foto), itens: lista(x.itens, 40, 80), bonus: lista(x.bonus, 10, 90),
     ativo: x.ativo !== false, bio: x.bio !== false })).filter((x) => x.nome);
+  d.servicos = linhas(n.servicos, 8).map((x) => ({ nome: txt(x.nome, 60), etiqueta: txt(x.etiqueta, 40), texto: txt(x.texto, 260), foto: foto(x.foto), ativo: x.ativo !== false })).filter((x) => x.nome);
   const dp = n.depoimentos || {};
   d.depoimentos = { ativo: dp.ativo !== false, titulo: txt(dp.titulo, 70), sub: txt(dp.sub, 120),
     lista: linhas(dp.lista, 40).map((x) => ({ nome: txt(x.nome, 40), foto: foto(x.foto), estrelas: Math.max(1, Math.min(5, Math.round(Number(x.estrelas) || 5))), texto: txt(x.texto, 400), produto: txt(x.produto, 60), ativo: x.ativo !== false })).filter((x) => x.nome && x.texto) };

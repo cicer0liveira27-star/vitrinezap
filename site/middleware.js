@@ -16,7 +16,7 @@ export const config = { matcher: '/:caminho*' };
 function fora(u, host) {
   if (LIBERADO) return false;
   const p = u.pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(u.pathname) ? u.pathname : u.pathname + '/', q = u.searchParams;
-  if (/^(www\.)?psithayanycosta\./.test(host)) return true;
+  if (/^(www\.)?psithayanycosta\./.test(host)) return !ABERTO.includes('/clientes/thayanycosta/'); // o domínio dela segue a liberação dela
   if (p.startsWith('/api/')) return FORA_API.some((a) => q.get('a') === a || q.get('loja') === a) || (FORA_API.includes('thayanycosta') && p.startsWith('/api/opiniao'));
   return !ABERTO.some((x) => p.startsWith(x));
 }
