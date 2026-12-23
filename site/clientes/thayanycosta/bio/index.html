@@ -69,9 +69,14 @@ function desarma(){if(armada){armada=false;GE.forEach(function(x){document.remov
 function musica(liga){som.hidden=$('#credm').hidden=!liga;if(!liga){desarma();quer=false;if(mus)mus.pause();return}if(quer||armada||T.le(CM)===false)return;armada=true;GE.forEach(function(x){document.addEventListener(x,gesto,true)});toca()}
 som.onclick=function(){desarma();if(mus&&!mus.paused){quer=false;mus.pause();T.grava(CM,false)}else{T.grava(CM,true);toca()}};
 document.addEventListener('visibilitychange',function(){if(!mus)return;if(document.hidden)mus.pause();else if(quer)mus.play().catch(function(){})});
+/* apresentação sem palavra sobrando: diminui a letra aos poucos até a última linha ficar cheia pelo menos até o meio */
+function ajusta(){var e=$('#sobre'),n=e.firstChild,L=e.clientWidth;if(!n||!L)return;var r=document.createRange(),melhor=17,nota=-1;r.selectNodeContents(e);
+ for(var f=17;f>=15;f-=.25){e.style.fontSize=f+'px';var q=r.getClientRects(),y=q[q.length-1].top,a=1e9,b=0;for(var i=0;i<q.length;i++)if(Math.abs(q[i].top-y)<4){a=Math.min(a,q[i].left);b=Math.max(b,q[i].right)}var c=(b-a)/L;if(q[0].top===y||c>=.55){melhor=f;break}if(c>nota){nota=c;melhor=f}}
+ e.style.fontSize=melhor+'px'}
+var larg=0;addEventListener('resize',function(){if(innerWidth!==larg){larg=innerWidth;ajusta()}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajusta);
 function desenha(){
  if(!D.produtos&&window.SEED.produtos)['produtos','servicos','sobreCurto','sobrePsicoterapia'].forEach(function(k){D[k]=window.SEED[k]});
- $('#crp').textContent=D.crp;var sc=(D.sobreCurto||'').trim();$('#sobre').textContent=sc;$('#sobre').hidden=!sc;
+ $('#crp').textContent=D.crp;var sc=(D.sobreCurto||'').trim();$('#sobre').textContent=sc;$('#sobre').hidden=!sc;ajusta();
  var B=D.bio||window.SEED.bio||{};
  $('#quero').hidden=!B.botao;$('#qt').textContent=B.botao||'';$('#qs').textContent=B.botaoSub||'';$('#qs').hidden=!B.botaoSub;$('#quero').href=T.link(B.botaoLink)||T.wa(D,'Oi, Thayany! Vim pelo link da sua bio e quero agendar uma conversa.');
  $('#tpsi').textContent=D.sobrePsicoterapia||'';$('#spsi').hidden=B.psi===false||!D.sobrePsicoterapia;$('#ler').href=site('#ler');$('#ler').innerHTML='Para ler com calma'+seta;
