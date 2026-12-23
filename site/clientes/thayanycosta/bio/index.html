@@ -9,7 +9,7 @@
 /* Só hexadecimal, para sair igual em qualquer tela. Marrom da marca (#B8956F) mais vivo: #C98F4F, clareando no fim para #F5E0B5. Sobre mim e psicoterapia: texto #EADBB9; atrás dele o marrom desce para #8A5322, senão o texto some. */
 body{min-height:100dvh;color:#2F1B0C;background:linear-gradient(#C98F4F,#C98F4F calc(100% - 420px),#F5E0B5) no-repeat #F5E0B5}
 main{max-width:460px;min-height:100dvh;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-header{text-align:center}
+header{position:relative;z-index:1;text-align:center}
 .foto{width:200px;height:200px;margin:0 auto;border-radius:50%;border:5px solid #FFFFFF;overflow:hidden;background:linear-gradient(#FFF9C7,#F5E0B5);box-shadow:0 18px 34px -20px #2F1B0C}
 .foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}.foto img.recorte{transform-origin:46% 24%;transform:scale(1.22)}
 h1{font-size:2.5rem;letter-spacing:-.035em;margin-top:16px}.crp{margin-top:6px;font-size:1rem;font-weight:500}
