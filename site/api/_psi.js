@@ -9,6 +9,18 @@ const dia = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '');
 const id = (v, i) => (/^[a-z0-9-]{1,80}$/.test(v || '') ? v : 'texto-' + (i + 1));
 export const SOBRE = ['atendimento', 'textos', 'kit', 'site'];
 
+// Textos da bio trocados em 22/12/2026: quem ainda tem o texto antigo, sem mexer, recebe o novo.
+const TROCAS = {
+  sobreCurto: ["Psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental (TCC). Atendo crianças, adolescentes e jovens adultos, online para todo o Brasil e presencialmente na Madalena, em Recife.",
+    "Psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental (TCC). Um olhar atento à história, às relações e às experiências de cada pessoa, entendendo que a psicologia também acontece no cotidiano. Atendimento a crianças, adolescentes e jovens adultos, online para todo o Brasil e presencial na Madalena, em Recife."],
+  sobrePsicoterapia: ["Minha prática é fundamentada na Terapia Cognitivo-Comportamental (TCC), com contribuições das terapias contextuais. É um espaço de escuta e sem julgamento, para entender como pensamentos, emoções e atitudes se ligam no seu dia a dia e construir novas possibilidades, no seu tempo.",
+    "A psicoterapia é um espaço para falar sobre o que acontece dentro e fora de você, se conhecer melhor e experimentar novas formas de lidar com a vida. Com base na Terapia Cognitivo-Comportamental (TCC) e nas terapias contextuais, o processo envolve compreender pensamentos, emoções e comportamentos, desenvolver recursos para lidar com situações difíceis, fortalecer relações e fazer escolhas mais alinhadas com seus valores. Não precisa chegar com tudo organizado ou saber exatamente por onde começar. O caminho é construído aos poucos, com acolhimento, consciência e espaço para mudanças, buscando uma vida com mais clareza e sentido."],
+};
+export function textosNovos(d) {
+  if (d && d.apelido === 'thayanycosta') for (const k in TROCAS) if (d[k] === TROCAS[k][0]) d[k] = TROCAS[k][1];
+  return d;
+}
+
 export function limpaPsi(n, antigo) {
   const d = { ...antigo, tipo: 'psi' };
   d.nome = txt(n.nome, 60) || antigo.nome;
@@ -29,8 +41,8 @@ export function limpaPsi(n, antigo) {
   d.cupons = linhas(n.cupons, 40).map((x) => ({ marca: txt(x.marca, 50), beneficio: txt(x.beneficio, 80), codigo: txt(x.codigo, 40), link: link(x.link), validade: dia(x.validade), ativo: x.ativo !== false })).filter((x) => x.marca);
   const k = n.kit || {};
   d.kit = { ativo: k.ativo !== false, titulo: txt(k.titulo, 80), texto: txt(k.texto, 300), itens: lista(k.itens, 30, 60), bonus: lista(k.bonus, 8, 80), link: link(k.link) };
-  d.sobreCurto = txt(n.sobreCurto, 320);
-  d.sobrePsicoterapia = longo(n.sobrePsicoterapia, 700);
+  d.sobreCurto = txt(n.sobreCurto, 500);
+  d.sobrePsicoterapia = longo(n.sobrePsicoterapia, 1200);
   const slug = (v, i) => (/^[a-z0-9-]{1,60}$/.test(v || '') ? v : 'produto-' + (i + 1));
   d.produtos = linhas(n.produtos, 24).map((x, i) => ({ id: slug(x.id, i), nome: txt(x.nome, 70), categoria: txt(x.categoria, 40), resumo: txt(x.resumo, 160), descricao: longo(x.descricao, 2000),
     preco: txt(x.preco, 30), precoAntes: txt(x.precoAntes, 30), link: link(x.link), botao: txt(x.botao, 40), foto: foto(x.foto), itens: lista(x.itens, 40, 80), bonus: lista(x.bonus, 10, 90),
@@ -45,7 +57,7 @@ export function limpaPsi(n, antigo) {
   // Relato sobre atendimento nunca vai para o site: só opiniões do kit e dos textos.
   d.opinioes = { ativo: o.ativo !== false, publicas: linhas(o.publicas, 12).filter((x) => x.sobre === 'kit' || x.sobre === 'textos').map((x) => ({ id: txt(x.id, 60), sobre: x.sobre, nome: txt(x.nome, 30), texto: txt(x.texto, 500) })).filter((x) => x.texto) };
   d.atualizado = new Date().toISOString();
-  return d;
+  return textosNovos(d);
 }
 
 export function limpaOpiniao(b) {

@@ -7,7 +7,7 @@
 /* Marrom predominante (reunião de 22/12): marrons claros nas superfícies, marrom escuro no texto e nos fundos fortes, amarelo só como luz. Base da paleta da marca (#4C2A12 #85501F #B8956F #FFD52E #FFF1A3): mesmos matizes, mais saturados. A logo segue o manual. */
 :root{--mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--luz:color-mix(in oklab,var(--areia) 62%,var(--casca));--funda:color-mix(in oklab,var(--terra) 78%,#2a1d12);--terra:#4C2A12;--casca:#74431A;--areia:#C48A52;--linho:#EBD5B5;--sol:#FAEEDC;--vivo:#EDBE4E;--caramelo:#B67A45;--doce:#DDBA8E;--branco:#fff;--solta:cubic-bezier(.3,1.35,.5,1);--calma:cubic-bezier(.2,.8,.2,1);--lado:clamp(20px,5vw,72px);--folha:0 46% 0 46%}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+html{color-scheme:only light;scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.6 Poppins,system-ui,sans-serif;color:var(--terra);background:var(--sol);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit}ul,ol{list-style:none;padding:0}[hidden]{display:none!important}
@@ -59,3 +59,8 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none}dialog::b
 @keyframes passeia{from{transform:translate(-6%,-4%) scale(.9)}to{transform:translate(16%,14%) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .vzc{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;font-size:.74rem;opacity:.9}.vzc a{min-height:32px!important}
+/* cores para navegador antigo: gerado por modelos/cores_antigas.py */
+@supports not (background:linear-gradient(in oklab,red,blue)){
+:root{--luz:#A66E3C;--funda:#442712}
+}
+/* fim das cores antigas */

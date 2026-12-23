@@ -15,9 +15,15 @@ window.TH = (function () {
   T.le = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   T.grava = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   T.memoria = null;
+  var CU = 'thayany-ultima';
+  T.guarda = function (d) { T.grava(CU, { em: Date.now(), d: d }); };
+  T.ultima = function () { var g = demo ? null : T.le(CU); return g && g.d && g.d.tipo === 'psi' && g.d.produtos ? g.d : null; };
   T.dados = function () {
     if (demo) return Promise.resolve(T.memoria || T.le(CH) || null);
-    return fetch(API + '/loja/?a=' + LOJA, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return fetch(API + '/loja/?a=' + LOJA, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+      var g = T.le(CU); if (g && g.d && (!d || Date.now() - g.em < 6e5 && String(g.d.atualizado || '') > String(d.atualizado || ''))) return g.d;
+      if (d) T.guarda(d); return d;
+    });
   };
   T.salvaDemo = function (d) { T.memoria = JSON.parse(JSON.stringify(d)); T.grava(CH, d); };
   var P = { folha: '<path d="M12 21v-8M12 13C7 11 5.5 7 12 3c6.5 4 5 8 0 10zM12 18c-3.5.3-5.5-1-6-4 3-.3 5 1 6 4z"/>', zap: '<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M8.8 8.4c-.3 3.6 3 6.9 6.6 6.8l.6-1.9-2-1-1 1c-1.2-.5-2-1.4-2.5-2.5l1-1-1-2z"/>', insta: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>', lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>', x: '<path d="M5 5l14 14M19 5L5 19"/>', mais: '<path d="M12 5v14M5 12h14"/>', copia: '<rect x="8.5" y="8.5" width="12" height="12" rx="3"/><path d="M15.5 8.5v-2a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2"/>', ok: '<path d="M4.5 12.5l5 5 10-11"/>', livro: '<path d="M12 6.5C9.5 4.7 6.5 4.5 3.5 5v13.5c3-.5 6-.3 8.5 1.5 2.5-1.8 5.5-2 8.5-1.5V5c-3-.5-6-.3-8.5 1.5zM12 6.5V20"/>', agenda: '<rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/>', ticket: '<path d="M3.5 8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14.5 6v12" stroke-dasharray="2 2.5"/>', papel: '<path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M9 12h6M9 16h4"/>', bilhete: '<path d="M4 5h16v11h-8l-4.5 4v-4H4z"/>', cora: '<path d="M12 20C5 15 3 11.5 3.5 8.5 4.3 4.8 9.5 4 12 8c2.5-4 7.7-3.2 8.5.5C21 11.5 19 15 12 20z"/>', sai: '<path d="M14 4h5.5v16H14M4 12h11M11 8l4 4-4 4"/>', sobe: '<path d="M6 14l6-6 6 6"/>', desce: '<path d="M6 10l6 6 6-6"/>' };

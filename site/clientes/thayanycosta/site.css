@@ -256,3 +256,64 @@ body{background:var(--areal);transition:background-color .4s}.rolou body{backgro
 @media(max-width:560px){.sim{aspect-ratio:1.12}}
 #agendar{background:linear-gradient(in oklab,var(--canela),#B98A5B 190px,var(--latte) 50%,#C0925F)}
 #ler{background:linear-gradient(in oklab,#C0925F,var(--avela) 200px,var(--canela) 46%,var(--noz))}
+/* cores para navegador antigo: gerado por modelos/cores_antigas.py */
+@supports not (background:linear-gradient(in oklab,red,blue)){
+.capa{background:radial-gradient(42% 40% at 50% 64%,#fff8d2,transparent),radial-gradient(56% 46% at 14% 78%,rgba(240,168,60,.8),transparent),radial-gradient(56% 46% at 88% 74%,rgba(240,168,60,.65),transparent),linear-gradient(#FFF6C4,var(--sol) 26%,var(--vivo) 72%,#F3B13E)}
+#atendimento{background:radial-gradient(var(--raio) calc(400px*var(--pe,1)) at 50% 0,var(--claro),var(--areia) 26%,var(--brasa) 52%,transparent),linear-gradient(transparent calc(100% - 380px),var(--brasa) calc(100% - 210px),var(--areia) calc(100% - 100px),var(--vivo) calc(100% - 30px),var(--claro)),linear-gradient(90deg,var(--brasa) calc(50% - 50vw),var(--casca) calc(50% - 12vw),var(--casca) calc(50% + 12vw),var(--brasa) calc(50% + 50vw))}
+#agendar{background:radial-gradient(60% 50% at 100% 62%,rgba(255,213,46,.75),transparent),linear-gradient(var(--claro),var(--sol) 120px,#fffdf2 330px,#fff 55%,var(--sol) 84%,var(--vivo))}
+#ler{background:radial-gradient(70% 420px at 0 30%,#fff3b8,transparent),linear-gradient(var(--vivo),#F6B84A 200px,var(--linho) 46%,var(--sol) 78%,#fff)}
+#cupons{background:linear-gradient(#fff,var(--sol) 50%,#fff)}
+#psis{background:radial-gradient(50% 360px at 100% 400px,rgba(255,213,46,.6),transparent),linear-gradient(#fff calc(100% - 520px),var(--claro) calc(100% - 330px),var(--areia) calc(100% - 210px),var(--brasa) calc(100% - 110px),var(--casca))}
+.pasta{background:linear-gradient(150deg,var(--claro),var(--vivo) 40%,var(--areia) 82%,var(--brasa))}
+.msg{background:linear-gradient(130deg,#fff,var(--sol) 30%,var(--vivo) 70%,var(--areia))}
+.bt:not(.bt-claro):not(.bt-linha){background-image:linear-gradient(105deg,var(--terra),var(--casca) 55%,var(--brasa))}
+.bt-claro{background-image:linear-gradient(105deg,#fff3a8,var(--vivo) 50%,#F3AC3C)!important}
+.abas .gota{background:linear-gradient(105deg,var(--terra),var(--casca))}
+.escuro .abas .gota{background:linear-gradient(105deg,#fff0a0,var(--vivo) 60%,#F3B13E)}
+.passos li::before{background:linear-gradient(140deg,#fff0a0,var(--vivo) 50%,var(--areia))}
+footer{background:linear-gradient(var(--funda),#2c1708)}
+.topo::before{background:color-mix(var(--linho) 88%,transparent)}
+.capa{background:radial-gradient(34% 30% at 50% 62%,rgba(231,185,90,.55),transparent),radial-gradient(40% 36% at 50% 58%,#F6E6CB,transparent),radial-gradient(56% 46% at 10% 80%,rgba(182,122,69,.75),transparent),radial-gradient(56% 46% at 92% 76%,rgba(182,122,69,.6),transparent),linear-gradient(#F3E4CC,#E6CBA6 34%,#D3AC80 74%,#BE8D5E)}
+#atendimento{background:radial-gradient(var(--raio) calc(400px*var(--pe,1)) at 50% 0,#EAC98F,var(--areia) 26%,var(--brasa) 52%,transparent),linear-gradient(transparent calc(100% - 380px),var(--brasa) calc(100% - 210px),var(--caramelo) calc(100% - 110px),var(--doce) calc(100% - 30px),var(--claro)),linear-gradient(90deg,var(--brasa) calc(50% - 50vw),var(--casca) calc(50% - 12vw),var(--casca) calc(50% + 12vw),var(--brasa) calc(50% + 50vw))}
+#agendar{background:radial-gradient(55% 46% at 100% 62%,rgba(231,185,90,.4),transparent),linear-gradient(var(--claro),#F4E6D0 40%,#EBD5B5 78%,var(--doce))}
+#ler{background:radial-gradient(70% 420px at 0 30%,rgba(231,185,90,.35),transparent),linear-gradient(var(--doce),#D6B288 200px,#E3C7A1 46%,#EEDBBE 78%,#F6EADA)}
+.msg{background:linear-gradient(130deg,#FFF8EE,#F1DFC2 35%,#DDBA8E 75%,var(--caramelo))}
+#cupons{background:linear-gradient(#F6EADA,#EEDBBE 50%,#F6EADA)}
+.bt-claro{background-image:linear-gradient(105deg,#FBEFD9,#F1D9A6 50%,var(--mel))!important}
+.escuro .abas .gota{background:linear-gradient(105deg,#FBEFD9,#F1D9A6 60%,var(--mel))}
+.passos li::before{background:linear-gradient(140deg,#FBEFD9,#F1D9A6 50%,var(--mel))}
+#produtos{background:radial-gradient(46% 340px at 100% 120px,rgba(231,185,90,.3),transparent),linear-gradient(#F6EADA,#EFDCC0 60%,#E4C7A0)}
+.ph0{background:linear-gradient(150deg,var(--doce),var(--caramelo) 55%,var(--casca))}
+.ph1{background:linear-gradient(150deg,#E9C98E,var(--areia) 50%,var(--brasa))}
+.ph2{background:linear-gradient(150deg,var(--caramelo),var(--casca) 60%,var(--terra))}
+.ph3{background:linear-gradient(150deg,#F1D9A6,var(--mel) 40%,var(--caramelo))}
+#depoimentos{background:radial-gradient(30% 300px at 4% 10%,rgba(196,138,82,.35),transparent),linear-gradient(#E4C7A0,#F1E2CB 22%,#F6EADA 52%,#E9D0AE calc(100% - 330px),var(--caramelo) calc(100% - 180px),var(--casca))}
+.av{background:linear-gradient(140deg,var(--doce),var(--caramelo))}
+#depoimentos{background:radial-gradient(30% 300px at 4% 10%,rgba(196,138,82,.35),transparent),linear-gradient(#E4C7A0,#F1E2CB 22%,#F6EADA 52%,#E9D0AE calc(100% - 270px),var(--caramelo) calc(100% - 140px),var(--casca))}
+.topo::before{background:rgba(107,64,35,.9)}
+.nav .gota{background:linear-gradient(105deg,#FBF1E2,#E9CBA0)!important}
+.topo .bt,.capa .acoes .bt:not(.bt-linha),#servicos .bt,.esperto{background-image:linear-gradient(105deg,#FBF1E2,#EFD6B2 60%,#E2B878)!important}
+.capa{background:radial-gradient(40% 34% at 50% 60%,rgba(230,189,114,.6),transparent),radial-gradient(60% 50% at 0 70%,rgba(201,158,112,.4),transparent),radial-gradient(60% 50% at 100% 66%,rgba(201,158,112,.4),transparent),linear-gradient(var(--noz),var(--canela) 40%,var(--avela) 78%,#B5814F)}
+#atendimento{background:radial-gradient(var(--raio) calc(400px*var(--pe,1)) at 50% 0,#D3A468,var(--avela) 24%,var(--noz) 54%,transparent),linear-gradient(transparent calc(100% - 380px),var(--canela)),linear-gradient(90deg,var(--noz) calc(50% - 50vw),var(--cafe) calc(50% - 10vw),var(--cafe) calc(50% + 10vw),var(--noz) calc(50% + 50vw))}
+#servicos{background:radial-gradient(50% 60% at 100% 40%,rgba(230,189,114,.28),transparent),linear-gradient(var(--canela),#93603A 55%,var(--canela))}
+#agendar{background:radial-gradient(60% 46% at 100% 40%,rgba(230,189,114,.5),transparent),linear-gradient(var(--canela),#B98A5B 190px,var(--latte) 50%,#C0925F)}
+#ler{background:radial-gradient(70% 460px at 0 34%,rgba(201,158,112,.4),transparent),linear-gradient(#C0925F,var(--avela) 170px,var(--canela) 46%,var(--noz))}
+#ler .abas .gota{background:linear-gradient(105deg,#FBF1E2,#E9CBA0)}
+.msg{background:linear-gradient(130deg,#FBF1E2,#EBD0AB 45%,var(--latte))}
+#cupons{background:linear-gradient(var(--noz),var(--canela))}
+#produtos{background:radial-gradient(60% 420px at 100% 30%,rgba(230,189,114,.45),transparent),linear-gradient(var(--noz),var(--avela) 200px,var(--latte) 46%,#BF915F)}
+#depoimentos{background:radial-gradient(40% 60% at 50% 40%,rgba(201,158,112,.4),transparent),linear-gradient(#BF915F,var(--canela) 200px,var(--noz) 72%,var(--cafe))}
+footer{background:linear-gradient(var(--cafe),#2E190B)}
+#produtos:not(:has(~#depoimentos:not([hidden]))){background:radial-gradient(60% 420px at 100% 30%,rgba(230,189,114,.45),transparent),linear-gradient(transparent calc(100% - 260px),var(--canela) calc(100% - 120px),var(--cafe)),linear-gradient(var(--noz),var(--avela) 200px,var(--latte) 46%,#BF915F)}
+#servicos{background:linear-gradient(var(--canela),#96643C 50%,var(--canela))}
+#produtos{background:linear-gradient(var(--noz),var(--avela) 220px,var(--latte) 50%,#BF915F)}
+#produtos:not(:has(~#depoimentos:not([hidden]))){background:linear-gradient(var(--noz),var(--avela) 220px,var(--latte) calc(100% - 420px),var(--canela) calc(100% - 130px),var(--cafe))}
+.capa{background:linear-gradient(var(--areal),#DDBE93 24%,#C99E6E 42%,#A87648 58%,#875533 74%,var(--noz) 90%)}
+.capa .acoes .bt:not(.bt-linha){background-image:linear-gradient(105deg,var(--cafe),#7A4A28)!important}
+#atendimento{background:linear-gradient(var(--noz),#5F381E 34%,var(--noz) 66%,var(--canela))}
+.topo .bt{background-image:linear-gradient(105deg,var(--cafe),#7A4A28)!important}
+.rolou .topo .bt{background-image:linear-gradient(105deg,#FBF1E2,#EFD6B2 60%,#E2B878)!important}
+#agendar{background:linear-gradient(var(--canela),#B98A5B 190px,var(--latte) 50%,#C0925F)}
+#ler{background:linear-gradient(#C0925F,var(--avela) 200px,var(--canela) 46%,var(--noz))}
+}
+/* fim das cores antigas */

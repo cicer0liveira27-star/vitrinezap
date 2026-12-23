@@ -2,62 +2,68 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Thayany Costa, psicóloga</title><meta name="description" content="Thayany Costa, psicóloga, CRP 02/32215. TCC para crianças, adolescentes e jovens adultos. Online para todo o Brasil e presencial na Madalena, em Recife.">
-<meta name="theme-color" content="#B5814F"><link rel="icon" href="../fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../fotos/icone.png">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#B8956F"><link rel="icon" href="../fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../fotos/icone.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Thayany Costa, psicóloga"><meta property="og:description" content="Terapia online para todo o Brasil e presencial na Madalena, em Recife."><meta property="og:image" content="https://psithayanycosta.com.br/fotos/capa.jpg">
 <link rel="preload" href="../fotos/thayany.webp" as="image"><link rel="stylesheet" href="../estilo.css">
 <style>
-body{min-height:100dvh;color:#F6E7D2;background:radial-gradient(62% 300px at 50% 170px in oklab,rgba(236,200,134,.7),transparent),linear-gradient(in oklab,#B5814F,#94623A 330px,#7A4A28 760px,#5A3419) no-repeat #5A3419}
-main{max-width:460px;min-height:100dvh;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+/* Paleta da marca, só em hexadecimal para sair igual em qualquer tela: #4E3B2B #725840 #B8956F #EADBB9 #FFF9C7 #FFFFFF. Fundo: da terceira para a quarta cor. */
+body{min-height:100dvh;color:#4E3B2B;background:#EADBB9 linear-gradient(#B8956F,#EADBB9 760px) no-repeat}
+main{max-width:460px;min-height:100dvh;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 header{text-align:center}
-/* sem moldura: a foto se dissolve nas laterais e embaixo */
-.foto{position:relative;width:min(330px,100%);height:276px;margin:0 auto}
-.foto img{position:absolute;left:calc(50% - 14px);top:0;width:306px;max-width:none;height:auto;translate:-50%;
- --lados:linear-gradient(90deg,transparent 3%,rgb(0 0 0/.35) 14%,#000 30%,#000 72%,rgb(0 0 0/.35) 87%,transparent 97%);
- --pe:linear-gradient(#000 0,#000 186px,rgb(0 0 0/.86) 208px,rgb(0 0 0/.4) 240px,rgb(0 0 0/.1) 262px,transparent 275px);
- -webkit-mask-image:var(--lados),var(--pe);-webkit-mask-composite:source-in;mask-image:var(--lados),var(--pe);mask-composite:intersect}
-h1{font-size:2.5rem;letter-spacing:-.035em;margin-top:2px;position:relative}.crp{color:#F3DFC4;margin-top:4px;font-size:.95rem}
+.foto{width:200px;height:200px;margin:0 auto;border-radius:50%;border:5px solid #FFFFFF;overflow:hidden;background:linear-gradient(#FFF9C7,#EADBB9);box-shadow:0 18px 34px -20px #4E3B2B}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}.foto img.recorte{transform-origin:46% 24%;transform:scale(1.22)}
+h1{font-size:2.5rem;letter-spacing:-.035em;margin-top:16px}.crp{margin-top:4px;font-size:.95rem;font-weight:500}
 .sobre{margin:16px auto 0;max-width:30em;line-height:1.6;text-wrap:pretty}
-.bt.quero{color:#4A2A15;background-color:#F6E7D2;background-image:linear-gradient(105deg in oklab,#FBF1E2,#EFD6B2 60%,#E2B878)!important}.quero{display:flex;flex-direction:column;gap:2px;width:100%;min-height:66px;margin-top:22px;border-radius:33px;font-size:1.08rem;padding:10px 24px}.quero small{font-size:.82rem;font-weight:400;opacity:.85}
+.bt.quero{display:flex;flex-direction:column;gap:2px;width:100%;min-height:68px;margin-top:24px;border-radius:34px;font-size:1.12rem;padding:10px 24px;color:#FFFFFF;background:#4E3B2B;box-shadow:0 16px 28px -18px #4E3B2B}.bt.quero:hover{background:#725840}.quero small{font-size:.86rem;font-weight:400;color:#FFF9C7}
 h2{font-size:1.75rem;margin:38px 0 14px}
-.psi{background:rgba(60,32,14,.34);border-radius:24px;padding:20px 22px}.psi p{line-height:1.6}.psi a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:500;text-underline-offset:5px}
-.serv{display:grid;gap:12px}
-.sv{display:grid;grid-template-columns:80px 1fr 22px;gap:16px;align-items:center;padding:12px 16px 12px 12px;border-radius:24px;background:#FBF1E2;color:#4A2A15;text-decoration:none;box-shadow:0 16px 30px -26px rgba(76,42,18,.8);transition:transform .5s var(--mola)}
-.sv:active{transform:scale(.97)}@media(hover:hover){.sv:hover{transform:translateY(-2px)}}
-.sv .im{width:80px;height:80px;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg in oklab,var(--doce),var(--caramelo) 55%,var(--casca))}.sv .im img{width:100%;height:100%;object-fit:cover}.sv .im svg{width:46px;height:56px;color:#FFF8EE;stroke-width:9;opacity:.8}
-.sv:nth-child(4n+2) .im{background:linear-gradient(150deg in oklab,#E9C98E,var(--areia) 50%,#9A5E2E)}.sv:nth-child(4n+3) .im{background:linear-gradient(150deg in oklab,var(--caramelo),var(--casca) 60%,var(--terra))}.sv:nth-child(4n) .im{background:linear-gradient(150deg in oklab,#F1D9A6,#E7B95A 45%,var(--caramelo))}
-.sv small{display:inline-block;font-size:.76rem;font-weight:500;padding:3px 10px;border-radius:10px;background:#E9CBA0;color:#4A2A15}.sv b{display:block;font:italic 400 1.3rem/1.2 Lora,serif;margin:6px 0 3px}.sv span>span{display:block;font-size:.88rem;line-height:1.4;color:#6B4023}
-.sv>svg.i{color:var(--caramelo)}
-.mais{display:flex;justify-content:center;margin-top:24px}.mais a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;font-weight:500;text-decoration:none;box-shadow:inset 0 0 0 1.5px rgba(246,231,210,.6)}
-footer{margin-top:auto;padding-top:30px;text-align:center;color:#F3DFC4}footer>p{font-size:.86rem;line-height:1.5;margin-bottom:14px}footer a{color:inherit}
+.psi{background:#FFFFFF;border-radius:24px;padding:20px 22px}.psi p{line-height:1.65;text-wrap:pretty}.psi a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:500;text-underline-offset:5px}
+.sv{background:#FFFFFF;color:#4E3B2B;text-decoration:none;border-radius:24px;transition:transform .5s var(--mola)}.sv:active{transform:scale(.97)}
+.sv .im{overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,#B8956F,#725840)}.sv .im img{width:100%;height:100%;object-fit:cover}.sv .im svg{color:#FFFFFF}
+.sv small{display:inline-block;font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:10px;background:#EADBB9;color:#4E3B2B}.sv b{display:block;font:italic 400 1.3rem/1.2 Lora,serif;margin:6px 0 3px}.sv span>span{display:block;font-size:.9rem;line-height:1.45;color:#725840}.sv svg.i{color:#725840}
+.serv{display:grid;gap:12px}.serv .sv{display:grid;grid-template-columns:80px 1fr 22px;gap:16px;align-items:center;padding:12px 16px 12px 12px}.serv .im{width:80px;height:80px;border-radius:18px}.serv .im svg{width:46px;height:56px;stroke-width:9}
+/* produtos: um ao lado do outro */
+.pt{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:38px 0 14px}.pt h2{margin:0}.setas{display:flex;gap:8px}.setas button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#4E3B2B;color:#FFFFFF}.setas button:disabled{background:#B8956F}
+.lado{display:flex;gap:14px;margin:0 -22px;padding:0 22px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;scrollbar-width:none;overscroll-behavior-x:contain}.lado::-webkit-scrollbar{display:none}
+.lado .sv{flex:0 0 min(290px,80%);scroll-snap-align:start;display:flex;flex-direction:column;padding:12px 12px 18px}.lado .im{width:100%;aspect-ratio:4/3;border-radius:16px}.lado .sv:nth-child(even) .im{background:linear-gradient(150deg,#725840,#4E3B2B)}.lado .im svg{width:74px;height:100px;stroke-width:8}.lado .tx{display:block;flex:1;padding:14px 8px 0}.lado .vai{display:flex;align-items:center;gap:6px;padding:12px 8px 0;font-weight:500;font-size:.95rem;color:#4E3B2B}
+.lado .sv:only-child{flex-basis:100%}
+.pontos{display:flex;justify-content:center;gap:9px;margin-top:14px}.pontos i{width:10px;height:10px;border-radius:50%;background:#B8956F}.pontos i.aqui{background:#4E3B2B}
+.mais{display:flex;justify-content:center;margin-top:28px}.mais a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;font-weight:500;text-decoration:none;box-shadow:inset 0 0 0 1.5px #4E3B2B}
+footer{margin-top:auto;padding-top:30px;text-align:center}footer>p{font-size:.86rem;line-height:1.5;margin-bottom:14px}footer a{color:inherit}.vzc{opacity:1}
 .js main>*{animation:chega-bio .7s var(--calma) both}.js main>:nth-child(2){animation-delay:.08s}.js main>:nth-child(3){animation-delay:.16s}.js main>:nth-child(4){animation-delay:.24s}@keyframes chega-bio{from{opacity:0;transform:translateY(14px)}}
-:focus-visible{outline-color:#F6E7D2}
+:focus-visible{outline-color:#4E3B2B}
 </style></head>
 <body><main>
-<header><div class="foto"><img id="foto" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p class="crp">Psicóloga, CRP <span id="crp">02/32215</span></p><p class="sobre" id="sobre"></p>
-<a class="bt quero" id="quero" target="_blank" rel="noopener"><span>Quero ser paciente ♡</span><small>Agendar uma conversa pelo WhatsApp</small></a></header>
+<header><div class="foto"><img id="foto" class="recorte" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p class="crp">Psicóloga, CRP <span id="crp">02/32215</span></p><p class="sobre" id="sobre"></p>
+<a class="bt quero" id="quero" href="https://forms.gle/BL7ftguUBEvdYP9b8" target="_blank" rel="noopener"><span>Iniciar terapia em 2027</span><small>Acesse o link do forms</small></a></header>
 <section id="spsi"><h2>Sobre a psicoterapia</h2><div class="psi"><p id="tpsi"></p><a id="ler"></a></div></section>
 <section id="sserv"><h2>Meus serviços</h2><div class="serv" id="serv"></div></section>
-<section id="sprod"><h2>Produtos</h2><div class="serv" id="prod"></div></section>
+<section id="sprod"><div class="pt"><h2>Produtos</h2><div class="setas"><button type="button" id="pant" aria-label="Produto anterior"></button><button type="button" id="pprox" aria-label="Próximo produto"></button></div></div><div class="lado" id="prod" role="region" aria-label="Produtos, passe para o lado" tabindex="0"></div><div class="pontos" id="ppontos" aria-hidden="true"></div></section>
 <div class="mais"><a id="site"></a></div>
 <footer><p>Em crise, ligue 188 (CVV) ou 192 (SAMU).</p><div id="cred"></div></footer>
 </main>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script>
 <script src="../comum.js"></script><script src="../dados.js"></script>
 <script>
-(function(){var T=TH,D=window.SEED,$=T.$,esc=T.esc;T.base='../';$('#cred').innerHTML=T.credito();
+(function(){var T=TH,D=T.ultima()||window.SEED,$=T.$,esc=T.esc;T.base='../';$('#cred').innerHTML=T.credito();
 function site(h){return T.demo?'../index.html'+(h||''):'../'+(h||'')}
 var seta=T.ic('sobe').replace('<svg','<svg style="transform:rotate(90deg)"');
 function card(href,f,tag,nome,txt){var ext=/^https/.test(href);return '<a class="sv" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span class="im">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':T.simbolo('none'))+'</span><span>'+(tag?'<small>'+esc(tag)+'</small>':'')+'<b>'+esc(nome)+'</b>'+(txt?'<span>'+esc(txt)+'</span>':'')+'</span>'+seta+'</a>'}
+function lado(href,x){var ext=/^https/.test(href),f=T.url(x.foto);return '<a class="sv" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span class="im">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':T.simbolo('none'))+'</span><span class="tx">'+(x.categoria?'<small>'+esc(x.categoria)+'</small>':'')+'<b>'+esc(x.nome)+'</b>'+(x.resumo?'<span>'+esc(x.resumo)+'</span>':'')+'</span><span class="vai">'+esc(x.botao||'Quero este')+seta+'</span></a>'}
+var tr=$('#prod');$('#pant').innerHTML=seta.replace('90deg','-90deg');$('#pprox').innerHTML=seta;
+function passo(){var a=tr.children[0],b=tr.children[1];return a&&b?b.offsetLeft-a.offsetLeft:1}
+function marca(){var m=tr.scrollWidth-tr.clientWidth,n=tr.children.length,k=tr.scrollLeft>m-4?n-1:Math.round(tr.scrollLeft/passo());if(m<4){$('.setas').hidden=$('#ppontos').hidden=true;return}$('.setas').hidden=$('#ppontos').hidden=false;T.$$('#ppontos i').forEach(function(p,i){p.classList.toggle('aqui',i===k)});$('#pant').disabled=tr.scrollLeft<4;$('#pprox').disabled=tr.scrollLeft>m-4}
+function anda(d){tr.scrollBy({left:d*passo(),behavior:T.calmo?'auto':'smooth'})}
+$('#pant').onclick=function(){anda(-1)};$('#pprox').onclick=function(){anda(1)};tr.addEventListener('scroll',marca,{passive:true});addEventListener('resize',marca);
+tr.addEventListener('keydown',function(e){if(e.target===tr&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
 function desenha(){
  if(!D.produtos&&window.SEED.produtos)['produtos','servicos','sobreCurto','sobrePsicoterapia'].forEach(function(k){D[k]=window.SEED[k]});
  $('#crp').textContent=D.crp;$('#sobre').textContent=D.sobreCurto||'';$('#sobre').hidden=!D.sobreCurto;
- $('#quero').href=T.wa(D,'Oi, Thayany! Vim pelo link da sua bio e quero agendar uma conversa.');
  $('#tpsi').textContent=D.sobrePsicoterapia||'';$('#spsi').hidden=!D.sobrePsicoterapia;$('#ler').href=site('#ler');$('#ler').innerHTML='Ler textos para os dias corridos'+seta;
  var sv=(D.servicos||[]).filter(function(x){return x.ativo!==false&&x.nome}),pr=(D.produtos||[]).filter(function(x){return x.ativo!==false&&x.bio!==false&&x.nome});
  $('#sserv').hidden=!sv.length;$('#serv').innerHTML=sv.map(function(x){return card(T.wa(D,'Oi, Thayany! Vim pela sua bio e quero saber sobre: '+x.nome+'.'),T.url(x.foto),x.etiqueta,x.nome,x.texto)}).join('');
- $('#sprod').hidden=!pr.length;$('#prod').innerHTML=pr.map(function(x){return card(T.link(x.link)||T.wa(D,'Oi, Thayany! Vi na sua bio "'+x.nome+'" e quero saber mais.'),T.url(x.foto),x.categoria,x.nome,x.resumo)}).join('');
+ $('#sprod').hidden=!pr.length;$('#prod').innerHTML=pr.map(function(x){return lado(T.link(x.link)||T.wa(D,'Oi, Thayany! Vi na sua bio "'+x.nome+'" e quero saber mais.'),x)}).join('');$('#ppontos').innerHTML=pr.map(function(){return '<i></i>'}).join('');marca();
  $('#site').href=site();$('#site').innerHTML=T.ic('folha')+'Conhecer o site';
- var f=T.url(D.foto);if(f&&$('#foto').getAttribute('src')!==f){$('#foto').removeAttribute('height');$('#foto').src=f}}
+ var f=T.url(D.foto);if(f&&$('#foto').getAttribute('src')!==f){$('#foto').removeAttribute('height');$('#foto').classList.toggle('recorte',/^\.\.\/fotos\/thayany\.webp$/.test(f));$('#foto').src=f}}
 desenha();T.dados().then(function(d){if(d&&d.tipo==='psi'&&JSON.stringify(d)!==JSON.stringify(D)){D=d;desenha()}});
 })();
 </script></body></html>

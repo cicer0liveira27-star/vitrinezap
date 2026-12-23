@@ -1,5 +1,5 @@
 (function () {
-  var T = TH, $ = T.$, $$ = T.$$, esc = T.esc, D = window.SEED;
+  var T = TH, $ = T.$, $$ = T.$$, esc = T.esc, D = T.ultima() || window.SEED;
   $$('[data-simbolo]').forEach(function (x) { x.innerHTML = T.simbolo(x.dataset.simbolo); });
   $$('[data-ic]').forEach(function (x) { x.innerHTML = T.ic(x.dataset.ic); });
   $('#abrebusca').innerHTML = T.ic('lupa'); if (T.demo) $('footer a[href="painel/"]').href = 'painel/index.html';

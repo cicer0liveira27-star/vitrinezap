@@ -1,6 +1,6 @@
 // GET /api/loja?a=apelido -> dados públicos da loja. PUT /api/loja (com login) -> salva.
 import { cors, responde, corpo, dadosInternos, publico, salvaDados, lojaDoToken, registra } from './_lib.js';
-import { limpaPsi } from './_psi.js';
+import { limpaPsi, textosNovos } from './_psi.js';
 
 const txt = (v, max = 300) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
 const longo = (v, max = 900) => (v == null ? '' : String(v).trim().slice(0, max));
@@ -61,8 +61,8 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     const d = await dadosInternos(String(req.query.a || ''));
     if (!d) return responde(res, 404, { erro: 'Loja não encontrada.' });
-    res.setHeader('Cache-Control', req.query.painel ? 'no-store' : 'public, s-maxage=20, stale-while-revalidate=60');
-    return responde(res, 200, publico(d));
+    res.setHeader('Cache-Control', req.query.painel ? 'no-store' : 'public, max-age=0, s-maxage=5');
+    return responde(res, 200, publico(textosNovos(d)));
   }
   if (req.method === 'PUT') {
     const a = lojaDoToken(req);
