@@ -234,5 +234,14 @@
       "ativo": true
     }
   ],
-  "dominio": "psithayanycosta.com.br"
+  "dominio": "psithayanycosta.com.br",
+  "bio": {
+    "foto": "",
+    "botao": "Iniciar terapia em 2027",
+    "botaoSub": "Acesse o link do forms",
+    "botaoLink": "https://forms.gle/BL7ftguUBEvdYP9b8",
+    "psi": true,
+    "servicos": true,
+    "produtos": true
+  }
 }

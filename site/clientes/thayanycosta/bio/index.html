@@ -38,7 +38,7 @@ footer{margin-top:auto;padding-top:30px;text-align:center}footer>p{font-size:.86
 <body><main>
 <header><div class="foto"><img id="foto" class="recorte" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p class="crp">Psicóloga, CRP <span id="crp">02/32215</span></p></header>
 <div class="cima"><p class="sobre" id="sobre"></p>
-<a class="bt quero" id="quero" href="https://forms.gle/BL7ftguUBEvdYP9b8" target="_blank" rel="noopener"><span>Iniciar terapia em 2027</span><small>Acesse o link do forms</small></a>
+<a class="bt quero" id="quero" href="https://forms.gle/BL7ftguUBEvdYP9b8" target="_blank" rel="noopener"><span id="qt">Iniciar terapia em 2027</span><small id="qs">Acesse o link do forms</small></a>
 <section id="spsi"><h2>Sobre a psicoterapia</h2><div class="psi"><p id="tpsi"></p><a id="ler"></a></div></section></div>
 <section id="sserv"><h2>Meus serviços</h2><div class="serv" id="serv"></div></section>
 <section id="sprod"><div class="pt"><h2>Produtos</h2><div class="setas"><button type="button" id="pant" aria-label="Produto anterior"></button><button type="button" id="pprox" aria-label="Próximo produto"></button></div></div><div class="lado" id="prod" role="region" aria-label="Produtos, passe para o lado" tabindex="0"></div><div class="pontos" id="ppontos" aria-hidden="true"></div></section>
@@ -62,12 +62,14 @@ tr.addEventListener('keydown',function(e){if(e.target===tr&&/^Arrow(Left|Right)$
 function desenha(){
  if(!D.produtos&&window.SEED.produtos)['produtos','servicos','sobreCurto','sobrePsicoterapia'].forEach(function(k){D[k]=window.SEED[k]});
  $('#crp').textContent=D.crp;$('#sobre').textContent=D.sobreCurto||'';$('#sobre').hidden=!D.sobreCurto;
- $('#tpsi').textContent=D.sobrePsicoterapia||'';$('#spsi').hidden=!D.sobrePsicoterapia;$('#ler').href=site('#ler');$('#ler').innerHTML='Ler textos para os dias corridos'+seta;
+ var B=D.bio||window.SEED.bio||{};
+ $('#quero').hidden=!B.botao;$('#qt').textContent=B.botao||'';$('#qs').textContent=B.botaoSub||'';$('#qs').hidden=!B.botaoSub;$('#quero').href=T.link(B.botaoLink)||T.wa(D,'Oi, Thayany! Vim pelo link da sua bio e quero agendar uma conversa.');
+ $('#tpsi').textContent=D.sobrePsicoterapia||'';$('#spsi').hidden=B.psi===false||!D.sobrePsicoterapia;$('#ler').href=site('#ler');$('#ler').innerHTML='Ler textos para os dias corridos'+seta;
  var sv=(D.servicos||[]).filter(function(x){return x.ativo!==false&&x.nome}),pr=(D.produtos||[]).filter(function(x){return x.ativo!==false&&x.bio!==false&&x.nome});
- $('#sserv').hidden=!sv.length;$('#serv').innerHTML=sv.map(function(x){return card(T.wa(D,'Oi, Thayany! Vim pela sua bio e quero saber sobre: '+x.nome+'.'),T.url(x.foto),x.etiqueta,x.nome,x.texto)}).join('');
- $('#sprod').hidden=!pr.length;$('#prod').innerHTML=pr.map(function(x){return lado(T.link(x.link)||T.wa(D,'Oi, Thayany! Vi na sua bio "'+x.nome+'" e quero saber mais.'),x)}).join('');$('#ppontos').innerHTML=pr.map(function(){return '<i></i>'}).join('');marca();
+ $('#sserv').hidden=B.servicos===false||!sv.length;$('#serv').innerHTML=sv.map(function(x){return card(T.wa(D,'Oi, Thayany! Vim pela sua bio e quero saber sobre: '+x.nome+'.'),T.url(x.foto),x.etiqueta,x.nome,x.texto)}).join('');
+ $('#sprod').hidden=B.produtos===false||!pr.length;$('#prod').innerHTML=pr.map(function(x){return lado(T.link(x.link)||T.wa(D,'Oi, Thayany! Vi na sua bio "'+x.nome+'" e quero saber mais.'),x)}).join('');$('#ppontos').innerHTML=pr.map(function(){return '<i></i>'}).join('');marca();
  $('#site').href=site();$('#site').innerHTML=T.ic('folha')+'Conhecer o site';
- var f=T.url(D.foto);if(f&&$('#foto').getAttribute('src')!==f){$('#foto').removeAttribute('height');$('#foto').classList.toggle('recorte',/^\.\.\/fotos\/thayany\.webp$/.test(f));$('#foto').src=f}}
+ var f=T.url(B.foto)||T.url(D.foto);if(f&&$('#foto').getAttribute('src')!==f){$('#foto').removeAttribute('height');$('#foto').classList.toggle('recorte',/^\.\.\/fotos\/thayany\.webp$/.test(f));$('#foto').src=f}}
 desenha();T.dados().then(function(d){if(d&&d.tipo==='psi'&&JSON.stringify(d)!==JSON.stringify(D)){D=d;desenha()}});
 })();
 </script></body></html>
