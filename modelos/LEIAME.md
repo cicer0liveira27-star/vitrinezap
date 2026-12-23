@@ -136,4 +136,4 @@ No dia da troca:
 ### Página da Vitrinezap (desde 22/12)
 
 Uma página só: `site/index.html` (visual da antiga bio). `/bio` leva para ela. Os preços ficam na lista `P` e os cupons em `CUPONS`,
-no script dessa página. Link com cupom: `/?cupom=PSITHAY10#planos`. Se mudar preço, mude também `PLANOS` em `site/api/admin.js`.
+no script dessa página. Link com cupom: `/thay` (leva para `/?cupom=PSITHAY10#planos`). Se mudar preço, mude também `PLANOS` em `site/api/admin.js`.

@@ -67,7 +67,7 @@
     $('#fatos').innerHTML = [['Formação', D.formacao], ['Abordagem', D.abordagem], ['Quem eu atendo', D.publico], ['Duração da sessão', D.duracao], ['Horários', D.horarios], ['Consultório', D.endereco]].filter(function (x) { return x[1]; }).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
     $('#duvidas').innerHTML = (D.perguntas || []).map(function (q) { return '<details name="d"><summary>' + esc(q.p) + T.ic('mais') + '</summary><p>' + esc(q.r) + '</p></details>'; }).join('');
     $('#hist').innerHTML = pub().map(function (h) { return '<button data-v data-h="' + esc(h.id) + '"><span class="im" style="display:block">' + (T.url(h.foto) ? '<img src="' + esc(T.url(h.foto)) + '" alt="" loading="lazy">' : '') + '</span><span><h3>' + esc(h.titulo) + '</h3><p>' + esc(h.resumo) + '</p></span></button>'; }).join('') || '<p>Os primeiros textos chegam em breve.</p>';
-    $('#lcupons').innerHTML = c.map(function (x, i) { return '<div class="cupom" data-v="pula" style="--i:' + i + '"><div><h3>' + esc(x.marca) + '</h3><p>' + esc(x.beneficio) + '</p>' + (T.link(x.link) ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener sponsored">Abrir a loja</a>' : '') + (x.validade ? '<small>Vale até ' + x.validade.split('-').reverse().join('/') + '</small>' : '') + '</div>' + (x.codigo ? '<button data-c="' + i + '" aria-label="Copiar o código ' + esc(x.codigo) + '">' + T.ic('copia') + '<span>' + esc(x.codigo) + '</span></button>' : '') + '</div>'; }).join('');
+    $('#lcupons').innerHTML = c.map(function (x, i) { return '<div class="cupom" data-v="pula" style="--i:' + i + '"><div><h3>' + esc(x.marca) + '</h3><p>' + esc(benef(x)) + '</p>' + (T.link(x.link) ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener sponsored">Abrir a loja</a>' : '') + (x.validade ? '<small>Vale até ' + x.validade.split('-').reverse().join('/') + '</small>' : '') + '</div>' + (x.codigo ? '<button data-c="' + i + '" aria-label="' + (vz(x) ? 'Ver os preços com o cupom ' : 'Copiar o código ') + esc(x.codigo) + '">' + rotCupom(x) + '</button>' : '') + '</div>'; }).join('');
     $('#prods').innerHTML = pr.map(function (x, i) {
       var f = T.url(x.foto), lk = T.link(x.link);
       return '<article class="prod" data-v style="--i:' + i + '"><button class="pim" data-p="' + i + '" aria-label="Ver detalhes de ' + esc(x.nome) + '">' + (f ? '<img src="' + esc(f) + '" alt="" loading="lazy">' : capinha(x, i)) + '</button><div class="pin">' + (x.categoria ? '<small class="tag">' + esc(x.categoria) + '</small>' : '') + '<h3>' + esc(x.nome) + '</h3><p>' + esc(x.resumo) + '</p>' + preco(x) + '<div class="pa"><a class="bt" href="' + esc(lk || wa('Oi, Thayany! Vi no site "' + x.nome + '" e quero saber mais.')) + '" target="_blank" rel="noopener">' + (lk ? '' : T.ic('zap')) + esc(x.botao || 'Quero este') + '</a><button class="ln" data-p="' + i + '">Ver detalhes</button></div></div></article>';
@@ -79,6 +79,10 @@
     var fl = trechos(); $('.fita').hidden = !fl; $('#tf').textContent = fl ? Array(Math.ceil(900 / fl.length) + 1).join(fl) : ''; larguraFita = 0;
     mostraMsg(); agenda(); fuso(); T.vista();
   }
+  /* cupom da Vitrinezap: o botão copia o código e abre os preços já com o desconto */
+  function rotCupom(c) { return T.ic(vz(c) ? 'ticket' : 'copia') + '<span>' + esc(c.codigo) + '</span>' + (vz(c) ? '<small>Ver preços com desconto</small>' : ''); }
+  function vz(c) { return !T.link(c.link) && /vitrine\s*zap/i.test(c.marca) ? 'https://vitrinezap-hub.vercel.app/?cupom=' + (/^PSITHAY(ANY)?10$/i.test(c.codigo) ? c.codigo.toUpperCase() : 'PSITHAY10') + '#planos' : ''; }
+  function benef(c) { return /^\d{1,2}%?$/.test(c.beneficio) ? parseInt(c.beneficio, 10) + '% ' + (vz(c) ? 'na mensalidade do seu site' : 'de desconto') : c.beneficio; }
   function servs() { return (D.servicos || []).filter(function (x) { return x.ativo !== false && x.nome; }); }
   function prods() { return (D.produtos || []).filter(function (x) { return x.ativo !== false && x.nome; }); }
   function preco(x) { return x.preco ? '<p class="preco">' + (x.precoAntes ? '<s>' + esc(x.precoAntes) + '</s> ' : '') + '<b>' + esc(x.preco) + '</b></p>' : ''; }
@@ -101,7 +105,7 @@
     pontos();
   }
   function porTela() { var t = $('#dtrilho'), c = t.firstElementChild; return c ? Math.max(1, Math.round(t.clientWidth / (c.offsetWidth + 24))) : 1; }
-  function pontos() { var t = $('#dtrilho'), n = Math.ceil(t.children.length / porTela()); $('#dpontos').innerHTML = n > 1 ? Array(n + 1).join('<i></i>') : ''; $('#dant').hidden = $('#dprox').hidden = n < 2; marca(); }
+  function pontos() { var t = $('#dtrilho'), n = Math.ceil(t.children.length / porTela()); $('#dpontos').innerHTML = n > 1 ? Array(n + 1).join('<i></i>') : ''; $('#dant').hidden = $('#dprox').hidden = n < 2; t.classList.toggle('poucos', n < 2); marca(); }
   function marca() { var t = $('#dtrilho'), m = t.scrollWidth - t.clientWidth, ps = $$('#dpontos i'), k = m > 0 ? Math.round(t.scrollLeft / m * (ps.length - 1)) : 0; ps.forEach(function (p, i) { p.classList.toggle('aqui', i === k); }); $('#dant').disabled = t.scrollLeft < 4; $('#dprox').disabled = t.scrollLeft > m - 4; }
   $('#dant').innerHTML = '<svg viewBox="0 0 24 24" class="i"><path d="M15 5l-7 7 7 7"/></svg>'; $('#dprox').innerHTML = '<svg viewBox="0 0 24 24" class="i"><path d="M9 5l7 7-7 7"/></svg>';
   function pula(d) { var t = $('#dtrilho'); t.scrollBy({ left: d * t.clientWidth, behavior: T.calmo ? 'auto' : 'smooth' }); }
@@ -110,7 +114,7 @@
   var papeis = []; function papel(t) { return '<div class="papel">' + T.simbolo('var(--sol)') + '<h3>' + esc(t) + '</h3><u></u><u style="width:88%"></u><u></u><u style="width:64%"></u></div>'; }
   function folhas(a, b, c) { papeis = [c || a, b || a, a]; $('#pasta').innerHTML = papeis.map(papel).join(''); }
   if ($('#docs')) $('#docs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $$('button', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var t = b.textContent.replace(/^Bônus: /, ''); if (papeis[2] === t) return; papeis = [papeis[1], papeis[2], t]; $('#pasta').innerHTML = papeis.map(papel).join(''); $('#pasta').lastChild.classList.add('vira'); });
-  $('#lcupons').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; var c = cup()[+b.dataset.c]; T.copia(c.codigo).then(function (ok) { if (!ok) return T.aviso('O código é ' + c.codigo); b.classList.add('ok'); b.innerHTML = T.ic('ok') + '<span>Copiado</span>'; setTimeout(function () { b.classList.remove('ok'); b.innerHTML = T.ic('copia') + '<span>' + esc(c.codigo) + '</span>'; }, 2200); }); });
+  $('#lcupons').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; var c = cup()[+b.dataset.c], ir = vz(c); if (ir) T.abre(ir); T.copia(c.codigo).then(function (ok) { if (!ok) return T.aviso('O código é ' + c.codigo); b.classList.add('ok'); b.innerHTML = T.ic('ok') + '<span>Copiado</span>'; setTimeout(function () { b.classList.remove('ok'); b.innerHTML = rotCupom(c); }, 2200); }); });
 
   /* ---------- leitor ---------- */
   function abre(id) {
@@ -130,7 +134,7 @@
     a.push(['Agendar uma conversa', 'Nome, estado e período, e a mensagem sai pronta', vai('#agendar')], ['Quem é a Thayany', 'CRP ' + D.crp, function () { abAt.vai(1); $('#atendimento').scrollIntoView(); }, D.sobre], ['WhatsApp', D.whatsapp.replace(/^55(\d\d)(\d{4,5})(\d{4})$/, '($1) $2-$3'), function () { T.abre($('#fzap').href); }, 'telefone contato falar'], ['Instagram', '@' + D.instagram, function () { T.abre($('#fins').href); }, 'rede social']);
     pub().forEach(function (h) { a.push([h.titulo, 'História', function () { abre(h.id); }, h.resumo + ' ' + h.texto]); });
     (D.perguntas || []).forEach(function (q, i) { a.push([q.p, 'Dúvida', function () { abAt.vai(2); $$('#duvidas details')[i].open = true; $('#atendimento').scrollIntoView(); }, q.r]); });
-    cup().forEach(function (c) { a.push([c.marca, 'Cupom: ' + c.beneficio, vai('#cupons'), c.codigo + ' desconto cupom']); });
+    cup().forEach(function (c) { a.push([c.marca, 'Cupom: ' + benef(c), vai('#cupons'), c.codigo + ' desconto cupom']); });
     servs().forEach(function (x) { a.push([x.nome, 'Serviço', vai('#servicos'), x.texto + ' ' + x.etiqueta + ' tcc terapia']); });
     prods().forEach(function (x, i) { a.push([x.nome, 'Produto' + (x.categoria ? ': ' + x.categoria : ''), function () { abreProd(i); }, x.resumo + ' ' + x.descricao + ' ' + (x.itens || []).join(' ')]); (x.itens || []).forEach(function (t) { a.push([t, 'Em ' + x.nome, function () { abreProd(i); }]); }); });
     (D.mensagens || []).forEach(function (m, i) { a.push([m, 'Mensagem', function () { iMsg = i; mostraMsg(); abLer.vai(1); $('#ler').scrollIntoView(); }]); });

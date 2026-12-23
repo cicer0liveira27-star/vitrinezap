@@ -199,7 +199,7 @@
 .pl-per{display:flex;padding:5px;border-radius:99px}.pl-per button{all:unset;cursor:pointer;padding:0 20px;min-height:44px;border-radius:99px;font:600 15.5px Geist,sans-serif;color:rgba(243,246,244,.85);display:flex;align-items:center;gap:7px}.pl-per button[aria-pressed=true]{background:var(--espuma);color:var(--abismo)}.pl-per em{font-style:normal;font-size:13px;font-weight:700}
 .pl-cupom{display:flex;padding:5px;border-radius:99px;flex:0 1 270px}.pl-cupom input{all:unset;flex:1;min-width:0;padding:0 8px 0 18px;height:44px;font:500 16px Geist,sans-serif;color:var(--espuma);letter-spacing:.02em}.pl-cupom input::placeholder{color:rgba(243,246,244,.7)}.pl-cupom button{all:unset;cursor:pointer;padding:0 18px;min-height:44px;border-radius:99px;font:600 15px Geist,sans-serif;background:rgba(243,246,244,.16);color:var(--espuma)}
 .pl-per button:focus-visible,.pl-cupom button:focus-visible{outline:2px solid #F6A33B;outline-offset:2px}.pl-cupom:focus-within{box-shadow:0 0 0 2px #F6A33B}
-.pl-aviso{min-height:24px;text-align:center;margin:0 0 12px;font-size:15px;color:#BFF0D3}
+.pl-aviso:not(:empty){width:fit-content;margin:4px auto 18px;padding:10px 20px;border-radius:22px;background:rgba(191,240,211,.16);font-weight:600}.pl-aviso{min-height:24px;text-align:center;margin:0 0 12px;font-size:15px;color:#BFF0D3}
 .pl-lista{max-width:760px;margin:0 auto 14px;display:grid;gap:10px}
 .pl{border-radius:24px;padding:0 20px}.pl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 30px;gap:14px;align-items:center;padding:16px 0}.pl summary::-webkit-details-marker{display:none}
 .pl .q{font-size:14.5px;line-height:1.4;color:rgba(243,246,244,.8)}.pl .q b{display:block;font:700 19px/1.25 Sora,sans-serif;letter-spacing:-.03em;color:var(--espuma);margin-bottom:2px}.pl .q em{display:inline-block;font:700 12px Geist,sans-serif;letter-spacing:0;background:var(--boia2);color:#fff;border-radius:99px;padding:4px 9px;vertical-align:3px}
@@ -540,7 +540,7 @@
     {n:'Profissional',pub:'Psicólogas, consultórios e marcas pessoais',m:289,prazo:'Prazo combinado com você',it:['Site completo, com a sua identidade','Página da bio','Painel para você mudar tudo','Produtos e depoimentos','Domínio próprio incluído']}
   ];
   // Cupons: desconto na mensalidade do plano mensal. Não soma com o desconto do anual.
-  var CUPONS={PSITHAY10:{p:10,t:'indicação da psicóloga Thayany Costa'}};
+  var CUPONS={PSITHAY10:{p:10,t:'indicação da psicóloga Thayany Costa'}};CUPONS.PSITHAYANY10=CUPONS.PSITHAY10; /* os dois códigos valem */
   var per='m',cupom='',lp=$('#lista-planos');
   var brl=function(v){return (Math.round(v*100)%100?v.toFixed(2):String(Math.round(v))).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
   lp.innerHTML=P.map(function(p,k){var c=check('#F3F6F4');
@@ -565,6 +565,8 @@
   $('#cupom').addEventListener('submit',function(e){e.preventDefault();cupom=$('#cupom-c').value.replace(/\s/g,'').toUpperCase();$('#cupom-c').value=cupom;if(CUPONS[cupom])per='m';precos();$('#cupom-c').blur()});
   var cq=(new URLSearchParams(location.search).get('cupom')||'').replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,20);
   if(cq){cupom=cq;$('#cupom-c').value=cq}
+  /* quem chega pelo link do cupom cai nos preços, mesmo que a página ainda esteja carregando */
+  if(cq&&location.hash==='#planos'){var mexeu=false,desce=function(){if(!mexeu)document.getElementById('planos').scrollIntoView({behavior:'instant'})};['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){mexeu=true},{once:true,passive:true})});setTimeout(desce,60);addEventListener('load',function(){desce();setTimeout(desce,600)})}
   precos();
 
   LG.liga();LG.menisco();LG.iframes();

@@ -86,7 +86,7 @@ details{border-bottom:1px solid rgba(255,241,163,.28)}details p{padding:0 40px 2
 .msg blockquote{font:italic 400 clamp(2rem,5.2vw,4.2rem)/1.12 Lora,serif;letter-spacing:-.03em;min-height:2.3em;text-wrap:balance}.msg .acoes{margin:0;flex-direction:column;align-items:stretch}
 
 #cupons{background:var(--sol);--l1:#fff;--l2:var(--linho)}.cupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:40px}
-.cupom{display:grid;grid-template-columns:1fr 112px;background:#fff;border-radius:20px;-webkit-mask:radial-gradient(circle 11px at calc(100% - 112px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 112px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at calc(100% - 112px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 112px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.cupom{display:grid;grid-template-columns:1fr 146px;background:#fff;border-radius:20px;-webkit-mask:radial-gradient(circle 11px at calc(100% - 146px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 146px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at calc(100% - 146px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 146px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
 .cupom>div{padding:22px 20px 22px 24px}.cupom h3{margin-bottom:4px}.cupom a{display:inline-block;margin-top:10px;font-weight:500;text-underline-offset:4px}.cupom small{display:block;font-size:.86rem;color:var(--casca);margin-top:8px}
 .cupom button{border-left:2px dashed var(--areia);background:var(--terra);color:var(--sol);padding:10px;display:grid;place-content:center;justify-items:center;gap:6px;font-weight:500;font-size:.95rem;overflow-wrap:anywhere;text-align:center;transition:background .25s}.cupom button.ok{background:var(--casca)}
 
@@ -187,7 +187,7 @@ html:not(.entrando):not(.indo) #planta{-webkit-mask:linear-gradient(#000 82%,tra
 #depoimentos{padding-bottom:clamp(250px,26vw,360px);background:radial-gradient(30% 300px at 4% 10% in oklab,rgba(196,138,82,.35),transparent),linear-gradient(in oklab,#E4C7A0,#F1E2CB 22%,#F6EADA 52%,#E9D0AE calc(100% - 330px),var(--caramelo) calc(100% - 180px),var(--casca))}#depoimentos>.luz{display:none}
 .dcab{text-align:center;margin-bottom:46px}.dcab p{margin-top:12px;color:var(--casca);font-size:1.08rem}.brilho{width:54px;height:28px;margin:0 auto 4px;display:block;fill:none;stroke:var(--caramelo);stroke-width:3;stroke-linecap:round}
 .carro{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px}
-.trilho{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 28px;overscroll-behavior-x:contain}.trilho::-webkit-scrollbar{display:none}
+.trilho{grid-column:2;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 28px;overscroll-behavior-x:contain}.trilho::-webkit-scrollbar{display:none}
 .dep{scroll-snap-align:start;background:#FFFBF4;border-radius:26px;padding:28px 28px 30px;box-shadow:0 22px 40px -32px rgba(76,42,18,.75)}
 .dh{display:flex;align-items:center;gap:18px;margin-bottom:20px}.av{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg in oklab,var(--doce),var(--caramelo));color:#FFF8EE;font:italic 400 2rem Lora,serif}.av img{width:100%;height:100%;object-fit:cover}
 .dh b{display:block;font-weight:500;font-size:1.12rem;margin-bottom:6px}.est{display:flex;gap:3px}.est svg{width:20px;height:20px;fill:#B9803F}.est svg.vz{fill:#E6D3B8}
@@ -195,7 +195,7 @@ html:not(.entrando):not(.indo) #planta{-webkit-mask:linear-gradient(#000 82%,tra
 .seta{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#E9D0AE;color:var(--terra);transition:background .2s,transform .4s var(--solta)}.seta:hover:not(:disabled){background:var(--doce)}.seta:active{transform:scale(.9)}.seta:disabled{opacity:.35;cursor:default}
 .pontos{display:flex;justify-content:center;gap:10px;min-height:12px}.pontos i{width:11px;height:11px;border-radius:50%;background:#DDBA8E;transition:background .3s,transform .3s}.pontos i.aqui{background:var(--casca);transform:scale(1.15)}
 @media(max-width:1000px){.trilho{grid-auto-columns:calc((100% - 24px)/2)}}
-@media(max-width:640px){.trilho{grid-auto-columns:86%}.carro{grid-template-columns:minmax(0,1fr)}.seta{display:none!important}.dep{padding:24px}.av{width:72px;height:72px}}
+@media(max-width:640px){.trilho{grid-column:1;grid-auto-columns:86%}.carro{grid-template-columns:minmax(0,1fr)}.seta{display:none!important}.dep{padding:24px}.av{width:72px;height:72px}}
 .pa{flex-direction:column;align-items:stretch;gap:4px}.pa .bt{width:100%}.pa .ln{align-self:center}
 .ph svg{position:static;width:34%;opacity:.5}
 #depoimentos{padding-bottom:clamp(270px,28vw,380px);background:radial-gradient(30% 300px at 4% 10% in oklab,rgba(196,138,82,.35),transparent),linear-gradient(in oklab,#E4C7A0,#F1E2CB 22%,#F6EADA 52%,#E9D0AE calc(100% - 270px),var(--caramelo) calc(100% - 140px),var(--casca))}
@@ -256,6 +256,9 @@ body{background:var(--areal);transition:background-color .4s}.rolou body{backgro
 @media(max-width:560px){.sim{aspect-ratio:1.12}}
 #agendar{background:linear-gradient(in oklab,var(--canela),#B98A5B 190px,var(--latte) 50%,#C0925F)}
 #ler{background:linear-gradient(in oklab,#C0925F,var(--avela) 200px,var(--canela) 46%,var(--noz))}
+#cupons>.luz{display:none}.cupom button>span{white-space:nowrap;font-size:.92rem}
+.trilho.poucos{justify-content:center}@media(max-width:640px){.trilho.poucos:has(>:only-child){grid-auto-columns:100%}}
+.cupom button small{color:inherit;margin:0;font-size:.82rem;line-height:1.3;text-decoration:underline;text-underline-offset:3px}
 /* cores para navegador antigo: gerado por modelos/cores_antigas.py */
 @supports not (background:linear-gradient(in oklab,red,blue)){
 .capa{background:radial-gradient(42% 40% at 50% 64%,#fff8d2,transparent),radial-gradient(56% 46% at 14% 78%,rgba(240,168,60,.8),transparent),radial-gradient(56% 46% at 88% 74%,rgba(240,168,60,.65),transparent),linear-gradient(#FFF6C4,var(--sol) 26%,var(--vivo) 72%,#F3B13E)}
