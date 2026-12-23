@@ -127,8 +127,8 @@ window.SEED={
   "ativo": false,
   "publicas": []
  },
- "sobreCurto": "Psicóloga clínica e organizacional, especialista em Terapia Cognitivo-Comportamental (TCC). Um olhar atento à história, às relações e às experiências de cada pessoa, entendendo que a psicologia também acontece no cotidiano. Atendimento a crianças, adolescentes e jovens adultos, online para todo o Brasil e presencial na Madalena, em Recife.",
- "sobrePsicoterapia": "A psicoterapia é um espaço para falar sobre o que acontece dentro e fora de você, se conhecer melhor e experimentar novas formas de lidar com a vida. Com base na Terapia Cognitivo-Comportamental (TCC) e nas terapias contextuais, o processo envolve compreender pensamentos, emoções e comportamentos, desenvolver recursos para lidar com situações difíceis, fortalecer relações e fazer escolhas mais alinhadas com seus valores. Não precisa chegar com tudo organizado ou saber exatamente por onde começar. O caminho é construído aos poucos, com acolhimento, consciência e espaço para mudanças, buscando uma vida com mais clareza e sentido.",
+ "sobreCurto": "Psicóloga clínica e organizacional, especialista em TCC. Um olhar atento à história e às experiências de cada pessoa. Atendimento a crianças, adolescentes e jovens adultos, online e presencial em Recife.",
+ "sobrePsicoterapia": "A psicoterapia é um espaço para se conhecer melhor e experimentar novas formas de lidar com a vida. Com base na TCC e nas terapias contextuais, o processo envolve compreender pensamentos, emoções e comportamentos, desenvolver recursos e fazer escolhas mais alinhadas aos seus valores. Não precisa chegar com tudo organizado, o caminho é construído aos poucos, buscando uma vida com mais clareza e sentido.",
  "produtos": [
   {
    "id": "retrospectiva",
