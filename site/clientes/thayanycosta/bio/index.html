@@ -6,14 +6,14 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Thayany Costa, psicóloga"><meta property="og:description" content="Terapia online para todo o Brasil e presencial na Madalena, em Recife."><meta property="og:image" content="https://psithayanycosta.com.br/fotos/capa.jpg">
 <link rel="preload" href="../fotos/thayany.webp" as="image"><link rel="stylesheet" href="../estilo.css">
 <style>
-/* Só hexadecimal, para sair igual em qualquer tela. Marrom da marca (#B8956F) mais vivo: #C98F4F, clareando no fim para #F5E0B5. Texto direto no fundo: #2F1B0C, para não se perder. */
+/* Só hexadecimal, para sair igual em qualquer tela. Marrom da marca (#B8956F) mais vivo: #C98F4F, clareando no fim para #F5E0B5. Sobre mim e psicoterapia: texto #EADBB9; atrás dele o marrom desce para #8A5322, senão o texto some. */
 body{min-height:100dvh;color:#2F1B0C;background:linear-gradient(#C98F4F,#C98F4F calc(100% - 420px),#F5E0B5) no-repeat #F5E0B5}
 main{max-width:460px;min-height:100dvh;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 header{text-align:center}
 .foto{width:200px;height:200px;margin:0 auto;border-radius:50%;border:5px solid #FFFFFF;overflow:hidden;background:linear-gradient(#FFF9C7,#F5E0B5);box-shadow:0 18px 34px -20px #2F1B0C}
 .foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}.foto img.recorte{transform-origin:46% 24%;transform:scale(1.22)}
-h1{font-size:2.5rem;letter-spacing:-.035em;margin-top:16px}.crp{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:17px;background:#4A2A15;color:#FFFFFF;font-size:.92rem;font-weight:500}
-.sobre{margin:18px 0 0;font-weight:500;line-height:1.65;text-wrap:pretty}
+h1{font-size:2.5rem;letter-spacing:-.035em;margin-top:16px}.crp{margin-top:6px;font-size:1rem;font-weight:500}
+.sobre{text-align:center;margin:0;font-weight:500;line-height:1.65;text-wrap:pretty}
 .bt.quero{display:flex;flex-direction:column;gap:2px;width:100%;min-height:68px;margin-top:24px;border-radius:34px;font-size:1.12rem;padding:10px 24px;color:#FFFFFF;background:#4A2A15;box-shadow:0 16px 28px -18px #2F1B0C}.bt.quero:hover{background:#7A4720}.quero small{font-size:.86rem;font-weight:400;color:#FFF9C7}
 h2{font-size:1.75rem;margin:38px 0 14px}
 .psi p{font-weight:500;line-height:1.7;text-wrap:pretty}.psi a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:500;text-underline-offset:5px}
@@ -30,12 +30,16 @@ h2{font-size:1.75rem;margin:38px 0 14px}
 .mais{display:flex;justify-content:center;margin-top:28px}.mais a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;font-weight:500;text-decoration:none;background:#4A2A15;color:#FFFFFF}
 footer{margin-top:auto;padding-top:30px;text-align:center}footer>p{font-size:.86rem;line-height:1.5;margin-bottom:14px}footer a{color:inherit}.vzc{opacity:1}
 .js main>*{animation:chega-bio .7s var(--calma) both}.js main>:nth-child(2){animation-delay:.08s}.js main>:nth-child(3){animation-delay:.16s}.js main>:nth-child(4){animation-delay:.24s}@keyframes chega-bio{from{opacity:0;transform:translateY(14px)}}
-:focus-visible{outline-color:#2F1B0C}
+.cima{position:relative;isolation:isolate;color:#EADBB9;padding:78px 0 6px}.cima::before{content:"";position:absolute;z-index:-1;top:-24px;bottom:-130px;left:calc(50% - 50vw);width:100vw;background:linear-gradient(#C98F4F,#BC8346 26px,#9A622B 76px,#8A5322 106px,#8A5322 calc(100% - 130px),#C98F4F)}
+.cima+section h2{margin-top:118px}.cima .quero{color:#2F1B0C;background:#F5E0B5}.cima .quero:hover{background:#FFF9C7}.cima .quero small{color:#4A2A15}
+.js main>.cima{animation:none}.js .cima>*{animation:chega-bio .7s var(--calma) both}.js .cima>:nth-child(2){animation-delay:.1s}
+:focus-visible{outline-color:#2F1B0C}.cima :focus-visible{outline-color:#EADBB9}
 </style></head>
 <body><main>
-<header><div class="foto"><img id="foto" class="recorte" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p class="crp">Psicóloga, CRP <span id="crp">02/32215</span></p><p class="sobre" id="sobre"></p>
-<a class="bt quero" id="quero" href="https://forms.gle/BL7ftguUBEvdYP9b8" target="_blank" rel="noopener"><span>Iniciar terapia em 2027</span><small>Acesse o link do forms</small></a></header>
-<section id="spsi"><h2>Sobre a psicoterapia</h2><div class="psi"><p id="tpsi"></p><a id="ler"></a></div></section>
+<header><div class="foto"><img id="foto" class="recorte" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p class="crp">Psicóloga, CRP <span id="crp">02/32215</span></p></header>
+<div class="cima"><p class="sobre" id="sobre"></p>
+<a class="bt quero" id="quero" href="https://forms.gle/BL7ftguUBEvdYP9b8" target="_blank" rel="noopener"><span>Iniciar terapia em 2027</span><small>Acesse o link do forms</small></a>
+<section id="spsi"><h2>Sobre a psicoterapia</h2><div class="psi"><p id="tpsi"></p><a id="ler"></a></div></section></div>
 <section id="sserv"><h2>Meus serviços</h2><div class="serv" id="serv"></div></section>
 <section id="sprod"><div class="pt"><h2>Produtos</h2><div class="setas"><button type="button" id="pant" aria-label="Produto anterior"></button><button type="button" id="pprox" aria-label="Próximo produto"></button></div></div><div class="lado" id="prod" role="region" aria-label="Produtos, passe para o lado" tabindex="0"></div><div class="pontos" id="ppontos" aria-hidden="true"></div></section>
 <div class="mais"><a id="site"></a></div>
