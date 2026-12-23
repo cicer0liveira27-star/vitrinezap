@@ -14,7 +14,9 @@ header{text-align:center}
 .foto{width:270px;height:296px;margin:0 auto;overflow:hidden;-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}.foto img{display:block;width:100%;height:auto;transform:translateX(-9px)}
 .foto.cheia{width:230px;height:288px;border-radius:28px;-webkit-mask:none;mask:none}.foto.cheia img{transform:none;height:100%;object-fit:cover;object-position:50% 20%}
 h1{font-size:2.6rem;letter-spacing:-.035em;margin-top:2px}.foto.cheia+h1{margin-top:16px}.crp{margin-top:4px;font-size:1rem;font-weight:500}
-.sobre{margin:12px auto 0;max-width:23em;line-height:1.55;text-wrap:balance}
+.sobre{margin:14px 0 0;line-height:1.6;text-align:justify;text-align-last:center;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 2 3}
+/* música ambiente */
+#som{position:fixed;z-index:5;top:calc(14px + env(safe-area-inset-top));right:max(14px,calc(50% - 230px));width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:3px;background:#F6EDD9;color:#57432F}#som svg{width:22px;height:22px}#som.toca svg,#som:not(.toca) i{display:none}#som i{width:3px;height:16px;border-radius:2px;background:currentColor;transform:scaleY(.25);transition:transform .4s}#som.toca i{animation:onda 1.5s ease-in-out infinite alternate}#som.toca i:nth-child(2){animation-delay:-.6s}#som.toca i:nth-child(3){animation-delay:-1.1s}@keyframes onda{from{transform:scaleY(.3)}to{transform:scaleY(1)}}.credm{font-size:.78rem;margin:12px 0 0}.pv #som{display:none}
 .bt.quero{display:flex;flex-direction:column;gap:2px;width:100%;min-height:70px;margin-top:20px;border-radius:35px;font-size:1.16rem;padding:10px 24px;color:#FFFFFF;background:#86674A}.bt.quero:hover{background:#735740}.quero small{font-size:.88rem;font-weight:400;color:#EADBB9}
 h2{font-size:1.75rem;margin:34px 0 14px}
 .abre{margin-top:26px;border-top:1px solid #B8956F}.abre details{border-bottom:1px solid #B8956F}.abre summary{display:flex;align-items:center;justify-content:space-between;min-height:62px;cursor:pointer;list-style:none;font:italic 400 1.35rem Lora,serif}.abre summary::-webkit-details-marker{display:none}.abre summary svg{transition:transform .3s var(--calma)}.abre [open]>summary svg{transform:rotate(45deg)}
@@ -35,14 +37,14 @@ footer{margin-top:auto;padding-top:30px;text-align:center}footer>p{font-size:.86
 :focus-visible{outline-color:#57432F}
 .pv{scrollbar-width:none}.pv::-webkit-scrollbar{display:none}.pv main>*{animation:none!important}
 </style></head>
-<body><main>
+<body><button type="button" id="som" aria-label="Tocar música" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg><i></i><i></i><i></i></button><main>
 <header><div class="foto" id="moldura"><img id="foto" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p class="crp">Psicóloga, CRP <span id="crp">02/32215</span></p><p class="sobre" id="sobre"></p>
 <a class="bt quero" id="quero" href="https://forms.gle/WE9ZExZwDhZiPnWK9" target="_blank" rel="noopener"><span id="qt">Iniciar terapia em 2027</span><small id="qs">Acesse o link do forms</small></a></header>
 <div class="abre" id="abre"><details id="spsi"><summary>Sobre a psicoterapia</summary><p id="tpsi"></p></details><a id="ler"></a></div>
 <section id="sserv"><h2>Meus serviços</h2><div class="serv" id="serv"></div></section>
 <section id="sprod"><div class="pt"><h2>Produtos</h2><div class="setas"><button type="button" id="pant" aria-label="Produto anterior"></button><button type="button" id="pprox" aria-label="Próximo produto"></button></div></div><div class="lado" id="prod" role="region" aria-label="Produtos, passe para o lado" tabindex="0"></div><div class="pontos" id="ppontos" aria-hidden="true"></div></section>
 <div class="mais"><a id="site"></a></div>
-<footer><p>Em crise, ligue 188 (CVV) ou 192 (SAMU).</p><div id="cred"></div></footer>
+<footer><p>Em crise, ligue 188 (CVV) ou 192 (SAMU).</p><div id="cred"></div><p class="credm" id="credm" hidden>Música: <a href="https://onsound.eu/" target="_blank" rel="noopener">Magic Valentine’s, de Alex-Productions</a> (<a href="https://creativecommons.org/licenses/by/3.0/deed.pt-br" target="_blank" rel="noopener">CC BY 3.0</a>), com volume reduzido.</p></footer>
 </main>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script>
 <script src="../comum.js"></script><script src="../dados.js"></script>
@@ -58,6 +60,15 @@ function marca(){var m=tr.scrollWidth-tr.clientWidth,n=tr.children.length,k=tr.s
 function anda(d){tr.scrollBy({left:d*passo(),behavior:T.calmo?'auto':'smooth'})}
 $('#pant').onclick=function(){anda(-1)};$('#pprox').onclick=function(){anda(1)};tr.addEventListener('scroll',marca,{passive:true});addEventListener('resize',marca);
 tr.addEventListener('keydown',function(e){if(e.target===tr&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
+/* música: o navegador só deixa o som começar sozinho em alguns casos; quando não deixa, começa no primeiro toque na página */
+var som=$('#som'),mus=null,CM='thayany-musica',GE=['pointerup','touchend','click','keydown'],armada=false,quer=false;
+function mostraSom(){var t=!!mus&&!mus.paused;som.classList.toggle('toca',t);som.setAttribute('aria-label',t?'Parar música':'Tocar música')}
+function toca(){if(!mus){mus=new Audio('../sons/musica.m4a');mus.loop=true;mus.onplay=mus.onpause=mostraSom}quer=true;var p=mus.play();return (p||Promise.resolve()).then(desarma,function(){})}
+function gesto(e){if(e.type==='keydown'&&!/^(Enter| )$/.test(e.key))return;if(e.target.closest&&e.target.closest('a,#som'))return;toca()}
+function desarma(){if(armada){armada=false;GE.forEach(function(x){document.removeEventListener(x,gesto,true)})}}
+function musica(liga){som.hidden=$('#credm').hidden=!liga;if(!liga){desarma();quer=false;if(mus)mus.pause();return}if(quer||armada||T.le(CM)===false)return;armada=true;GE.forEach(function(x){document.addEventListener(x,gesto,true)});toca()}
+som.onclick=function(){desarma();if(mus&&!mus.paused){quer=false;mus.pause();T.grava(CM,false)}else{T.grava(CM,true);toca()}};
+document.addEventListener('visibilitychange',function(){if(!mus)return;if(document.hidden)mus.pause();else if(quer)mus.play().catch(function(){})});
 function desenha(){
  if(!D.produtos&&window.SEED.produtos)['produtos','servicos','sobreCurto','sobrePsicoterapia'].forEach(function(k){D[k]=window.SEED[k]});
  $('#crp').textContent=D.crp;var sc=(D.sobreCurto||'').trim();$('#sobre').textContent=sc;$('#sobre').hidden=!sc;
@@ -74,6 +85,7 @@ T.$$('#abre summary').forEach(function(x){x.insertAdjacentHTML('beforeend',T.ic(
 desenha();
 /* prévia dentro do painel: mostra o que está sendo digitado, antes de salvar */
 if(/[?&]previa\b/.test(location.search)&&parent!==window){document.documentElement.classList.add('pv');addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.previa){D=e.data.previa;desenha();if(e.data.ir){var x=document.getElementById(e.data.ir);scrollTo({top:x&&!x.hidden?x.getBoundingClientRect().top+scrollY-16:0,behavior:T.calmo?'auto':'smooth'})}}});document.addEventListener('click',function(e){if(e.target.closest('a'))e.preventDefault()},true);return}
-T.dados().then(function(d){if(d&&d.tipo==='psi'&&JSON.stringify(d)!==JSON.stringify(D)){D=d;desenha()}});
+function somLigado(){musica((D.bio||{}).musica!==false)}
+T.dados().then(function(d){if(d&&d.tipo==='psi'&&JSON.stringify(d)!==JSON.stringify(D)){D=d;desenha()}somLigado()});
 })();
 </script></body></html>

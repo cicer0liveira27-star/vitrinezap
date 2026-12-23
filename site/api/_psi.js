@@ -47,7 +47,7 @@ export function limpaPsi(n, antigo) {
   d.sobrePsicoterapia = longo(n.sobrePsicoterapia, 1200);
   // Página da bio. Painel aberto antes desta aba existir não manda "bio": fica o que já estava.
   const b = n.bio && typeof n.bio === 'object' ? n.bio : null;
-  if (b) d.bio = { foto: foto(b.foto), botao: txt(b.botao, 50), botaoSub: txt(b.botaoSub, 70), botaoLink: link(b.botaoLink), psi: b.psi !== false, servicos: b.servicos !== false, produtos: b.produtos !== false };
+  if (b) d.bio = { foto: foto(b.foto), botao: txt(b.botao, 50), botaoSub: txt(b.botaoSub, 70), botaoLink: link(b.botaoLink), psi: b.psi !== false, servicos: b.servicos !== false, produtos: b.produtos !== false, musica: b.musica !== false };
   const slug = (v, i) => (/^[a-z0-9-]{1,60}$/.test(v || '') ? v : 'produto-' + (i + 1));
   d.produtos = linhas(n.produtos, 24).map((x, i) => ({ id: slug(x.id, i), nome: txt(x.nome, 70), categoria: txt(x.categoria, 40), resumo: txt(x.resumo, 160), descricao: longo(x.descricao, 2000),
     preco: txt(x.preco, 30), precoAntes: txt(x.precoAntes, 30), link: link(x.link), botao: txt(x.botao, 40), foto: foto(x.foto), itens: lista(x.itens, 40, 80), bonus: lista(x.bonus, 10, 90),
