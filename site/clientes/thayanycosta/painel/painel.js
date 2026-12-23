@@ -125,7 +125,7 @@
   function mostraPrevia() {
     if (!D || !($('#previa').classList.contains('aberta') || larga.matches && COM_PREVIA.indexOf(atual) >= 0)) return;
     if (!quadro) { quadro = document.createElement('iframe'); quadro.title = 'Prévia da bio'; quadro.onload = function () { quadro._ok = true; mandaPrevia(); }; quadro.src = T.demo ? '../bio/index.html?demo&previa' : '../bio/?previa'; $('#previa').appendChild(quadro); return; }
-    clearTimeout(tpv); tpv = setTimeout(mandaPrevia, 120);
+    if (!tpv) tpv = setTimeout(function () { tpv = 0; mandaPrevia(); }, 120);
   }
   larga.addEventListener && larga.addEventListener('change', mostraPrevia);
   $('#fpv').onclick = function () { history.back(); };
