@@ -239,7 +239,7 @@ window.SEED={
   "foto": "",
   "botao": "Iniciar terapia em 2027",
   "botaoSub": "Acesse o link do forms",
-  "botaoLink": "https://forms.gle/BL7ftguUBEvdYP9b8",
+  "botaoLink": "https://forms.gle/WE9ZExZwDhZiPnWK9",
   "psi": true,
   "servicos": true,
   "produtos": true
