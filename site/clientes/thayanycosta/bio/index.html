@@ -33,6 +33,7 @@ h2{font-size:1.75rem;margin:34px 0 14px}
 footer{margin-top:auto;padding-top:30px;text-align:center}footer>p{font-size:.86rem;line-height:1.5;margin-bottom:14px}footer a{color:inherit}.vzc{opacity:1}
 .js main>*{animation:chega-bio .7s var(--calma) both}.js main>:nth-child(2){animation-delay:.08s}.js main>:nth-child(3){animation-delay:.16s}.js main>:nth-child(4){animation-delay:.24s}@keyframes chega-bio{from{opacity:0;transform:translateY(14px)}}
 :focus-visible{outline-color:#57432F}
+.pv{scrollbar-width:none}.pv::-webkit-scrollbar{display:none}.pv main>*{animation:none!important}
 </style></head>
 <body><main>
 <header><div class="foto" id="moldura"><img id="foto" src="../fotos/thayany.webp" width="531" height="745" alt="Thayany Costa sorrindo"></div><h1>Thayany Costa</h1><p class="crp">Psicóloga, CRP <span id="crp">02/32215</span></p><p class="sobre" id="sobre"></p>
@@ -70,6 +71,9 @@ function desenha(){
  var f=T.url(B.foto)||T.url(D.foto);if(f&&$('#foto').getAttribute('src')!==f){$('#foto').removeAttribute('height');$('#foto').src=f}
  $('#moldura').classList.toggle('cheia',!!T.url(B.foto))}
 T.$$('#abre summary').forEach(function(x){x.insertAdjacentHTML('beforeend',T.ic('mais'))});
-desenha();T.dados().then(function(d){if(d&&d.tipo==='psi'&&JSON.stringify(d)!==JSON.stringify(D)){D=d;desenha()}});
+desenha();
+/* prévia dentro do painel: mostra o que está sendo digitado, antes de salvar */
+if(/[?&]previa\b/.test(location.search)&&parent!==window){document.documentElement.classList.add('pv');addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.previa){D=e.data.previa;desenha();if(e.data.ir){var x=document.getElementById(e.data.ir);scrollTo({top:x&&!x.hidden?x.getBoundingClientRect().top+scrollY-16:0,behavior:T.calmo?'auto':'smooth'})}}});document.addEventListener('click',function(e){if(e.target.closest('a'))e.preventDefault()},true);return}
+T.dados().then(function(d){if(d&&d.tipo==='psi'&&JSON.stringify(d)!==JSON.stringify(D)){D=d;desenha()}});
 })();
 </script></body></html>
