@@ -53,6 +53,50 @@
       ],
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/thayanycosta/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vitrinezap-(?:hub|recife|ivory)\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://psithayanycosta.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/thayanycosta/:pagina(bio|painel)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vitrinezap-(?:hub|recife|ivory)\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://psithayanycosta.com.br/:pagina/",
+      "permanent": false
+    },
+    {
+      "source": "/clientes/thayanycosta/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vitrinezap-(?:hub|recife|ivory)\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://psithayanycosta.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/clientes/thayanycosta/:pagina(bio|painel)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vitrinezap-(?:hub|recife|ivory)\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://psithayanycosta.com.br/:pagina/",
+      "permanent": false
     }
   ]
 }

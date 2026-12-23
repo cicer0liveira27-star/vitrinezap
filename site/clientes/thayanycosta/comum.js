@@ -2,7 +2,7 @@
 window.TH = (function () {
   var demo = !!window.TH_DEMO || /[?&]demo\b/.test(location.search);
   var PROPRIO = /^(www\.)?psithayanycosta\./.test(location.hostname); /* domínio dela: o site abre na raiz */
-  var SITE = PROPRIO ? location.origin + '/' : 'https://vitrinezap-hub.vercel.app/thayanycosta/', API = PROPRIO || /^localhost$|\.vercel\.app$/.test(location.hostname) ? '/api' : 'https://vitrinezap-hub.vercel.app/api';
+  var SITE = PROPRIO ? location.origin + '/' : 'https://psithayanycosta.com.br/', API = PROPRIO || /^localhost$|\.vercel\.app$/.test(location.hostname) ? '/api' : 'https://vitrinezap-hub.vercel.app/api';
   var LOJA = 'thayanycosta', CH = 'thayany-demo';
   var T = { SITE: SITE, demo: demo, API: API, LOJA: LOJA, base: '' };
   T.$ = function (s, r) { return (r || document).querySelector(s); };
