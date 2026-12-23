@@ -16,7 +16,7 @@
   function fuso() {
     var r = hora('Sao_Paulo'), rs = $$('.relogios svg'), uf = $('#auf').value; ponteiros(rs[0], r);
     $('#h1').style.cssText = 'transform-origin:20px 20px;transform:rotate(' + (r[0] % 12 * 30 + r[1] / 2) + 'deg)'; $('#m1').style.cssText = 'transform-origin:20px 20px;transform:rotate(' + r[1] * 6 + 'deg)';
-    var pres = $('#amod').value === 'presencial', d = uf && !pres ? dif(uf) : 0, n = Math.abs(d), t = pres ? 'O consultório fica na Madalena, em Recife. O endereço completo vai pelo WhatsApp.' : 'Atendo por vídeo em todo o Brasil.';
+    var pres = $('#amod').value === 'presencial', d = uf && !pres ? dif(uf) : 0, n = Math.abs(d), t = pres ? 'O consultório fica na Madalena, em Recife. O endereço completo vai pelo WhatsApp.' : (D.agendar && D.agendar.video || window.SEED.agendar.video);
     $('.relogios').toggleAttribute('hidden', !d); $('#rel2').toggleAttribute('hidden', !d);
     if (d) { ponteiros(rs[1], hora(UF[uf][1])); t = 'Seu relógio está ' + n + (n > 1 ? ' horas ' : ' hora ') + (d < 0 ? 'atrás' : 'à frente') + ' de Brasília. Já vai escrito na mensagem, para a gente marcar no seu horário.'; }
     if ($('#fuso').textContent !== t) $('#fuso').textContent = t;
@@ -54,6 +54,7 @@
   $('#outra').onclick = function () { iMsg++; mostraMsg(); };
   var anel = null;
   function desenha() {
+    var ag = D.agendar || window.SEED.agendar; $$('[data-ag]').forEach(function (e) { var k = e.dataset.ag, v = ag[k] || (k === 'nota' ? '' : window.SEED.agendar[k]); if (e.textContent !== v) e.textContent = v; e.hidden = !v; }); $('#agendar').dataset.tam = ag.tamanho || 'p';
     ['titulo1', 'titulo2', 'sub', 'crp'].forEach(function (k) { $$('[data-t=' + k + ']').forEach(function (e) { if (D[k] && e.textContent !== D[k]) e.textContent = D[k]; }); });
     var f = T.url(D.foto); if (f && $('#pessoa').getAttribute('src') !== f) { $('#pessoa').removeAttribute('height'); $('#pessoa').src = f; }
     var c = cup(), pr = prods(), kk = pr.length;

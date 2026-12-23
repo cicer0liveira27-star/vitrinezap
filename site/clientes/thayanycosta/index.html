@@ -56,12 +56,12 @@
   </div></section>
 
   <section class="s" id="agendar"><div class="luz"></div><div class="miolo">
-    <h2 data-v><span id="sauda">Oi</span>, vamos marcar?</h2>
+    <h2 data-v><span id="sauda">Oi</span>, <span data-ag="titulo">vamos iniciar a sua psicoterapia?</span></h2>
     <form id="fagenda" novalidate>
-      <div class="frase" data-v><label>Meu nome é <input id="anome" autocomplete="given-name" maxlength="40" placeholder="seu nome" aria-label="Seu nome"></label>, falo <label><select id="auf" required aria-label="Seu estado"></select></label> e prefiro <label><select id="amod" aria-label="Como prefere o atendimento"><option value="video">por vídeo</option><option value="presencial">no consultório, na Madalena</option></select></label>, <label><select id="adia" aria-label="Dias"><option>durante a semana</option><option>no fim de semana</option><option>em qualquer dia</option></select></label>, <label><select id="aper" required aria-label="Período"><option value="" disabled selected>em que período?</option><option>de manhã</option><option>à tarde</option><option>à noite</option></select></label>.</div>
+      <div class="frase" data-v><label><span data-ag="nome">Meu nome é</span> <input id="anome" autocomplete="given-name" maxlength="40" placeholder="seu nome" aria-label="Seu nome"></label>, <span data-ag="fala">falo</span> <label><select id="auf" required aria-label="Seu estado"></select></label> <span data-ag="prefiro">e prefiro</span> <label><select id="amod" aria-label="Como prefere o atendimento"><option value="video">por vídeo</option><option value="presencial">no consultório, na Madalena</option></select></label>, <label><select id="adia" aria-label="Dias"><option>durante a semana</option><option>no fim de semana</option><option>em qualquer dia</option></select></label>, <label><select id="aper" required aria-label="Período"><option value="" disabled selected>em que período?</option><option>de manhã</option><option>à tarde</option><option>à noite</option></select></label>.</div>
       <div class="fuso"><div class="relogios" aria-hidden="true" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><line class="hh" x1="20" y1="20" x2="20" y2="12"/><line class="mm" x1="20" y1="20" x2="20" y2="7"/></svg><svg viewBox="0 0 40 40" id="rel2" hidden><circle cx="20" cy="20" r="18"/><line class="hh" x1="20" y1="20" x2="20" y2="12"/><line class="mm" x1="20" y1="20" x2="20" y2="7"/></svg></div><p id="fuso" aria-live="polite"></p></div>
       <button class="bt" id="bagenda" type="submit" style="min-width:min(100%,330px)"></button>
-      <p class="nota" style="margin-top:18px">Os horários livres são confirmados no WhatsApp. Não precisa contar o motivo por aqui, isso fica para a conversa.</p>
+      <p class="nota" data-ag="nota" style="margin-top:18px">Os horários livres são confirmados no WhatsApp. Não precisa contar o motivo por aqui, isso fica para a conversa.</p>
     </form>
   </div></section>
 

@@ -243,5 +243,14 @@
     "psi": true,
     "servicos": true,
     "produtos": true
+  },
+  "agendar": {
+    "titulo": "vamos iniciar a sua psicoterapia?",
+    "tamanho": "p",
+    "nome": "Meu nome é",
+    "fala": "falo",
+    "prefiro": "e prefiro",
+    "video": "Atendo por vídeo em todo o Brasil.",
+    "nota": "Os horários livres são confirmados no WhatsApp. Não precisa contar o motivo por aqui, isso fica para a conversa."
   }
 }

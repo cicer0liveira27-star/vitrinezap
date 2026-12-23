@@ -306,6 +306,11 @@ section.s,#atendimento,#servicos,#agendar,#ler,#produtos,#produtos:not(:has(~#de
 footer{background:var(--doce);color:var(--tinta)}footer .miolo{border-top:0;padding-top:28px}.fecha{background:var(--medio);color:#fff}
 :focus-visible,.escuro :focus-visible,.capa :focus-visible,#servicos :focus-visible,#ler :focus-visible,#depoimentos :focus-visible,.topo :focus-visible{outline-color:var(--tinta)}
 dialog::backdrop,#busca::backdrop{background:rgba(87,67,47,.45)}
+/* agendar: tamanho da letra escolhido no painel */
+#agendar h2{font-size:clamp(1.75rem,3.2vw,2.5rem);max-width:18em}#agendar .frase{font-size:clamp(1.3rem,2.2vw,1.75rem);margin-top:22px;max-width:27em}#agendar .frase input,#agendar .frase select{border-bottom-width:2px;border-radius:10px 10px 0 0;min-height:44px;padding:.1em .4em}#agendar .fuso{margin:18px 0 22px;min-height:0}
+@media(max-width:640px){#agendar .frase{line-height:2.45}#agendar[data-tam=m] .frase{line-height:2.1}#agendar[data-tam=g] .frase{line-height:1.8}}
+#agendar[data-tam=m] h2{font-size:clamp(1.95rem,4vw,3rem)}#agendar[data-tam=m] .frase{font-size:clamp(1.5rem,3.1vw,2.4rem);max-width:24em}
+#agendar[data-tam=g] h2{font-size:clamp(2.1rem,5vw,3.7rem)}#agendar[data-tam=g] .frase{font-size:clamp(1.75rem,4.3vw,3.5rem);max-width:21em}
 /* cores para navegador antigo: gerado por modelos/cores_antigas.py */
 @supports not (background:linear-gradient(in oklab,red,blue)){
 }
