@@ -117,6 +117,8 @@ Desde 22/12: produtos (aba Produtos do painel, aparecem no site e na bio), depoi
 e a bio virou mini site (resumo, Quero ser paciente, Sobre a psicoterapia e Meus serviços). Cor predominante: marrom (fundos), bege só nos cartões. Serviços = atendimentos; Produtos = materiais à venda.
 A parte de opiniões com o coração saiu do site e do painel. Contato da Vitrinezap no rodapé: `comum.js` (T.credito) e `modelos/_credito.html`.
 
+Desde 23/12, a aba Bio do painel edita também: outros botões (até 8, com ordem, link e liga/desliga), número e mensagem do WhatsApp, nomes das partes e o que aparece. Fica em `bio.botoes`, `bio.mensagem`, `bio.titulo*`, `bio.textoLer` e `bio.textoSite`; vazio usa o texto padrão.
+
 Opinião sobre atendimento nunca vai para o site (sigilo e regras do CFP). Só as do kit e dos textos podem ser mostradas.
 
 ### Domínio próprio (psithayanycosta)

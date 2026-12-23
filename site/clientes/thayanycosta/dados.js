@@ -5,7 +5,7 @@ window.SEED={
  "api": "https://vitrinezap-hub.vercel.app/api",
  "nome": "Thayany Costa",
  "crp": "02/32215",
- "whatsapp": "5581988196212",
+ "whatsapp": "5581989078510",
  "instagram": "psithayanycosta",
  "titulo1": "Cuidar do que você sente,",
  "titulo2": "no seu tempo.",

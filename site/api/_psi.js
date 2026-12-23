@@ -47,7 +47,13 @@ export function limpaPsi(n, antigo) {
   d.sobrePsicoterapia = longo(n.sobrePsicoterapia, 1200);
   // Página da bio. Painel aberto antes desta aba existir não manda "bio": fica o que já estava.
   const b = n.bio && typeof n.bio === 'object' ? n.bio : null;
-  if (b) d.bio = { foto: foto(b.foto), botao: txt(b.botao, 50), botaoSub: txt(b.botaoSub, 70), botaoLink: link(b.botaoLink), psi: b.psi !== false, servicos: b.servicos !== false, produtos: b.produtos !== false, musica: b.musica !== false };
+  if (b) {
+    const v = (antigo && antigo.bio) || {}, tem = (c) => (c in b ? b[c] : v[c]); // painel aberto antes destes campos não manda: fica o que estava
+    d.bio = { foto: foto(b.foto), botao: txt(b.botao, 50), botaoSub: txt(b.botaoSub, 70), botaoLink: link(b.botaoLink), psi: b.psi !== false, servicos: b.servicos !== false, produtos: b.produtos !== false, musica: b.musica !== false,
+      botoes: linhas(tem('botoes'), 8).map((x) => ({ texto: txt(x.texto, 50), sub: txt(x.sub, 70), link: link(x.link), ativo: x.ativo !== false })).filter((x) => x.texto),
+      mensagem: txt(tem('mensagem'), 200), tituloPsi: txt(tem('tituloPsi'), 40), tituloServicos: txt(tem('tituloServicos'), 30), tituloProdutos: txt(tem('tituloProdutos'), 24),
+      textoLer: txt(tem('textoLer'), 40), ler: tem('ler') !== false, textoSite: txt(tem('textoSite'), 40), site: tem('site') !== false };
+  }
   // Parte de agendar do site: mesma regra, painel antigo não manda e fica o que estava.
   const g = n.agendar && typeof n.agendar === 'object' ? n.agendar : null;
   if (g) d.agendar = { titulo: txt(g.titulo, 80), tamanho: ['p', 'm', 'g'].includes(g.tamanho) ? g.tamanho : 'p', nome: txt(g.nome, 30), fala: txt(g.fala, 30), prefiro: txt(g.prefiro, 30), video: txt(g.video, 160), nota: txt(g.nota, 260) };
