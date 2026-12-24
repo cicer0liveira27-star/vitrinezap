@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ana Raquel Sousa, psicóloga</title><meta name="robots" content="noindex"><meta name="description" content="Ana Raquel Sousa, psicóloga para mulheres, CRP 11/15405. Online e em Fortaleza.">
+<title>Ana Moreno, psicóloga</title><meta name="robots" content="noindex"><meta name="description" content="Ana Moreno, psicóloga, CRP 11/15405. TCC, terapia para mulheres, online e em Fortaleza.">
 <meta name="color-scheme" content="only light"><meta name="theme-color" content="#F3F2EE"><link rel="icon" href="../fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../fotos/icone.png">
-<meta property="og:type" content="website"><meta property="og:title" content="Ana Raquel Sousa, psicóloga"><meta property="og:description" content="Cuidar também é força."><meta property="og:image" content="https://vitrinezaphub.com.br/anaraquel/fotos/capa.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="Ana Moreno, psicóloga"><meta property="og:description" content="Cuidar também é força."><meta property="og:image" content="https://vitrinezaphub.com.br/anamoreno/fotos/capa.jpg">
 <link rel="stylesheet" href="../estilo.css">
 <style>
 /* Bio compacta: cabe quase toda em uma tela. Logo no claro, foto recortada, um texto só, botão e duas opções lado a lado. */
@@ -11,7 +11,7 @@
 body{background:#F3F2EE;color:var(--texto);font:400 1rem/1.55 Instrument,system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#F3F2EE,rgba(243,242,238,0) 150px),url(../fotos/veu.jpg) 50% 50%/cover}
 main{max-width:430px;min-height:100dvh;position:relative;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 26px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.selo{position:absolute;z-index:1;top:calc(20px + env(safe-area-inset-top));left:24px;width:54px;color:var(--marrom)}.simb{display:block;width:100%;height:auto}
+.selo{position:absolute;z-index:1;top:calc(20px + env(safe-area-inset-top));left:24px;width:44px;color:var(--marrom)}.simb{display:block;width:100%;height:auto}
 .foto{width:256px;margin:0 auto -4px}.foto img{display:block;width:100%;height:auto}
 .foto.cheia{overflow:hidden;height:224px;width:180px;margin:8px auto 10px;border-radius:90px 90px 0 0}.foto.cheia img{height:100%;object-fit:cover;object-position:50% 20%}
 h1{font:300 2.75rem/1 Newsreader,serif;letter-spacing:-.025em;color:var(--titulo);text-align:center;margin-top:2px}.crp{margin-top:6px;font-size:.9375rem;text-align:center}
@@ -26,9 +26,10 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:.875rem}foot
 .pv{scrollbar-width:none}
 .semfoto main{padding-top:calc(92px + env(safe-area-inset-top))}
 @media(min-width:700px){main{padding-top:26px}.semfoto main{padding-top:110px}.selo{top:30px}}
+.ap.curto{text-align:center;font:300 1.45rem/1.3 Newsreader,serif;letter-spacing:-.015em;color:var(--titulo)}
 </style></head>
 <body><main>
-<header><div class="selo" id="selo"></div><div class="foto" id="moldura"><img id="foto" alt="Ana Raquel Sousa"></div><h1>Ana Raquel</h1><p class="crp">Psicóloga, CRP <span id="crp"></span></p><p class="ap" id="ap"></p><nav class="bts" id="bts" aria-label="Agendar"></nav></header>
+<header><div class="selo" id="selo"></div><div class="foto" id="moldura"><img id="foto" alt="Ana Moreno"></div><h1>Ana Moreno</h1><p class="crp">Psicóloga, CRP <span id="crp"></span></p><p class="ap" id="ap"></p><nav class="bts" id="bts" aria-label="Agendar"></nav></header>
 <section id="sserv"><h2 id="tserv"></h2><div class="par" id="serv"></div></section>
 <section id="psi"><h2 id="tpsi"></h2><p id="xpsi"></p></section>
 <section id="sprod"><h2 id="tprod"></h2><div class="par" id="prod"></div></section>
@@ -42,16 +43,16 @@ var SITE='../';
 function site(h){return SITE+(T.demo?'index.html?demo':'')+(h||'')}
 function bt(t,s,h,c){return '<a class="'+(c||'')+'" href="'+esc(h)+'" target="_blank" rel="noopener"><span>'+esc(t)+'</span>'+(s?'<small>'+esc(s)+'</small>':'')+'</a>'}
 $('#selo').innerHTML=T.simbolo(!/[?&]previa\b/.test(location.search));var seta=T.ic('sobe').replace('<svg','<svg style="rotate:90deg"');
-function desenha(){var B=D.bio||window.SEED.bio,f=T.url(B.foto)||T.url(D.foto),msg=B.mensagem||'Oi, Ana Raquel! Vim pelo link da sua bio e quero agendar uma conversa.',vivo=function(x){return x.ativo!==false&&x.nome};
+function desenha(){var B=D.bio||window.SEED.bio,f=T.url(B.foto)||T.url(D.foto),msg=B.mensagem||'Oi, Ana Moreno! Vim pelo link da sua bio e quero agendar uma conversa.',vivo=function(x){return x.ativo!==false&&x.nome};
  function poe(k,mostra,t){$('#'+k).hidden=!mostra;if(t)$(t[0]).textContent=t[1]}
- var im=$('#foto'),m=$('#moldura');if(B.mostraFoto===false)f='';m.hidden=!f;document.documentElement.classList.toggle('semfoto',!f);if(f&&im.getAttribute('src')!==f)im.src=f;im.alt="Ana Raquel Sousa";m.classList.toggle('cheia',!/ana-bio\.webp$/.test(f||''));$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';
+ var im=$('#foto'),m=$('#moldura');if(B.mostraFoto===false)f='';m.hidden=!f;document.documentElement.classList.toggle('semfoto',!f);if(f&&im.getAttribute('src')!==f)im.src=f;im.alt="Ana Moreno";m.classList.toggle('cheia',!/ana-bio\.webp$/.test(f||''));$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';$('#ap').classList.toggle('curto',(D.sobreCurto||'').length<44);
  $('#bts').innerHTML=(B.botao?bt(B.botao,B.botaoSub,T.link(B.botaoLink)||T.wa(D,msg),'um'):'')+(B.botoes||[]).filter(function(x){return x.ativo!==false&&x.texto}).map(function(x){return bt(x.texto,x.sub,T.link(x.link)||T.wa(D,msg))}).join('');
  var sv=(D.servicos||[]).filter(vivo),pr=(D.produtos||[]).filter(function(x){return vivo(x)&&x.bio!==false}),h=(D.historias||[]).filter(function(x){return x.publicada!==false&&x.titulo}).slice(0,3);
  function par(n,s,a,l){return '<a href="'+esc(a)+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b>'+(s?'<span>'+esc(s)+'</span>':'')+'</a>'}
- poe('sserv',B.servicos!==false&&sv.length,['#tserv',B.tituloServicos||'Atendimento']);$('#serv').innerHTML=sv.map(function(x){return par(x.nome,x.texto,T.wa(D,'Oi, Ana Raquel! Vim pela sua bio e quero saber sobre: '+x.nome+'.'),'Saber mais')}).join('');
+ poe('sserv',B.servicos!==false&&sv.length,['#tserv',B.tituloServicos||'Atendimento']);$('#serv').innerHTML=sv.map(function(x){return par(x.nome,x.texto,T.wa(D,'Oi, Ana Moreno! Vim pela sua bio e quero saber sobre: '+x.nome+'.'),'Saber mais')}).join('');
  poe('psi',B.psi!==false&&D.sobrePsicoterapia,['#tpsi',B.tituloPsi||'Sobre a psicoterapia']);$('#xpsi').textContent=D.sobrePsicoterapia||'';
  $('#ler').hidden=B.ler===false||!h.length;$('#ler').href=site('#ler');$('#ler').innerHTML=esc(B.textoLer||'Para ler com calma')+seta;$('#sserv').classList.toggle('nome',!!B.tituloServicos);
- poe('sprod',B.produtos!==false&&pr.length,['#tprod',B.tituloProdutos||'Materiais']);$('#prod').innerHTML=pr.map(function(x){return par(x.nome,[x.resumo,x.preco].filter(Boolean).join(' '),T.link(x.link)||T.wa(D,'Oi, Ana Raquel! Vi na sua bio "'+x.nome+'" e quero saber mais.'),x.botao||'Quero este')}).join('');
+ poe('sprod',B.produtos!==false&&pr.length,['#tprod',B.tituloProdutos||'Materiais']);$('#prod').innerHTML=pr.map(function(x){return par(x.nome,[x.resumo,x.preco].filter(Boolean).join(' '),T.link(x.link)||T.wa(D,'Oi, Ana Moreno! Vi na sua bio "'+x.nome+'" e quero saber mais.'),x.botao||'Quero este')}).join('');
  $('#site').hidden=B.site===false;$('#site').href=site();$('#site').innerHTML=esc(B.textoSite||'Conhecer o site')+seta}
 desenha();
 /* prévia dentro do painel: mostra o que está sendo digitado, antes de salvar */

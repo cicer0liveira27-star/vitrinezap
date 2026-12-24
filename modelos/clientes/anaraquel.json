@@ -3,17 +3,17 @@
   "tipo": "psi",
   "apelido": "anaraquel",
   "api": "https://vitrinezaphub.com.br/api",
-  "nome": "Ana Raquel Sousa",
+  "nome": "Ana Moreno",
   "crp": "11/15405",
   "whatsapp": "",
   "whatsappLink": "https://wa.me/message/OBGJTN5KMZVDF1",
   "instagram": "anaraquelpsi",
   "titulo1": "Cuidar também",
   "titulo2": "é força",
-  "sub": "Psicoterapia para mulheres, online e em Fortaleza.",
+  "sub": "Terapia Cognitivo-Comportamental para mulheres, online e em Fortaleza.",
   "foto": "fotos/ana-sobre.webp",
   "fotoTerapia": "",
-  "sobre": "Sou psicóloga e pós-graduanda em Terapia Cognitivo-Comportamental (TCC).\n\nAjudo mulheres a entender o que sentem e a decidir por si.",
+  "sobre": "Sou psicóloga (CRP 11/15405), com seis anos de experiência clínica, MBA em Gestão de Pessoas e pós-graduanda em Terapia Cognitivo-Comportamental (TCC) e Prática Baseada em Evidências. Minha trajetória profissional também contempla a Psicologia Organizacional.\n\nDedico minha atuação à saúde emocional das mulheres, auxiliando-as no desenvolvimento da autonomia emocional, no manejo da ansiedade, no fortalecimento da autoestima e nos desafios dos relacionamentos.\n\nPara além da profissional, sou uma mulher que acredita na possibilidade de mudança, nos recomeços e no desenvolvimento humano.\n\nMinha prática clínica une ciência, ética e acolhimento, respeitando a singularidade e a história de cada mulher.\n\nMeu propósito é ajudar mulheres a construírem uma relação mais segura consigo mesmas, sem precisar abandonar quem são para se relacionar com o outro.\n\nAtendimentos presenciais em Fortaleza e on-line.",
   "formacao": "",
   "abordagem": "",
   "publico": "",
@@ -23,7 +23,7 @@
   "roda": [
     {
       "foto": "fotos/ana.webp",
-      "legenda": "Ana Raquel sorrindo de olhos fechados, com um blazer branco"
+      "legenda": "Ana Moreno sorrindo de olhos fechados, com um blazer branco"
     }
   ],
   "mensagens": [],
@@ -83,7 +83,7 @@
     "ativo": false,
     "publicas": []
   },
-  "sobreCurto": "Psicoterapia para mulheres, online e em Fortaleza. Um espaço de escuta, sem julgamento, para entender o que você sente e decidir por você.",
+  "sobreCurto": "TCC, terapia para mulheres",
   "sobrePsicoterapia": "Um espaço de escuta, sem julgamento, para entender o que você sente e decidir por você.",
   "produtos": [],
   "depoimentos": {

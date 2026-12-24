@@ -1,29 +1,39 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ana Raquel Sousa, psicóloga para mulheres | Online e em Fortaleza</title>
+<meta charset="utf-8"><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("ana-entrada")&&!location.hash&&!/[?&]still/.test(location.search))document.documentElement.classList.add("entrando")}catch(e){}}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ana Moreno, psicóloga para mulheres | TCC online e em Fortaleza</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Ana Raquel Sousa, psicóloga, CRP 11/15405. Psicoterapia para mulheres, online e em Fortaleza.">
+<meta name="description" content="Ana Moreno, psicóloga, CRP 11/15405. Terapia Cognitivo-Comportamental para mulheres, online e em Fortaleza.">
 <meta name="theme-color" content="#F3F2EE"><link rel="icon" href="fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="fotos/icone.png">
-<link rel="canonical" href="https://vitrinezaphub.com.br/anaraquel/">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Ana Raquel Sousa, psicóloga"><meta property="og:description" content="Cuidar também é força. Psicoterapia para mulheres, online e em Fortaleza."><meta property="og:image" content="https://vitrinezaphub.com.br/anaraquel/fotos/capa.jpg">
+<link rel="canonical" href="https://vitrinezaphub.com.br/anamoreno/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Ana Moreno, psicóloga"><meta property="og:description" content="Cuidar também é força. Terapia Cognitivo-Comportamental para mulheres, online e em Fortaleza."><meta property="og:image" content="https://vitrinezaphub.com.br/anamoreno/fotos/capa.jpg">
 <link rel="preload" href="fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fotos/ana.webp" as="image">
 <link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="pular" href="#terapia">Ir para o conteúdo</a>
-<header class="topo"><a class="marca" href="#inicio" aria-label="Ana Raquel, psicóloga, início"><span data-simbolo></span></a><p>Ana Raquel Sousa<br>CRP <span data-t="crp"></span></p></header>
+<div id="entrada" aria-hidden="true"><canvas id="abre3d"></canvas><p class="nome"></p></div>
+<header class="topo"><a class="marca" href="#inicio" aria-label="Ana Moreno, psicóloga, início"><span data-simbolo></span></a><p>Ana Moreno<br>CRP <span data-t="crp"></span></p></header>
 
 <main>
   <section class="capa" id="inicio" data-parte>
+    <canvas class="folhas" id="folhas" aria-hidden="true"></canvas>
     <div class="cena"><img id="cena" alt="" fetchpriority="high"></div>
     <div class="txt"><h1 id="h1"></h1><p data-t="sub"></p><a class="bt" href="#agendar">Agendar uma conversa</a></div>
   </section>
 
   <section class="ondas" id="ondas">
     <div><div id="frases"></div><h2 class="fim">Você não precisa dar conta de tudo sozinha</h2></div>
+  </section>
+
+  <section class="mente" id="mente" data-parte="terapia" aria-labelledby="hmente">
+    <div class="m3d" id="m3d"><canvas id="cerebro" role="img" aria-label="Cérebro em flor, em 3D. Arraste para girar."></canvas></div>
+    <div class="mtx"><h2 id="hmente">A mesma situação, outro olhar</h2><p>Você manda uma mensagem e ninguém responde.</p>
+      <div class="tri" id="tri"></div>
+      <button class="bt" type="button" id="virar" aria-pressed="false"></button>
+      <p class="nota">Na TCC, a gente olha junto para o que você pensa, sente e faz.</p></div>
   </section>
 
   <section class="terapia" id="terapia" data-parte>
@@ -40,11 +50,13 @@
     <div class="modos" id="servicos"><h2 class="so-leitor">Atendimento</h2><div id="servs"></div></div>
   </section>
 
+  <svg class="fita" viewBox="0 0 1600 230" aria-hidden="true"><path id="onda" d="M-60 150C240 20 480 40 760 120S1300 220 1680 70" fill="none"/><text><textPath href="#onda" id="tfita"></textPath></text></svg>
+
   <section class="bloco" id="produtos" hidden><h2>Materiais</h2><div class="lista" id="prods"></div></section>
 
   <section class="bloco sobre" id="sobre" data-parte>
     <div class="quem" id="quem"></div>
-    <div><h2>Oi, eu sou a Ana Raquel</h2><div id="tsobre"></div></div>
+    <div><h2>Oi, eu sou a Ana Moreno!</h2><div id="tsobre"></div></div>
     <dl id="fatos"></dl>
   </section>
 
@@ -60,12 +72,12 @@
       <div class="envia"><button class="bt" type="submit" id="bagenda"></button><p data-ag="nota"></p></div>
     </form>
   </section>
-  <footer><div class="marca"><span data-simbolo></span><span><b>Ana Raquel</b><small>Psicóloga</small></span></div>
+  <footer><div class="marca"><span data-simbolo></span><span><b>Ana Moreno</b><small>Psicóloga</small></span></div>
     <p>Psicóloga, CRP <span data-t="crp"></span>. Este site não atende emergências. Em crise, ligue 188 (CVV, 24 horas) ou 192 (SAMU).</p>
     <ul><li><a id="fzap" target="_blank" rel="noopener"></a></li><li><a id="fins" target="_blank" rel="noopener"></a></li><li><a href="painel/">Entrar no painel</a></li></ul><div id="cred"></div></footer>
 </div>
 
 <nav class="barra" id="barra" aria-label="Partes da página"></nav>
 <dialog id="leitor" aria-labelledby="ltit"><article class="lcx"><button class="fecha" aria-label="Fechar"></button><img id="lfoto" alt="" hidden><h2 id="ltit" tabindex="-1"></h2><div id="ltexto"></div><a class="bt" id="lzap" target="_blank" rel="noopener"></a></article></dialog>
-<script src="comum.js"></script><script src="dados.js"></script><script src="site.js"></script>
+<script src="comum.js"></script><script src="dados.js"></script><script src="logo3d.js"></script><script src="site.js"></script>
 </body></html>

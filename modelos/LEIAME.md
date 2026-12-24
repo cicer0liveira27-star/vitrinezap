@@ -140,17 +140,18 @@ No dia da troca:
 Uma página só: `site/index.html` (visual da antiga bio). `/bio` leva para ela. Os preços ficam na lista `P` e os cupons em `CUPONS`,
 no script dessa página. Link com cupom: `/thay` (leva para `/?cupom=PSITHAY10#planos`) e `/nasceabella` (cupom `NASCEABELLA10`). Se mudar preço ou cupom, mude também em `site/api/_planos.js`, que é de onde saem os valores cobrados; link curto novo vai em `site/middleware.js`.
 
-## Site de psicóloga (Ana Raquel Sousa)
+## Site de psicóloga (Ana Moreno, antes Ana Raquel)
 
-Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereço: vitrinezaphub.com.br/anaraquel/. Mesma API e mesmo formato de dados da Thayany
+Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereço: vitrinezaphub.com.br/anamoreno/ (o antigo /anaraquel/ leva para ele). O apelido na API, na pasta e na conta continua `anaraquel`. Mesma API e mesmo formato de dados da Thayany
 (`"tipo": "psi"`), com dois campos a mais: `whatsappLink` (link curto, usado enquanto não houver número) e `fotoTerapia`.
 
 - Marca: `site/clientes/anaraquel/fotos/icone.svg` e `avatar.svg`. Cores #6F4B3F, #EDDBC7, #E9E0D7. Logo em Belleza. Site, bio e painel com duas letras: Newsreader nos títulos e Instrument Sans no resto. Arquivos em `marca/anaraquel/`.
+- Logo "cérebro em flor": em 2D no `T.simbolo` (`comum.js`) e em 3D no `logo3d.js` (sem biblioteca). O 3D está na abertura do site (uma vez por visita), nas folhas da capa, na seção "outro olhar" e na porta do painel.
 - Navegação: barra de baixo (`T.barra` em `comum.js`, `.barra` em `estilo.css`), usada no site e no painel do celular.
 - `mensagens` são frases opcionais (até 3) antes de "Você não precisa dar conta de tudo sozinha". A primeira foto de `roda` é a da abertura.
 - Fotos dela tiradas do Instagram (`ana.webp`, `ana-sobre.webp`): pedir as originais em alta. `veu.jpg` é o fundo claro. A da bio (`ana-bio.webp`) é dela, enviada pelo Cícero, já recortada.
 - Está com `noindex`. O `modelos/dominio.py` tira quando o domínio entrar.
-- Domínio: `psianaraquel.com.br` já é reconhecido pelo site. Falta registrar e seguir os passos de "Domínio próprio".
+- Domínio: ainda não escolhido com o nome novo. O site já reconhece `psianamoreno.*` e `psianaraquel.*`. Falta registrar e seguir os passos de "Domínio próprio".
 - Acesso ao painel: `python3 modelos/convite.py modelos/clientes/anaraquel.json`.
 
 ## Loja e bio da Eje Moda Fitness (desde 24/12)
