@@ -2,7 +2,8 @@
 import { put, head, list, del } from '@vercel/blob';
 import { readFile } from 'node:fs/promises';
 import crypto from 'node:crypto';
-import { calcula, explica } from './_planos.js';
+import { calcula, cota, explica, PLANOS, DESCONTO_ANUAL } from './_planos.js';
+import { h, brl, emailAprovado, emailCobranca, emailPromo } from './_emails.js';
 
 export const APELIDO = /^[a-z0-9](?:[a-z0-9-]{0,40}[a-z0-9])?$/;
 
@@ -276,7 +277,10 @@ export async function confirmaPagamento({ order_nsu, transaction_nsu, slug, rece
   const j = await confere((c.cobrancas.find((x) => x.nsu === order_nsu).tag) || TAG_ANTIGA, { order_nsu, transaction_nsu, slug });
   if (!j) return { ok: false, erro: 'Pagamento ainda não confirmado.' };
   const novo = daBaixa(ap, c, { nsu: order_nsu, valor: (j.amount || 0) / 100, via: 'infinitepay', transacao: transaction_nsu, recibo: receipt_url });
-  if (novo) { await salvaCobranca(base); await registra(ap, 'pagou'); }
+  if (novo) {
+    await salvaCobranca(base); await registra(ap, 'pagou');
+    await avisaPago(ap, c, c.cobrancas.find((x) => x.nsu === order_nsu), Math.round(Number(j.amount) || 0), receipt_url).catch((e) => console.error('aviso pago', e.message)); // o e-mail nunca derruba a baixa
+  }
   return { ok: true, a: ap, nome: c.nome || ap, vence: c.vence };
 }
 
@@ -372,47 +376,110 @@ async function confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_ur
   base.clientes[a] = c;
   await salvaCobranca(base);
   await registra(a, 'pagou');
-  await avisaVenda(p, c.vence, order_nsu).catch((e) => console.error('aviso', e.message)); // o aviso nunca derruba a venda
+  await avisaVenda(p, c.vence, order_nsu, receipt_url).catch((e) => console.error('aviso', e.message)); // o aviso nunca derruba a venda
   return volta(c.vence);
 }
 
-// E-mails da assinatura. Com RESEND_API_KEY saem pelo Resend; sem ela, só o aviso ao Cícero sai, pelo script do Gmail (correio/Code.gs).
-const h = (s) => String(s || '').replace(/[&<>"]/g, (x) => '&#' + x.charCodeAt(0) + ';');
-async function resend(para, assunto, html, responder, id) {
-  const { RESEND_API_KEY, RESEND_FROM } = process.env;
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST', signal: AbortSignal.timeout(6000),
+// ---------- E-mails (textos e desenho em _emails.js) ----------
+export const WHATS = '5581999565635';
+export const EMAIL_OK = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
+const assinaSair = (a) => crypto.createHmac('sha256', chave()).update('sair:' + a).digest('base64url').slice(0, 24);
+export const linkSair = (a) => SITE + '/api/assinar/?rota=sair&c=' + a + '.' + assinaSair(a);
+export function lojaDoSair(c) {
+  const [a, s, x] = String(c || '').split('.');
+  if (!APELIDO.test(a || '') || !s || x !== undefined) return null;
+  const p = Buffer.from(s), q = Buffer.from(assinaSair(a));
+  return p.length === q.length && crypto.timingSafeEqual(p, q) ? a : null;
+}
+
+// Manda de 1 a 100 e-mails numa chamada só. O id evita repetir o mesmo envio em 24 horas.
+export async function mandaEmails(l, id) {
+  const { RESEND_API_KEY, RESEND_FROM, AVISO_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !AVISO_EMAIL) throw Object.assign(new Error('faltam variáveis'), { aviso: 'Faltam RESEND_API_KEY ou AVISO_EMAIL na Vercel.' });
+  const r = await fetch('https://api.resend.com/emails/batch', {
+    method: 'POST', signal: AbortSignal.timeout(9000),
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + RESEND_API_KEY, 'Idempotency-Key': id },
-    body: JSON.stringify({ from: RESEND_FROM || 'Vitrinezap <nao-responda@vitrinezaphub.com.br>', to: [para], subject: assunto, html, ...(responder ? { reply_to: responder } : {}) }),
+    body: JSON.stringify(l.map((m) => ({
+      from: RESEND_FROM || 'Vitrinezap <nao-responda@vitrinezaphub.com.br>', to: [m.para], subject: m.assunto.replace(/[\r\n]+/g, ' ').slice(0, 180), html: m.html, reply_to: m.responder || AVISO_EMAIL,
+      ...(m.sair ? { headers: { 'List-Unsubscribe': '<' + m.sair + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
+    }))),
   });
   if (!r.ok) throw new Error('resend ' + r.status);
 }
-// Teste do painel: manda para o próprio AVISO_EMAIL os dois e-mails de uma venda de mentira. Não cobra nem cria cliente.
-export async function testaEmail() {
-  const { RESEND_API_KEY, AVISO_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !AVISO_EMAIL) throw Object.assign(new Error('faltam variáveis'), { aviso: 'Faltam RESEND_API_KEY ou AVISO_EMAIL na Vercel.' });
-  await avisaVenda({ negocio: 'TESTE (não é uma venda)', nome: 'Teste', whatsapp: '5581999999999', email: AVISO_EMAIL, plano: 'Catálogo', per: 'm', cents: 15900 }, somaMes(hojeISO(), 1), 'teste-' + Date.now());
-  return AVISO_EMAIL;
+export function erroDoEmail(e) {
+  const n = (String(e.message).match(/^resend (\d+)/) || [])[1];
+  return e.aviso || (n === '401' || n === '403' ? 'O Resend recusou o envio (' + n + '). Confira a chave e o domínio.' : 'O e-mail não saiu agora' + (n ? ' (Resend ' + n + ')' : '') + '. Tente de novo.');
 }
-async function avisaVenda(p, vence, nsu) {
-  const { RESEND_API_KEY, CORREIO_URL, CORREIO_CHAVE, AVISO_EMAIL } = process.env;
+
+// Endereço público do site do cliente, se ele já existir.
+async function vitrineDe(a) {
+  const d = await dadosInternos(a).catch(() => null);
+  return !d ? '' : d.dominio ? 'https://' + d.dominio + '/' : SITE + '/clientes/' + a + '/';
+}
+const linhaVenda = (p) => {
   const valor = (p.cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), ciclo = p.per === 'a' ? 'anual' : 'mensal';
-  const assunto = 'Vitrinezap: ' + p.negocio + ' assinou o ' + p.plano + ', ' + valor;
-  const html = '<p><b>' + h(p.negocio) + '</b> assinou o plano <b>' + h(p.plano) + '</b> (' + ciclo + ') por <b>' + valor + '</b>.</p><p>Responsável: ' + h(p.nome) + '<br>WhatsApp: <a href="https://wa.me/' + h(p.whatsapp) + '">' + h(p.whatsapp) + '</a><br>E-mail: ' + h(p.email) + '</p><p><a href="' + SITE + '/admin/">Abrir o painel</a></p>';
-  if (RESEND_API_KEY) {
-    const envios = [resend(p.email, 'Assinatura confirmada: ' + p.plano + ' | Vitrinezap',
-      '<p>Olá, ' + h(p.nome) + '!</p><p>Recebemos o seu pagamento e a assinatura de <b>' + h(p.negocio) + '</b> está confirmada.</p><p>Plano: <b>' + h(p.plano) + '</b> (' + ciclo + ')<br>Valor pago: <b>' + valor + '</b><br>Próximo vencimento: <b>' + vence.split('-').reverse().join('/') + '</b></p><p>Se tiver qualquer dúvida, é só responder este e-mail.</p><p>Vitrinezap</p>',
-      AVISO_EMAIL, 'assinou-cliente-' + nsu)];
-    if (AVISO_EMAIL) envios.push(resend(AVISO_EMAIL, assunto, html, p.email, 'assinou-aviso-' + nsu));
-    const falha = (await Promise.allSettled(envios)).find((x) => x.status === 'rejected');
-    if (falha) throw falha.reason;
-    return;
+  return { assunto: 'Vitrinezap: ' + p.negocio + ' assinou o ' + p.plano + ', ' + valor,
+    html: '<p><b>' + h(p.negocio) + '</b> assinou o plano <b>' + h(p.plano) + '</b> (' + ciclo + ') por <b>' + valor + '</b>.</p><p>Responsável: ' + h(p.nome) + '<br>WhatsApp: <a href="https://wa.me/' + h(p.whatsapp) + '">' + h(p.whatsapp) + '</a><br>E-mail: ' + h(p.email) + '</p><p><a href="' + SITE + '/admin/">Abrir o painel</a></p>' };
+};
+
+// Venda nova: confirmação para o cliente e aviso para o Cícero. Sem o Resend, só o aviso sai, pelo script do Gmail do DuoLedger.
+async function avisaVenda(p, vence, nsu, recibo) {
+  const { RESEND_API_KEY, CORREIO_URL, CORREIO_CHAVE, AVISO_EMAIL } = process.env, v = linhaVenda(p);
+  if (RESEND_API_KEY && AVISO_EMAIL) {
+    return mandaEmails([
+      { para: p.email, ...emailAprovado({ ...p, novo: true, vence, recibo, dia: hojeISO(), pedido: nsu.slice(-8).toUpperCase() }) },
+      { para: AVISO_EMAIL, ...v, responder: p.email },
+    ], 'venda-' + nsu);
   }
   if (!CORREIO_URL || !CORREIO_CHAVE || !AVISO_EMAIL) return;
   const r = await fetch(CORREIO_URL, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(6000),
-    body: JSON.stringify({ chave: CORREIO_CHAVE, para: AVISO_EMAIL, assunto, html }),
+    body: JSON.stringify({ chave: CORREIO_CHAVE, para: AVISO_EMAIL, ...v }),
   });
   const j = await r.json().catch(() => ({}));
   if (j.ok !== true) throw new Error('correio ' + r.status);
 }
+
+// Mensalidade ou cobrança avulsa paga pela InfinitePay.
+async function avisaPago(a, c, cob, cents, recibo) {
+  if (!process.env.RESEND_API_KEY || !EMAIL_OK.test(c.email || '')) return;
+  await mandaEmails([{ para: c.email, ...emailAprovado({
+    nome: c.contato, negocio: c.nome || a, plano: c.plano, per: c.ciclo === 'anual' ? 'a' : 'm', cents, vence: c.vence, recibo, dia: hojeISO(),
+    descricao: cob.tipo === 'mensal' ? '' : semNome(cob, c), link: await vitrineDe(a),
+  }) }], 'pago-' + cob.nsu);
+}
+const semNome = (cob, c) => String(cob.descricao || '').replace(' - ' + (c.nome || ''), '') || 'Vitrinezap';
+
+// Cobrança em aberto, com o botão da InfinitePay. Só sai quando o Cícero aperta no painel.
+export async function mandaCobranca(a, c, cob) {
+  const mensal = cob.tipo === 'mensal';
+  await mandaEmails([{ para: c.email, ...emailCobranca({
+    nome: c.contato, negocio: c.nome || a, plano: c.plano, per: c.ciclo === 'anual' ? 'a' : 'm', cents: Math.round(cob.valor * 100), cheio: Math.round((cob.cheio || 0) * 100), motivo: cob.motivo,
+    vence: mensal ? cob.ref || c.vence : null, hoje: hojeISO(), url: cob.url, descricao: semNome(cob, c),
+  }) }], 'cobranca-' + cob.nsu + '-' + Math.floor(Date.now() / 60000)); // dois toques no mesmo minuto mandam um só
+}
+
+// Teste do painel: os e-mails de verdade, com dados de mentira, para até 3 endereços (sem nenhum, só o AVISO_EMAIL). Não cobra nem cria cliente.
+// O aviso interno de venda só vai para o AVISO_EMAIL.
+export async function testaEmail(para = []) {
+  const eu = process.env.AVISO_EMAIL, hoje = hojeISO(), vence = somaMes(hoje, 1);
+  const p = { negocio: 'Loja Teste', nome: 'Cícero', whatsapp: '5581999999999', email: eu, plano: 'Catálogo', per: 'm', cents: 15900, prazo: 'No ar em 7 a 10 dias úteis' };
+  const l = [
+    emailAprovado({ ...p, novo: true, vence, dia: hoje, pedido: 'TESTE' }),
+    emailAprovado({ ...p, vence, dia: hoje, link: SITE + '/' }),
+    emailCobranca({ ...p, cents: 14310, cheio: 15900, motivo: '10% do cupom PSITHAY10', vence: somaDia(hoje, 3), hoje, url: SITE + '/' }),
+    emailPromo({ ...promoAnual(), nome: p.nome, sair: SITE + '/' }),
+  ];
+  const quem = para.length ? para : [eu];
+  await mandaEmails(quem.flatMap((x) => [...l, ...(x === eu ? [linhaVenda(p)] : [])].map((m) => ({ ...m, para: x, assunto: '[TESTE] ' + m.assunto }))), 'teste-' + Date.now());
+  return quem.join(' e ');
+}
+const somaDia = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+
+// Exemplo pronto: o desconto do anual, com a conta feita a partir dos preços de verdade.
+export const promoAnual = () => ({
+  titulo: 'Seu site por menos, o ano inteiro', oferta: DESCONTO_ANUAL + '% a menos no anual', cupom: '', ate: '',
+  texto: 'Passe para o plano anual, pague uma vez e fique 12 meses sem pensar em mensalidade.',
+  itens: ['Só o site', 'Catálogo', 'Completo'].map((n) => [n, 'De ' + brl(PLANOS[n].m * 100) + ' por mês', brl(PLANOS[n].m * (100 - DESCONTO_ANUAL)) + '/mês']),
+  botao: 'Quero o plano anual', link: 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Oi! Quero passar para o plano anual da Vitrinezap.'),
+});

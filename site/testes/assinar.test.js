@@ -15,7 +15,7 @@ globalThis.fetch = async (u, o) => {
   if (u.startsWith('https://blob/')) { const b = blobs.get(u.slice(13).split('?')[0]); return b ? new Response(b.c) : new Response('', { status: 404 }); }
   if (u.endsWith('/links')) { ultimo = JSON.parse(o.body); return J({ url: 'https://checkout.infinitepay.io/x' }); }
   if (u.endsWith('/payment_check')) { checou = JSON.parse(o.body); return J({ success: true, paid: pago, amount: pagoCents, paid_amount: pagoCents }); }
-  if (u === 'https://api.resend.com/emails') { cartas.push(JSON.parse(o.body)); return J({ id: 'e' }, resendFora ? 500 : 200); }
+  if (u === 'https://api.resend.com/emails/batch') { cartas.push(...JSON.parse(o.body)); return J({ id: 'e' }, resendFora ? 500 : 200); }
   throw new Error('rede: ' + u);
 };
 process.env.ADMIN_SENHA = 'x'; process.env.BLOB_READ_WRITE_TOKEN = 'y';
@@ -177,8 +177,44 @@ test('e-mail de teste: só com login, só para o Cícero e sem criar cliente', a
   Object.assign(process.env, { RESEND_API_KEY: 'k', AVISO_EMAIL: 'eu@x.com' }); resendFora = false; cartas.length = 0;
   try {
     const r = await vai(H()); assert.equal(r.s, 200); assert.equal(r.j.para, 'eu@x.com');
-    assert.deepEqual(cartas.map((c) => c.to[0]), ['eu@x.com', 'eu@x.com']);
+    assert.equal(cartas.length, 5); assert.ok(cartas.every((c) => c.to[0] === 'eu@x.com' && c.subject.startsWith('[TESTE]')));
+    cartas.length = 0; const dois = (para) => chama(admin, 'POST', { acao: 'teste-email', para }, H());
+    assert.equal((await dois('eu@x.com, Ela@x.com')).j.para, 'eu@x.com e ela@x.com'); assert.equal(cartas.filter((c) => c.to[0] === 'ela@x.com').length, 4); assert.equal(cartas.length, 9);
+    assert.equal((await dois('a@x.com b@x.com c@x.com d@x.com')).s, 400); assert.equal((await dois('errado')).s, 400); assert.equal(cartas.length, 9);
     resendFora = true; assert.match((await vai(H())).j.erro, /Resend 500/);
   } finally { delete process.env.RESEND_API_KEY; delete process.env.AVISO_EMAIL; resendFora = false; }
   assert.equal(Object.keys(await clientes()).length, antes);
 });
+const comResend = async (f) => { Object.assign(process.env, { RESEND_API_KEY: 'k', AVISO_EMAIL: 'eu@x.com' }); resendFora = false; cartas.length = 0; try { await f(); } finally { delete process.env.RESEND_API_KEY; delete process.env.AVISO_EMAIL; resendFora = false; } };
+test('cobrança por e-mail leva o link da InfinitePay e o pagamento manda o "aprovado" uma vez só', () => comResend(async () => {
+  const dados = { nome: 'Loja E-mail', contato: 'bia lima', email: '', plano: 'Catálogo', base: '159', ciclo: 'mensal', cupom: 'PSITHAY10', vence: lib.hojeISO() };
+  const vai = (b) => chama(admin, 'POST', { a: 'loja-email', ...b }, H());
+  assert.equal((await vai({ acao: 'salvar', dados })).s, 200);
+  const nsu = (await vai({ acao: 'cobrar', tipo: 'mensal' })).j.cobranca.nsu;
+  assert.match((await vai({ acao: 'cobrar-email', nsu })).j.erro, /e-mail do cliente/); assert.equal(cartas.length, 0);
+  await vai({ acao: 'salvar', dados: { ...dados, email: 'bia@x.com' } });
+  assert.equal((await chama(admin, 'POST', { acao: 'cobrar-email', a: 'loja-email', nsu })).s, 401);
+  assert.equal((await vai({ acao: 'cobrar-email', nsu })).s, 200);
+  assert.equal(cartas[0].to[0], 'bia@x.com'); assert.match(cartas[0].subject, /R\$ 143,10, vence hoje/);
+  for (const x of ['https://checkout.infinitepay.io/x', 'Bia, sua mensalidade chegou', 'R$ 159', 'PSITHAY10']) assert.ok(cartas[0].html.includes(x), x);
+  assert.ok((await clientes())['loja-email'].cobrancas[0].email);
+  pago = true; pagoCents = 14310; const v = { order_nsu: nsu, transaction_nsu: 'e1', slug: 's' };
+  await chama(aviso, 'POST', v); await chama(aviso, 'POST', v);
+  assert.equal(cartas.length, 2); assert.match(cartas[1].subject, /Pagamento aprovado! Curta a sua assinatura, Bia/);
+  assert.equal((await vai({ acao: 'cobrar-email', nsu })).s, 400); // já paga
+}));
+test('promoção: prévia, teste e envio; quem sai da lista não recebe mais', () => comResend(async () => {
+  const dados = { ...lib.promoAnual(), titulo: 'Oi <b>' }, vai = (modo, x = {}) => chama(admin, 'POST', { acao: 'promo', modo, dados, ...x }, H());
+  const ver = (await vai('ver')).j; assert.ok(ver.quantos >= 1 && !ver.html.includes('Oi <b>')); assert.equal(cartas.length, 0);
+  assert.equal((await vai('ver', { dados: { ...dados, link: 'javascript:alert(1)' } })).s, 400); assert.equal((await vai('ver', { dados: { ...dados, cupom: 'NAOEXISTE' } })).s, 400);
+  await vai('teste'); assert.deepEqual(cartas.map((c) => c.to[0]), ['eu@x.com']); cartas.length = 0;
+  assert.equal((await vai('enviar', { quantos: 999 })).s, 400); assert.equal(cartas.length, 0);
+  assert.equal((await vai('enviar', { quantos: ver.quantos })).j.enviados, ver.quantos);
+  assert.equal(new Set(cartas.map((c) => c.to[0])).size, ver.quantos);
+  const bia = cartas.find((c) => c.to[0] === 'bia@x.com'), sair = bia.headers['List-Unsubscribe'].slice(1, -1), c = new URL(sair).searchParams.get('c');
+  const abre = (method, q) => new Promise((ok) => { let s; const res = { setHeader() { return res; }, status(n) { s = n; return res; }, end(t) { ok({ s, t }); } }; assinar({ method, query: { rota: 'sair', c: q }, headers: {} }, res); });
+  assert.equal((await abre('POST', c + 'x')).s, 404);
+  assert.match((await abre('GET', c)).t, /<form method="post">/); assert.ok(!(await clientes())['loja-email'].semPromo); // abrir não tira
+  await abre('POST', c); assert.equal((await clientes())['loja-email'].semPromo, true);
+  assert.equal((await vai('ver')).j.quantos, ver.quantos - 1);
+}));

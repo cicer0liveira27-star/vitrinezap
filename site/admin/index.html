@@ -394,11 +394,13 @@ function painel(){
       '<div class="lojas" id="lista"></div>'+secaoFb()+'</section>'+
     '<section class="venda-col"><div class="tit"><h2>Links de indicação</h2></div><p class="exp">Abrem a página de planos com o cupom aplicado.</p><div class="indica">'+
       Object.keys(R.cupons).filter(function(k){return R.cupons[k].link}).map(function(k){var c=R.cupons[k];return '<div><div><b>'+k+'</b><small>'+c.p+'% a menos, '+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(R.site+'/'+c.link)+'">Copiar</button></div>'}).join('')+
+      '<div><div><b>Promoção por e-mail</b><small>Escreva, veja como fica e mande para os clientes</small></div><button class="bt bt-c bt-p" type="button" id="promo">Criar</button></div>'+
       '<div class="testar"><div><b>Testar o pagamento</b><small>Cobrança real de R$ 1,00, que cai na conta $'+esc(R.tag)+'</small></div><button class="bt bt-c bt-p" type="button" id="teste">Pagar R$ 1</button></div>'+
-      '<div class="testar"><div><b>Testar os e-mails</b><small>Manda os dois e-mails da assinatura só para você</small></div><button class="bt bt-c bt-p" type="button" id="testeEmail">Enviar teste</button></div></div></section></div>';
+      '<div class="testar" style="flex-wrap:wrap"><div style="flex:1 1 160px"><b>Testar os e-mails</b><small>Manda todos os modelos com dados de mentira</small></div><button class="bt bt-c bt-p" type="button" id="testeEmail">Enviar teste</button><input id="testePara" type="text" inputmode="email" autocapitalize="off" aria-label="E-mails que recebem o teste" placeholder="Só para você, ou até 3 e-mails" style="flex:1 1 100%"></div></div></section></div>';
   desenhaLista();ligaCopias($('#app'));ligaFb($('#fbs'));
   $('#vender').onclick=abreVenda;
-  $('#testeEmail').onclick=function(){var b=this;b.disabled=true;b.textContent='Enviando…';chama('POST',{acao:'teste-email'}).then(function(j){toast('Enviado para '+j.para)},function(e){toast(e.message,true)}).then(function(){b.disabled=false;b.textContent='Enviar teste'})};
+  $('#promo').onclick=abrePromo;
+  $('#testeEmail').onclick=function(){var b=this;b.disabled=true;b.textContent='Enviando…';chama('POST',{acao:'teste-email',para:$('#testePara').value}).then(function(j){toast('Enviado para '+j.para)},function(e){toast(e.message,true)}).then(function(){b.disabled=false;b.textContent='Enviar teste'})};
   $('#teste').onclick=function(){var b=this;b.disabled=true;b.textContent='Abrindo…';chama('POST',{acao:'teste'}).then(function(j){location.href=j.url},function(e){b.disabled=false;b.textContent='Pagar R$ 1';toast(e.message,true)})};
   if($('#busca'))$('#busca').oninput=function(){busca=this.value;desenhaLista()};
   [].forEach.call(document.querySelectorAll('.filtros .chip'),function(b){b.onclick=function(){filtro=b.dataset.f;[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b)});desenhaLista()}});
@@ -485,6 +487,35 @@ function abreVenda(){
       ligaCopias($('#feito'));$('#feito').scrollIntoView({block:'center',behavior:'smooth'});
     },function(e){b.disabled=false;toast(e.message,true)})};
 }
+
+/* promoção por e-mail: ver, testar e enviar para todos */
+function abrePromo(){
+  aberta=null;var F=$('#ficha'),p=R.promo;
+  F.innerHTML='<div class="cab"><h2>Promoção por e-mail</h2><button class="x" type="button" aria-label="Fechar">×</button></div><div class="corpo">'+
+    '<form class="bloco form" id="fp"><p class="exp" style="margin:0">Já vem com um exemplo. Troque o que quiser, mande um teste para você e só depois envie para os clientes.</p>'+
+      '<label>Título<input name="titulo" maxlength="70" required value="'+esc(p.titulo)+'"></label>'+
+      '<label>Oferta em destaque<input name="oferta" maxlength="40" value="'+esc(p.oferta)+'" placeholder="Opcional"></label>'+
+      '<label>Texto<textarea name="texto" maxlength="900" rows="4" required>'+esc(p.texto)+'</textarea></label>'+
+      '<label>Itens, um por linha: nome | detalhe | valor<textarea name="itens" rows="4" placeholder="Opcional">'+esc(p.itens.map(function(i){return i.join(' | ')}).join('\n'))+'</textarea></label>'+
+      '<div class="duas"><label>Cupom<input name="cupom" maxlength="20" placeholder="Opcional"></label><label>Válido até<input name="ate" type="date" min="'+esc(R.hoje)+'"></label></div>'+
+      '<label>Texto do botão<input name="botao" maxlength="30" value="'+esc(p.botao)+'"></label>'+
+      '<label>Link do botão<input name="link" type="url" required value="'+esc(p.link)+'"></label>'+
+      '<button class="bt bt-a" type="submit">Ver como fica</button></form><div id="feito"></div></div>';
+  mostraFicha();$('.x',F).onclick=fecha;
+  var f=$('#fp'),feito=$('#feito');f.addEventListener('input',function(){feito.innerHTML=''});
+  function dados(){return {titulo:f.titulo.value,oferta:f.oferta.value,texto:f.texto.value,cupom:f.cupom.value,ate:f.ate.value,botao:f.botao.value,link:f.link.value,
+    itens:f.itens.value.split('\n').filter(function(x){return x.trim()}).map(function(x){return x.split('|').map(function(y){return y.trim()})})}}
+  function manda(b,modo,q){var d=dados();b.disabled=true;return chama('POST',{acao:'promo',modo:modo,quantos:q,dados:d}).then(function(j){b.disabled=false;return j},function(e){b.disabled=false;toast(e.message,true)})}
+  f.onsubmit=function(e){e.preventDefault();manda($('button[type=submit]',f),'ver').then(function(j){if(!j)return;
+    var n=j.quantos,cl=n+(n===1?' cliente':' clientes');
+    feito.innerHTML='<div class="bloco"><h3>Prévia</h3><p class="exp">Assunto: '+esc(j.assunto)+'</p><iframe title="Prévia do e-mail" sandbox="" style="width:100%;height:560px;border:0;border-radius:20px;background:#E6ECE9"></iframe>'+
+      '<p class="exp" style="margin-top:12px">'+(n?'Vai para '+cl+' com e-mail cadastrado. Quem saiu da lista não recebe.':'Nenhum cliente com e-mail cadastrado ainda. Preencha na aba Plano de cada um.')+'</p>'+
+      '<div class="bts"><button class="bt bt-a bt-p" type="button" id="pTeste">Mandar teste para mim</button>'+(n?'<button class="bt bt-b bt-p" type="button" id="pVai">Enviar para '+cl+'</button>':'')+'</div></div>';
+    $('iframe',feito).srcdoc=j.html;feito.scrollIntoView({block:'start',behavior:'smooth'});
+    $('#pTeste').onclick=function(){manda(this,'teste').then(function(r){if(r)toast('Teste enviado para '+r.para)})};
+    if(n)$('#pVai').onclick=function(){var b=this;if(confirm('Enviar esta promoção agora para '+cl+'? Não dá para desfazer.'))manda(b,'enviar',n).then(function(r){if(r){b.disabled=true;b.textContent='Enviado';toast('Enviado para '+r.enviados+(r.enviados===1?' cliente':' clientes'))}})};
+  })};
+}
 function ligaCopias(F){[].forEach.call(F.querySelectorAll('[data-copia]'),function(b){b.onclick=function(){copia(b.dataset.copia)}})}
 
 /* ficha */
@@ -504,6 +535,8 @@ function zapCobranca(l,cob){
   return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(t);
 }
 
+function btEmail(c,cob){return '<button class="bt bt-c bt-p" type="button" data-email="'+esc(cob.nsu)+'">'+(cob.email?'Reenviar e-mail':'Mandar por e-mail')+'</button>'}
+
 function desenhaFicha(a){
   var l=R.lojas.find(function(x){return x.a===a});if(!l){fecha();return}
   var c=l.cobranca||{},abertas=(c.cobrancas||[]).filter(function(x){return x.status==='aberta'}),pags=c.pagamentos||[];
@@ -518,16 +551,16 @@ function desenhaFicha(a){
   var h='<div class="cab"><button class="trocar" type="button" id="edlogo" aria-label="Editar a logo no painel">'+selo(l)+'<span class="lapis">'+I('<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>')+'</span></button><h2>'+esc(l.nome)+'</h2><button class="x" type="button" aria-label="Fechar">×</button></div>'+
     '<div class="estado '+l.st+'"><b>'+esc(titulo)+'</b><p>'+esc(frase)+'</p>'+
       (podeCobrar?'<div class="bts">'+(mensalAberta
-        ?'<a class="bt bt-z bt-p" target="_blank" rel="noopener" href="'+esc(zapCobranca(l,mensalAberta))+'">Mandar no WhatsApp</a><button class="bt bt-c bt-p" type="button" data-copia="'+esc(mensalAberta.url)+'">Copiar link</button>'
+        ?'<a class="bt bt-z bt-p" target="_blank" rel="noopener" href="'+esc(zapCobranca(l,mensalAberta))+'">Mandar no WhatsApp</a><button class="bt bt-c bt-p" type="button" data-copia="'+esc(mensalAberta.url)+'">Copiar link</button>'+btEmail(c,mensalAberta)
         :'<button class="bt bt-b bt-p" type="button" id="cobrar">Gerar cobrança de '+brl(l.cicloValor)+'</button>')+
         '<button class="bt bt-c bt-p" type="button" id="baixa">Recebi por fora</button></div>':'')+
     '</div>'+
     '<div class="abas" role="tablist">'+[['cobranca','Cobrança'],['plano','Plano'],['loja','Loja']].map(function(x){return '<button type="button" role="tab" data-aba="'+x[0]+'" aria-selected="'+(aba===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
     '<div class="corpo" role="tabpanel" data-p="cobranca"'+(aba==='cobranca'?'':' hidden')+'>'+
     (abertas.length?'<div class="bloco"><h3>Cobranças em aberto</h3><div class="linhas">'+abertas.map(function(x){
-      return '<div><div>'+esc(x.descricao)+'<small>'+brl(x.valor)+', gerada '+quando(x.criada)+'</small></div><div class="bts">'+
+      return '<div><div>'+esc(x.descricao)+'<small>'+brl(x.valor)+', gerada '+quando(x.criada)+(x.email?', e-mail enviado '+quando(x.email):'')+'</small></div><div class="bts">'+
       '<a class="bt bt-a bt-p" target="_blank" rel="noopener" href="'+esc(zapCobranca(l,x))+'">Mandar no WhatsApp</a>'+
-      '<button class="bt bt-c bt-p" type="button" data-copia="'+esc(x.url)+'">Copiar</button>'+
+      btEmail(c,x)+'<button class="bt bt-c bt-p" type="button" data-copia="'+esc(x.url)+'">Copiar</button>'+
       '<button class="bt bt-c bt-p" type="button" data-cancela="'+esc(x.nsu)+'">Cancelar</button></div></div>'}).join('')+'</div></div>':'')+
 
     '<div class="bloco"><h3>Cobrança avulsa</h3><p class="exp">Extras da tabela ou outro valor. Não mexe no vencimento.</p><div class="atalhos">'+EXTRAS.map(function(x,i){return '<button class="chip" type="button" data-extra="'+i+'">'+x[0]+'</button>'}).join('')+'</div>'+
@@ -572,6 +605,9 @@ function desenhaFicha(a){
   [].forEach.call(F.querySelectorAll('.abas button'),function(b){b.onclick=function(){aba=b.dataset.aba;[].forEach.call(F.querySelectorAll('.abas button'),function(x){x.setAttribute('aria-selected',x===b)});[].forEach.call(F.querySelectorAll('[data-p]'),function(p){p.hidden=p.dataset.p!==aba})}});
   ligaCopias(F);
   [].forEach.call(F.querySelectorAll('[data-cancela]'),function(b){b.onclick=function(){if(confirm('Cancelar esta cobrança? O link deixa de aparecer aqui.'))acao(a,{acao:'cancelar',nsu:b.dataset.cancela},'Cobrança cancelada',b)}});
+  [].forEach.call(F.querySelectorAll('[data-email]'),function(b){b.onclick=function(){
+    if(!c.email){toast('Cadastre o e-mail do cliente na aba Plano.',true);return}
+    if(confirm('Mandar a cobrança para '+c.email+'?'))acao(a,{acao:'cobrar-email',nsu:b.dataset.email},'Cobrança enviada para '+c.email,b)}});
   var cb=$('#cobrar',F);if(cb)cb.onclick=function(){acao(a,{acao:'cobrar',tipo:'mensal'},'Link gerado',cb)};
   var bx=$('#baixa',F);if(bx)bx.onclick=function(){
     var v=prompt('Valor recebido (Pix direto, dinheiro…):',String(l.cicloValor||'').replace('.',','));if(v==null)return;

@@ -2,13 +2,15 @@
 // POST {acao:'entrar', senha} -> {token}. Com o token: GET -> lojas, cobrança e atividade;
 // POST {acao:'salvar'|'cobrar'|'baixa'|'cancelar'|'desfazer', a, ...}.
 import { readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { list, put, del } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
-  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, testaEmail, logoDoSite, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, testaEmail, mandaEmails, mandaCobranca, erroDoEmail, linkSair, promoAnual, EMAIL_OK, logoDoSite, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
 } from './_lib.js';
 import { PLANOS, CUPONS, DESCONTO_ANUAL, limpaCupom, achaCupom, limpaDesconto, calcula, cota, explica, numero } from './_planos.js';
+import { emailPromo } from './_emails.js';
 import { linkFeedback, leFeedbacks, semInterno, gravaFeedback, apagaFeedback } from './_feedback.js';
 
 const txt = (v, max = 120) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
@@ -19,6 +21,18 @@ const cupomValido = (v, per) => {
   if (!achaCupom(v)) throw new Error('Cupom não encontrado. Confira o código.');
   return achaCupom(v);
 };
+
+// Campos da promoção digitados no painel. O link aceita só https.
+function limpaPromo(n) {
+  const linhas = String(n.texto || '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 900);
+  const p = { titulo: txt(n.titulo, 70), oferta: txt(n.oferta, 40), texto: linhas, cupom: txt(n.cupom, 20).toUpperCase(), ate: data(n.ate) || '', botao: txt(n.botao, 30), link: String(n.link || '').trim().slice(0, 500), itens: [] };
+  if (!p.titulo || !p.texto) throw new Error('Escreva o título e o texto.');
+  if (!/^https:\/\/[^\s"<>]+$/.test(p.link)) throw new Error('O link do botão precisa começar com https://');
+  if (p.cupom && !achaCupom(p.cupom)) throw new Error('Esse cupom não existe no site. Deixe em branco ou use um cadastrado.');
+  if (p.ate && p.ate < hojeISO()) throw new Error('A validade já passou.');
+  p.itens = (Array.isArray(n.itens) ? n.itens : []).slice(0, 5).filter(Array.isArray).map((l) => [0, 1, 2].map((i) => txt(l[i], 60))).filter((l) => l[0]);
+  return p;
+}
 
 async function apelidos(base) {
   const s = new Set(Object.keys(base.clientes));
@@ -81,7 +95,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     const [lojas, fb] = await Promise.all([apelidos(base).then((l) => Promise.all(l.map((a) => resumo(a, base)))), leFeedbacks().catch(() => ({}))]);
     const feedbacks = Object.fromEntries(Object.entries(fb).map(([k, f]) => [k, semInterno(f)]));
-    return responde(res, 200, { hoje: hojeISO(), site: SITE, tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, feedbacks, google: base.config.google || '', lojas });
+    return responde(res, 200, { hoje: hojeISO(), site: SITE, tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, feedbacks, google: base.config.google || '', promo: promoAnual(), lojas });
   }
   if (req.method !== 'POST') return responde(res, 405, { erro: 'Método não aceito.' });
 
@@ -94,13 +108,33 @@ export default async function handler(req, res) {
     }
   }
 
-  // E-mail de teste: os dois e-mails da assinatura, só para o AVISO_EMAIL.
+  // Todos os modelos de e-mail, com dados de mentira, para os endereços digitados no painel.
   if (b.acao === 'teste-email') {
-    try { return responde(res, 200, { ok: true, para: await testaEmail() }); }
-    catch (e) {
-      console.error('teste-email', e.message);
-      const n = (e.message.match(/^resend (\d+)/) || [])[1];
-      return responde(res, 502, { erro: e.aviso || (n === '401' || n === '403' ? 'O Resend recusou o envio (' + n + '). Confira a chave e o domínio.' : 'O e-mail não saiu agora' + (n ? ' (Resend ' + n + ')' : '') + '. Tente de novo.') });
+    const para = [...new Set(String(b.para || '').toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+    if (para.length > 3 || para.some((x) => !EMAIL_OK.test(x))) return responde(res, 400, { erro: 'Confira os e-mails. São até 3, separados por vírgula.' });
+    try { return responde(res, 200, { ok: true, para: await testaEmail(para) }); }
+    catch (e) { console.error('teste-email', e.message); return responde(res, 502, { erro: erroDoEmail(e) }); }
+  }
+
+  // Promoção para os clientes. modo: 'ver' (só mostra), 'teste' (manda para o Cícero) ou 'enviar' (todos com e-mail que não saíram da lista).
+  if (b.acao === 'promo') {
+    try {
+      const p = limpaPromo(b.dados || {}), lista = Object.entries(base.clientes).filter(([, c]) => EMAIL_OK.test(c.email || '') && !c.semPromo).filter(([, c], i, l) => l.findIndex(([, x]) => x.email === c.email) === i);
+      if (b.modo === 'teste') {
+        const m = emailPromo({ ...p, nome: 'Cícero', sair: SITE + '/' });
+        await mandaEmails([{ ...m, assunto: '[TESTE] ' + m.assunto, para: process.env.AVISO_EMAIL }], 'promo-teste-' + Date.now());
+        return responde(res, 200, { ok: true, para: process.env.AVISO_EMAIL });
+      }
+      if (b.modo !== 'enviar') return responde(res, 200, { ok: true, ...emailPromo({ ...p, nome: 'Cliente', sair: '#' }), quantos: lista.length });
+      if (!lista.length) throw new Error('Nenhum cliente com e-mail cadastrado para receber.');
+      if (b.quantos !== lista.length) throw new Error('A lista mudou. Confira de novo antes de enviar.');
+      const id = createHash('sha256').update(JSON.stringify([p, lista.map(([a]) => a)])).digest('hex').slice(0, 24);
+      for (let i = 0; i < lista.length; i += 100) await mandaEmails(lista.slice(i, i + 100).map(([a, c]) => ({ para: c.email, sair: linkSair(a), ...emailPromo({ ...p, nome: c.contato, sair: linkSair(a) }) })), 'promo-' + id + '-' + i);
+      return responde(res, 200, { ok: true, enviados: lista.length });
+    } catch (e) {
+      const doResend = e.aviso || /^resend |abort|timeout|fetch/i.test(e.message);
+      if (doResend) console.error('promo', e.message);
+      return responde(res, doResend ? 502 : 400, { erro: doResend ? erroDoEmail(e) : e.message });
     }
   }
 
@@ -170,6 +204,12 @@ export default async function handler(req, res) {
       const cob = await criaLinkCobranca(a, c, { tipo, valor: tipo === 'avulsa' ? dinheiro(b.valor) : valorDoCiclo(c), descricao: tipo === 'avulsa' ? txt(b.descricao, 60) || 'Vitrinezap' : null });
       await salvaCobranca(base);
       return responde(res, 200, { ok: true, cobranca: cob, loja: await resumo(a, base) });
+    } else if (b.acao === 'cobrar-email') {
+      const cob = (c.cobrancas || []).find((x) => x.nsu === b.nsu && x.status === 'aberta');
+      if (!cob) throw new Error('Essa cobrança não está mais em aberto.');
+      if (!EMAIL_OK.test(c.email || '')) throw new Error('Cadastre o e-mail do cliente na aba Plano.');
+      try { await mandaCobranca(a, c, cob); } catch (e) { console.error('cobrar-email', e.message); throw new Error(erroDoEmail(e)); }
+      cob.email = new Date().toISOString();
     } else if (b.acao === 'baixa') {
       const nsu = b.nsu && (c.cobrancas || []).some((x) => x.nsu === b.nsu && x.status === 'aberta') ? b.nsu : null;
       daBaixa(a, c, { nsu, valor: dinheiro(b.valor) || valorDoCiclo(c), via: txt(b.via, 20) || 'manual' });
