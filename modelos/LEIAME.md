@@ -146,7 +146,8 @@ Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereç
 (`"tipo": "psi"`), com dois campos a mais: `whatsappLink` (link curto, usado enquanto não houver número) e `fotoTerapia`.
 
 - Marca: `site/clientes/anaraquel/fotos/icone.svg` e `avatar.svg`. Cores #6F4B3F, #EDDBC7, #E9E0D7. Logo em Belleza. Site, bio e painel com duas letras: Newsreader nos títulos e Instrument Sans no resto. Arquivos em `marca/anaraquel/`.
-- Logo "cérebro em flor": em 2D no `T.simbolo` (`comum.js`). O 3D é só um cérebro (`cerebro3d.js`, sem biblioteca): abertura do site (uma vez por visita), seção com um ponto por região e porta do painel. Sem folhas nem pétalas, para não parecer com o da Thayany.
+- Logo "cérebro em flor": em 2D no `T.simbolo` (`comum.js`). O 3D é só um cérebro (`cerebro3d.js`, sem biblioteca): abertura do site (uma vez por visita), viagem pela página (um canvas fixo que vai de `.pouso` em `.pouso` com a rolagem, explica as regiões e vira a logo no convite final) e porta do painel. Sem folhas nem pétalas, para não parecer com o da Thayany.
+- Primeira foto: cartão de vidro (`.fosco` e `.oi` no `site.css`), com fala da própria psicóloga. Não usar depoimento de paciente.
 - Fotos com ganchos: `ganchos` no JSON (foto, rotulo, texto, legenda, foco). A troca com bolha de vidro é o `vidro.js`; os botões que levam a outra parte usam a View Transitions API.
 - Navegação: barra de baixo (`T.barra` em `comum.js`, `.barra` em `estilo.css`), usada no site e no painel do celular.
 - `mensagens` são frases opcionais (até 3) antes de "Você não precisa dar conta de tudo sozinha". A primeira foto de `roda` é a da abertura.

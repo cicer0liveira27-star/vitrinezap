@@ -37,6 +37,7 @@
     var b = $('#mais'); if (!b) return; function pinta() { $('#resto').classList.toggle('on', aberto); $('#resto').inert = !aberto; b.setAttribute('aria-expanded', aberto); b.textContent = aberto ? 'Mostrar menos' : 'Continuar lendo'; }
     b.onclick = function () { aberto = !aberto; pinta(); }; pinta();
   }
+  $('#oi').innerHTML = 'Oi, eu sou a Ana Moreno! Que bom que você chegou.'.split(' ').map(function (p, i) { return '<span style="--k:' + i + '">' + p + '</span>'; }).join(' ');
   function desenha() {
     ['sub', 'crp'].forEach(function (k) { $$('[data-t=' + k + ']').forEach(function (e) { e.textContent = D[k] || ''; }); });
     var ag = D.agendar || {}, sg = window.SEED.agendar; $$('[data-ag]').forEach(function (e) { var k = e.dataset.ag; var v = ag[k] || (k === 'nota' ? '' : sg[k]); if (e.textContent !== v) { e.textContent = v; e.classList.remove('pal', 'veio'); } });
@@ -59,22 +60,35 @@
   }
   document.addEventListener('click', function (e) { var a = e.target.closest('[data-mod]'); if (a) $('#amod').selectedIndex = +a.dataset.mod; });
 
-  /* ---------- o cérebro em 3D: cada ponto explica uma região ---------- */
+  /* ---------- a viagem do cérebro: um só, que desce a página de pouso em pouso, explica cada região e no fim vira a logo ---------- */
+  var faixa01 = function (x, a, b) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  function risca(el, p) { el.style.setProperty('--q', faixa01(p, 0, .55)); el.style.setProperty('--h', faixa01(p, .42, .82)); el.style.setProperty('--f', faixa01(p, .76, 1)); }
   (function () {
     var REG = [['Córtex pré-frontal', 'Ajuda a planejar, pesar e escolher. É quem pergunta: será que é isso mesmo?', [.32, .32, .84, -.55]], ['Amígdala', 'Participa da resposta ao medo. Às vezes o alarme toca alto mesmo sem perigo.', [.45, -.30, .45, -.95]], ['Ínsula', 'Percebe o corpo por dentro: o aperto no peito, o frio na barriga.', [.66, -.08, .10, -1.3]], ['Hipocampo', 'Guarda o que você viveu e compara com o que está vivendo agora.', [.55, -.33, -.16, -1.5]], ['Lobo parietal', 'Ajuda a escolher para onde vai a sua atenção.', [.42, .58, -.42, -1.6, .36]]],
-      sel = -1, C = null, mexeu = false, caixa = $('#m3d'), tri = $('#tri'), relogio = 0;
+      sel = -1, C = null, mexeu = false, caixa = $('#m3d'), tri = $('#tri'), camada = $('#pts'), logo = $('#nasce'), relogio = 0, P = [$('.p1'), $('.p2'), $('.p3'), logo];
+    logo.innerHTML = T.simbolo(); risca(logo, 1);
     tri.innerHTML = REG.map(function (x, i) { return '<div><button type="button" data-i="' + i + '" aria-expanded="false"><b>' + x[0] + '</b>' + T.ic('mais') + '</button><div class="abre"><p>' + x[1] + '</p></div></div>'; }).join('');
-    caixa.insertAdjacentHTML('beforeend', REG.map(function (x, i) { return '<button type="button" class="pt" data-i="' + i + '" tabindex="-1" aria-hidden="true"><i></i><b>' + x[0] + '</b></button>'; }).join(''));
-    var pts = $$('.pt', caixa), li = $$('button', tri);
+    camada.innerHTML = REG.map(function (x, i) { return '<button type="button" class="pt" data-i="' + i + '" tabindex="-1" aria-hidden="true"><i></i><b>' + x[0] + '</b></button>'; }).join('');
+    var pts = $$('.pt', camada), li = $$('button', tri);
     function escolhe(i) { sel = i; li.forEach(function (b, k) { b.parentNode.classList.toggle('on', k === i); b.setAttribute('aria-expanded', k === i); b.nextElementSibling.inert = k !== i; }); pts.forEach(function (b, k) { b.classList.toggle('on', k === i); }); if (C) C.ativa(i); }
     function toca(e) { var b = e.target.closest('[data-i]'); if (!b) return; mexeu = true; escolhe(+b.dataset.i); if (C) C.toca(); }
-    tri.addEventListener('click', toca); caixa.addEventListener('click', toca); caixa.addEventListener('pointerdown', function () { mexeu = true; }); escolhe(0);
+    tri.addEventListener('click', toca); camada.addEventListener('click', toca); caixa.addEventListener('pointerdown', function () { mexeu = true; }); escolhe(0);
+    /* onde o cérebro está neste quadro: perto de um pouso ele fica preso à página; entre dois, atravessa girando */
+    function lugar() {
+      var V = innerHeight, b = P.map(function (x) { var r = x.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; }), l = b[3], i = 0, e = 0;
+      l.y = l.y - l.h * .5 + l.h * .222; l.h = Math.min(l.h * .47, l.w * .74); b[0].h = Math.min(b[0].h, b[0].w * .7); b[1].h = Math.min(b[1].h * .84, b[1].w * .66); b[2].h = Math.min(b[2].h, b[2].w * .72);
+      if (b[0].y - b[0].h > V * 1.15) return null; while (i < 2 && b[i + 1].y < V / 2) i++; var u = (V / 2 - b[i].y) / (b[i + 1].y - b[i].y); e = faixa01(u, i === 0 ? .1 : .24, i === 0 ? .8 : .78);
+      var A = b[i], Z = b[i + 1], estreito = innerWidth < 821, some = i === 2 || i === 1 && estreito ? Math.max(0, Math.min(1, Math.abs(e - .5) * 5 - 1.4)) : 1, p = faixa01((V * .9 - l.y) / (V * .52), 0, 1); risca(logo, p);
+      var o = { x: A.x + (Z.x - A.x) * (i === 1 ? faixa01(e, .62, 1) : e), y: A.y + (Z.y - A.y) * e, h: (A.h + (Z.h - A.h) * e) * some, giro: Math.sin(Math.PI * e) * (i === 1 ? -.55 : -.95), m: .3 + .9 * faixa01((V * 1.05 - b[0].y) / (V * .6), 0, 1), alfa: 1 - faixa01(p, .2, .56), foco: i === 0 ? faixa01(e, .7, 1) : i === 1 ? 1 - faixa01(e, 0, .3) : 0 };
+      return o.h < 2 || o.alfa < .01 || o.y + o.h < 0 || o.y - o.h > V ? null : o;
+    }
     function nasce() {
-      if (C || !window.CEREBRO3D) return; try { C = CEREBRO3D($('#cerebro'), { gira: true, tam: .92, pontos: REG.map(function (x) { return x[2]; }), aoTocar: function (i) { mexeu = true; escolhe(i); }, aoMover: function (l) { l.forEach(function (p, i) { var o = Math.max(0, Math.min(1, p.z * 3 + .5)); pts[i].style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)'; pts[i].style.opacity = o; pts[i].style.pointerEvents = o > .4 ? '' : 'none'; pts[i].classList.toggle('esq', p.x > caixa.clientWidth * .56); }); } }); } catch (e) {}
-      if (!C) { caixa.classList.add('sem'); caixa.innerHTML = T.simbolo(true); pts = []; return; } C.vive(); setTimeout(function () { caixa.classList.add('nasceu'); }, T.calmo ? 0 : 1900); caixa.classList.add('pronto'); C.ativa(sel);
+      if (C || !window.CEREBRO3D) return; try { C = CEREBRO3D($('#viagem'), { fora: lugar, alvo: caixa, gira: true, pontos: REG.map(function (x) { return x[2]; }), aoTocar: function (i) { mexeu = true; escolhe(i); }, aoMover: function (l, t, k) { camada.style.visibility = l && k > .25 ? 'visible' : 'hidden'; if (l) l.forEach(function (p, i) { var o = Math.max(0, Math.min(1, p.z * 3 + .5)) * faixa01(k, .4, 1); pts[i].style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)'; pts[i].style.opacity = o; pts[i].style.pointerEvents = o > .4 ? '' : 'none'; pts[i].classList.toggle('esq', innerWidth < 821 ? p.x > innerWidth * .56 : p.x > innerWidth * .34); }); } }); } catch (e) {}
+      if (!C) { $('.p1').remove(); $('.p3').remove(); caixa.classList.add('sem'); caixa.innerHTML = T.simbolo(true); camada.remove(); risca(logo, 1); return; }
+      C.vive(); C.ativa(sel);
       new IntersectionObserver(function (e) { var v = e[0].isIntersecting; clearInterval(relogio); if (v && !T.calmo) relogio = setInterval(function () { if (!mexeu && !document.hidden) escolhe((sel + 1) % REG.length); }, 5200); }, { threshold: .3 }).observe(caixa);
     }
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); (window.requestIdleCallback || setTimeout)(nasce, { timeout: 400 }); } }, { rootMargin: '0px 0px -20% 0px' }); io.observe(caixa);
+    var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); (window.requestIdleCallback || setTimeout)(nasce, { timeout: 400 }); } }, { rootMargin: '60% 0px 60% 0px' }); P.forEach(function (x) { io.observe(x); });
   })();
 
   /* ---------- profundidade: os cartões e a foto dela acompanham o ponteiro ---------- */
@@ -103,18 +117,19 @@
   $('#prods').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; var x = prods()[+b.dataset.p], li = function (l) { return '<ul>' + l.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }; mostra(x.nome, pars(x.descricao || x.resumo) + ((x.itens || []).length ? li(x.itens) : '') + ((x.bonus || []).length ? '<p>Bônus</p>' + li(x.bonus) : '') + (x.preco ? '<p><strong>' + esc(x.preco) + '</strong></p>' : ''), T.link(x.link) || T.wa(D, 'Oi, Ana Moreno! Vi no site "' + x.nome + '" e quero saber mais.'), esc(x.botao || 'Quero este'), T.url(x.foto)); });
   L.addEventListener('click', function (e) { if (e.target === L || e.target.closest('.fecha')) L.close(); });
 
-  /* ---------- abertura: o cérebro ganha as dobras em 3D no meio da tela e voa para o topo ---------- */
+  /* ---------- abertura: o cérebro gira, as dobras viram as linhas, a haste desce, os ramos abrem e a logo voa para o topo ---------- */
   (function () {
-    var html = document.documentElement, E = $('#entrada'), cv = $('#abre3d'), nm = $('.nome', E), foi = false, A = null;
+    var html = document.documentElement, E = $('#entrada'), cv = $('#abre3d'), lg = $('.logo', E), nm = $('.nome', E), foi = false, A = null;
     if (!html.classList.contains('entrando')) { E.remove(); return; }
-    scrollTo(0, 0); nm.innerHTML = Array.from('Ana Moreno').map(function (c, i) { return '<b style="--n:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</b>'; }).join('');
+    scrollTo(0, 0); lg.innerHTML = T.simbolo(); risca(lg, 0); nm.innerHTML = Array.from('Ana Moreno').map(function (c, i) { return '<b style="--n:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</b>'; }).join('');
     function sai() {
       if (foi) return; foi = true; try { sessionStorage.setItem('ana-entrada', 1); } catch (e) {}
-      var a = cv.getBoundingClientRect(), m = $('.topo .simb').getBoundingClientRect(), k = m.height / (a.height * .8); cv.style.transform = 'translate(' + (m.left + m.width / 2 - a.left - a.width / 2) + 'px,' + (m.top + m.height / 2 - a.top - a.height / 2) + 'px) scale(' + k + ')';
-      html.classList.add('chegou'); html.classList.remove('entrando'); E.classList.add('sai'); setTimeout(function () { html.classList.add('pousou'); }, 820); setTimeout(function () { if (A) A.para(); E.remove(); }, 1300);
+      risca(lg, 1); var a = lg.getBoundingClientRect(), m = $('.topo .simb').getBoundingClientRect(); lg.style.transform = 'translate(' + (m.left + m.width / 2 - a.left - a.width / 2) + 'px,' + (m.top + m.height / 2 - a.top - a.height / 2) + 'px) scale(' + m.width / a.width + ')';
+      html.classList.add('chegou'); html.classList.remove('entrando'); E.classList.add('sai'); setTimeout(function () { html.classList.add('pousou'); }, 860); setTimeout(function () { if (A) A.para(); E.remove(); }, 1300);
     }
-    E.addEventListener('pointerdown', sai); addEventListener('keydown', sai, { once: true }); var lim = setTimeout(sai, 5200);
-    try { A = CEREBRO3D(cv, { tam: .88 }); } catch (e) {} if (!A) return sai(); E.classList.add('anda'); A.vive(function (t) { if (t > 3.3) { clearTimeout(lim); sai(); } });
+    E.addEventListener('pointerdown', sai); addEventListener('keydown', sai, { once: true }); var lim = setTimeout(sai, 9000), r = null;
+    try { A = CEREBRO3D(cv, { fora: function (t) { if (!r) r = lg.getBoundingClientRect(); var p = (t - 1.35) / 2.1; if (!foi) risca(lg, p); var o = { x: r.left + r.width / 2, y: r.top + r.height * .222, h: Math.min(r.height * .47, r.width * .74) * (.72 + .28 * faixa01(t, 0, 1.2)), giro: -.75 * (1 - faixa01(t, 0, 1.7)) - faixa01(t, 1, 2.2) * .5, m: .42 + .78 * faixa01(t, 0, 1.3), alfa: faixa01(t, 0, .25) * (1 - faixa01(p, .16, .5)), foco: 0 }; return o.alfa < .01 ? null : o; } }); } catch (e) {}
+    if (!A) return sai(); E.classList.add('anda'); A.vive(function (t) { if (t > 4) { clearTimeout(lim); sai(); } });
   })();
 
   /* ---------- fita de palavras: passa devagar e acompanha a rolagem ---------- */

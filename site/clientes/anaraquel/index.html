@@ -14,13 +14,16 @@
 </head>
 <body>
 <a class="pular" href="#terapia">Ir para o conteúdo</a>
-<div id="entrada" aria-hidden="true"><canvas id="abre3d"></canvas><p class="nome"></p></div>
+<div id="entrada" aria-hidden="true"><canvas id="abre3d"></canvas><div class="logo riscar"></div><p class="nome"></p></div>
+<canvas id="viagem" aria-hidden="true"></canvas>
 <header class="topo"><a class="marca" href="#inicio" aria-label="Ana Moreno, psicóloga, início"><span data-simbolo></span></a><p>Ana Moreno<br>CRP <span data-t="crp"></span></p></header>
 
 <main>
   <section class="capa" id="inicio" data-parte>
     <div class="cena"><img id="cena" alt="" fetchpriority="high"></div>
     <div class="txt"><h1 id="h1"></h1><p data-t="sub"></p><a class="bt" href="#agendar">Agendar uma conversa</a></div>
+    <div class="fosco" aria-hidden="true"></div>
+    <a class="oi" href="#sobre" aria-label="Oi, eu sou a Ana Moreno! Que bom que você chegou. Conhecer a Ana"><p id="oi" aria-hidden="true"></p><span class="quem1" aria-hidden="true"><img src="fotos/ana-mini.webp" alt="" width="44" height="44"><span>Ana Moreno<small>Psicóloga, CRP <i data-t="crp"></i></small></span><em class="amor"><svg viewBox="0 0 24 24"><path d="M12 20.300C5 15.500 3 12.300 3 9a4.700 4.700 0 0 1 9-2 4.700 4.700 0 0 1 9 2c0 3.300-2 6.500-9 11.300z"/></svg></em></span></a>
   </section>
 
   <section class="cenas" id="cenas" aria-label="Para pensar" hidden>
@@ -29,11 +32,11 @@
   </section>
 
   <section class="ondas" id="ondas">
-    <div><div id="frases"></div><h2 class="fim">Você não precisa dar conta de tudo sozinha</h2></div>
+    <div><div id="frases"></div><h2 class="fim">Você não precisa dar conta de tudo sozinha</h2><div class="pouso p1" aria-hidden="true"></div></div>
   </section>
 
   <section class="mente" id="mente" data-parte="terapia" aria-labelledby="hmente">
-    <div class="m3d" id="m3d"><canvas id="cerebro" role="img" aria-label="Cérebro em 3D. Toque nos pontos ou arraste para girar."></canvas></div>
+    <div class="m3d" id="m3d"><div class="pouso p2" role="img" aria-label="Cérebro em 3D. Toque nos pontos ou arraste para girar."></div></div>
     <div class="mtx"><h2 id="hmente">O que acontece aí dentro</h2><p>Toque em um ponto do cérebro.</p>
       <div class="tri" id="tri"></div>
       <p class="nota">Amígdala, ínsula e hipocampo ficam mais fundo. O ponto mostra a direção.</p></div>
@@ -42,7 +45,7 @@
   <section class="terapia" id="terapia" data-parte>
     <div class="faixa">
       <img id="fterapia" alt="" loading="lazy" hidden>
-      <div><h2>Como a terapia começa</h2>
+      <div><div class="linha"><h2>Como a terapia começa</h2><div class="pouso p3" aria-hidden="true"></div></div>
         <ol>
           <li><h3>Você manda uma mensagem</h3><p>Com seu nome e o melhor horário.</p></li>
           <li><h3>A gente combina</h3><p>Dia, valor e dúvidas, pelo WhatsApp.</p></li>
@@ -66,10 +69,11 @@
   <section class="bloco" id="ler" data-parte><h2>Para ler com calma</h2><div class="textos" id="hist"></div></section>
   <section class="bloco duv" id="duvidas"><h2>Dúvidas</h2><div id="perg"></div></section>
 </main>
-<i class="anel" aria-hidden="true"></i>
+<div id="pts"></div><i class="anel" aria-hidden="true"></i>
 
 <div class="fim-luz">
   <section id="agendar" data-parte>
+    <div class="pouso p4 riscar" id="nasce" aria-hidden="true"></div>
     <h2 data-ag="titulo"></h2>
     <form id="fagenda" novalidate>
       <p class="frase"><label><span data-ag="nome"></span> <input id="anome" autocomplete="given-name" maxlength="40" placeholder="seu nome" aria-label="Seu nome"></label> <label><span data-ag="prefiro"></span> <select id="amod" aria-label="Como prefere a sessão"><option value="por vídeo">por vídeo</option><option value="presencial, em Fortaleza">em Fortaleza</option></select></label>, <label><select id="aper" aria-label="Período"><option>de manhã</option><option>à tarde</option><option selected>à noite</option></select></label>.</p>
