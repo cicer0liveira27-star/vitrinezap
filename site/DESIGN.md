@@ -81,3 +81,11 @@ Navbar em pílula centralizada no topo. Capa da página principal em 2 colunas: 
 - WebGL renderizado em meia resolução, limitado a 30 fps, pausado fora da tela.
 - Iframes dos modelos só ganham `src` quando aparecem; os da capa só depois do `load`.
 - Imagens com `loading="lazy"`.
+
+## Página inicial (24/12/2026)
+
+- Uma ação principal em toda a página: **Quero meu site** (`/comecar/`). O resto é link sublinhado.
+- Ordem: capa com os três sites reais, "Qual é o seu negócio?", como funciona, avaliações, preços, dúvidas, contato.
+- "Qual é o seu negócio?" junta nicho, exemplo, plano e preço num toque só. Os dados ficam em `TIPOS`, no `index.html`; plano e mensalidade precisam bater com `P`.
+- As telas dos celulares são gravações em `assets/telas/` (mp4 sem som e capa em webp). O vídeo só baixa quando o celular aparece na tela, e com movimento reduzido fica só a capa.
+- Mudou o site de uma cliente? A gravação não muda sozinha: grave de novo.

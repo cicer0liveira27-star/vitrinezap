@@ -122,7 +122,7 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
       ['A cliente escolhe o profissional?','opcao',['Sim','Tanto faz']],
       ['Vende produtos no balcão?','opcao',['Sim','Não']],
       ['Dias e horários de atendimento','linha','Ex.: Ter a Sáb, 9h às 19h']]},
-    nail:{nome:'Nail designer',modelo:['Studio para nail designer','/modelos/nail-rose/'],p:[
+    nail:{nome:'Nail designer',modelo:['Unhas e beleza','/modelos/lume-unhas/'],p:[
       ['Técnicas e preços','texto','Ex.: alongamento em gel R$ 150, manutenção R$ 90'],
       ['Atende sozinha ou com equipe?','opcao',['Sozinha','Com equipe']],
       ['A manutenção é a cada quantos dias?','opcao',['15 dias','21 dias','Varia']],
@@ -146,6 +146,12 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
       ['Convênios aceitos','linha','Ex.: Unimed, Bradesco Saúde ou "só particular"'],
       ['Quer mostrar preços no site?','opcao',['Sim','Não, só "agende"']],
       ['Tem mais de uma unidade?','opcao',['Não','Sim']]]},
+    servicos:{nome:'Pet e serviços',modelo:['Pet e serviços','/modelos/tutu-banho-tosa/'],p:[
+      ['O que você faz e quanto cobra','texto','Ex.: banho R$ 50, banho e tosa R$ 85'],
+      ['Onde atende','opcao',['No meu espaço','Vou até o cliente','Os dois']],
+      ['O cliente marca horário?','opcao',['Sim','Por ordem de chegada','Peço orçamento antes']],
+      ['Quantas pessoas atendem','opcao',['Só eu','2 ou 3','4 ou mais']],
+      ['Dias e horários de atendimento','linha','Ex.: Seg a Sáb, 8h às 18h']]},
     loja:{nome:'Loja ou comércio',modelo:['Boutique','/modelos/atelie-mare/'],p:[
       ['O que você vende','texto','Ex.: moda feminina, acessórios, doces, lingerie'],
       ['Quantos produtos quer no site no começo','opcao',['Até 15','15 a 40','Mais de 40']],
@@ -153,7 +159,7 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
       ['Os produtos mudam toda semana?','opcao',['Sim','Não, quase sempre os mesmos']],
       ['Vende produto só para maiores de 18?','opcao',['Sim','Não']]]}
   };
-  var ordem=['salao','nail','cilios','psicologia','clinica','loja'];
+  var ordem=['salao','nail','cilios','psicologia','clinica','servicos','loja'];
   var q=new URLSearchParams(location.search).get('n');
   var atual=RAMOS[q]?q:'salao';
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -185,7 +191,7 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
     var form=e.target, nome=form.querySelector('[name="Nome do negócio"]');
     if(!nome.value.trim()){document.getElementById('erro').textContent='Escreva o nome do negócio para continuar.';nome.focus();return}
     document.getElementById('erro').textContent='';
-    var linhas=['Oi! Vim pelo link da bio. Meu ramo: '+RAMOS[atual].nome+'.',''];
+    var linhas=['Oi! Vim pelo site da Vitrinezap. Meu ramo: '+RAMOS[atual].nome+'.',''];
     var add=function(r,v){v=(v||'').trim();if(v)linhas.push('*'+r+':* '+v)};
     form.querySelectorAll('input[name]:not([type=radio]):not([type=checkbox]),textarea,.opcoes').forEach(function(c){
       if(c.classList.contains('opcoes'))add(c.dataset.nome,[].map.call(c.querySelectorAll('input:checked'),function(i){return i.value}).join(', '));

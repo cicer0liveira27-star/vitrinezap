@@ -168,3 +168,8 @@ Páginas próprias em `site/clientes/ejemodafitness/` e `site/clientes/eje-bio/`
 - A bio lê a mesma API da loja: peças, preços, horário, endereço e WhatsApp saem do painel. Não há mais dado para editar em `eje-bio.json`.
 - Tocar em uma peça na bio abre a loja nela (`#nome-da-peca`).
 - O bloco `dados` dentro de cada página é só reserva, para quando a API não responder.
+
+## Modelos novos (24/12/2026)
+
+`lume-unhas`, `casa-amora`, `solar-semijoias` e `tutu-banho-tosa` não passam pelo `gerar.py`: são páginas próprias em `site/modelos/<apelido>/index.html`.
+Fotos, fontes e o que têm em comum ficam em `site/modelos/_novos/`. Fotos: Pexels e Unsplash. O número do WhatsApp está em `_novos/base.js`.

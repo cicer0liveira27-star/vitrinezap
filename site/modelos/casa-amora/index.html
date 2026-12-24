@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Amora | Bolos por encomenda</title>
+<meta name="description" content="Modelo de site para confeitaria: escolha o bolo, o tamanho e o recheio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7D9D6">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/modelos/_novos/base.css">
+<style>
+:root{--vinho:#5B1226;--rosa:#F7D9D6;--amora:#A3193F;--creme:#FFF6F1}
+body{background:var(--rosa);color:var(--vinho);font:400 17px/1.5 Karla,sans-serif}
+header{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:var(--rosa)}
+.logo{font:400 23px/1 "Young Serif",serif;letter-spacing:-.02em}
+.cesta{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.cesta b{min-width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--amora);color:#fff;font-size:15px}
+.cesta.pula b{animation:pula .6s cubic-bezier(.3,1.7,.5,1)}@keyframes pula{0%{transform:scale(1)}40%{transform:scale(1.6)}}
+.capa{position:relative;text-align:center;padding:8px 22px 0}
+h1{font:400 clamp(45px,12.6vw,92px)/.95 "Young Serif",serif;letter-spacing:-.045em;max-width:10ch;margin:0 auto}
+.prato{position:relative;width:min(88vw,430px);aspect-ratio:1;margin:22px auto 0}
+.renda{position:absolute;inset:0;animation:gira 46s linear infinite;fill:var(--creme)}@keyframes gira{to{transform:rotate(360deg)}}
+.prato .f{position:absolute;inset:9%;border-radius:50%;overflow:hidden}
+.prato .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;opacity:0;transform:scale(1.25) rotate(8deg);transition:opacity .6s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.prato .f img.on{opacity:1;transform:scale(1.02)}
+.preco{position:absolute;right:0;bottom:3%;width:112px;height:112px;border-radius:50%;background:var(--amora);color:#fff;display:grid;place-content:center;text-align:center;font-size:14px;line-height:1.15;transform:rotate(-8deg)}.preco b{display:block;font:400 28px/1.05 "Young Serif",serif}
+.conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.conf i{position:absolute;top:-20px;width:5px;height:17px;border-radius:5px;background:var(--k);animation:cai var(--d) linear var(--a) infinite}@keyframes cai{to{transform:translateY(780px) rotate(520deg)}}
+.nomes{display:flex;justify-content:center;gap:4px;margin-top:16px;flex-wrap:wrap}
+.nomes button{min-height:46px;padding:0 15px;border-radius:99px;font-weight:600;font-size:16px;transition:background .35s,color .35s}.nomes [aria-pressed=true]{background:var(--vinho);color:#fff}
+.monta{margin-top:34px;padding:42px 0 50px;background:var(--creme);border-radius:44px 44px 0 0}
+h2{font:400 36px/1 "Young Serif",serif;letter-spacing:-.035em}
+.p{margin:26px 0 10px;font-weight:600;font-size:17px}
+.fatias{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fatias button{padding:14px 6px 13px;border-radius:22px;background:var(--rosa);font-size:15px;line-height:1.25;transition:background .35s,color .35s,transform .4s}.fatias svg{display:block;margin:0 auto 8px;fill:var(--amora);transition:fill .35s}.fatias b{display:block;font:400 20px/1.15 "Young Serif",serif}
+.fatias [aria-pressed=true]{background:var(--amora);color:#fff;transform:translateY(-4px)}.fatias [aria-pressed=true] svg{fill:#fff}
+.rec{display:flex;flex-wrap:wrap;gap:8px}.rec button{min-height:46px;padding:0 17px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #5b122640;font-weight:550}.rec [aria-pressed=true]{background:var(--vinho);color:#fff}
+.add{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:62px;margin-top:28px;padding:0 24px;border-radius:99px;background:var(--amora);color:#fff;font-weight:650;font-size:18px}.add b{font:400 23px/1 "Young Serif",serif}
+.barra{position:fixed;left:14px;right:14px;bottom:14px;z-index:10;max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center;min-height:62px;padding:0 24px;border-radius:99px;background:var(--vinho);color:#fff;font-weight:650;transform:translateY(140%);transition:transform .6s cubic-bezier(.3,1.3,.5,1);visibility:hidden}.barra.on{transform:none;visibility:visible}
+.aviso{margin-top:16px;font-size:15.5px;opacity:.85}.cred{background:var(--creme)}
+@media(min-width:860px){.capa{display:grid;grid-template-columns:1fr 1fr;text-align:left;align-items:center;max-width:1060px;margin:auto;gap:0 40px}h1{margin:0}.prato{grid-row:1/3;grid-column:2}.nomes{justify-content:flex-start;align-self:start;margin-left:-14px}h1{align-self:end}.monta .cx{max-width:620px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">Casa Amora</a><a class="cesta" id="cesta" href="#monta">Encomenda <b id="n">0</b></a></header>
+<section class="capa">
+  <h1>Bolo bom pede festa.</h1>
+  <div class="prato"><svg class="renda" viewBox="0 0 400 400" id="renda" aria-hidden="true"></svg><div class="f" id="f"></div><div class="preco"><span>a partir de</span><b id="de"></b></div><div class="conf" id="conf" aria-hidden="true"></div></div>
+  <div class="nomes" id="nomes" role="group" aria-label="Escolha o bolo"></div>
+</section>
+<section class="monta" id="monta"><div class="cx">
+  <h2>Monte o seu</h2>
+  <p class="p">Para quantas pessoas?</p><div class="fatias" id="tam"></div>
+  <p class="p">Qual recheio?</p><div class="rec" id="rec"></div>
+  <button class="add" id="add" type="button"><span>Pôr na encomenda</span><b id="tot"></b></button>
+  <p class="aviso">Peça com 2 dias de antecedência. Entrega ou retirada, você combina no WhatsApp.</p>
+</div></section>
+<a class="barra" id="barra" target="_blank" rel="noopener"><span id="bt"></span><span>Enviar pedido</span></a>
+<footer class="cred"></footer>
+<script src="/modelos/_novos/base.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},B=[['bolo-rosa','Pérola rosa',140],['bolo-morango','Morango',95],['mesa-doces','Mesa de doces',320]],T=[['10 fatias',1,16],['20 fatias',1.7,22],['40 fatias',3,28]],R=['Ninho','Brigadeiro','Doce de leite','Frutas vermelhas'],b=0,t=0,r=0,cesta=[];
+  var g='';for(var i=0;i<20;i++){var a=i/20*Math.PI*2;g+='<circle cx="'+(200+170*Math.cos(a)).toFixed(1)+'" cy="'+(200+170*Math.sin(a)).toFixed(1)+'" r="29"/>'}$('renda').innerHTML=g+'<circle cx="200" cy="200" r="172"/>';
+  $('conf').innerHTML=Array.from({length:16},function(_,i){return '<i style="left:'+(i*61%97)+'%;--k:'+['#A3193F','#fff','#E9A23B','#F08CA0'][i%4]+';--d:'+(6+i%5)+'s;--a:-'+(i*1.3).toFixed(1)+'s"></i>'}).join('');
+  $('f').innerHTML=B.map(function(x,i){return '<img src="/modelos/_novos/fotos/'+x[0]+'.webp" alt="'+x[1]+'" class="'+(i?'':'on')+'">'}).join('');
+  $('nomes').innerHTML=B.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+!i+'">'+x[1]+'</button>'}).join('');
+  $('tam').innerHTML=T.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+!i+'"><svg width="'+x[2]*2+'" height="40" viewBox="0 0 48 40" preserveAspectRatio="xMidYMax meet"><path d="M4 18h40v16a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M4 15a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7z" opacity=".6"/><circle cx="24" cy="5" r="3.5"/></svg><b>'+x[0].split(' ')[0]+'</b>fatias</button>'}).join('');
+  $('rec').innerHTML=R.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+!i+'">'+x+'</button>'}).join('');
+  var v=function(){return B[b][2]*T[t][1]};
+  function pinta(){[].forEach.call($('f').children,function(x,i){x.classList.toggle('on',i===b)});$('de').textContent='R$ '+B[b][2];$('tot').textContent='R$ '+Math.round(v())}
+  N.um($('nomes'),'button',function(x){b=+x.dataset.i;pinta()});N.um($('tam'),'button',function(x){t=+x.dataset.i;pinta()});N.um($('rec'),'button',function(x){r=+x.dataset.i});
+  $('add').onclick=function(){cesta.push([B[b][1]+', '+T[t][0]+', '+R[r],Math.round(v())]);var s=cesta.reduce(function(a,c){return a+c[1]},0);$('n').textContent=cesta.length;$('cesta').classList.remove('pula');void $('cesta').offsetWidth;$('cesta').classList.add('pula');
+    $('bt').textContent=cesta.length+(cesta.length>1?' itens':' item')+', R$ '+s;$('barra').classList.add('on');$('barra').href=N.zap('Oi! Quero encomendar na Casa Amora:\n'+cesta.map(function(c){return '1x '+c[0]+' (R$ '+c[1]+')'}).join('\n')+'\nTotal: R$ '+s)};
+  pinta();
+})();
+</script>
+</body>
+</html>

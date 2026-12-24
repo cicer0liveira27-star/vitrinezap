@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar Semijoias</title>
+<meta name="description" content="Modelo de site para semijoias: catálogo com sacola e pedido no WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E9E6E1">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/modelos/_novos/base.css">
+<style>
+:root{--tinta:#23262B;--pedra:#E9E6E1;--ouro:#A9742B;--luz:#F6F4F0}
+body{background:var(--pedra);color:var(--tinta);font:400 17px/1.5 Jost,sans-serif}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;color:#fff;transition:color .4s,background .4s}
+header.b{color:var(--tinta);background:#E9E6E1f2}
+.logo{font:400 30px/1 Italiana,serif;letter-spacing:.02em}.sac{min-height:44px;display:flex;align-items:center;gap:7px}.sac b{font-weight:500;min-width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#D9A860;color:#23262B;font-size:14px}
+.capa{position:relative;height:100svh;min-height:660px;max-height:900px;overflow:hidden;color:#fff;isolation:isolate;background:#4a474b}
+.capa img{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:58% 60%;z-index:-2;animation:perto 16s ease-in-out infinite alternate}@keyframes perto{to{transform:scale(1.09) translate(-1.5%,-2%)}}
+.raio{position:absolute;inset:-30%;z-index:-1;mix-blend-mode:soft-light;background:linear-gradient(112deg,transparent 42%,#FFE9C2 49%,#fff 51%,transparent 60%);animation:raio 9s ease-in-out infinite}@keyframes raio{0%{transform:translateX(-45%)}60%,100%{transform:translateX(50%)}}
+.capa h1{position:absolute;left:22px;top:96px;font:400 clamp(58px,17vw,128px)/.88 Italiana,serif;letter-spacing:-.02em}
+.ver{position:absolute;left:22px;right:22px;bottom:26px;display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 24px;background:var(--luz);color:var(--tinta);border-radius:2px;font-weight:500;font-size:18px}
+.fio{position:relative;padding:40px 0 30px}
+.fio svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fio path{fill:none;stroke:var(--ouro);stroke-width:2.6;stroke-dasharray:1 7;stroke-linecap:round;pathLength:1}
+.pc{position:relative;width:74%;margin:0 0 46px}.pc:nth-of-type(even){margin-left:26%}
+.pc .q{overflow:hidden;border-radius:200px 200px 2px 2px;aspect-ratio:4/5}.pc:nth-of-type(even) .q{border-radius:2px 2px 200px 200px}
+.pc img{width:100%;height:100%;object-fit:cover;animation:olha linear both;animation-timeline:view()}@keyframes olha{from{transform:scale(1.25)}to{transform:scale(1)}}
+.pc .i{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.pc h2{font:400 28px/1 Italiana,serif}.pc p{font-size:17px;margin-top:4px}
+.mais{flex:none;width:54px;height:54px;border-radius:50%;background:var(--tinta);color:#fff;font-size:26px;font-weight:300;line-height:1;transition:background .3s,transform .5s cubic-bezier(.3,1.6,.5,1)}.mais.ok{background:var(--ouro);transform:rotate(360deg);font-size:20px}
+.barra{position:fixed;left:14px;right:14px;bottom:14px;z-index:10;max-width:520px;margin:auto;display:flex;justify-content:space-between;align-items:center;min-height:62px;padding:0 24px;border-radius:2px;background:var(--tinta);color:#fff;font-weight:500;font-size:18px;transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.9,.2,1);visibility:hidden}.barra.on{transform:none;visibility:visible}
+@media(min-width:860px){.fio .cx{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.pc,.pc:nth-of-type(even){width:auto;margin:0}.pc:nth-of-type(even){margin-top:70px}.fio svg{display:none}.ver{right:auto;width:360px}.capa img{object-position:50% 68%}}
+</style>
+</head>
+<body>
+<header id="topo"><a class="logo" href="#">Solar</a><a class="sac" href="#pecas">Sacola <b id="n">0</b></a></header>
+<section class="capa"><img src="/modelos/_novos/fotos/argola.webp" alt="Par de argolas douradas torcidas sobre pedras claras"><div class="raio"></div><h1>Ouro de<br>todo dia</h1><a class="ver" href="#pecas"><span>Ver as peças</span><span>a partir de R$ 59</span></a></section>
+<main class="fio" id="pecas"><svg id="svg" aria-hidden="true"><path id="fio"/></svg><div class="cx" id="lista"></div></main>
+<a class="barra" id="barra" target="_blank" rel="noopener"><span id="bt"></span><span>Fechar no WhatsApp</span></a>
+<footer class="cred"></footer>
+<script src="/modelos/_novos/base.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},P=[['colar','Colar Areia',89.9],['lua','Colar Lua',119.9],['pulseira','Pulseira Elos',84.9],['argola','Argola Corda',59.9]],s=[];
+  $('lista').innerHTML=P.map(function(p,i){return '<article class="pc"><div class="q"><img src="/modelos/_novos/fotos/'+p[0]+'.webp" alt="'+p[1]+'" loading="lazy"></div><div class="i"><div><h2>'+p[1]+'</h2><p>'+N.brl(p[2])+'</p></div><button class="mais" type="button" data-i="'+i+'" aria-label="Pôr '+p[1]+' na sacola">+</button></div></article>'}).join('');
+  $('lista').onclick=function(e){var b=e.target.closest('.mais');if(!b)return;var p=P[+b.dataset.i];s.push(p);b.classList.add('ok');b.textContent='✓';$('n').textContent=s.length;var t=s.reduce(function(a,c){return a+c[2]},0);$('bt').textContent=N.brl(t);$('barra').classList.add('on');$('barra').href=N.zap('Oi! Quero na Solar:\n'+s.map(function(c){return '1x '+c[1]+' ('+N.brl(c[2])+')'}).join('\n')+'\nTotal: '+N.brl(t))};
+  // a corrente passa por trás das peças e vai se formando com a rolagem
+  var L=0,fio=$('fio'),H=0;
+  function mede(){var W=innerWidth;H=$('pecas').offsetHeight;var d='M'+W*.86+' 0',c=$('lista').children;for(var i=0;i<c.length;i++){var y=c[i].offsetTop+c[i].offsetHeight*.45,x=i%2?W*.1:W*.9;d+=' S'+x+' '+(y-150)+' '+x+' '+y}fio.setAttribute('d',d);L=fio.getTotalLength();rola()}
+  function rola(){$('topo').classList.toggle('b',scrollY>innerHeight*.86);var r=$('pecas').getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight*.8-r.top)/H));fio.style.clipPath='inset(-10px -10px '+(100-k*100)+'% -10px)'}
+  addEventListener('scroll',rola,{passive:true});addEventListener('resize',mede);addEventListener('load',mede);mede();
+})();
+</script>
+</body>
+</html>

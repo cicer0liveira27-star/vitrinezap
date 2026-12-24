@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutu Banho e Tosa</title>
+<meta name="description" content="Modelo de site para pet shop: escolha o tipo de pelo, o serviço e o dia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E3B756">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/modelos/_novos/base.css">
+<style>
+:root{--sol:#E3B756;--azul:#17498F;--ceu:#CFE5F7;--leite:#FFFDF6}
+body{background:var(--sol);color:var(--azul);font:450 18px/1.45 Fredoka,sans-serif}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:16px 22px}.logo{font-size:31px;font-weight:700;letter-spacing:-.04em}.logo i{display:inline-block;animation:abana 1.6s ease-in-out infinite;transform-origin:20% 90%;font-style:normal}@keyframes abana{50%{transform:rotate(14deg)}}
+header a:last-child{min-height:44px;display:flex;align-items:center;font-weight:550}
+.capa{position:relative;overflow:hidden;height:calc(100svh - 0px);min-height:690px;max-height:880px;margin-top:-76px;padding-top:92px;isolation:isolate}
+.capa h1{padding:0 22px;font-size:clamp(57px,16.6vw,120px);font-weight:700;line-height:.86;letter-spacing:-.055em}
+.cao{position:absolute;left:50%;bottom:-6px;width:min(118vw,600px);max-width:none;transform:translateX(-50%);z-index:-1;-webkit-mask:radial-gradient(56% 62% at 47% 58%,#000 70%,transparent),linear-gradient(transparent,#000 24%);-webkit-mask-composite:source-in;mask:radial-gradient(56% 62% at 47% 58%,#000 70%,transparent),linear-gradient(transparent,#000 24%);mask-composite:intersect;animation:olha 6s ease-in-out infinite;transform-origin:50% 100%}@keyframes olha{0%,100%{transform:translateX(-50%) rotate(-1.2deg)}50%{transform:translateX(-50%) rotate(1.6deg)}}
+.bol{position:absolute;bottom:-90px;width:var(--t);height:var(--t);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 7%,#ffffff50 9% 20%,#ffffff1c 46%,#ffffff66 70%,#ffffff2e);box-shadow:inset 0 0 0 1.5px #ffffff90;animation:sobe var(--d) linear var(--a) infinite}@keyframes sobe{0%{transform:translate(0,0)}25%{transform:translate(16px,-250px)}50%{transform:translate(-12px,-500px)}75%{transform:translate(14px,-740px)}100%{transform:translate(0,-1000px)}}
+.bt{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:24px;background:var(--azul);color:#fff;font-weight:600;font-size:20px;box-shadow:0 6px 0 #0D2F61;transition:transform .15s,box-shadow .15s}.bt:active{transform:translateY(5px);box-shadow:0 1px 0 #0D2F61}
+.capa .bt{position:absolute;left:18px;right:18px;bottom:24px}
+.monta{position:relative;background:var(--leite);padding:50px 0 44px}
+.onda{position:absolute;left:0;top:-21px;width:200%;height:22px;background:radial-gradient(circle at 22px 26px,var(--leite) 25px,transparent 26px) 0 0/44px 22px repeat-x;animation:onda 5s linear infinite}@keyframes onda{to{transform:translateX(-88px)}}
+h2{font-size:38px;line-height:.98;font-weight:650;letter-spacing:-.04em}
+.porte{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;align-items:end}
+.porte button{position:relative;overflow:hidden;border-radius:26px;background:var(--ceu);height:var(--h);padding:0 0 11px;display:flex;align-items:flex-end;justify-content:center;font-weight:600;color:#fff;transition:height .5s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
+.porte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.porte button:nth-child(3) img{object-position:82% 50%}.porte button::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0D2F61d0)}.porte span{position:relative;z-index:1}
+.porte [aria-pressed=true]{box-shadow:0 0 0 5px var(--azul)}
+.srv{margin-top:22px;display:grid;gap:10px}
+.srv button{display:flex;justify-content:space-between;align-items:center;min-height:66px;padding:0 20px;border-radius:24px;background:var(--ceu);font-weight:550;font-size:19px;text-align:left;transition:background .3s,color .3s}.srv [aria-pressed=true]{background:var(--sol)}
+.srv b{font-weight:650}.dias{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:24px 0}.dias button{min-height:68px;border-radius:20px;background:var(--ceu);line-height:1.1;font-size:15px}.dias b{display:block;font-size:24px;font-weight:650}.dias [aria-pressed=true]{background:var(--azul);color:#fff}
+.cred{background:var(--leite)}
+@media(min-width:860px){.capa h1{padding-left:max(22px,calc(50% - 508px));max-width:none}.capa .cao{left:68%}.capa .bt{left:max(22px,calc(50% - 508px));right:auto;width:360px}.monta .cx{max-width:620px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">tut<i>u</i></a><a href="#monta">Marcar banho</a></header>
+<section class="capa"><h1>Volta cheiroso.</h1><img class="cao" src="/modelos/_novos/fotos/cao-pijama.webp" alt="Cachorrinho de pijama azul com bananas"><div id="bol" aria-hidden="true"></div><a class="bt" href="#monta">Marcar banho</a></section>
+<main class="monta" id="monta"><div style="position:absolute;left:0;right:0;top:0;height:0"><div class="onda"></div></div><div class="cx">
+  <h2>Como é o pelo dele?</h2><div class="porte" id="porte"></div>
+  <div class="srv" id="srv"></div><div class="dias" id="dias"></div>
+  <a class="bt" id="ir" target="_blank" rel="noopener"></a>
+</div></main>
+<footer class="cred"></footer>
+<script src="/modelos/_novos/base.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},T=[['Curto','corgi',50,128],['Médio','cao-pijama',65,154],['Longo','cao-corre',80,182]],S=[['Banho',0],['Banho e tosa',35],['Banho, tosa e táxi dog',55]],p=0,s=0,D=N.dias(5),d=0;
+  $('bol').innerHTML=[[9,58,9,0],[78,36,7,-2],[62,74,11,-5],[28,30,8,-6],[88,50,10,-8],[42,42,12,-3],[16,26,7,-4.5]].map(function(b){return '<i class="bol" style="left:'+b[0]+'%;--t:'+b[1]+'px;--d:'+b[2]+'s;--a:'+b[3]+'s"></i>'}).join('');
+  $('porte').innerHTML=T.map(function(t,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+!i+'" style="--h:'+t[3]+'px"><img src="/modelos/_novos/fotos/'+t[1]+'.webp" alt=""><span>'+t[0]+'</span></button>'}).join('');
+  $('dias').innerHTML=D.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+!i+'">'+x.s+'<b>'+x.n+'</b></button>'}).join('');
+  function pinta(){$('srv').innerHTML=S.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===s)+'"><span>'+x[0]+'</span><b>R$ '+(T[p][2]+x[1])+'</b></button>'}).join('');var v=T[p][2]+S[s][1];$('ir').textContent='Marcar por R$ '+v;$('ir').href=N.zap('Oi! Quero marcar no Tutu: '+S[s][0]+', pelo '+T[p][0].toLowerCase()+', '+D[d].s+' '+D[d].n+'. R$ '+v+'.')}
+  N.um($('porte'),'button',function(b){p=+b.dataset.i;pinta()});N.um($('dias'),'button',function(b){d=+b.dataset.i;pinta()});$('srv').onclick=function(e){var b=e.target.closest('button');if(b){s=+b.dataset.i;pinta();$('srv').children[s].focus({preventScroll:true})}};
+  pinta();
+})();
+</script>
+</body>
+</html>
