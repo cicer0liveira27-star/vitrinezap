@@ -157,6 +157,7 @@ Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereç
 
 Páginas próprias em `site/clientes/ejemodafitness/` e `site/clientes/eje-bio/`. Não gere de novo com `gerar.py`: apagaria o layout.
 
+- Endereços curtos: `/ejemodafitness/` e `/eje-bio/` (regras no `vercel.json` e lista `ABERTO` do `middleware.js`). Os com `/clientes/` seguem valendo.
 - `ejemodafitness/marca.css` é a base das duas (cores, letra Jost, degradê, logo com fotos). Mudou ali, muda na loja e na bio. As cores não vêm mais do painel.
 - A abertura usa duas peças com modelo (lista `FOCO` em `index.html`). Se elas saírem do painel, entram as duas primeiras com foto.
 - A bio lê a mesma API da loja: peças, preços, horário, endereço e WhatsApp saem do painel. Não há mais dado para editar em `eje-bio.json`.

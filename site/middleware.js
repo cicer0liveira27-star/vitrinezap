@@ -8,7 +8,7 @@ const DOMINIOS = [[/^(www\.)?psithayanycosta\./, '/clientes/thayanycosta'], [/^(
 // ABERTO: caminhos que continuam no ar. O resto responde "Página indisponível" (404).
 // Para liberar tudo de novo, troque LIBERADO para true, faça commit, push e publique.
 const LIBERADO = false;
-const ABERTO = ['/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/clientes/anaraquel/', '/clientes/ejemodafitness/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
+const ABERTO = ['/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
 const FORA_API = []; // dados que saem do ar também pela API
 
 export const config = { matcher: '/:caminho*' };

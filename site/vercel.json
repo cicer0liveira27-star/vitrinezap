@@ -46,6 +46,22 @@
       "destination": "/clientes/thayanycosta/:caminho"
     },
     {
+      "source": "/ejemodafitness/",
+      "destination": "/clientes/ejemodafitness"
+    },
+    {
+      "source": "/ejemodafitness/:caminho*",
+      "destination": "/clientes/ejemodafitness/:caminho*"
+    },
+    {
+      "source": "/eje-bio/",
+      "destination": "/clientes/eje-bio"
+    },
+    {
+      "source": "/eje-bio/:caminho*",
+      "destination": "/clientes/eje-bio/:caminho*"
+    },
+    {
       "source": "/anaraquel/",
       "destination": "/clientes/anaraquel"
     },
