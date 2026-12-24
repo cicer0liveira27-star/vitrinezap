@@ -14,11 +14,11 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--medio);box-
 @media(hover:hover){.bt:hover{background:#5A3A30}.bt-linha:hover{background:var(--manso);color:var(--tinta)}}
 /* porta de entrada */
 #porta{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;color:var(--tinta);overflow:auto;overflow-x:clip;background:#F3F2EE}
-#porta canvas{flex:none;display:block;margin:auto auto 0;width:min(100vw,640px);height:min(58dvh,560px);touch-action:pan-y;cursor:pointer;transition:height .7s var(--mola),margin .5s}
+#porta #fundo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#porta>*{position:relative}#planta{flex:none;display:block;margin:auto auto 0;width:min(100vw,640px);height:min(58dvh,560px);touch-action:pan-y;cursor:pointer;transition:height .7s var(--mola),margin .5s}
 #plantinha{margin:auto auto 26px}#plantinha svg{display:block;height:min(34dvh,300px);width:auto;color:var(--medio)}#porta.aberta #plantinha{margin:30px auto 26px}#porta.aberta #plantinha svg{height:120px}
 .capinha{text-align:center;margin:0 auto auto;padding:0 22px 26px;width:min(100%,460px)}.capinha b{display:block;font:400 clamp(2.8rem,12vw,4.2rem)/1 Newsreader,serif;letter-spacing:-.03em;white-space:nowrap}.capinha p{margin:12px auto 26px;max-width:19em}.capinha .bt{width:100%;min-height:62px;border-radius:31px;font-size:1.12rem;background:var(--medio);color:#fff}.capinha button.ln2{min-height:52px;margin-top:6px;font-weight:500}
-.js .capinha>*{animation:v-sobe 1s var(--mola) both}.js .capinha>:nth-child(2){animation-delay:.08s}.js .capinha>:nth-child(3){animation-delay:.2s}.js .capinha>:nth-child(4){animation-delay:.3s}
-#porta.aberta .capinha{display:none}#porta:not(.aberta) form{display:none}#porta.aberta canvas{height:min(30dvh,280px);margin:0 auto}
+.abrindo #porta>:not(#fundo){opacity:0}.abrindo .capinha>*{animation:none!important}.voando #planta{opacity:0}.js .capinha>*{animation:v-sobe 1s var(--mola) both}.js .capinha>:nth-child(2){animation-delay:.08s}.js .capinha>:nth-child(3){animation-delay:.2s}.js .capinha>:nth-child(4){animation-delay:.3s}
+#porta.aberta .capinha{display:none}#porta:not(.aberta) form{display:none}#porta.aberta #planta{height:min(30dvh,280px);margin:0 auto}
 #porta form{flex:1;width:100%;padding:34px max(24px,calc(50% - 200px)) 30px;background:var(--cartao);border-radius:34px 34px 0 0}.js #porta.aberta form>*{animation:v-sobe .8s var(--mola) both}#porta h1{text-align:center;font-size:2.7rem;margin-bottom:20px}
 #porta .pq{display:flex;justify-content:space-between;gap:16px;margin-top:14px}#porta .pq button,#porta .pq a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px}
 /* botão que vira barra de progresso e depois vira o painel */
@@ -83,12 +83,14 @@ h1.oi{font-size:2.6rem;margin-bottom:6px}h2{font-size:2.1rem;margin-bottom:8px}.
 
 
 /* símbolo da marca na entrada e barra de baixo no celular */
-#marcaporta{width:min(34vw,170px);margin:auto auto 26px;color:var(--medio);transition:width .6s var(--mola),margin .5s}#marcaporta .simb{display:block;width:100%;height:auto;--laco:#BE9276}#porta.aberta #marcaporta{width:70px;margin:36px auto 22px}
+#marcaporta{width:min(34vw,170px);margin:auto auto 26px;color:var(--medio);transition:width .6s var(--mola),margin .5s}#marcaporta .simb{display:block;width:100%;height:auto}#porta.aberta #marcaporta{width:70px;margin:36px auto 22px}
 .js #marcaporta{animation:v-sobe 1s var(--mola) both}
 #bpainel{display:none}@media(max-width:959px){#bpainel:not([hidden]){display:flex}#cred{padding-bottom:150px}#salva{left:12px;right:12px;width:auto;bottom:calc(86px + env(safe-area-inset-bottom));min-height:58px;padding-bottom:0;border-radius:29px;transform:translateY(60px);opacity:0;transition:transform .4s var(--mola),opacity .2s,visibility .3s}#salva.vis{opacity:1}}
+.nomel svg{display:block;width:min(62vw,260px);margin:0 auto 14px}
 </style></head>
 <body>
-<div id="porta"><canvas id="planta" aria-hidden="true"></canvas><div id="marcaporta" aria-hidden="true" hidden></div><div class="capinha"><b>Ana Moreno</b><p>Seu site e sua bio no mesmo lugar: fotos, textos, atendimento e materiais.</p><button class="bt bt-claro" id="vaientrar" type="button">Entrar</button><button class="ln2" id="vaicriar" type="button">Primeiro acesso</button></div><form novalidate><h1 id="ola">Oi, Ana</h1>
+<div id="entrada" aria-hidden="true"><canvas></canvas><div class="logo"></div><div class="nome"></div></div>
+<div id="porta"><canvas id="fundo" aria-hidden="true"></canvas><canvas id="planta" aria-hidden="true"></canvas><div id="marcaporta" aria-hidden="true" hidden></div><div class="capinha"><b class="nomel" aria-label="Ana Moreno, psicóloga"></b><p>Seu site e sua bio no mesmo lugar: fotos, textos, atendimento e materiais.</p><button class="bt bt-claro" id="vaientrar" type="button">Entrar</button><button class="ln2" id="vaicriar" type="button">Primeiro acesso</button></div><form novalidate><h1 id="ola">Oi, Ana</h1>
 <label id="lconv" hidden>Código de convite<input id="conv" autocomplete="off" autocapitalize="characters"></label>
 <label>E-mail<input id="email" type="email" autocomplete="username" inputmode="email"></label><label>Senha<input id="senha" type="password" autocomplete="current-password"></label>
 <button id="entrar" type="submit"><i></i><span>Entrar</span></button><p id="estado" role="status"></p><div class="pq" id="pq"><button type="button" id="troca">Primeiro acesso</button><a id="volta" href="../">Voltar ao site</a></div></form></div>
@@ -99,5 +101,5 @@ h1.oi{font-size:2.6rem;margin-bottom:6px}h2{font-size:2.1rem;margin-bottom:8px}.
 </div>
 <nav class="barra" id="bpainel" aria-label="Atalhos do painel" hidden></nav>
 <button class="bt" id="salva" type="button"></button>
-<script src="../comum.js"></script><script src="../cerebro3d.js"></script><script src="../dados.js"></script><script src="painel.js"></script>
+<script src="../comum.js"></script><script src="../logo3d.js"></script><script src="../dados.js"></script><script src="painel.js"></script>
 </body></html>
