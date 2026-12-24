@@ -38,6 +38,8 @@ async function resumo(a, base) {
     a,
     nome: (c && c.nome) || (d && d.nome) || a,
     site: SITE + '/clientes/' + a + '/',
+    // Logo do cadastro da loja; quem tem página própria (psicólogas) usa o ícone do site. Sem nenhuma, ficam as iniciais.
+    logo: !d ? '' : /^https:\/\//.test(d.logo || '') ? d.logo : '/clientes/' + a + '/' + (d.logo || 'fotos/icone.png'),
     produtos: d && d.produtos ? d.produtos.length : 0,
     atualizado: (d && d.atualizado) || null,
     whatsappLoja: (d && d.whatsapp) || '',
