@@ -40,6 +40,28 @@
         }
       ],
       "destination": "/clientes/thayanycosta/:caminho"
+    },
+    {
+      "source": "/anaraquel/",
+      "destination": "/clientes/anaraquel"
+    },
+    {
+      "source": "/anaraquel/:pagina(bio|painel)/",
+      "destination": "/clientes/anaraquel/:pagina"
+    },
+    {
+      "source": "/anaraquel/:caminho*",
+      "destination": "/clientes/anaraquel/:caminho*"
+    },
+    {
+      "source": "/:caminho((?!api/|clientes/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?psianaraquel\\..+"
+        }
+      ],
+      "destination": "/clientes/anaraquel/:caminho"
     }
   ],
   "redirects": [
@@ -96,6 +118,17 @@
         }
       ],
       "destination": "https://psithayanycosta.com.br/:pagina/",
+      "permanent": false
+    },
+    {
+      "source": "/:pagina(admin|comecar|modelos|propostas|pago)/:resto*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?psianaraquel\\..+"
+        }
+      ],
+      "destination": "/",
       "permanent": false
     }
   ]

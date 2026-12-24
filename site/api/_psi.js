@@ -30,11 +30,13 @@ export function limpaPsi(n, antigo) {
   let w = String(n.whatsapp || '').replace(/\D/g, '').slice(0, 15);
   if (w && w.length <= 11) w = '55' + w;
   d.whatsapp = w.length >= 12 ? w : antigo.whatsapp;
+  if ('whatsappLink' in n) { const w2 = link(n.whatsappLink); d.whatsappLink = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(w2) ? w2 : ''; } // link curto, para quem ainda não informou o número
+  if ('fotoTerapia' in n) d.fotoTerapia = foto(n.fotoTerapia);
   d.instagram = txt(n.instagram, 40).replace(/^@/, '').replace(/[^\w.]/g, '') || antigo.instagram;
   d.titulo1 = txt(n.titulo1, 40) || antigo.titulo1;
   d.titulo2 = txt(n.titulo2, 40) || antigo.titulo2;
   d.sub = txt(n.sub, 160);
-  d.foto = foto(n.foto) || antigo.foto;
+  d.foto = foto(n.foto) || (antigo.apelido === 'anaraquel' ? '' : antigo.foto); // no site da Ana Raquel, sem foto aparece o símbolo
   d.sobre = longo(n.sobre, 1200);
   for (const k of ['formacao', 'abordagem', 'publico', 'duracao', 'horarios', 'endereco']) d[k] = txt(n[k], 200);
   d.roda = linhas(n.roda, 10).map((x) => ({ foto: foto(x.foto), legenda: txt(x.legenda, 90) })).filter((x) => x.foto);

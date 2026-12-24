@@ -139,3 +139,16 @@ No dia da troca:
 
 Uma página só: `site/index.html` (visual da antiga bio). `/bio` leva para ela. Os preços ficam na lista `P` e os cupons em `CUPONS`,
 no script dessa página. Link com cupom: `/thay` (leva para `/?cupom=PSITHAY10#planos`). Se mudar preço, mude também `PLANOS` em `site/api/admin.js`.
+
+## Site de psicóloga (Ana Raquel Sousa)
+
+Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereço: vitrinezap-hub.vercel.app/anaraquel/. Mesma API e mesmo formato de dados da Thayany
+(`"tipo": "psi"`), com dois campos a mais: `whatsappLink` (link curto, usado enquanto não houver número) e `fotoTerapia`.
+
+- Marca: `site/clientes/anaraquel/fotos/icone.svg` e `avatar.svg`. Cores #6F4B3F, #EDDBC7, #E9E0D7. Letras Newsreader e Instrument Sans.
+- Navegação: barra de baixo (`T.barra` em `comum.js`, `.barra` em `estilo.css`), usada no site e no painel do celular.
+- `mensagens` são as frases em arco do site. `roda` são as fotos da abertura (3).
+- Fotos provisórias do Pexels: 6348136, 6968508, 7406086 e 33359322. Trocar pelas dela.
+- Está com `noindex`. O `modelos/dominio.py` tira quando o domínio entrar.
+- Domínio: `psianaraquel.com.br` já é reconhecido pelo site. Falta registrar e seguir os passos de "Domínio próprio".
+- Acesso ao painel: `python3 modelos/convite.py modelos/clientes/anaraquel.json`.

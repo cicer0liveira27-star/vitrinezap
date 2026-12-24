@@ -26,6 +26,7 @@ novo = f"https://{dom}/"
 for f in (pasta / "index.html", pasta / "bio" / "index.html", pasta / "comum.js"):
     t = f.read_text(encoding="utf-8")
     print(f"{f.relative_to(RAIZ)}: {t.count(velho)} endereço(s)")
+    t = t.replace('<meta name="robots" content="noindex">', '')  # no domínio próprio, o Google pode achar
     f.write_text(t.replace(velho, novo), encoding="utf-8")
 
 d["dominio"] = dom
