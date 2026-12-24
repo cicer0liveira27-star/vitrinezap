@@ -145,9 +145,9 @@ no script dessa página. Link com cupom: `/thay` (leva para `/?cupom=PSITHAY10#p
 Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereço: vitrinezap-hub.vercel.app/anaraquel/. Mesma API e mesmo formato de dados da Thayany
 (`"tipo": "psi"`), com dois campos a mais: `whatsappLink` (link curto, usado enquanto não houver número) e `fotoTerapia`.
 
-- Marca: `site/clientes/anaraquel/fotos/icone.svg` e `avatar.svg`. Cores #6F4B3F, #EDDBC7, #E9E0D7. Logo em Belleza. Site e bio com as letras dos posts dela: Newsreader, Hepta Slab e Pinyon Script (só a primeira letra da abertura). Arquivos em `marca/anaraquel/`.
+- Marca: `site/clientes/anaraquel/fotos/icone.svg` e `avatar.svg`. Cores #6F4B3F, #EDDBC7, #E9E0D7. Logo em Belleza. Site, bio e painel com duas letras: Newsreader nos títulos e Instrument Sans no resto. Arquivos em `marca/anaraquel/`.
 - Navegação: barra de baixo (`T.barra` em `comum.js`, `.barra` em `estilo.css`), usada no site e no painel do celular.
-- `mensagens` são as frases do site. A primeira foto de `roda` é a da abertura.
+- `mensagens` são frases opcionais (até 3) antes de "Você não precisa dar conta de tudo sozinha". A primeira foto de `roda` é a da abertura.
 - Fotos dela tiradas do Instagram (`ana.webp`, `ana-sobre.webp`): pedir as originais em alta. `veu.webp` é o fundo claro.
 - Está com `noindex`. O `modelos/dominio.py` tira quando o domínio entrar.
 - Domínio: `psianaraquel.com.br` já é reconhecido pelo site. Falta registrar e seguir os passos de "Domínio próprio".

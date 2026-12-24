@@ -5,35 +5,33 @@
 <meta name="color-scheme" content="only light"><meta name="theme-color" content="#F3F2EE"><link rel="icon" href="../fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../fotos/icone.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Ana Raquel Sousa, psicóloga"><meta property="og:description" content="Cuidar também é força."><meta property="og:image" content="https://vitrinezap-hub.vercel.app/anaraquel/fotos/capa.jpg">
 <link rel="stylesheet" href="../estilo.css">
-<link rel="preload" href="../fotos/ana.webp" as="image"><style>
-/* A foto dela se desfaz em luz, o nome fica à esquerda e tudo o que é botão é só um contorno fino, como nos posts. */
-:root{--texto:#523A30;--titulo:#50342A;--fio:rgba(111,75,63,.2);--chao:#F3F2EE}
-body{background:var(--chao) url(../fotos/veu.webp) 50% 0/max(100%,900px) 100vh no-repeat fixed;color:var(--texto);font:360 1rem/1.65 Hepta,Georgia,serif}
-main{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
-.cartaz{position:relative;isolation:isolate;padding:min(112vw,62svh,560px) 28px 0}
-.cartaz>img{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:min(128vw,72svh,650px);object-fit:cover;object-position:60% 12%;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
-.sem.cartaz{padding-top:120px}.sem.cartaz>img{display:none}
-.selo{position:absolute;top:calc(22px + env(safe-area-inset-top));left:28px;width:78px;color:var(--marrom)}.simb{display:block;width:100%;height:auto}
-h1{font:italic 300 clamp(3.2rem,16vw,4.4rem)/.95 Newsreader,serif;letter-spacing:-.035em;color:var(--titulo)}.crp{margin-top:10px;font-size:.9375rem}.ap{margin-top:18px;max-width:27em}
-.bts{display:grid;gap:10px;margin-top:26px}.bts a{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:56px;padding:10px 20px;border-radius:16px;text-decoration:none;color:var(--titulo);line-height:1.35;overflow-wrap:anywhere;border:1px solid rgba(111,75,63,.5);transition:background-color .3s}.bts small{font-size:.875rem}.bts a.um{min-height:62px;background:rgba(237,219,199,.55);font-weight:400}@media(hover:hover){.bts a:hover{background:rgba(237,219,199,.8)}}
-section{padding:60px 28px 0}h2{font:300 1.75rem/1.15 Newsreader,serif;letter-spacing:-.02em;color:var(--titulo)}
-#psi p{margin-top:12px;text-wrap:pretty}
-.par{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:18px}.par a{display:flex;flex-direction:column;padding:16px 0 10px;text-decoration:none;border-top:1px solid var(--fio)}.par a:nth-child(odd):last-child{grid-column:1/-1}
-.par b{font:italic 400 1.25rem/1.2 Newsreader,serif;color:var(--titulo)}.par span{margin:8px 0 10px;font-size:.9375rem;line-height:1.55}.par i{margin-top:auto;font-style:normal;font-size:.9375rem}
-.lk{color:var(--marrom);font-weight:400;text-decoration:underline;text-decoration-color:var(--onda);text-decoration-thickness:1px;text-underline-offset:6px}
-#lista a{display:block;padding:16px 0;border-top:1px solid var(--fio);text-decoration:none;font:400 1.3125rem/1.25 Newsreader,serif;color:var(--titulo)}#lista{margin-top:16px}
-.site{display:inline-flex;align-items:center;min-height:48px;margin:22px 28px 0;align-self:flex-start}
-footer{margin-top:64px;padding:26px 28px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:.9375rem}footer .cred{font-size:.85rem}footer>p{margin-bottom:12px}
+<link rel="preload" href="../fotos/ana-bio.webp" as="image"><style>
+/* Bio compacta: cabe quase toda em uma tela. Logo no claro, foto recortada, um texto só, botão e duas opções lado a lado. */
+:root{--texto:#523A30;--titulo:#50342A;--fio:rgba(111,75,63,.2)}
+body{background:#F3F2EE;color:var(--texto);font:400 1rem/1.55 Instrument,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../fotos/veu.webp) 50% 50%/cover}
+main{max-width:430px;min-height:100dvh;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 26px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.selo{width:112px;margin:0 auto;color:var(--marrom)}.simb{display:block;width:100%;height:auto}
+.foto{width:212px;height:216px;margin:10px auto 0;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.foto img{display:block;width:100%;height:auto}
+.foto.cheia{height:224px;width:180px;border-radius:90px 90px 0 0}.foto.cheia img{height:100%;object-fit:cover;object-position:50% 20%}
+h1{font:300 2.75rem/1 Newsreader,serif;letter-spacing:-.025em;color:var(--titulo);text-align:center;margin-top:2px}.crp{margin-top:6px;font-size:.9375rem;text-align:center}
+.ap,#psi p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4}.ap{margin-top:14px}
+.bts{display:grid;gap:8px;margin-top:16px}.bts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:8px 18px;border-radius:14px;text-align:center;text-decoration:none;color:var(--titulo);line-height:1.3;overflow-wrap:anywhere;border:1px solid rgba(111,75,63,.45);transition:background-color .3s}.bts small{font-size:.875rem}.bts a.um{min-height:58px;background:rgba(237,219,199,.6);font-size:1.0625rem}@media(hover:hover){.bts a:hover{background:rgba(237,219,199,.85)}}
+section{padding-top:22px}h2{font:400 1.25rem/1.2 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo)}#sserv h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#sserv.nome h2{position:static;width:auto;height:auto;clip-path:none}
+#psi p{margin-top:6px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:8px}h2+.par{margin-top:10px}#sserv:not(.nome) .par{margin-top:0}.par a{display:flex;flex-direction:column;padding:13px 15px 12px;border:1px solid rgba(111,75,63,.3);border-radius:14px;text-decoration:none;line-height:1.4;background:rgba(251,250,247,.5)}.par a:nth-child(odd):last-child{grid-column:1/-1}
+.par b{font:400 1.25rem/1.15 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo)}.par span{margin-top:5px;font-size:.9375rem}
+.links{margin-top:20px;border-top:1px solid var(--fio)}.links a{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--fio);font:400 1.25rem/1.2 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo);text-decoration:none}.links svg{width:20px;height:20px;stroke-width:1.3;color:#A9826D}.links:not(:has(a:not([hidden]))){display:none}
+footer{margin-top:auto;padding-top:20px;text-align:center;font-size:.875rem}footer>p{margin-bottom:4px}.cred{font-size:.8125rem!important}.cred a{min-height:34px!important}
 .pv{scrollbar-width:none}
-@media(min-width:900px){main{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:max-content;align-content:start}.cartaz{grid-row:1/span 9;position:sticky;top:0;height:100vh;padding:0 72px 56px;display:flex;flex-direction:column;justify-content:flex-end}.cartaz>img{height:78vh;object-position:60% 20%;-webkit-mask:linear-gradient(#000 50%,transparent),linear-gradient(90deg,#000 72%,transparent);mask:linear-gradient(#000 50%,transparent),linear-gradient(90deg,#000 72%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}.cartaz>div:last-child{max-width:460px}.selo{left:72px;top:40px;width:96px}section,.site{grid-column:2}section{padding:52px 88px 0 56px}section:first-of-type{padding-top:88px}.site{margin-left:56px}footer{grid-column:2}}
+@media(min-width:700px){main{padding-top:36px}}
 </style></head>
 <body><main>
-<header class="cartaz" id="cartaz"><img id="foto" alt=""><div class="selo" id="selo"></div><div><h1>Ana Raquel</h1><p class="crp">Psicóloga, CRP <span id="crp"></span></p><p class="ap" id="ap"></p><nav class="bts" id="bts" aria-label="Links"></nav></div></header>
+<header><div class="selo" id="selo"></div><div class="foto" id="moldura"><img id="foto" alt="Ana Raquel Sousa"></div><h1>Ana Raquel</h1><p class="crp">Psicóloga, CRP <span id="crp"></span></p><p class="ap" id="ap"></p><nav class="bts" id="bts" aria-label="Agendar"></nav></header>
 <section id="sserv"><h2 id="tserv"></h2><div class="par" id="serv"></div></section>
 <section id="psi"><h2 id="tpsi"></h2><p id="xpsi"></p></section>
-<section id="sler"><h2 id="tler"></h2><div id="lista"></div></section>
 <section id="sprod"><h2 id="tprod"></h2><div class="par" id="prod"></div></section>
-<a class="site lk" id="site"></a>
+<nav class="links" aria-label="Mais"><a id="ler"></a><a id="site"></a></nav>
 <footer><p>Em crise, ligue 188 (CVV) ou 192 (SAMU).</p><div id="cred"></div></footer>
 </main>
 <script src="../comum.js"></script><script src="../dados.js"></script>
@@ -42,17 +40,18 @@ footer{margin-top:64px;padding:26px 28px calc(28px + env(safe-area-inset-bottom)
 var SITE='../';
 function site(h){return SITE+(T.demo?'index.html?demo':'')+(h||'')}
 function bt(t,s,h,c){return '<a class="'+(c||'')+'" href="'+esc(h)+'" target="_blank" rel="noopener"><span>'+esc(t)+'</span>'+(s?'<small>'+esc(s)+'</small>':'')+'</a>'}
+$('#selo').innerHTML=T.simbolo(!/[?&]previa\b/.test(location.search));var seta=T.ic('sobe').replace('<svg','<svg style="rotate:90deg"');
 function desenha(){var B=D.bio||window.SEED.bio,f=T.url(B.foto)||T.url(D.foto),msg=B.mensagem||'Oi, Ana Raquel! Vim pelo link da sua bio e quero agendar uma conversa.',vivo=function(x){return x.ativo!==false&&x.nome};
  function poe(k,mostra,t){$('#'+k).hidden=!mostra;if(t)$(t[0]).textContent=t[1]}
- var im=$('#foto');if(f&&im.getAttribute('src')!==f)im.src=f;im.alt='Ana Raquel Sousa';$('#cartaz').classList.toggle('sem',!f);$('#selo').innerHTML=T.simbolo();$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';
+ var im=$('#foto'),m=$('#moldura');m.hidden=!f;if(f&&im.getAttribute('src')!==f)im.src=f;m.classList.toggle('cheia',!/ana-bio\.webp$/.test(f||''));$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';
  $('#bts').innerHTML=(B.botao?bt(B.botao,B.botaoSub,T.link(B.botaoLink)||T.wa(D,msg),'um'):'')+(B.botoes||[]).filter(function(x){return x.ativo!==false&&x.texto}).map(function(x){return bt(x.texto,x.sub,T.link(x.link)||T.wa(D,msg))}).join('');
  var sv=(D.servicos||[]).filter(vivo),pr=(D.produtos||[]).filter(function(x){return vivo(x)&&x.bio!==false}),h=(D.historias||[]).filter(function(x){return x.publicada!==false&&x.titulo}).slice(0,3);
- function par(n,s,a,l){return '<a href="'+esc(a)+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b>'+(s?'<span>'+esc(s)+'</span>':'')+'<i class="lk">'+esc(l)+'</i></a>'}
+ function par(n,s,a,l){return '<a href="'+esc(a)+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b>'+(s?'<span>'+esc(s)+'</span>':'')+'</a>'}
  poe('sserv',B.servicos!==false&&sv.length,['#tserv',B.tituloServicos||'Atendimento']);$('#serv').innerHTML=sv.map(function(x){return par(x.nome,x.texto,T.wa(D,'Oi, Ana Raquel! Vim pela sua bio e quero saber sobre: '+x.nome+'.'),'Saber mais')}).join('');
  poe('psi',B.psi!==false&&D.sobrePsicoterapia,['#tpsi',B.tituloPsi||'Sobre a psicoterapia']);$('#xpsi').textContent=D.sobrePsicoterapia||'';
- poe('sler',B.ler!==false&&h.length,['#tler',B.textoLer||'Para ler com calma']);$('#lista').innerHTML=h.map(function(x){return '<a href="'+esc(site('#h-'+x.id))+'">'+esc(x.titulo)+'</a>'}).join('');
+ $('#ler').hidden=B.ler===false||!h.length;$('#ler').href=site('#ler');$('#ler').innerHTML=esc(B.textoLer||'Para ler com calma')+seta;$('#sserv').classList.toggle('nome',!!B.tituloServicos);
  poe('sprod',B.produtos!==false&&pr.length,['#tprod',B.tituloProdutos||'Materiais']);$('#prod').innerHTML=pr.map(function(x){return par(x.nome,[x.resumo,x.preco].filter(Boolean).join(' '),T.link(x.link)||T.wa(D,'Oi, Ana Raquel! Vi na sua bio "'+x.nome+'" e quero saber mais.'),x.botao||'Quero este')}).join('');
- $('#site').hidden=B.site===false;$('#site').href=site();$('#site').textContent=B.textoSite||'Conhecer o site'}
+ $('#site').hidden=B.site===false;$('#site').href=site();$('#site').innerHTML=esc(B.textoSite||'Conhecer o site')+seta}
 desenha();
 /* prévia dentro do painel: mostra o que está sendo digitado, antes de salvar */
 if(/[?&]previa\b/.test(location.search)&&parent!==window){document.documentElement.classList.add('pv');addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.previa){D=e.data.previa;desenha();if(e.data.ir){var x=document.getElementById(e.data.ir);scrollTo({top:x&&!x.hidden?x.getBoundingClientRect().top+scrollY-16:0,behavior:T.calmo?'auto':'smooth'})}}});document.addEventListener('click',function(e){if(e.target.closest('a'))e.preventDefault()},true);return}

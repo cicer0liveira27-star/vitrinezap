@@ -1,8 +1,6 @@
 /* Ana Raquel Psicologia. Cores da prancha aprovada: principal #6F4B3F, secundária #EDDBC7, apoio #E9E0D7. Letras: Newsreader e Instrument Sans. */
 @font-face{font-family:Newsreader;font-weight:300 500;font-display:swap;src:url(fontes/newsreader.woff2) format("woff2")}
 @font-face{font-family:Newsreader;font-style:italic;font-weight:300 500;font-display:swap;src:url(fontes/newsreader-italico.woff2) format("woff2")}
-@font-face{font-family:Hepta;font-weight:300 500;font-display:swap;src:url(fontes/hepta.woff2) format("woff2")}
-@font-face{font-family:Pinyon;font-display:swap;src:url(fontes/pinyon.woff2) format("woff2")}
 @font-face{font-family:Instrument;font-weight:400 700;font-display:swap;src:url(fontes/instrument.woff2) format("woff2")}
 :root{--mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--marrom:#6F4B3F;--fundo:#5A3A30;--tinta:#2B1D18;--meio:#7D5F53;--creme:#EDDBC7;--apoio:#E9E0D7;--papel:#F8F7F2;--onda:#C9A489;
 --terra:var(--marrom);--casca:var(--fundo);--areia:var(--onda);--linho:var(--apoio);--sol:var(--papel);--doce:var(--creme);--barra:var(--apoio);--solta:cubic-bezier(.3,1.35,.5,1);--calma:cubic-bezier(.2,.8,.2,1);--lado:clamp(20px,5vw,72px)}
@@ -11,7 +9,7 @@ html{color-scheme:only light;scroll-behavior:smooth;scroll-padding-top:78px;-web
 body{font:400 17px/1.6 Instrument,system-ui,sans-serif;color:var(--tinta);background:var(--sol);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit}ul,ol{list-style:none;padding:0}[hidden]{display:none!important}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-weight:400;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-weight:400;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 h2{font-size:clamp(2.1rem,5vw,3.7rem)}h3{font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.2}
 :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:8px}.escuro :focus-visible{outline-color:var(--sol)}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -64,3 +62,8 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none}dialog::b
 .barra [aria-current] {background:var(--creme);color:var(--fundo)}.barra [aria-current] span{grid-template-columns:1fr;opacity:1;margin-left:8px}
 @media(hover:hover){.barra>:not([aria-current]):hover{background:var(--apoio)}}
 @media(max-width:380px){.barra>*{min-width:44px;padding:0 11px}}
+
+/* a logo se desenha uma vez, sem pressa */
+.desenha mask path{stroke-dasharray:101 200;stroke-dashoffset:101;animation:traco 1s cubic-bezier(.45,.05,.4,1) .2s forwards}.desenha mask .s2{animation-duration:1.7s;animation-delay:1.05s}.desenha mask .s3{animation-delay:2.4s}.desenha mask .s4{animation-delay:2.8s}
+.desenha .psi{clip-path:inset(100% 0 0 0);animation:psi 1.3s cubic-bezier(.3,.1,.2,1) .95s forwards}
+@keyframes traco{to{stroke-dashoffset:0}}@keyframes psi{to{clip-path:inset(-2% 0 0 0)}}

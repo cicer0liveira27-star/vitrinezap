@@ -10,29 +10,23 @@ window.SEED={
  "instagram": "anaraquelpsi",
  "titulo1": "Cuidar também",
  "titulo2": "é força",
- "sub": "Psicoterapia para mulheres, online e em Fortaleza. Um espaço para se escutar e decidir por você.",
+ "sub": "Psicoterapia para mulheres, online e em Fortaleza.",
  "foto": "fotos/ana-sobre.webp",
  "fotoTerapia": "",
- "sobre": "Sou Ana Raquel Sousa, psicóloga e pós-graduanda em Terapia Cognitivo-Comportamental (TCC). Atendo mulheres.\n\nO assunto que mais me move é a autonomia emocional: reconhecer o que você sente, entender de onde vem e escolher o que fazer com isso, sem depender da aprovação de todo mundo.\n\nNa terapia, a gente olha para situações reais da sua semana. O que você pensou, o que sentiu, o que fez. A partir daí, constrói outras formas de responder.",
- "formacao": "Psicóloga, pós-graduanda em Terapia Cognitivo-Comportamental",
- "abordagem": "Terapia Cognitivo-Comportamental (TCC)",
- "publico": "Mulheres",
+ "sobre": "Sou psicóloga e pós-graduanda em Terapia Cognitivo-Comportamental (TCC).\n\nAjudo mulheres a entender o que sentem e a decidir por si.",
+ "formacao": "",
+ "abordagem": "",
+ "publico": "",
  "duracao": "",
  "horarios": "",
- "endereco": "Fortaleza (CE). O endereço vai pelo WhatsApp",
+ "endereco": "",
  "roda": [
   {
    "foto": "fotos/ana.webp",
    "legenda": "Ana Raquel sorrindo de olhos fechados, com um blazer branco"
   }
  ],
- "mensagens": [
-  "A mensagem que você releu cinco vezes antes de mandar.",
-  "O “sim” que saiu quando era “não”.",
-  "A sensação de que todo mundo já se resolveu, menos você.",
-  "O domingo à noite que já parece segunda.",
-  "A conversa que você só teve na sua cabeça."
- ],
+ "mensagens": [],
  "historias": [
   {
    "id": "antes-de-comecar",
@@ -73,28 +67,24 @@ window.SEED={
  },
  "perguntas": [
   {
-   "p": "Preciso estar em crise para começar?",
-   "r": "Não. Você pode procurar terapia para se conhecer, tomar uma decisão ou entender um padrão que se repete."
-  },
-  {
-   "p": "Como funciona a sessão online?",
-   "r": "Por vídeo. Você precisa de um celular ou computador com câmera, internet e um lugar em que possa falar com privacidade."
+   "p": "Como é a sessão online?",
+   "r": "Por vídeo. Só precisa de internet e de um lugar com privacidade."
   },
   {
    "p": "O que eu conto fica em sigilo?",
-   "r": "Sim. O sigilo é um dever da profissão, previsto no Código de Ética do Psicólogo. As exceções são raras e também estão no Código."
+   "r": "Sim. O sigilo é um dever da profissão, com raras exceções previstas no Código de Ética."
   },
   {
-   "p": "Quanto custa e quanto dura?",
-   "r": "Valor, duração e frequência são combinados direto com a Ana Raquel pelo WhatsApp, antes de marcar."
+   "p": "Quanto custa?",
+   "r": "O valor é combinado pelo WhatsApp, antes de marcar."
   }
  ],
  "opinioes": {
   "ativo": false,
   "publicas": []
  },
- "sobreCurto": "Psicóloga para mulheres e pós-graduanda em TCC. Um espaço para se escutar, entender o que sente e decidir por você.",
- "sobrePsicoterapia": "A psicoterapia é um espaço reservado para falar do que você está vivendo, com escuta e sem julgamento. Com base na Terapia Cognitivo-Comportamental, a gente observa como pensamentos, emoções e atitudes se ligam no seu dia a dia e experimenta outras formas de lidar com eles. Você não precisa chegar com tudo organizado.",
+ "sobreCurto": "Psicoterapia para mulheres, online e em Fortaleza. Um espaço de escuta, sem julgamento, para entender o que você sente e decidir por você.",
+ "sobrePsicoterapia": "Um espaço de escuta, sem julgamento, para entender o que você sente e decidir por você.",
  "produtos": [],
  "depoimentos": {
   "ativo": false,
@@ -106,24 +96,24 @@ window.SEED={
   {
    "nome": "Psicoterapia online",
    "etiqueta": "Por vídeo",
-   "texto": "De onde você estiver, em um lugar em que possa falar com privacidade.",
+   "texto": "Por vídeo, de onde você estiver.",
    "foto": "",
    "ativo": true
   },
   {
    "nome": "Psicoterapia presencial",
    "etiqueta": "Fortaleza",
-   "texto": "Sessões em Fortaleza. O endereço e os horários vão pelo WhatsApp.",
+   "texto": "Em Fortaleza. Endereço pelo WhatsApp.",
    "foto": "",
    "ativo": true
   }
  ],
  "bio": {
-  "foto": "fotos/ana.webp",
+  "foto": "fotos/ana-bio.webp",
   "botao": "Agendar uma conversa",
   "botaoSub": "Pelo WhatsApp",
   "botaoLink": "",
-  "psi": true,
+  "psi": false,
   "servicos": true,
   "produtos": true,
   "musica": false,
@@ -144,7 +134,7 @@ window.SEED={
   "fala": "",
   "prefiro": "e prefiro a sessão",
   "video": "",
-  "nota": "Não precisa contar o motivo por aqui. Isso fica para a conversa."
+  "nota": ""
  },
  "versao": 2
 };
