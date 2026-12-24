@@ -7,10 +7,10 @@ import { list, put, del } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
-  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, testaEmail, mandaEmails, mandaCobranca, erroDoEmail, linkSair, promoAnual, EMAIL_OK, logoDoSite, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, testaEmail, mandaEmails, mandaCobranca, erroDoEmail, linkSair, promoAnual, arteDaEntrega, linksDaEntrega, semente, sha256, EMAIL_OK, logoDoSite, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
 } from './_lib.js';
 import { PLANOS, CUPONS, DESCONTO_ANUAL, limpaCupom, achaCupom, limpaDesconto, calcula, cota, explica, numero } from './_planos.js';
-import { emailPromo } from './_emails.js';
+import { emailEntrega, emailPromo } from './_emails.js';
 import { linkFeedback, leFeedbacks, semInterno, gravaFeedback, apagaFeedback } from './_feedback.js';
 
 const txt = (v, max = 120) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
@@ -31,6 +31,20 @@ function limpaPromo(n) {
   if (p.cupom && !achaCupom(p.cupom)) throw new Error('Esse cupom não existe no site. Deixe em branco ou use um cadastrado.');
   if (p.ate && p.ate < hojeISO()) throw new Error('A validade já passou.');
   p.itens = (Array.isArray(n.itens) ? n.itens : []).slice(0, 5).filter(Array.isArray).map((l) => [0, 1, 2].map((i) => txt(l[i], 60))).filter((l) => l[0]);
+  return p;
+}
+
+// E-mail de entrega digitado na ficha. O código só segue se for o convite que está valendo; ele não fica guardado.
+async function limpaEntrega(a, n) {
+  const [d, s, ct] = await Promise.all([dadosInternos(a), semente(a), conta(a)]);
+  const link = (v, nome, falta) => { const u = String(v || '').trim().slice(0, 300); if (!u && !falta) return ''; if (!/^https:\/\/[^\s"<>]+$/.test(u)) throw new Error('O link ' + nome + ' precisa começar com https://'); return u; };
+  const p = { nome: txt(n.nome, 40), negocio: (d && d.nome) || a, site: link(n.site, 'do site', true), bio: link(n.bio, 'da bio'), painel: link(n.painel, 'do painel', true), arquivos: link(n.arquivos, 'dos arquivos'), codigo: txt(n.codigo, 30).toUpperCase(), arte: arteDaEntrega(a) };
+  if (!p.codigo && !ct) throw new Error('Coloque o código de convite: o cliente ainda não criou o acesso.');
+  if (p.codigo) {
+    if (!s || !s.conviteHash || sha256(p.codigo) !== s.conviteHash) throw new Error('Esse código não é o convite que está valendo. Confira ou gere outro.');
+    if (ct && ct.convite === s.conviteHash) throw new Error('Esse convite já foi usado. Deixe o código em branco: o botão leva para entrar no painel.');
+    const u = new URL(p.painel); u.searchParams.set('primeiro', '1'); p.painel = u.href;
+  }
   return p;
 }
 
@@ -66,6 +80,7 @@ async function resumo(a, base) {
     porque: c ? motivoDoValor(c) : '',
     checkout: !!(d && d.infinitetag),
     acesso: ct ? { email: ct.email } : null,
+    entrega: { ...linksDaEntrega(a, d), nome: d && d.tipo === 'psi' ? d.nome.split(' ').slice(0, -1).join(' ') || d.nome : ((c && c.contato) || '').split(' ')[0] },
     ultimoLogin: ult('entrar'),
     ultimaEdicao: ult('salvou'),
     logins30: log.filter((x) => x.ev === 'entrar' && Date.parse(x.t) > trinta).length,
@@ -210,6 +225,15 @@ export default async function handler(req, res) {
       if (!EMAIL_OK.test(c.email || '')) throw new Error('Cadastre o e-mail do cliente na aba Plano.');
       try { await mandaCobranca(a, c, cob); } catch (e) { console.error('cobrar-email', e.message); throw new Error(erroDoEmail(e)); }
       cob.email = new Date().toISOString();
+    } else if (b.acao === 'entrega') {
+      const p = await limpaEntrega(a, b.dados || {}), m = emailEntrega(p), para = txt(b.para, 120).toLowerCase(), teste = b.modo === 'teste';
+      if (b.modo !== 'enviar' && !teste) return responde(res, 200, { ok: true, ...m });
+      if (!teste && !EMAIL_OK.test(para)) throw new Error('Confira o e-mail do cliente.');
+      const vai = teste ? process.env.AVISO_EMAIL : para;
+      try { await mandaEmails([{ ...m, assunto: (teste ? '[TESTE] ' : '') + m.assunto, para: vai }], 'entrega-' + sha256(JSON.stringify([a, vai, p, Math.floor(Date.now() / 60000)])).slice(0, 32)); }
+      catch (e) { console.error('entrega', e.message); return responde(res, 502, { erro: erroDoEmail(e) }); }
+      if (teste) return responde(res, 200, { ok: true, para: vai });
+      c.entrega = { em: new Date().toISOString(), para };
     } else if (b.acao === 'baixa') {
       const nsu = b.nsu && (c.cobrancas || []).some((x) => x.nsu === b.nsu && x.status === 'aberta') ? b.nsu : null;
       daBaixa(a, c, { nsu, valor: dinheiro(b.valor) || valorDoCiclo(c), via: txt(b.via, 20) || 'manual' });

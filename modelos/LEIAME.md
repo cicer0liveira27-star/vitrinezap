@@ -80,7 +80,7 @@ produtos (foto, preço, tamanhos, selo), entrega, Pix e a InfiniteTag da Infinit
 pela API (`site/api/`), que guarda tudo no Vercel Blob (loja `vitrinezap-lojas`). Muda no site em até 1 minuto.
 
 1. Gere o site normalmente (`gerar.py`) e publique.
-2. Crie o acesso: `python3 modelos/convite.py modelos/clientes/<apelido>.json`. Ele mostra o código e a mensagem para a dona.
+2. Crie o acesso: `python3 modelos/convite.py modelos/clientes/<apelido>.json`. Ele mostra o código e a mensagem para a dona. Dá para mandar tudo por e-mail: painel do administrador, ficha do cliente, aba Loja, Preparar e-mail (o topo com as telas do cliente sai de `marca/email-entrega.py`).
 3. Commit, push e publique. A dona faz o primeiro acesso com o código.
 4. Esqueceu a senha? Rode o `convite.py` de novo, publique e mande o código novo.
 

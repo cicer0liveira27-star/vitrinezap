@@ -3,7 +3,7 @@ import { put, head, list, del } from '@vercel/blob';
 import { readFile } from 'node:fs/promises';
 import crypto from 'node:crypto';
 import { calcula, cota, explica, PLANOS, DESCONTO_ANUAL } from './_planos.js';
-import { h, brl, emailAprovado, emailCobranca, emailPromo } from './_emails.js';
+import { h, brl, emailAprovado, emailCobranca, emailEntrega, emailPromo } from './_emails.js';
 
 export const APELIDO = /^[a-z0-9](?:[a-z0-9-]{0,40}[a-z0-9])?$/;
 
@@ -416,6 +416,14 @@ async function vitrineDe(a) {
   const d = await dadosInternos(a).catch(() => null);
   return !d ? '' : d.dominio ? 'https://' + d.dominio + '/' : SITE + '/clientes/' + a + '/';
 }
+// O que já vai preenchido no e-mail de entrega de cada cliente.
+const BIOS = { ejemodafitness: SITE + '/clientes/eje-bio/' }, COM_ARTE = ['anaraquel', 'thayanycosta'], DOMINIOS = { thayanycosta: 'psithayanycosta.com.br' };
+export const arteDaEntrega = (a) => (COM_ARTE.includes(a) ? 'clientes/' + a : 'entrega');
+export function linksDaEntrega(a, d) {
+  const dom = (d && d.dominio) || DOMINIOS[a];
+  if (d && d.tipo === 'psi') { const s = dom ? 'https://' + dom + '/' : SITE + '/' + a + '/'; return { site: s, bio: s + 'bio/', painel: s + 'painel/' }; }
+  return { site: dom ? 'https://' + dom + '/' : SITE + '/clientes/' + a + '/', bio: BIOS[a] || '', painel: SITE + '/painel/?loja=' + a };
+}
 const linhaVenda = (p) => {
   const valor = (p.cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), ciclo = p.per === 'a' ? 'anual' : 'mensal';
   return { assunto: 'Vitrinezap: ' + p.negocio + ' assinou o ' + p.plano + ', ' + valor,
@@ -468,6 +476,7 @@ export async function testaEmail(para = []) {
     emailAprovado({ ...p, novo: true, vence, dia: hoje, pedido: 'TESTE' }),
     emailAprovado({ ...p, vence, dia: hoje, link: SITE + '/' }),
     emailCobranca({ ...p, cents: 14310, cheio: 15900, motivo: '10% do cupom PSITHAY10', vence: somaDia(hoje, 3), hoje, url: SITE + '/' }),
+    emailEntrega({ nome: p.nome, negocio: p.negocio, site: SITE + '/', bio: SITE + '/', painel: SITE + '/', codigo: 'VZT-TEST-TEST-TEST' }),
     emailPromo({ ...promoAnual(), nome: p.nome, sair: SITE + '/' }),
   ];
   const quem = para.length ? para : [eu];

@@ -516,6 +516,31 @@ function abrePromo(){
     if(n)$('#pVai').onclick=function(){var b=this;if(confirm('Enviar esta promoção agora para '+cl+'? Não dá para desfazer.'))manda(b,'enviar',n).then(function(r){if(r){b.disabled=true;b.textContent='Enviado';toast('Enviado para '+r.enviados+(r.enviados===1?' cliente':' clientes'))}})};
   })};
 }
+/* e-mail de entrega: site no ar, bio e código do painel */
+function abreEntrega(l){
+  aberta=null;var F=$('#ficha'),c=l.cobranca||{},p=l.entrega,cod=!l.acesso;
+  F.innerHTML='<div class="cab"><h2>E-mail de entrega</h2><button class="x" type="button" aria-label="Fechar">×</button></div><div class="corpo">'+
+    '<form class="bloco form" id="fe"><p class="exp" style="margin:0">Avisa que o site de '+esc(l.nome)+' está no ar, com um botão para cada página. Confira, mande um teste para você e só depois envie.</p>'+
+      '<div class="duas"><label>Como chamar<input name="nome" maxlength="40" value="'+esc(p.nome)+'"></label><label>E-mail do cliente<input name="para" type="email" value="'+esc(c.email||(l.acesso?l.acesso.email:''))+'"></label></div>'+
+      '<label>Código de convite<input name="codigo" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="'+(cod?'ABC-1234-1234-1234':'Opcional: o acesso já foi criado')+'"'+(cod?' required':'')+'></label>'+
+      '<label>Link do site<input name="site" type="url" required value="'+esc(p.site)+'"></label>'+
+      '<label>Link da bio<input name="bio" type="url" value="'+esc(p.bio)+'" placeholder="Opcional"></label>'+
+      '<label>Link do painel<input name="painel" type="url" required value="'+esc(p.painel)+'"></label>'+
+      '<label>Link da logo e dos arquivos<input name="arquivos" type="url" placeholder="Opcional: pasta do Google Drive"></label>'+
+      '<button class="bt bt-a" type="submit">Ver como fica</button></form><div id="feito"></div></div>';
+  mostraFicha();$('.x',F).onclick=function(){abre(l.a,'loja')};
+  var f=$('#fe'),feito=$('#feito');f.addEventListener('input',function(){feito.innerHTML=''});
+  function manda(b,modo){b.disabled=true;var d={};['nome','codigo','site','bio','painel','arquivos'].forEach(function(k){d[k]=f[k].value});
+    return chama('POST',{acao:'entrega',a:l.a,modo:modo,para:f.para.value,dados:d}).then(function(j){b.disabled=false;return j},function(e){b.disabled=false;toast(e.message,true)})}
+  f.onsubmit=function(e){e.preventDefault();manda($('button[type=submit]',f),'ver').then(function(j){if(!j)return;
+    feito.innerHTML='<div class="bloco"><h3>Prévia</h3><p class="exp">Assunto: '+esc(j.assunto)+'</p><iframe title="Prévia do e-mail" sandbox="" style="width:100%;height:560px;border:0;border-radius:20px;background:#E6ECE9"></iframe>'+
+      '<div class="bts" style="margin-top:12px"><button class="bt bt-a bt-p" type="button" id="eTeste">Mandar teste para mim</button><button class="bt bt-b bt-p" type="button" id="eVai">Enviar para o cliente</button></div></div>';
+    $('iframe',feito).srcdoc=j.html;feito.scrollIntoView({block:'start',behavior:'smooth'});
+    $('#eTeste').onclick=function(){manda(this,'teste').then(function(r){if(r)toast('Teste enviado para '+r.para)})};
+    $('#eVai').onclick=function(){var b=this,q=f.para.value.trim();if(!q){toast('Preencha o e-mail do cliente.',true);f.para.focus();return}
+      if(confirm('Enviar a entrega agora para '+q+'?'))manda(b,'enviar').then(function(r){if(!r)return;var i=R.lojas.findIndex(function(x){return x.a===l.a});if(i>=0)R.lojas[i]=r.loja;toast('Enviado para '+q);abre(l.a,'loja')})};
+  })};
+}
 function ligaCopias(F){[].forEach.call(F.querySelectorAll('[data-copia]'),function(b){b.onclick=function(){copia(b.dataset.copia)}})}
 
 /* ficha */
@@ -582,6 +607,7 @@ function desenhaFicha(a){
       '<button class="bt bt-a" type="submit">Salvar</button></form>'+
     '</div><div class="corpo" role="tabpanel" data-p="loja"'+(aba==='loja'?'':' hidden')+'>'+
     '<div class="bloco"><h3>Feedback</h3>'+(R.feedbacks[a]?'<div class="lojas fb-ficha">'+cartaoFb(l)+'</div>':'<p class="exp">'+((c.pediuFeedback)?'Você pediu '+quando(c.pediuFeedback)+'. Ainda sem resposta.':'A mensagem já vai pronta, com o link deste cliente.')+'</p>')+pedeFb(l)+'</div>'+
+    '<div class="bloco"><h3>Entrega do site</h3><p class="exp">'+(c.entrega?'E-mail enviado '+quando(c.entrega.em)+' para '+esc(c.entrega.para)+'.':'E-mail pronto com os botões do site, da bio e do painel.')+'</p><button class="bt bt-a bt-p" type="button" id="entrega">'+(c.entrega?'Enviar de novo':'Preparar e-mail')+'</button></div>'+
     '<div class="bloco"><h3>Uso da loja</h3><div class="dados">'+
       '<div><small>Último acesso</small><b>'+quando(l.ultimoLogin)+'</b></div>'+
       '<div><small>Última edição</small><b>'+quando(l.ultimaEdicao||l.atualizado)+'</b></div>'+
@@ -602,6 +628,7 @@ function desenhaFicha(a){
   $('.x',F).onclick=fecha;
   ligaFb(F);
   $('#edlogo').onclick=function(){editaLogo(l)};
+  $('#entrega').onclick=function(){abreEntrega(l)};
   [].forEach.call(F.querySelectorAll('.abas button'),function(b){b.onclick=function(){aba=b.dataset.aba;[].forEach.call(F.querySelectorAll('.abas button'),function(x){x.setAttribute('aria-selected',x===b)});[].forEach.call(F.querySelectorAll('[data-p]'),function(p){p.hidden=p.dataset.p!==aba})}});
   ligaCopias(F);
   [].forEach.call(F.querySelectorAll('[data-cancela]'),function(b){b.onclick=function(){if(confirm('Cancelar esta cobrança? O link deixa de aparecer aqui.'))acao(a,{acao:'cancelar',nsu:b.dataset.cancela},'Cobrança cancelada',b)}});

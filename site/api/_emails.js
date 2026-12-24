@@ -1,4 +1,4 @@
-// E-mails da Vitrinezap no estilo newsletter: pagamento aprovado, cobrança e promoção.
+// E-mails da Vitrinezap no estilo newsletter: pagamento aprovado, cobrança, entrega do site e promoção.
 // Só monta {assunto, html}; quem envia é o _lib.js. Desenhado em tabelas, com estilo na própria tag, porque Gmail e Outlook ignoram o resto.
 // Ilustrações em site/assets/email/ (geradas em marca/email-arte.py).
 import { SITE, WHATS } from './_lib.js';
@@ -79,6 +79,21 @@ export function emailCobranca({ nome, negocio, plano, per, cents, cheio, motivo,
     (vence ? titulo('O que a sua assinatura cuida por você') + blocos([['Seu site no ar', 'A hospedagem já está incluída.'], ['Ajustes pelo WhatsApp', 'Você pede a mudança e a gente faz.'], ['Suporte', 'Fale direto com a gente quando precisar.']]) : '') +
     linha(`<b style="color:${T}">O botão não abriu?</b> Copie este endereço no navegador:<br><a href="${h(seguro(url))}" style="color:${V};word-break:break-all">${h(seguro(url))}</a><br><br>Já pagou? Pode ignorar este e-mail.`, `padding:22px 30px 0;${G};font-size:14px;line-height:1.6;color:${S}`);
   return { assunto, html: moldura({ assunto, previa: 'Pague ' + brl(cents) + ' no Pix ou no cartão.', selo: quando, chamada, sub: vence ? (dias < 0 ? 'Dá para resolver agora mesmo, no Pix ou no cartão.' : 'Pague no Pix ou no cartão e ' + negocio + ' segue no ar.') : 'É rapidinho: no Pix ou no cartão.', arte: 'cobranca', alt: 'Fatura, cartão e calendário', altura: 240, corpo }) };
+}
+
+// Entrega: site no ar e acesso ao painel. codigo = convite do primeiro acesso; sem ele, o botão só entra no painel.
+// arte: 'entrega' (desenho geral) ou 'clientes/<apelido>' (telas do cliente, geradas em marca/email-entrega.py).
+export function emailEntrega({ nome, negocio, site, bio, painel, codigo, arquivos, arte = 'entrega' }) {
+  const n = String(nome || '').trim(), assunto = bio ? 'Seu site, sua bio e seu painel estão prontos' : 'Seu site e seu painel estão prontos';
+  const nota = (t) => linha(h(t), `padding:12px 30px 0;text-align:center;${G};font-size:14px;line-height:1.6;color:${S}`);
+  const claro = (t, u, topo = 12) => `<tr><td align="center" style="padding:${topo}px 24px 0"><a href="${h(seguro(u))}" style="display:inline-block;background-color:#ffffff;border:2px solid ${T};color:${T};${F};font-size:17px;line-height:1.25;font-weight:700;text-decoration:none;padding:14px 34px;border-radius:32px">${h(t)}</a></td></tr>`;
+  const quadro = codigo ? linha(tab(linha(`<div style="${G};font-size:14px;color:${S};padding-bottom:8px">Seu código de convite</div><span style="display:inline-block;background:#ffffff;border:2px dashed ${V};border-radius:14px;padding:12px 16px;font-family:Menlo,Consolas,'Courier New',monospace;font-size:19px;font-weight:700;color:${T};white-space:nowrap">${h(codigo)}</span><div style="${G};font-size:14px;color:${S};padding-top:10px">Funciona uma vez só e é pessoal.</div>`, 'padding:22px 14px;text-align:center'), 'background:#FDECE9;border-radius:24px'), 'padding:18px 20px 0') : '';
+  const corpo = botao('Abrir meu site', seguro(site)) + (bio ? claro('Abrir minha bio', bio) + nota('O link da bio é o que vai no Instagram.') : '') +
+    titulo('Agora o painel é seu', 'Mude fotos, textos e botões quando quiser.') + quadro +
+    botao(codigo ? 'Criar meu acesso' : 'Entrar no painel', seguro(painel)) +
+    (codigo ? linha('', 'padding:14px 0 0') + passos([['Toque em Criar meu acesso', 'A página do painel abre direto.'], ['Digite o código', 'É o que está no quadro acima.'], ['Coloque seu e-mail e crie uma senha', 'Com pelo menos 8 caracteres.']]) : nota('Use o e-mail e a senha que você já criou.')) +
+    (arquivos ? titulo('Arquivos da sua marca', 'Logo e materiais para baixar.') + claro('Baixar os arquivos', arquivos, 18) : '');
+  return { assunto, html: moldura({ assunto, previa: 'Abra o seu site' + (bio ? ' e a sua bio' : '') + (codigo ? ' e crie seu acesso ao painel.' : ' e entre no painel.'), selo: '✓ Tudo no ar', chamada: (n ? n + ', seu' : 'Seu') + ' site está pronto', sub: 'Olhe com calma os textos e as fotos. Se quiser mudar algo, é só responder.', arte, alt: 'Site de ' + negocio + ' aberto no celular', altura: 250, corpo }) };
 }
 
 // Promoção. itens: [[título, detalhe, valor]]; cupom e validade são opcionais.

@@ -50,11 +50,15 @@ pro+='<path d="M350 146C350 176 340 186 344 214" stroke="#F3F6F4" stroke-width="
 pro+='<g transform="rotate(-7 350 330)"><g filter="url(#s)"><path d="M322 196h56a30 30 0 0 1 22 10l66 70a30 30 0 0 1 8 20v128a34 34 0 0 1-34 34H260a34 34 0 0 1-34-34V296a30 30 0 0 1 8-20l66-70a30 30 0 0 1 22-10Z" fill="url(#r)"/></g><circle cx="350" cy="232" r="15" fill="#0B2B26"/><circle cx="350" cy="232" r="22" fill="none" stroke="#fff" stroke-width="5"/>'+txt(350,388,'%',138,'#fff',700,'middle')+'</g>'
 for x,y,c,r in[(110,230,'#E8412F',10),(150,330,'#fff',7),(96,410,'#7FA79B',11),(590,230,'#fff',8),(620,330,'#E8412F',12),(560,420,'#7FA79B',8),(186,250,'#7FA79B',6),(530,300,'#F0A396',7)]: pro+=f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
 for x,y,c,a in[(80,310,'#F0A396',30),(170,430,'#E8412F',-25),(640,410,'#fff',40),(560,190,'#E8412F',-35)]: pro+=f'<rect x="{x}" y="{y}" width="30" height="12" rx="6" fill="{c}" transform="rotate({a} {x} {y})"/>'
+# 4. entrega: loja no celular com o aviso de site no ar
+ent=defs+fone(190,30,320,620,d)
+ent+='<g filter="url(#s)" transform="rotate(-4 170 420)"><rect x="24" y="376" width="270" height="104" rx="30" fill="#fff"/></g><g transform="rotate(-4 170 420)"><circle cx="78" cy="428" r="30" fill="#2FA36B"/><path d="M64 429l10 11 19-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+txt(122,421,'Seu site',25)+txt(122,453,'no ar',25,'#C9301F')+'</g>'
+ent+='<g filter="url(#s)" transform="rotate(5 560 190)"><path d="M454 146h196a28 28 0 0 1 28 28v36a28 28 0 0 1-28 28H500l-32 30 4-30h-18a28 28 0 0 1-28-28v-36a28 28 0 0 1 28-28Z" fill="url(#r)"/></g><g transform="rotate(5 560 190)">'+txt(552,202,'É seu!',30,'#fff',700,'middle')+'</g>'
 # toldo de topo e logo
 top=defs+toldo(0,0,1200,16,58)
 mark=((W.parent/'site/assets/marca.svg').read_text())
 logo=f'<svg x="0" y="0" width="96" height="96" viewBox="0 0 48 48">{mark[mark.index(">")+1:mark.rindex("</svg>")]}</svg>'+txt(114,65,'vitrinezap',52)
-A=[('pago',700,500,pago),('cobranca',700,480,cob),('promo',700,480,pro),('logo',372,96,logo)]
+A=[('pago',700,500,pago),('cobranca',700,480,cob),('promo',700,480,pro),('entrega',700,500,ent),('logo',372,96,logo)]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for n,w,h,s in A:
