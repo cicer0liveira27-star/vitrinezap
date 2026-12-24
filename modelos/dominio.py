@@ -21,7 +21,7 @@ mid = (RAIZ / "site" / "middleware.js").read_text(encoding="utf-8")
 if not any(dom.startswith(n + ".") for n, a in re.findall(r"\(www\\\.\)\?([a-z0-9-]+)\\\.\/, '/clientes/([a-z0-9-]+)'", mid) if a == ap):
     sys.exit(f"O site/middleware.js não reconhece {dom} para {ap}. Ajuste lá, no vercel.json e no comum.js antes.")
 
-velho = f"https://{d['dominio']}/" if d.get("dominio") else f"https://vitrinezap-hub.vercel.app/{ap}/"
+velho = f"https://{d['dominio']}/" if d.get("dominio") else f"https://vitrinezaphub.com.br/{ap}/"
 novo = f"https://{dom}/"
 for f in (pasta / "index.html", pasta / "bio" / "index.html", pasta / "comum.js"):
     t = f.read_text(encoding="utf-8")

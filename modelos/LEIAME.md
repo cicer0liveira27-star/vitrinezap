@@ -1,6 +1,6 @@
 # Modelos de site da Vitrinezap
 
-Sete layouts prontos e 36 exemplos ao vivo em vitrinezap-hub.vercel.app/modelos.
+Sete layouts prontos e 36 exemplos ao vivo em vitrinezaphub.com.br/modelos.
 O cliente escolhe um e você só preenche os dados dele.
 
 | Modelo | Para quem | Exemplos ao vivo (/modelos/...) |
@@ -102,7 +102,7 @@ com os dados no MongoDB Atlas (banco `vitrinezap_lojas`; fotos no GridFS). O con
 
 ## Site de psicóloga (Thayany Costa)
 
-Endereço curto: vitrinezap-hub.vercel.app/thayanycosta/ (regra em `site/vercel.json`).
+Endereço curto: vitrinezaphub.com.br/thayanycosta/ (regra em `site/vercel.json`).
 Página própria em `site/clientes/thayanycosta/`, com `bio/` (link da bio) e `painel/` (ela troca fotos do anel, histórias,
 mensagens, cupons, kit, dúvidas e lê as opiniões). Dados com `"tipo": "psi"`: a API usa `site/api/_psi.js` para limpar e
 `site/api/opiniao.js` para as opiniões. Só funciona com a API da Vercel (a `lojas-api` da Render ainda não tem essas rotas).
@@ -142,7 +142,7 @@ no script dessa página. Link com cupom: `/thay` (leva para `/?cupom=PSITHAY10#p
 
 ## Site de psicóloga (Ana Raquel Sousa)
 
-Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereço: vitrinezap-hub.vercel.app/anaraquel/. Mesma API e mesmo formato de dados da Thayany
+Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereço: vitrinezaphub.com.br/anaraquel/. Mesma API e mesmo formato de dados da Thayany
 (`"tipo": "psi"`), com dois campos a mais: `whatsappLink` (link curto, usado enquanto não houver número) e `fotoTerapia`.
 
 - Marca: `site/clientes/anaraquel/fotos/icone.svg` e `avatar.svg`. Cores #6F4B3F, #EDDBC7, #E9E0D7. Logo em Belleza. Site, bio e painel com duas letras: Newsreader nos títulos e Instrument Sans no resto. Arquivos em `marca/anaraquel/`.

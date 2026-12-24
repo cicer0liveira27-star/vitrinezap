@@ -3,7 +3,7 @@ import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const blobs = new Map(); let n = 0, pagoCents = 0, pago = true, ultimo = null, checou = null;
+const blobs = new Map(); let n = 0, pagoCents = 0, pago = true, ultimo = null, checou = null, resendFora = false; const cartas = [];
 mock.module('@vercel/blob', { namedExports: {
   put: async (p, c, o) => { const k = o.addRandomSuffix ? p.replace(/(\.\w+)$/, '-' + (++n) + '$1') : p; blobs.set(k, { c, d: Date.now() + n }); return { url: 'https://blob/' + k }; },
   list: async ({ prefix }) => ({ blobs: [...blobs].filter(([k]) => k.startsWith(prefix)).map(([k, v]) => ({ pathname: k, url: 'https://blob/' + k, uploadedAt: new Date(v.d) })) }),
@@ -15,6 +15,7 @@ globalThis.fetch = async (u, o) => {
   if (u.startsWith('https://blob/')) { const b = blobs.get(u.slice(13).split('?')[0]); return b ? new Response(b.c) : new Response('', { status: 404 }); }
   if (u.endsWith('/links')) { ultimo = JSON.parse(o.body); return J({ url: 'https://checkout.infinitepay.io/x' }); }
   if (u.endsWith('/payment_check')) { checou = JSON.parse(o.body); return J({ success: true, paid: pago, amount: pagoCents, paid_amount: pagoCents }); }
+  if (u === 'https://api.resend.com/emails') { cartas.push(JSON.parse(o.body)); return J({ id: 'e' }, resendFora ? 500 : 200); }
   throw new Error('rede: ' + u);
 };
 process.env.ADMIN_SENHA = 'x'; process.env.BLOB_READ_WRITE_TOKEN = 'y';
@@ -103,8 +104,8 @@ test('link de venda: valor vem assinado, não dá para mudar, e a pessoa entra c
 });
 test('links curtos de indicação', async () => {
   const m = (await import('../middleware.js')).default, vai = (h, p) => m(new Request('https://' + h + p, { headers: { host: h } })).headers.get('location');
-  for (const p of ['/nasceabella', '/NasceAbella/', '/nasceabela']) assert.equal(vai('vitrinezap-hub.vercel.app', p), '/?cupom=NASCEABELLA10#planos');
-  assert.equal(vai('vitrinezap-hub.vercel.app', '/thay'), '/?cupom=PSITHAY10#planos'); assert.equal(vai('psithayanycosta.com.br', '/nasceabella'), null);
+  for (const p of ['/nasceabella', '/NasceAbella/', '/nasceabela']) assert.equal(vai('vitrinezaphub.com.br', p), '/?cupom=NASCEABELLA10#planos');
+  assert.equal(vai('vitrinezaphub.com.br', '/thay'), '/?cupom=PSITHAY10#planos'); assert.equal(vai('psithayanycosta.com.br', '/nasceabella'), null);
 });
 test('pagamento teste de R$ 1 confirma sem criar cliente', async () => {
   assert.equal((await chama(admin, 'POST', { acao: 'teste' })).s, 401);
@@ -156,4 +157,17 @@ test('link do Google: só do Google, vale para todos e não se perde', async () 
 test('cabe no limite de 12 funções da Vercel, contando o middleware', async () => {
   const { readdir } = await import('node:fs/promises');
   assert.ok((await readdir(new URL('../api/', import.meta.url))).filter((f) => /^[^_].*\.js$/.test(f)).length + 1 <= 12);
+});
+
+test('com o Resend: confirma para o cliente, avisa o Cícero e uma falha não derruba a venda', async () => {
+  Object.assign(process.env, { RESEND_API_KEY: 'k', AVISO_EMAIL: 'eu@x.com' });
+  try {
+    pago = true; pagoCents = 15900;
+    const compra = async (negocio, t) => { const r = await chama(assinar, 'POST', { ...eu, negocio }); const v = { order_nsu: r.j.pedido, transaction_nsu: t, invoice_slug: 's' }; assert.equal((await chama(aviso, 'POST', v)).s, 200); return v; };
+    const v = await compra('Loja <b>', 'r1');
+    assert.deepEqual(cartas.map((c) => [c.to[0], c.reply_to]), [['ana@x.com', 'eu@x.com'], ['eu@x.com', 'ana@x.com']]);
+    assert.ok(cartas.every((c) => c.from.endsWith('@vitrinezaphub.com.br>') && !c.html.includes('Loja <b>')));
+    await chama(aviso, 'POST', v); assert.equal(cartas.length, 2); // aviso repetido não manda de novo
+    resendFora = true; await compra('Outra Loja', 'r2');
+  } finally { delete process.env.RESEND_API_KEY; delete process.env.AVISO_EMAIL; }
 });

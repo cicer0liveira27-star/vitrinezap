@@ -13,8 +13,8 @@ Uso (na pasta do repositório):
 
 Endereço:
     sem --dominio      usa o endereço do Render (vz-<apelido>.onrender.com), bom enquanto
-                       vitrinezap.app.br não estiver registrado
-    --subdominio       usa <apelido>.vitrinezap.app.br (depois de registrar o domínio)
+                       vitrinezaphub.com.br não estiver registrado
+    --subdominio       usa <apelido>.vitrinezaphub.com.br (depois de registrar o domínio)
     --dominio X        usa um domínio próprio do cliente (ex.: agendar.studiobela.com.br)
 
 O plano Vitrine (R$ 79) não usa este sistema: é só uma página, sem painel nem login.
@@ -29,7 +29,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA = RAIZ / "deploy" / "clientes-vitrinezap"
 REGISTRO = PASTA / "clientes.csv"
-DOMINIO_BASE = "vitrinezap.app.br"
+DOMINIO_BASE = "vitrinezaphub.com.br"
 # plano vendido no site -> nível do sistema (GB_PLANO)
 PLANOS = {"agenda": "essential", "catalogo": "professional", "completo": "premium"}
 NOMES_PLANO = {"agenda": "Agenda", "catalogo": "Catálogo", "completo": "Completo"}
@@ -146,6 +146,12 @@ services:
         value: https://{dominio}
       - key: CLIENT_EMAIL_DOMAIN
         value: clientes.{DOMINIO_BASE}
+      - key: RESEND_API_KEY       # chave só de envio do Resend. Não crie SMTP_HOST: ele desliga o Resend.
+        sync: false
+      - key: RESEND_FROM
+        value: {aspas(f"{re.sub(r'[<>,;:@]', ' ', a.nome).strip()} <nao-responda@{DOMINIO_BASE}>")}
+      - key: EMAIL_REPLY_TO       # respostas dos clientes vão para o dono
+        value: {email}
 """, encoding="utf-8")
 
     novo = not REGISTRO.exists()

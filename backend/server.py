@@ -716,9 +716,10 @@ async def _send_email_raw(to: str, subject: str, html: str) -> str:
         return await asyncio.to_thread(_smtp_send, to, subject, html)
     async with httpx.AsyncClient(timeout=30) as c:
         if prov == "resend":
-            r = await c.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {RESEND_API_KEY}"},
-                             json={"from": RESEND_FROM or f"{T.EMAIL_FROM_NAME} <onboarding@resend.dev>",
-                                   "to": [to], "subject": subject, "html": html})
+            corpo = {"from": RESEND_FROM or f"{T.EMAIL_FROM_NAME} <onboarding@resend.dev>",
+                     "to": [to], "subject": subject, "html": html}
+            if T.EMAIL_REPLY_TO: corpo["reply_to"] = T.EMAIL_REPLY_TO
+            r = await c.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {RESEND_API_KEY}"}, json=corpo)
         else:
             r = await c.post(f"{EMAIL_BASE_URL}/api/v1/email/send", headers={"X-Email-Key": EMAIL_KEY},
                              json={"to": [to], "subject": subject, "html": html, "from_name": T.EMAIL_FROM_NAME})

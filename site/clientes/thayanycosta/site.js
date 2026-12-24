@@ -82,7 +82,7 @@
   }
   /* cupom da Vitrinezap: o botão copia o código e abre os preços já com o desconto */
   function rotCupom(c) { return T.ic(vz(c) ? 'ticket' : 'copia') + '<span>' + esc(c.codigo) + '</span>' + (vz(c) ? '<small>Ver preços com desconto</small>' : ''); }
-  function vz(c) { return !T.link(c.link) && /vitrine\s*zap/i.test(c.marca) ? 'https://vitrinezap-hub.vercel.app/?cupom=' + (/^PSITHAY(ANY)?10$/i.test(c.codigo) ? c.codigo.toUpperCase() : 'PSITHAY10') + '#planos' : ''; }
+  function vz(c) { return !T.link(c.link) && /vitrine\s*zap/i.test(c.marca) ? 'https://vitrinezaphub.com.br/?cupom=' + (/^PSITHAY(ANY)?10$/i.test(c.codigo) ? c.codigo.toUpperCase() : 'PSITHAY10') + '#planos' : ''; }
   function benef(c) { return /^\d{1,2}%?$/.test(c.beneficio) ? parseInt(c.beneficio, 10) + '% ' + (vz(c) ? 'na mensalidade do seu site' : 'de desconto') : c.beneficio; }
   function servs() { return (D.servicos || []).filter(function (x) { return x.ativo !== false && x.nome; }); }
   function prods() { return (D.produtos || []).filter(function (x) { return x.ativo !== false && x.nome; }); }

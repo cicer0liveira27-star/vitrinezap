@@ -136,7 +136,7 @@ export const TAG_VITRINEZAP = process.env.VZ_INFINITETAG || 'ciemtechpay';
 // Cobranças criadas até 24/12/2026 não guardavam a tag: são conferidas na conta antiga.
 const TAG_ANTIGA = 'lucabarberclubtest';
 export const naTagAtual = (cob) => (cob.tag || TAG_ANTIGA) === TAG_VITRINEZAP;
-export const SITE = 'https://vitrinezap-hub.vercel.app';
+export const SITE = 'https://vitrinezaphub.com.br';
 
 function chaveAdmin() {
   return crypto.createHash('sha256').update('vitrinezap-admin:' + (process.env.ADMIN_SENHA || '') + ':' + (process.env.BLOB_READ_WRITE_TOKEN || '')).digest();
@@ -372,22 +372,39 @@ async function confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_ur
   base.clientes[a] = c;
   await salvaCobranca(base);
   await registra(a, 'pagou');
-  await avisaVenda(p).catch((e) => console.error('aviso', e.message)); // o aviso nunca derruba a venda
+  await avisaVenda(p, c.vence, order_nsu).catch((e) => console.error('aviso', e.message)); // o aviso nunca derruba a venda
   return volta(c.vence);
 }
 
-// E-mail de venda nova pelo mesmo script do Gmail usado no DuoLedger (correio/Code.gs). Sem as variáveis, não envia.
-async function avisaVenda(p) {
-  const { CORREIO_URL, CORREIO_CHAVE, AVISO_EMAIL } = process.env;
+// E-mails da assinatura. Com RESEND_API_KEY saem pelo Resend; sem ela, só o aviso ao Cícero sai, pelo script do Gmail (correio/Code.gs).
+const h = (s) => String(s || '').replace(/[&<>"]/g, (x) => '&#' + x.charCodeAt(0) + ';');
+async function resend(para, assunto, html, responder, id) {
+  const { RESEND_API_KEY, RESEND_FROM } = process.env;
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', signal: AbortSignal.timeout(6000),
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + RESEND_API_KEY, 'Idempotency-Key': id },
+    body: JSON.stringify({ from: RESEND_FROM || 'Vitrinezap <nao-responda@vitrinezaphub.com.br>', to: [para], subject: assunto, html, ...(responder ? { reply_to: responder } : {}) }),
+  });
+  if (!r.ok) throw new Error('resend ' + r.status);
+}
+async function avisaVenda(p, vence, nsu) {
+  const { RESEND_API_KEY, CORREIO_URL, CORREIO_CHAVE, AVISO_EMAIL } = process.env;
+  const valor = (p.cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), ciclo = p.per === 'a' ? 'anual' : 'mensal';
+  const assunto = 'Vitrinezap: ' + p.negocio + ' assinou o ' + p.plano + ', ' + valor;
+  const html = '<p><b>' + h(p.negocio) + '</b> assinou o plano <b>' + h(p.plano) + '</b> (' + ciclo + ') por <b>' + valor + '</b>.</p><p>Responsável: ' + h(p.nome) + '<br>WhatsApp: <a href="https://wa.me/' + h(p.whatsapp) + '">' + h(p.whatsapp) + '</a><br>E-mail: ' + h(p.email) + '</p><p><a href="' + SITE + '/admin/">Abrir o painel</a></p>';
+  if (RESEND_API_KEY) {
+    const envios = [resend(p.email, 'Assinatura confirmada: ' + p.plano + ' | Vitrinezap',
+      '<p>Olá, ' + h(p.nome) + '!</p><p>Recebemos o seu pagamento e a assinatura de <b>' + h(p.negocio) + '</b> está confirmada.</p><p>Plano: <b>' + h(p.plano) + '</b> (' + ciclo + ')<br>Valor pago: <b>' + valor + '</b><br>Próximo vencimento: <b>' + vence.split('-').reverse().join('/') + '</b></p><p>Se tiver qualquer dúvida, é só responder este e-mail.</p><p>Vitrinezap</p>',
+      AVISO_EMAIL, 'assinou-cliente-' + nsu)];
+    if (AVISO_EMAIL) envios.push(resend(AVISO_EMAIL, assunto, html, p.email, 'assinou-aviso-' + nsu));
+    const falha = (await Promise.allSettled(envios)).find((x) => x.status === 'rejected');
+    if (falha) throw falha.reason;
+    return;
+  }
   if (!CORREIO_URL || !CORREIO_CHAVE || !AVISO_EMAIL) return;
-  const h = (s) => String(s || '').replace(/[&<>"]/g, (x) => '&#' + x.charCodeAt(0) + ';');
-  const valor = (p.cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const r = await fetch(CORREIO_URL, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(6000),
-    body: JSON.stringify({
-      chave: CORREIO_CHAVE, para: AVISO_EMAIL, assunto: 'Vitrinezap: ' + p.negocio + ' assinou o ' + p.plano + ', ' + valor,
-      html: '<p><b>' + h(p.negocio) + '</b> assinou o plano <b>' + h(p.plano) + '</b> (' + (p.per === 'a' ? 'anual' : 'mensal') + ') por <b>' + valor + '</b>.</p><p>Responsável: ' + h(p.nome) + '<br>WhatsApp: <a href="https://wa.me/' + h(p.whatsapp) + '">' + h(p.whatsapp) + '</a><br>E-mail: ' + h(p.email) + '</p><p><a href="' + SITE + '/admin/">Abrir o painel</a></p>',
-    }),
+    body: JSON.stringify({ chave: CORREIO_CHAVE, para: AVISO_EMAIL, assunto, html }),
   });
   const j = await r.json().catch(() => ({}));
   if (j.ok !== true) throw new Error('correio ' + r.status);

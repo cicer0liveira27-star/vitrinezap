@@ -206,7 +206,7 @@ const rotas = {
       if (v > 0) items.push({ description: ('Entrega - ' + (f ? f.bairro : (bairro || 'outro bairro'))).slice(0, 100), price: Math.round(v * 100), quantity: 1 });
     }
     const pedido = { handle: d.infinitetag, items, order_nsu: d.apelido + '-' + Date.now().toString(36),
-      redirect_url: /^https:\/\/\S+$/.test(b.volta || '') ? b.volta : 'https://vitrinezap.app.br/' };
+      redirect_url: /^https:\/\/\S+$/.test(b.volta || '') ? b.volta : 'https://vitrinezaphub.com.br/' };
     const nome = String(b.nome || '').trim().slice(0, 60);
     if (nome) pedido.customer = { name: nome };
     const r = await fetch('https://api.checkout.infinitepay.io/links', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pedido) });

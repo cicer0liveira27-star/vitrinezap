@@ -2,7 +2,7 @@ window.SEED={
  "modelo": "psi",
  "tipo": "psi",
  "apelido": "anaraquel",
- "api": "https://vitrinezap-hub.vercel.app/api",
+ "api": "https://vitrinezaphub.com.br/api",
  "nome": "Ana Raquel Sousa",
  "crp": "11/15405",
  "whatsapp": "",

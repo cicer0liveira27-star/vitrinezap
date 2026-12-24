@@ -1,9 +1,9 @@
 // Área de teste grátis em endereço próprio (demo.gestorbarber.app.br): a sessão de quem testa fica
 // separada da sua sessão de Master no sistema.gestorbarber.app.br, como a TV. Os dois usam o mesmo
 // banco, então pagamentos, atividades e pedidos continuam aparecendo no seu Master.
-// Vitrinezap usa o mesmo sistema em vitrinezap.app.br (nome.vitrinezap.app.br, demo., admin.)
-export const GB_DOMAIN = (typeof window !== "undefined" && /(^|\.)vitrinezap\.app\.br$/.test(window.location.hostname))
-  ? "vitrinezap.app.br" : "gestorbarber.app.br";
+// Vitrinezap usa o mesmo sistema em vitrinezaphub.com.br (nome.vitrinezaphub.com.br, demo., admin.)
+export const GB_DOMAIN = (typeof window !== "undefined" && /(^|\.)vitrinezaphub\.com\.br$/.test(window.location.hostname))
+  ? "vitrinezaphub.com.br" : "gestorbarber.app.br";
 export const TRIAL_ORIGIN = `https://demo.${GB_DOMAIN}`;
 
 export const ADMIN_ORIGIN = `https://admin.${GB_DOMAIN}`;

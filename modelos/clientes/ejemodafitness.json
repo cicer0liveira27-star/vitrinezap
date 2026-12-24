@@ -132,7 +132,7 @@
   "corTexto": "#031622",
   "corSobre": "#FFFFFF",
   "logo": "fotos/logo.svg",
-  "api": "https://vitrinezap-hub.vercel.app/api",
+  "api": "https://vitrinezaphub.com.br/api",
   "entregaAtiva": true,
   "retirada": true,
   "fretes": [],

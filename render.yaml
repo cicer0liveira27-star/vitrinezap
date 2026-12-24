@@ -18,8 +18,8 @@ services:
         value: vitrinezap
       - key: NICHO              # salao | nail | cilios | psicologia | clinica | estetica
         value: salao
-      - key: GB_SHOP_DOMAIN     # endereços nome.vitrinezap.app.br
-        value: vitrinezap.app.br
+      - key: GB_SHOP_DOMAIN     # endereços nome.vitrinezaphub.com.br
+        value: vitrinezaphub.com.br
       - key: MONGO_URL          # mesmo cluster do Atlas para todos os clientes (mongodb+srv://...)
         sync: false
       - key: DB_NAME            # um banco por cliente, ex.: vz_studiobela
@@ -41,16 +41,13 @@ services:
       - key: SITE_URL           # endereço público, ex.: https://agendar.nomedabarbearia.com.br
         sync: false
       - key: CLIENT_EMAIL_DOMAIN
-        value: clientes.vitrinezap.app.br
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_USER
+        value: clientes.vitrinezaphub.com.br
+      # E-mail pelo Resend. Não preencha SMTP_HOST: se ele existir, o Resend é ignorado.
+      - key: RESEND_API_KEY     # chave só de envio, criada em resend.com/api-keys
         sync: false
-      - key: SMTP_PASSWORD
-        sync: false
-      - key: SMTP_FROM
+      - key: RESEND_FROM
+        value: Vitrinezap <nao-responda@vitrinezaphub.com.br>
+      - key: EMAIL_REPLY_TO     # para onde vão as respostas dos clientes
         sync: false
       - key: INFINITEPAY_HANDLE # só no plano Premium (pagamento online)
         sync: false

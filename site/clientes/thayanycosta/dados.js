@@ -2,7 +2,7 @@ window.SEED={
  "modelo": "psi",
  "tipo": "psi",
  "apelido": "thayanycosta",
- "api": "https://vitrinezap-hub.vercel.app/api",
+ "api": "https://vitrinezaphub.com.br/api",
  "nome": "Thayany Costa",
  "crp": "02/32215",
  "whatsapp": "5581989078510",
