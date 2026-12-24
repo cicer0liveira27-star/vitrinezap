@@ -27,7 +27,7 @@
     (criar ? $('#conv') : $('#email')).focus({ preventScroll: true });
   }
   $('#vaientrar').onclick = function () { abreForm(false); }; $('#vaicriar').onclick = function () { abreForm(true); }; if (primeiro || tok && !T.demo) $('#porta').classList.add('aberta'); if (T.demo) $('#vaicriar').hidden = true;
-  function modo() { $('#lconv').hidden = !primeiro; $('#ola').textContent = primeiro ? 'Crie seu acesso' : 'Oi, Ana'; $('#entrar span').textContent = primeiro ? 'Criar acesso' : 'Entrar'; $('#troca').textContent = primeiro ? 'Já tenho acesso' : 'Primeiro acesso'; $('#senha').autocomplete = primeiro ? 'new-password' : 'current-password'; }
+  function modo() { $('#lconv').hidden = !primeiro; $('#ola').textContent = primeiro ? 'crie seu acesso' : 'oi, ana'; $('#entrar span').textContent = primeiro ? 'Criar acesso' : 'Entrar'; $('#troca').textContent = primeiro ? 'Já tenho acesso' : 'Primeiro acesso'; $('#senha').autocomplete = primeiro ? 'new-password' : 'current-password'; }
   $('#troca').onclick = function () { primeiro = !primeiro; modo(); }; modo(); if (T.demo) { $('#email').value = 'demonstracao@exemplo.com'; $('#senha').value = 'demonstracao'; $('#estado').textContent = 'Modo demonstração: é só tocar em Entrar.'; $('#troca').hidden = true; }
   function anda(p, t) { $('#entrar').style.setProperty('--p', p); var e = $('#estado'); e.className = ''; if (t) e.textContent = t; }
   function falhou(m) { $('#porta').classList.add('aberta'); P3 && P3.fase('solta'); var b = $('#entrar'); b.classList.remove('barra'); b.style.setProperty('--p', 0); var e = $('#estado'); e.textContent = m; e.className = 'ruim'; $('#porta form').classList.remove('treme'); void b.offsetWidth; $('#porta form').classList.add('treme'); $('#pq').style.visibility = ''; }
