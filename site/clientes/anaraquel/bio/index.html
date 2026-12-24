@@ -12,7 +12,7 @@ body{background:#F3F2EE;color:var(--texto);font:400 1rem/1.55 Instrument,system-
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#F3F2EE,rgba(243,242,238,0) 150px),url(../fotos/veu.jpg) 50% 50%/cover}
 main{max-width:430px;min-height:100dvh;position:relative;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 26px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .selo{position:absolute;z-index:1;top:calc(20px + env(safe-area-inset-top));left:24px;width:54px;color:var(--marrom)}.simb{display:block;width:100%;height:auto}
-.foto{width:228px;margin:6px auto 0;transform:translateX(10px)}.foto img{display:block;width:100%;height:auto}
+.foto{width:256px;margin:0 auto -4px}.foto img{display:block;width:100%;height:auto}
 .foto.cheia{overflow:hidden;height:224px;width:180px;margin:8px auto 10px;border-radius:90px 90px 0 0}.foto.cheia img{height:100%;object-fit:cover;object-position:50% 20%}
 h1{font:300 2.75rem/1 Newsreader,serif;letter-spacing:-.025em;color:var(--titulo);text-align:center;margin-top:2px}.crp{margin-top:6px;font-size:.9375rem;text-align:center}
 .ap,#psi p{text-align:justify}.ap{margin-top:14px;font-size:clamp(.75rem,3.72vw,.9375rem);line-height:1.55}
@@ -44,7 +44,7 @@ function bt(t,s,h,c){return '<a class="'+(c||'')+'" href="'+esc(h)+'" target="_b
 $('#selo').innerHTML=T.simbolo(!/[?&]previa\b/.test(location.search));var seta=T.ic('sobe').replace('<svg','<svg style="rotate:90deg"');
 function desenha(){var B=D.bio||window.SEED.bio,f=T.url(B.foto)||T.url(D.foto),msg=B.mensagem||'Oi, Ana Raquel! Vim pelo link da sua bio e quero agendar uma conversa.',vivo=function(x){return x.ativo!==false&&x.nome};
  function poe(k,mostra,t){$('#'+k).hidden=!mostra;if(t)$(t[0]).textContent=t[1]}
- var im=$('#foto'),m=$('#moldura');if(B.mostraFoto===false)f='';m.hidden=!f;document.documentElement.classList.toggle('semfoto',!f);if(f&&im.getAttribute('src')!==f)im.src=f;im.alt=/abraco\.webp$/.test(f||'')?'':'Ana Raquel Sousa';m.classList.toggle('cheia',!/abraco\.webp$/.test(f||''));$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';
+ var im=$('#foto'),m=$('#moldura');if(B.mostraFoto===false)f='';m.hidden=!f;document.documentElement.classList.toggle('semfoto',!f);if(f&&im.getAttribute('src')!==f)im.src=f;im.alt="Ana Raquel Sousa";m.classList.toggle('cheia',!/ana-bio\.webp$/.test(f||''));$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';
  $('#bts').innerHTML=(B.botao?bt(B.botao,B.botaoSub,T.link(B.botaoLink)||T.wa(D,msg),'um'):'')+(B.botoes||[]).filter(function(x){return x.ativo!==false&&x.texto}).map(function(x){return bt(x.texto,x.sub,T.link(x.link)||T.wa(D,msg))}).join('');
  var sv=(D.servicos||[]).filter(vivo),pr=(D.produtos||[]).filter(function(x){return vivo(x)&&x.bio!==false}),h=(D.historias||[]).filter(function(x){return x.publicada!==false&&x.titulo}).slice(0,3);
  function par(n,s,a,l){return '<a href="'+esc(a)+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b>'+(s?'<span>'+esc(s)+'</span>':'')+'</a>'}
