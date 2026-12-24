@@ -127,7 +127,11 @@ export async function atividade(a, limite = 60) {
 }
 
 // ---------- Administração e cobrança da Vitrinezap ----------
-export const TAG_VITRINEZAP = process.env.VZ_INFINITETAG || 'lucabarberclubtest';
+// InfiniteTag que recebe os planos e mensalidades da Vitrinezap (a mesma conta do DuoLedger).
+export const TAG_VITRINEZAP = process.env.VZ_INFINITETAG || 'ciemtechpay';
+// Cobranças criadas até 24/12/2026 não guardavam a tag: são conferidas na conta antiga.
+const TAG_ANTIGA = 'lucabarberclubtest';
+export const naTagAtual = (cob) => (cob.tag || TAG_ANTIGA) === TAG_VITRINEZAP;
 export const SITE = 'https://vitrinezap-recife.vercel.app';
 
 function chaveAdmin() {
@@ -193,11 +197,15 @@ export function situacao(c) {
 }
 const mesRef = (iso) => { const [y, m] = iso.split('-'); return ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][Number(m) - 1] + '/' + y; };
 
+// No plano anual a renovação cobra 12 meses de uma vez; c.mensal continua sendo o valor por mês.
+export const mesesDoCiclo = (c) => (c && c.ciclo === 'anual' ? 12 : 1);
+export const valorDoCiclo = (c) => Math.round((c.mensal || 0) * 100) * mesesDoCiclo(c) / 100;
+
 // Cria um link de pagamento na InfinitePay da Vitrinezap.
 export async function criaLinkCobranca(a, c, { tipo = 'mensal', valor, descricao } = {}) {
-  const v = Math.round(Number(valor != null ? valor : c.mensal) * 100);
+  const v = Math.round(Number(valor != null ? valor : valorDoCiclo(c)) * 100);
   if (!(v >= 100)) throw new Error('Informe um valor de pelo menos R$ 1,00.');
-  const desc = (descricao || (tipo === 'mensal' ? 'Vitrinezap - mensalidade ' + (c.vence ? mesRef(c.vence) : '') : 'Vitrinezap')).slice(0, 100) + ' - ' + (c.nome || a);
+  const desc = (descricao || (tipo === 'mensal' ? 'Vitrinezap - ' + (mesesDoCiclo(c) === 12 ? 'plano anual ' : 'mensalidade ') + (c.vence ? mesRef(c.vence) : '') : 'Vitrinezap')).slice(0, 100) + ' - ' + (c.nome || a);
   const nsu = 'vz-' + a + '-' + Date.now().toString(36);
   const corpoLink = {
     handle: TAG_VITRINEZAP,
@@ -217,7 +225,7 @@ export async function criaLinkCobranca(a, c, { tipo = 'mensal', valor, descricao
       ? 'O checkout integrado ainda não está ligado na sua InfinitePay ($' + TAG_VITRINEZAP + ').'
       : 'A InfinitePay não gerou o link agora. Tente de novo em instantes.');
   }
-  const cob = { nsu, tipo, valor: v / 100, descricao: desc, url, criada: new Date().toISOString(), status: 'aberta', ref: tipo === 'mensal' ? c.vence || null : null };
+  const cob = { nsu, tag: TAG_VITRINEZAP, tipo, valor: v / 100, descricao: desc, url, criada: new Date().toISOString(), status: 'aberta', ref: tipo === 'mensal' ? c.vence || null : null };
   c.cobrancas = [cob, ...(c.cobrancas || [])].slice(0, 30);
   return cob;
 }
@@ -228,10 +236,10 @@ export function daBaixa(a, c, { nsu, valor, via, transacao, recibo }) {
   if (transacao && c.pagamentos.some((p) => p.transacao === transacao)) return false;
   const cob = (c.cobrancas || []).find((x) => x.nsu === nsu);
   const tipo = cob ? cob.tipo : 'mensal';
-  const pag = { em: new Date().toISOString(), valor: Number(valor) || (cob ? cob.valor : c.mensal) || 0, via, tipo, nsu: nsu || null, transacao: transacao || null, recibo: recibo || null };
+  const pag = { em: new Date().toISOString(), valor: Number(valor) || (cob ? cob.valor : valorDoCiclo(c)) || 0, via, tipo, nsu: nsu || null, transacao: transacao || null, recibo: recibo || null };
   if (tipo === 'mensal') {
     pag.ref = c.vence || null;
-    c.vence = somaMes(c.vence || hojeISO(), 1, c.dia);
+    c.vence = somaMes(c.vence || hojeISO(), mesesDoCiclo(c), c.dia);
   }
   c.pagamentos = [pag, ...c.pagamentos].slice(0, 60);
   if (cob) { cob.status = 'paga'; cob.paga = pag.em; }
@@ -240,19 +248,112 @@ export function daBaixa(a, c, { nsu, valor, via, transacao, recibo }) {
 
 // Confirma na InfinitePay (o aviso não tem assinatura) e dá baixa.
 export async function confirmaPagamento({ order_nsu, transaction_nsu, slug, receipt_url }) {
+  if (ASSINATURA.test(String(order_nsu || ''))) return confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_url });
   const m = String(order_nsu || '').match(/^vz-([a-z0-9-]+)-[a-z0-9]+$/);
   if (!m || !transaction_nsu || !slug) return { ok: false, erro: 'Dados do pagamento incompletos.' };
-  const r = await fetch('https://api.checkout.infinitepay.io/payment_check', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ handle: TAG_VITRINEZAP, order_nsu, transaction_nsu, slug }),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!j.success || !j.paid) return { ok: false, erro: 'Pagamento ainda não confirmado.' };
   const base = await leCobranca();
   const ap = Object.keys(base.clientes).find((k) => (base.clientes[k].cobrancas || []).some((x) => x.nsu === order_nsu));
   if (!ap) return { ok: false, erro: 'Cobrança não encontrada.' };
   const c = base.clientes[ap];
+  const j = await confere((c.cobrancas.find((x) => x.nsu === order_nsu).tag) || TAG_ANTIGA, { order_nsu, transaction_nsu, slug });
+  if (!j) return { ok: false, erro: 'Pagamento ainda não confirmado.' };
   const novo = daBaixa(ap, c, { nsu: order_nsu, valor: (j.amount || 0) / 100, via: 'infinitepay', transacao: transaction_nsu, recibo: receipt_url });
   if (novo) { await salvaCobranca(base); await registra(ap, 'pagou'); }
   return { ok: true, a: ap, nome: c.nome || ap, vence: c.vence };
+}
+
+// Pergunta à InfinitePay se foi pago. Devolve os dados do pagamento ou null.
+async function confere(handle, { order_nsu, transaction_nsu, slug }) {
+  const r = await fetch('https://api.checkout.infinitepay.io/payment_check', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ handle, order_nsu, transaction_nsu, slug }),
+  });
+  const j = await r.json().catch(() => ({}));
+  return r.ok && j.success === true && j.paid === true ? j : null;
+}
+
+// ---------- Assinatura de plano pelo site (/assinar/) ----------
+// O pedido fica num arquivo só dele até ser pago; assim, quem desiste não aparece no painel do administrador.
+const ASSINATURA = /^vzp-[0-9a-f]{32}$/;
+
+export async function criaLinkAssinatura(p) {
+  const nsu = 'vzp-' + crypto.randomBytes(16).toString('hex');
+  const r = await fetch('https://api.checkout.infinitepay.io/links', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      handle: TAG_VITRINEZAP,
+      items: [{ description: ('Vitrinezap - plano ' + p.plano + (p.per === 'a' ? ' (12 meses)' : ' (1º mês)')).slice(0, 100), price: p.cents, quantity: 1 }],
+      order_nsu: nsu,
+      redirect_url: SITE + '/pago/',
+      webhook_url: SITE + '/api/infinitepay/',
+      customer: { name: p.nome, email: p.email },
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  const url = j.url || j.link || j.checkout_url || (j.data && (j.data.url || j.data.link));
+  if (!r.ok || !/^https:\/\/([\w-]+\.)*infinitepay\.(io|com\.br)\//.test(url || '')) throw new Error('InfinitePay ' + r.status + ' ' + (j.error || 'sem link'));
+  await put('pedidos/' + nsu + '.json', JSON.stringify({ ...p, nsu, tag: TAG_VITRINEZAP, url, criado: new Date().toISOString() }), {
+    access: 'public', addRandomSuffix: true, contentType: 'application/json', cacheControlMaxAge: 60,
+  });
+  return { url, pedido: nsu };
+}
+
+async function lePedido(nsu) {
+  const { blobs } = await list({ prefix: 'pedidos/' + nsu });
+  if (!blobs.length) return null;
+  const r = await fetch(blobs[0].url, { cache: 'no-store' });
+  if (!r.ok) throw new Error('pedido ' + r.status);
+  return r.json();
+}
+
+// Apelido livre a partir do nome do negócio. Nunca reaproveita o de uma loja que já existe.
+async function apelidoLivre(nome, base) {
+  const raiz = String(nome).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30) || 'cliente';
+  for (let i = 1; ; i++) {
+    const a = raiz + (i > 1 ? '-' + i : '');
+    if (!base.clientes[a] && !(await dadosInternos(a)) && !(await conta(a))) return a;
+  }
+}
+
+async function confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_url }) {
+  if (!transaction_nsu || !slug) return { ok: false, erro: 'Dados do pagamento incompletos.' };
+  const p = await lePedido(order_nsu);
+  if (!p) return { ok: false, erro: 'Cobrança não encontrada.' };
+  const j = await confere(p.tag, { order_nsu, transaction_nsu, slug });
+  if (!j || !(Number(j.paid_amount ?? j.amount) >= p.cents)) return { ok: false, erro: 'Pagamento ainda não confirmado.' };
+  const volta = (vence) => ({ ok: true, assinatura: true, nome: p.negocio, plano: p.plano, per: p.per, prazo: p.prazo, vence });
+  const base = await leCobranca();
+  const ja = Object.values(base.clientes).find((c) => c.assinatura === order_nsu);
+  if (ja) return volta(ja.vence);
+  const a = await apelidoLivre(p.negocio, base), hoje = hojeISO(), agora = new Date().toISOString();
+  const c = {
+    criado: agora, assinatura: order_nsu, nome: p.negocio, contato: p.nome, whatsapp: p.whatsapp, email: p.email,
+    plano: p.admin, ciclo: p.per === 'a' ? 'anual' : 'mensal', mensal: p.mensalCents / 100, implantacao: 0,
+    inicio: hoje, dia: Number(hoje.slice(8, 10)), vence: somaMes(hoje, p.per === 'a' ? 12 : 1), cortesia: false,
+    obs: 'Assinou pelo site.' + (p.cupom ? ' Cupom ' + p.cupom + '.' : ''),
+    pagamentos: [{ em: agora, valor: p.cents / 100, via: 'infinitepay', tipo: 'mensal', ref: null, nsu: order_nsu, transacao: transaction_nsu, recibo: /^https:\/\//.test(receipt_url || '') ? receipt_url : null }],
+    cobrancas: [],
+  };
+  base.clientes[a] = c;
+  await salvaCobranca(base);
+  await registra(a, 'pagou');
+  await avisaVenda(p).catch((e) => console.error('aviso', e.message)); // o aviso nunca derruba a venda
+  return volta(c.vence);
+}
+
+// E-mail de venda nova pelo mesmo script do Gmail usado no DuoLedger (correio/Code.gs). Sem as variáveis, não envia.
+async function avisaVenda(p) {
+  const { CORREIO_URL, CORREIO_CHAVE, AVISO_EMAIL } = process.env;
+  if (!CORREIO_URL || !CORREIO_CHAVE || !AVISO_EMAIL) return;
+  const h = (s) => String(s || '').replace(/[&<>"]/g, (x) => '&#' + x.charCodeAt(0) + ';');
+  const valor = (p.cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const r = await fetch(CORREIO_URL, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(6000),
+    body: JSON.stringify({
+      chave: CORREIO_CHAVE, para: AVISO_EMAIL, assunto: 'Vitrinezap: ' + p.negocio + ' assinou o ' + p.plano + ', ' + valor,
+      html: '<p><b>' + h(p.negocio) + '</b> assinou o plano <b>' + h(p.plano) + '</b> (' + (p.per === 'a' ? 'anual' : 'mensal') + ') por <b>' + valor + '</b>.</p><p>Responsável: ' + h(p.nome) + '<br>WhatsApp: <a href="https://wa.me/' + h(p.whatsapp) + '">' + h(p.whatsapp) + '</a><br>E-mail: ' + h(p.email) + '</p><p><a href="' + SITE + '/admin/">Abrir o painel</a></p>',
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (j.ok !== true) throw new Error('correio ' + r.status);
 }

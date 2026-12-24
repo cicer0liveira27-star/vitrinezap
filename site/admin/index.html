@@ -224,8 +224,8 @@ function painel(){
   $('#app').innerHTML='<div class="cx"><div class="ola"><h1>Seus clientes</h1><p>'+L.length+(L.length===1?' loja':' lojas')+' · hoje, '+dm(R.hoje)+'</p></div>'+
     '<div class="kpis">'+
       '<div class="kpi escuro" style="--i:0"><small>Receita mensal</small><b>'+brl(mrr)+'</b><div class="receb"><div><span style="padding:0;margin:0">Recebido este mês</span><strong>'+brl(recebido)+'</strong></div><i style="--p:'+(mrr?Math.min(100,recebido/mrr*100):0)+'%"></i></div><span>'+pagantes.length+(pagantes.length===1?' cliente pagante':' clientes pagantes')+'. Recebido soma InfinitePay e manual.</span></div>'+
-      '<div class="kpi'+(atras.length?' alerta':'')+'" style="--i:1"><small>Em atraso</small><b>'+atras.length+'</b><span>'+brl(atras.reduce(function(t,l){return t+(l.cobranca.mensal||0)},0))+' a receber</span></div>'+
-      '<div class="kpi" style="--i:2"><small>Vencem em 5 dias</small><b>'+logo.length+'</b><span>'+brl(logo.reduce(function(t,l){return t+(l.cobranca.mensal||0)},0))+'</span></div>'+
+      '<div class="kpi'+(atras.length?' alerta':'')+'" style="--i:1"><small>Em atraso</small><b>'+atras.length+'</b><span>'+brl(atras.reduce(function(t,l){return t+(l.cicloValor||0)},0))+' a receber</span></div>'+
+      '<div class="kpi" style="--i:2"><small>Vencem em 5 dias</small><b>'+logo.length+'</b><span>'+brl(logo.reduce(function(t,l){return t+(l.cicloValor||0)},0))+'</span></div>'+
       '<div class="kpi" style="--i:3;grid-column:1/-1"><small>Pedidos online em 30 dias</small><b>'+L.reduce(function(t,l){return t+(l.pedidos30||0)},0)+'</b><span>somando todas as lojas</span></div>'+
     '</div>'+
     '<div class="filtros" role="group" aria-label="Filtrar">'+F.map(function(f){return '<button class="chip" type="button" data-f="'+f[0]+'" aria-pressed="'+(filtro===f[0])+'">'+f[1]+'<em>'+cont(f[0])+'</em></button>'}).join('')+'</div>'+
@@ -266,13 +266,13 @@ function desenhaFicha(a){
   else if(l.st==='em-dia'){titulo='Em dia';frase='Faltam '+l.dias+' dias para o vencimento ('+dm(c.vence)+').'}
   else if(l.st==='cortesia'){titulo='Cortesia';frase='Este cliente não paga mensalidade.'}
   else {titulo='Sem plano';frase='Defina o plano, o valor e o vencimento abaixo para começar a cobrar.'}
-  var mensalAberta=abertas.find(function(x){return x.tipo==='mensal'&&x.ref===c.vence});
+  var mensalAberta=abertas.find(function(x){return x.tipo==='mensal'&&x.ref===c.vence&&x.tag===R.tag&&x.valor===l.cicloValor});
   var podeCobrar=l.st!=='cortesia'&&l.st!=='sem-plano';
   var h='<div class="cab"><h2>'+esc(l.nome)+'</h2><button class="x" type="button" aria-label="Fechar">×</button></div><div class="corpo">'+
     '<div class="estado '+l.st+'"><small>Mensalidade</small><b>'+esc(titulo)+'</b><p>'+esc(frase)+'</p>'+
       (podeCobrar?'<div class="bts">'+(mensalAberta
         ?'<a class="bt bt-z bt-p" target="_blank" rel="noopener" href="'+esc(zapCobranca(l,mensalAberta))+'">Mandar no WhatsApp</a><button class="bt bt-c bt-p" type="button" data-copia="'+esc(mensalAberta.url)+'">Copiar link</button>'
-        :'<button class="bt bt-b bt-p" type="button" id="cobrar">Gerar cobrança de '+brl(c.mensal)+'</button>')+
+        :'<button class="bt bt-b bt-p" type="button" id="cobrar">Gerar cobrança de '+brl(l.cicloValor)+'</button>')+
         '<button class="bt bt-c bt-p" type="button" id="baixa">Recebi por fora</button></div>'+
         (mensalAberta?'<div class="link"><span>'+esc(mensalAberta.url)+'</span></div>':''):'')+
     '</div>'+
@@ -311,6 +311,7 @@ function desenhaFicha(a){
       '<label>WhatsApp do responsável<input name="whatsapp" inputmode="tel" value="'+esc(c.whatsapp||l.whatsappLoja||'')+'" placeholder="81 99999-9999"></label>'+
       '<div class="duas"><label>Plano<select name="plano"><option value="">Escolha</option>'+Object.keys(R.planos).map(function(p){return '<option'+(c.plano===p?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label>'+
       '<label>Mensalidade<input name="mensal" inputmode="decimal" value="'+(c.mensal?String(c.mensal).replace('.',','):'')+'"></label></div>'+
+      '<label>Cobrança<select name="ciclo"><option value="mensal">Todo mês</option><option value="anual"'+(c.ciclo==='anual'?' selected':'')+'>Uma vez por ano (12 meses)</option></select></label>'+
       '<div class="duas"><label>Implantação<input name="implantacao" inputmode="decimal" value="'+(c.implantacao?String(c.implantacao).replace('.',','):'')+'"></label>'+
       '<label>Início<input name="inicio" type="date" value="'+esc(c.inicio||R.hoje)+'"></label></div>'+
       '<label>Próximo vencimento<input name="vence" type="date" value="'+esc(c.vence||'')+'"></label>'+
@@ -324,15 +325,15 @@ function desenhaFicha(a){
   [].forEach.call(F.querySelectorAll('[data-cancela]'),function(b){b.onclick=function(){if(confirm('Cancelar esta cobrança? O link deixa de aparecer aqui.'))acao(a,{acao:'cancelar',nsu:b.dataset.cancela},'Cobrança cancelada',b)}});
   var cb=$('#cobrar',F);if(cb)cb.onclick=function(){acao(a,{acao:'cobrar',tipo:'mensal'},'Link gerado',cb)};
   var bx=$('#baixa',F);if(bx)bx.onclick=function(){
-    var v=prompt('Valor recebido (Pix direto, dinheiro…):',String(c.mensal||'').replace('.',','));if(v==null)return;
-    acao(a,{acao:'baixa',valor:v,nsu:mensalAberta?mensalAberta.nsu:null},'Pagamento registrado. Vencimento avançou 1 mês.',bx)};
+    var v=prompt('Valor recebido (Pix direto, dinheiro…):',String(l.cicloValor||'').replace('.',','));if(v==null)return;
+    acao(a,{acao:'baixa',valor:v,nsu:mensalAberta?mensalAberta.nsu:null},'Pagamento registrado. Vencimento avançou '+(c.ciclo==='anual'?'12 meses.':'1 mês.'),bx)};
   $('#avulsa',F).onclick=function(){var b=this,v=$('#avV',F).value||$('#avV',F).placeholder;acao(a,{acao:'cobrar',tipo:'avulsa',valor:v,descricao:$('#avD',F).value||'Implantação'},'Link gerado',b)};
   var dz=$('#desfaz',F);if(dz)dz.onclick=function(){if(confirm('Desfazer o último pagamento registrado? O vencimento volta para a data anterior.'))acao(a,{acao:'desfazer'},'Pagamento desfeito',dz)};
   var pf=$('#plano',F);
   pf.plano.onchange=function(){var p=R.planos[pf.plano.value];if(p){if(!pf.mensal.value)pf.mensal.value=p[0];if(!pf.implantacao.value)pf.implantacao.value=p[1]}};
   pf.inicio.onchange=function(){if(!pf.vence.value&&pf.inicio.value){var d=new Date(pf.inicio.value+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+1);pf.vence.value=d.toISOString().slice(0,10)}};
   pf.onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',pf);
-    acao(a,{acao:'salvar',dados:{nome:pf.nome.value,contato:pf.contato.value,whatsapp:pf.whatsapp.value,plano:pf.plano.value,mensal:pf.mensal.value,implantacao:pf.implantacao.value,inicio:pf.inicio.value,vence:pf.vence.value,cortesia:pf.cortesia.checked,obs:pf.obs.value}},'Salvo',b)};
+    acao(a,{acao:'salvar',dados:{nome:pf.nome.value,contato:pf.contato.value,whatsapp:pf.whatsapp.value,plano:pf.plano.value,mensal:pf.mensal.value,ciclo:pf.ciclo.value,implantacao:pf.implantacao.value,inicio:pf.inicio.value,vence:pf.vence.value,cortesia:pf.cortesia.checked,obs:pf.obs.value}},'Salvo',b)};
 }
 
 function acao(a,dados,msg,botao){

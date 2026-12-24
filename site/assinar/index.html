@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrinezap | Assinar plano</title>
+<meta name="description" content="Escolha o plano, preencha os dados do negócio e pague com Pix ou cartão pela InfinitePay.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F6F4">
+<link rel="icon" type="image/svg+xml" href="/assets/marca.svg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/glass.css">
+<style>
+body{min-height:100vh}
+.fundo{position:absolute;left:0;right:0;top:0;height:560px;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.fundo .agua{position:absolute;inset:0}
+main{position:relative;max-width:600px;margin:0 auto;padding:16px 16px 60px}
+.topo{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 10px;border-radius:999px;font:700 17px/1 Sora,sans-serif;letter-spacing:-.04em;color:var(--abismo)}
+.topo svg{width:32px;height:32px}
+h1{margin-top:30px;font-size:clamp(32px,8.5vw,46px);line-height:1.05;font-weight:700}
+.lead{margin-top:12px;color:var(--suave);font-size:17px;max-width:34em}
+form{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+fieldset{margin:0;padding:22px 18px 20px;border:0;border-radius:28px;display:flex;flex-direction:column;gap:16px;position:relative;isolation:isolate;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+  box-shadow:inset 0 1px 0 #FFFFFF,inset 0 0 0 1px rgba(11,43,38,.08),inset 0 -10px 22px -14px rgba(11,43,38,.16),0 20px 40px -28px rgba(11,43,38,.45)}
+legend{float:left;width:100%;padding:0;margin-bottom:2px;font:700 19px Sora,sans-serif;letter-spacing:-.03em;color:var(--abismo)}
+legend+*{clear:both}
+label,.grupo>span{display:flex;flex-direction:column;gap:7px;font-size:15px;font-weight:600;color:var(--abismo)}
+label small,.grupo small{color:var(--suave);font-weight:400;font-size:13.5px}
+input,textarea,select{width:100%;min-height:50px;border-radius:16px;border:0;background:var(--espuma);color:var(--abismo);padding:12px 15px;font:400 16px Geist,sans-serif;
+  box-shadow:inset 0 0 0 1px rgba(11,43,38,.16),inset 0 2px 4px rgba(11,43,38,.06);transition:box-shadow .2s,background .2s}
+input:focus,textarea:focus{outline:none;background:var(--branco);box-shadow:inset 0 0 0 2px var(--abismo),0 0 0 4px rgba(11,43,38,.1)}
+input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{flex-direction:row;align-items:center;gap:0;font-weight:500}
+.opcoes input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.opcoes span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--espuma);cursor:pointer;font-size:15px;color:var(--abismo);
+  box-shadow:inset 0 0 0 1px rgba(11,43,38,.16);transition:transform .4s var(--mola),background .2s}
+.opcoes label:active span{transform:scale(.95)}
+.opcoes input:checked+span{background:var(--abismo);color:var(--branco);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.opcoes input:focus-visible+span{outline:3px solid var(--boia2);outline-offset:2px}
+.enviar{width:100%;min-height:60px;font-size:17.5px}
+.nota{font-size:13.5px;color:var(--suave);text-align:center}
+.erro{color:var(--boia2);font-size:15px;font-weight:600;min-height:20px}
+@media (min-width:640px){main{padding-top:24px}fieldset{padding:26px 26px 24px}}
+.sel{appearance:none;-webkit-appearance:none;font-weight:600;padding-right:44px;background:var(--espuma) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230B2B26' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid rgba(11,43,38,.14);font-weight:600;color:var(--abismo)}
+.total b{font:700 34px/1 Sora,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.total s{font:400 15px Geist,sans-serif;letter-spacing:0;color:var(--suave);margin-right:8px}
+.det{font-size:15px;color:var(--suave);margin-top:-6px}
+.nota a{color:var(--abismo);font-weight:600}
+.enviar[disabled]{opacity:.6}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><div class="agua" id="agua" data-esfera="#titulo" data-esfera-x=".85" data-esfera-y=".2" data-esfera-r=".5"></div></div>
+<main>
+  <a class="topo lg" href="/" data-marca aria-label="Vitrinezap, página inicial"><span>vitrinezap</span></a>
+  <h1 id="titulo">Assine o seu plano</h1>
+  <p class="lead">Depois do pagamento, a gente chama você no WhatsApp para pegar as fotos e começar o site.</p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Seu plano</legend>
+      <label>Plano<select class="sel" id="plano" name="plano" disabled><option>Carregando…</option></select></label>
+      <div class="grupo"><span id="r-per">Forma de pagamento</span><div class="opcoes" role="radiogroup" aria-labelledby="r-per">
+        <label><input type="radio" name="per" value="m" checked><span>Mensal</span></label>
+        <label><input type="radio" name="per" value="a"><span>Anual, 20% a menos</span></label>
+      </div></div>
+      <div class="total"><span id="r-total">Primeiro mês</span><span><s id="cheio"></s><b id="valor">…</b></span></div>
+      <p class="det" id="det" aria-live="polite"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Seus dados</legend>
+      <label>Nome do negócio<input name="negocio" autocomplete="organization" maxlength="60" placeholder="Como aparece para os clientes"></label>
+      <label>Seu nome<input name="nome" autocomplete="name" maxlength="60"></label>
+      <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19" placeholder="(81) 99999-9999"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="120" autocapitalize="none"></label>
+    </fieldset>
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="enviar lg-btn btn-boia" id="ir" type="submit" data-refrata="18" disabled><span>Ir para o pagamento</span></button>
+    <p class="nota">Você paga na página da InfinitePay, com Pix ou cartão. Usamos seus dados só para o pagamento e o atendimento. <a data-zap="Oi! Estou na página de assinatura da Vitrinezap e tenho uma dúvida." href="#">Tirar uma dúvida</a></p>
+  </form>
+</main>
+<script src="/assets/glass.js"></script>
+<script>LG.agua(document.getElementById('agua'));LG.refrata();LG.liga();</script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},f=$('#form'),q=new URLSearchParams(location.search),T=null;
+  var brl=function(c){return 'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})};
+  var cupom=(q.get('cupom')||'').replace(/[^a-z0-9]/gi,'').slice(0,20);
+  if(q.get('per')==='a')f.per.value='a';
+  function mostra(){
+    var p=T.planos.find(function(x){return x.nome===f.plano.value}),a=f.per.value==='a',v=a?p.a:p.m,cheio=a?p.cheio*12:p.cheio;
+    $('#valor').textContent=brl(v);$('#cheio').textContent=v<cheio?brl(cheio):'';
+    $('#r-total').textContent=a?'12 meses':'Primeiro mês';
+    $('#det').textContent=(a?'Equivale a '+brl(p.aMes)+' por mês, pago de uma vez.':'Os próximos meses têm o mesmo valor, e o link para pagar chega no seu WhatsApp. Fidelidade de 12 meses.'+(T.cupom?' Cupom '+T.cupom+' aplicado.':''))+' '+p.prazo+'. Sem taxa de implantação.';
+  }
+  function carrega(){
+    fetch('/api/assinar/?cupom='+encodeURIComponent(cupom)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      T=j;f.plano.innerHTML='';
+      j.planos.forEach(function(p){f.plano.add(new Option(p.nome,p.nome))});
+      var pedido=q.get('plano');f.plano.value=j.planos.some(function(p){return p.nome===pedido})?pedido:'Catálogo';
+      f.plano.disabled=false;$('#ir').disabled=false;mostra();
+    }).catch(function(){$('#valor').textContent='';$('#erro').textContent='Os planos não carregaram. Confira a internet e recarregue a página.'});
+  }
+  f.plano.onchange=mostra;
+  [].forEach.call(f.querySelectorAll('[name=per]'),function(r){r.onchange=function(){if(T)mostra()}});
+  f.whatsapp.oninput=function(){var d=this.value.replace(/\D/g,'');if(d.length>11&&d.slice(0,2)==='55')d=d.slice(2);d=d.slice(0,11);
+    this.value=d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{4,5})(\d{4})$/,'$1-$2')};
+  function erro(t,c){$('#erro').textContent=t;if(c)c.focus()}
+  f.onsubmit=function(e){
+    e.preventDefault();if(!T)return;
+    if(!f.negocio.value.trim())return erro('Escreva o nome do negócio.',f.negocio);
+    if(!f.nome.value.trim())return erro('Escreva o seu nome.',f.nome);
+    if(f.whatsapp.value.replace(/\D/g,'').length<10)return erro('Confira o WhatsApp, com DDD.',f.whatsapp);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()))return erro('Confira o e-mail.',f.email);
+    erro('');var b=$('#ir'),t=b.querySelector('span');b.disabled=true;t.textContent='Abrindo o pagamento…';
+    var solta=function(m){b.disabled=false;t.textContent='Ir para o pagamento';if(m)erro(m)};
+    fetch('/api/assinar/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plano:f.plano.value,per:f.per.value,cupom:cupom,negocio:f.negocio.value,nome:f.nome.value,whatsapp:f.whatsapp.value,email:f.email.value})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.erro);location.href=j.url})})
+      .catch(function(x){solta(x instanceof TypeError||!x.message||x instanceof SyntaxError?'Não deu certo. Confira a internet e tente de novo.':x.message)});
+  };
+  addEventListener('pageshow',function(e){if(e.persisted){$('#ir').disabled=false;$('#ir span').textContent='Ir para o pagamento'}});
+  carrega();
+})();
+</script>
+</body>
+</html>

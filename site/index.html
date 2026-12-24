@@ -205,7 +205,7 @@
 .pl .q{font-size:14.5px;line-height:1.4;color:rgba(243,246,244,.8)}.pl .q b{display:block;font:700 19px/1.25 Sora,sans-serif;letter-spacing:-.03em;color:var(--espuma);margin-bottom:2px}.pl .q em{display:inline-block;font:700 12px Geist,sans-serif;letter-spacing:0;background:var(--boia2);color:#fff;border-radius:99px;padding:4px 9px;vertical-align:3px}
 .pl .v{text-align:right;white-space:nowrap}.pl .v s{display:block;font-size:13px;color:rgba(243,246,244,.7)}.pl .v strong{font:700 23px/1.1 Sora,sans-serif;letter-spacing:-.04em;color:var(--espuma)}.pl .v small{font-size:13px;color:rgba(243,246,244,.75)}
 .pl .mais{position:relative;width:30px;height:30px;border-radius:50%;background:rgba(243,246,244,.14);transition:transform .4s}.pl .mais::before,.pl .mais::after{content:"";position:absolute;left:9px;top:14px;width:12px;height:2px;border-radius:2px;background:var(--espuma)}.pl .mais::after{transform:rotate(90deg)}.pl[open] .mais{transform:rotate(135deg)}
-.pl .dt{padding:14px 0 20px;border-top:1px solid rgba(243,246,244,.16)}.pl ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15.5px;color:rgba(243,246,244,.92)}.pl li{display:flex;gap:9px}.pl li svg{flex:none;margin-top:4px}.pl .tt{margin:14px 0 0;font-weight:600;font-size:15px}.pl .prazo{margin:3px 0 0;font-size:14px;color:rgba(243,246,244,.78)}.pl .lg-btn{margin-top:16px;width:100%;min-height:52px}
+.pl-duv{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;font-size:15px;font-weight:600;color:var(--espuma);text-decoration:underline;text-underline-offset:3px}.pl .dt{padding:14px 0 20px;border-top:1px solid rgba(243,246,244,.16)}.pl ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15.5px;color:rgba(243,246,244,.92)}.pl li{display:flex;gap:9px}.pl li svg{flex:none;margin-top:4px}.pl .tt{margin:14px 0 0;font-weight:600;font-size:15px}.pl .prazo{margin:3px 0 0;font-size:14px;color:rgba(243,246,244,.78)}.pl .lg-btn{margin-top:16px;width:100%;min-height:52px}
 @media(max-width:420px){.pl{padding:0 16px}.pl summary{gap:10px}.pl .q b{font-size:17px}.pl .v strong{font-size:20px}}
 </style>
 </head>
@@ -530,7 +530,7 @@
   mostra(0);
   gotaAbas=LG.gota(abas,botoes,0);
 
-  // Planos: a única tabela de preços do site. m = mensalidade.
+  // Planos. m = mensalidade. O checkout cobra pela tabela de site/api/_planos.js: mude nos dois.
   var P=[
     {n:'Só o site',pub:'Para as pessoas te acharem e chamarem',m:79,prazo:'No ar em 3 dias úteis',it:['Página com a sua marca, fotos e serviços','Botão de WhatsApp com mensagem pronta','Pix na página','Google Meu Negócio configurado','Ajustes pelo WhatsApp em até 2 dias úteis']},
     {n:'Site para Google Ads',pub:'Para quem anuncia no Google',m:129,prazo:'No ar em 3 dias úteis',it:['Tudo do Só o site','Texto feito para quem clicou no anúncio','Medição dos cliques no WhatsApp','A verba dos anúncios você paga direto ao Google']},
@@ -545,16 +545,15 @@
   var brl=function(v){return (Math.round(v*100)%100?v.toFixed(2):String(Math.round(v))).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
   lp.innerHTML=P.map(function(p,k){var c=check('#F3F6F4');
     return '<details class="pl lg lg-escuro"'+(p.d?' open':'')+' name="planos"><summary><span class="q"><b>'+p.n+(p.d?' <em>mais escolhido</em>':'')+'</b>'+p.pub+'</span><span class="v" data-v="'+k+'"></span><span class="mais" aria-hidden="true"></span></summary>'+
-      '<div class="dt"><ul>'+p.it.map(function(x){return '<li>'+c+x+'</li>'}).join('')+'</ul><p class="tt" data-t="'+k+'"></p><p class="prazo">'+p.prazo+'. Sem taxa de implantação.</p><a class="lg-btn btn-boia" data-k="'+k+'"><span>Quero este</span></a></div></details>'}).join('');
-  lp.querySelectorAll('.lg-btn').forEach(function(e){e.insertAdjacentHTML('afterbegin',LG.zap)});
+      '<div class="dt"><ul>'+p.it.map(function(x){return '<li>'+c+x+'</li>'}).join('')+'</ul><p class="tt" data-t="'+k+'"></p><p class="prazo">'+p.prazo+'. Sem taxa de implantação.</p><a class="lg-btn btn-boia" data-k="'+k+'"><span>Assinar este plano</span></a><a class="pl-duv" data-d="'+k+'">Tirar uma dúvida no WhatsApp</a></div></details>'}).join('');
   function precos(){
     var cp=per==='m'&&CUPONS[cupom];
     P.forEach(function(p,k){
       var v=per==='a'?p.m*.8:cp?p.m*(100-cp.p)/100:p.m,muda=v!==p.m;
       lp.querySelector('[data-v="'+k+'"]').innerHTML=(muda?'<s>R$ '+p.m+'</s>':'')+'<strong>R$ '+brl(v)+'</strong><small>/mês</small>';
       lp.querySelector('[data-t="'+k+'"]').textContent=per==='a'?'R$ '+brl(v*12)+' por ano, em até 12x no cartão.':'Mensal, com fidelidade de 12 meses.';
-      var a=lp.querySelector('.lg-btn[data-k="'+k+'"]');
-      a.setAttribute('data-zap','Oi! Quero o plano '+p.n+' da Vitrinezap no '+(per==='a'?'anual (R$ '+brl(v*12)+'/ano).':'mensal (R$ '+brl(v)+'/mês).')+(cp?' Cupom: '+cupom+'.':''));
+      lp.querySelector('.lg-btn[data-k="'+k+'"]').href='/assinar/?plano='+encodeURIComponent(p.n)+'&per='+per+(cp?'&cupom='+cupom:'');
+      lp.querySelector('[data-d="'+k+'"]').setAttribute('data-zap','Oi! Tenho uma dúvida sobre o plano '+p.n+' da Vitrinezap, '+(per==='a'?'anual (R$ '+brl(v*12)+'/ano).':'mensal (R$ '+brl(v)+'/mês).')+(cp?' Cupom: '+cupom+'.':''));
     });
     LG.liga(lp);
     document.querySelectorAll('.pl-per button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.per===per)});

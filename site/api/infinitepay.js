@@ -17,5 +17,5 @@ export default async function handler(req, res) {
     // 400 faz a InfinitePay reenviar; cobrança que não é nossa não precisa de reenvio.
     return responde(res, r.ok || r.erro === 'Cobrança não encontrada.' ? 200 : 400, r);
   }
-  return responde(res, 200, r.ok ? { ok: true, nome: r.nome, vence: r.vence } : { ok: false, erro: r.erro });
+  return responde(res, 200, r.ok ? { ok: true, nome: r.nome, vence: r.vence, assinatura: r.assinatura, plano: r.plano, per: r.per, prazo: r.prazo } : { ok: false, erro: r.erro });
 }

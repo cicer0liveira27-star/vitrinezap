@@ -6,7 +6,7 @@ import { list } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
-  criaLinkCobranca, daBaixa, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
 } from './_lib.js';
 
 const txt = (v, max = 120) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
@@ -36,6 +36,7 @@ async function resumo(a, base) {
     produtos: d && d.produtos ? d.produtos.length : 0,
     atualizado: (d && d.atualizado) || null,
     whatsappLoja: (d && d.whatsapp) || '',
+    cicloValor: c ? valorDoCiclo(c) : 0,
     checkout: !!(d && d.infinitetag),
     acesso: ct ? { email: ct.email } : null,
     ultimoLogin: ult('entrar'),
@@ -83,6 +84,7 @@ export default async function handler(req, res) {
       if (c.whatsapp && c.whatsapp.length <= 11) c.whatsapp = '55' + c.whatsapp;
       c.plano = PLANOS[n.plano] ? n.plano : txt(n.plano, 30);
       c.mensal = dinheiro(n.mensal);
+      if (n.ciclo) c.ciclo = n.ciclo === 'anual' ? 'anual' : 'mensal';
       c.implantacao = dinheiro(n.implantacao);
       c.inicio = data(n.inicio) || c.inicio || hojeISO();
       c.vence = data(n.vence) || c.vence || somaMes(c.inicio, 1);
@@ -93,15 +95,15 @@ export default async function handler(req, res) {
       if (!(c.mensal > 0) && b.tipo !== 'avulsa') throw new Error('Salve o valor da mensalidade antes de cobrar.');
       const tipo = b.tipo === 'avulsa' ? 'avulsa' : 'mensal';
       if (tipo === 'mensal') {
-        const aberta = (c.cobrancas || []).find((x) => x.status === 'aberta' && x.tipo === 'mensal' && x.ref === (c.vence || null));
+        const aberta = (c.cobrancas || []).find((x) => x.status === 'aberta' && x.tipo === 'mensal' && x.ref === (c.vence || null) && naTagAtual(x) && x.valor === valorDoCiclo(c));
         if (aberta) { await salvaCobranca(base); return responde(res, 200, { ok: true, cobranca: aberta, loja: await resumo(a, base) }); }
       }
-      const cob = await criaLinkCobranca(a, c, { tipo, valor: tipo === 'avulsa' ? dinheiro(b.valor) : c.mensal, descricao: tipo === 'avulsa' ? txt(b.descricao, 60) || 'Vitrinezap' : null });
+      const cob = await criaLinkCobranca(a, c, { tipo, valor: tipo === 'avulsa' ? dinheiro(b.valor) : valorDoCiclo(c), descricao: tipo === 'avulsa' ? txt(b.descricao, 60) || 'Vitrinezap' : null });
       await salvaCobranca(base);
       return responde(res, 200, { ok: true, cobranca: cob, loja: await resumo(a, base) });
     } else if (b.acao === 'baixa') {
       const nsu = b.nsu && (c.cobrancas || []).some((x) => x.nsu === b.nsu && x.status === 'aberta') ? b.nsu : null;
-      daBaixa(a, c, { nsu, valor: dinheiro(b.valor) || c.mensal, via: txt(b.via, 20) || 'manual' });
+      daBaixa(a, c, { nsu, valor: dinheiro(b.valor) || valorDoCiclo(c), via: txt(b.via, 20) || 'manual' });
     } else if (b.acao === 'cancelar') {
       const cob = (c.cobrancas || []).find((x) => x.nsu === b.nsu);
       if (cob && cob.status === 'aberta') cob.status = 'cancelada';

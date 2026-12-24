@@ -33,12 +33,16 @@ a{display:inline-flex;margin-top:26px;min-height:50px;align-items:center;padding
   var q=new URLSearchParams(location.search),c=document.getElementById('c');
   var dm=function(iso){var p=String(iso||'').split('-');return p[2]+'/'+p[1]};
   var check='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  function fim(ok,t,p){c.className='c'+(ok?' ok':'');c.innerHTML='<div class="ic">'+(ok?check:'')+'</div><h1>'+t+'</h1><p>'+p+'</p><a href="/painel/">Ir para o painel</a>'}
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+  var nova=/^vzp-/.test(q.get('order_nsu')||'');
+  function fim(ok,t,p,url,bt){if(nova&&!url){url='https://wa.me/5581999565635?text='+encodeURIComponent('Oi! Paguei a assinatura da Vitrinezap e a confirmação não apareceu na tela.');bt='Falar no WhatsApp';p='A confirmação pode levar alguns minutos. Guarde o comprovante e chame a gente se precisar.'}
+    c.className='c'+(ok?' ok':'');c.innerHTML='<div class="ic">'+(ok?check:'')+'</div><h1>'+t+'</h1><p>'+p+'</p><a href="'+esc(url||'/painel/')+'">'+(bt||'Ir para o painel')+'</a>'}
   if(!q.get('order_nsu')){fim(false,'Pagamento recebido?','Se você acabou de pagar, a confirmação chega em instantes. Qualquer dúvida, chame a Vitrinezap no WhatsApp (81) 99956-5635.');return}
   var tenta=0;
   (function vai(){
     fetch('/api/infinitepay/?'+q.toString()).then(function(r){return r.json()}).then(function(j){
-      if(j.ok)fim(true,'Pagamento confirmado','Obrigado! '+(j.vence?'Sua próxima mensalidade vence em '+dm(j.vence)+'.':'Já registramos aqui.'));
+      if(j.ok&&j.assinatura)fim(true,'Assinatura confirmada','O plano '+j.plano+' de '+esc(j.nome)+' está pago até '+dm(j.vence)+(j.per==='a'?'/'+j.vence.slice(0,4):'')+'. Agora mande um oi no WhatsApp para a gente começar o seu site.','https://wa.me/5581999565635?text='+encodeURIComponent('Oi! Acabei de assinar o plano '+j.plano+' da Vitrinezap para '+j.nome+'. Podemos começar?'),'Começar no WhatsApp');
+      else if(j.ok)fim(true,'Pagamento confirmado','Obrigado! '+(j.vence?'Sua próxima mensalidade vence em '+dm(j.vence)+'.':'Já registramos aqui.'));
       else if(++tenta<4)setTimeout(vai,2500);
       else fim(false,'Recebemos seu pagamento','A confirmação pode levar alguns minutos para aparecer no painel. Se precisar, guarde o comprovante.');
     },function(){fim(false,'Recebemos seu pagamento','A confirmação pode levar alguns minutos para aparecer no painel.')});
