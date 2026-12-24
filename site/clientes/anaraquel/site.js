@@ -48,7 +48,7 @@
     var ft = T.url(D.fotoTerapia), fi = $('#fterapia'); fi.hidden = !ft; if (ft && fi.getAttribute('src') !== ft) fi.src = ft; $('.faixa').classList.toggle('com', !!ft);
     var sv = (D.servicos || []).filter(vivo); $('#servicos').hidden = !sv.length;
     $('#servs').innerHTML = sv.map(function (x) { return '<div><h3>' + esc(x.nome) + '</h3><p>' + esc(x.texto) + '</p><a class="lk" href="#agendar" data-mod="' + (/presencial/i.test(x.nome) ? 1 : 0) + '">Agendar ' + (/presencial/i.test(x.nome) ? 'presencial' : /online/i.test(x.nome) ? 'online' : 'este') + '</a></div>'; }).join('');
-    var pr = prods(); $('#produtos').hidden = !pr.length; $('#prods').innerHTML = pr.map(function (x, i) { return '<button type="button" data-p="' + i + '"><b>' + esc(x.nome) + '</b><span>' + esc(x.resumo) + (x.preco ? '<br><strong>' + esc(x.preco) + '</strong>' : '') + '</span>' + seta + '</button>'; }).join('');
+    var pr = prods(); $('#produtos').hidden = !pr.length; $('#prods').innerHTML = pr.map(function (x, i) { var f = T.url(x.foto); return '<button type="button" data-p="' + i + '"><span class="livro">' + (f ? '<i></i><img src="' + esc(f) + '" alt="" loading="lazy">' : T.simbolo()) + '</span><small>' + esc(x.categoria) + '</small><b>' + esc(x.nome) + '</b><span>' + esc(x.resumo) + (x.preco ? '<br><strong>' + esc(x.preco) + '</strong>' : '') + '</span><em class="lk">Ver detalhes</em></button>'; }).join('');
     var f = T.url(D.foto); $('#quem').innerHTML = f ? '<img src="' + esc(f) + '" alt="Ana Moreno">' : T.simbolo(); $('#quem').classList.toggle('com', !!f);
     sobre();
     $('#fatos').innerHTML = [['Formação', D.formacao], ['Abordagem', D.abordagem], ['Quem atendo', D.publico], ['Duração', D.duracao], ['Horários', D.horarios], ['Onde', D.endereco]].filter(function (x) { return x[1]; }).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
@@ -155,7 +155,7 @@
   function sobe() {
     if (T.calmo) return;
     $$('main h2:not(.so-leitor):not(.fim):not(.pal),#agendar h2:not(.pal)').forEach(function (x) { if (!x.textContent) return; x.classList.add('pal'); x.innerHTML = x.textContent.split(' ').map(function (p, i) { return '<span class="pv"><span style="--i:' + i + '">' + esc(p) + '</span></span>'; }).join(' '); olho.observe(x); });
-    $$('.faixa li,#servs>div,#hist>*,#perg>details,#fatos>div,#tsobre>p,.mtx>p,.tri>div,.frase').forEach(function (x) { if (x.classList.contains('vem')) return; x.classList.add('vem'); x.style.setProperty('--i', Math.min(4, [].indexOf.call(x.parentNode.children, x))); olho.observe(x); });
+    $$('.faixa li,#servs>div,#prods>*,#hist>*,#perg>details,#fatos>div,#tsobre>p,.mtx>p,.tri>div,.frase').forEach(function (x) { if (x.classList.contains('vem')) return; x.classList.add('vem'); x.style.setProperty('--i', Math.min(4, [].indexOf.call(x.parentNode.children, x))); olho.observe(x); });
   }
   var olho = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('veio'); olho.unobserve(e.target); } }); }, { rootMargin: '0px 0px -9% 0px', threshold: .05 });
 

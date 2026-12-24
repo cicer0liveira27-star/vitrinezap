@@ -85,7 +85,74 @@
  },
  "sobreCurto": "TCC, terapia para mulheres",
  "sobrePsicoterapia": "Um espaço de escuta, sem julgamento, para entender o que você sente e decidir por você.",
- "produtos": [],
+ "produtos": [
+  {
+   "id": "planner-cuidar",
+   "nome": "Cuidar também é força",
+   "categoria": "Planner",
+   "resumo": "Para olhar para a semana e para você.",
+   "descricao": "Dez folhas para imprimir e usar do seu jeito, sem precisar preencher tudo.",
+   "preco": "",
+   "precoAntes": "",
+   "link": "",
+   "botao": "Quero este",
+   "foto": "fotos/m-planner.webp",
+   "itens": [
+    "Minha semana e meu dia",
+    "Folha Outro olhar",
+    "Treino do não",
+    "Meu mês em cores",
+    "Uma carta para mim"
+   ],
+   "bonus": [],
+   "ativo": true,
+   "bio": true
+  },
+  {
+   "id": "diario-outro-olhar",
+   "nome": "Outro olhar",
+   "categoria": "Diário de 14 dias",
+   "resumo": "Para conversar com os seus pensamentos.",
+   "descricao": "Uma folha por dia para separar o que aconteceu, o que você pensou e o que sentiu. Vem com exemplo preenchido.",
+   "preco": "",
+   "precoAntes": "",
+   "link": "",
+   "botao": "Quero este",
+   "foto": "fotos/m-diario.webp",
+   "itens": [
+    "14 folhas do dia",
+    "Exemplo passo a passo",
+    "Armadilhas comuns do pensamento",
+    "Perguntas que ajudam",
+    "Folha para levar à sessão"
+   ],
+   "bonus": [],
+   "ativo": true,
+   "bio": true
+  },
+  {
+   "id": "guia-dizer-nao",
+   "nome": "Dizer não sem culpa",
+   "categoria": "Guia prático",
+   "resumo": "Para colocar limites com carinho.",
+   "descricao": "Frases prontas e um treino em cinco degraus, do pedido mais fácil ao mais difícil.",
+   "preco": "",
+   "precoAntes": "",
+   "link": "",
+   "botao": "Quero este",
+   "foto": "fotos/m-guia.webp",
+   "itens": [
+    "Mapa do que está pesando",
+    "Sete jeitos de dizer não",
+    "Escada do não",
+    "Registro de duas semanas",
+    "Meus combinados comigo"
+   ],
+   "bonus": [],
+   "ativo": true,
+   "bio": true
+  }
+ ],
  "depoimentos": {
   "ativo": false,
   "titulo": "",
