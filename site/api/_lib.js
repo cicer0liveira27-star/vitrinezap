@@ -312,11 +312,11 @@ export async function criaLinkAssinatura(p) {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       handle: TAG_VITRINEZAP,
-      items: [{ description: ('Vitrinezap - plano ' + p.plano + (p.per === 'a' ? ' (12 meses)' : ' (1º mês)')).slice(0, 100), price: p.cents, quantity: 1 }],
+      items: [{ description: p.teste ? 'Vitrinezap - pagamento teste' : ('Vitrinezap - plano ' + p.plano + (p.per === 'a' ? ' (12 meses)' : ' (1º mês)')).slice(0, 100), price: p.cents, quantity: 1 }],
       order_nsu: nsu,
       redirect_url: SITE + '/pago/',
       webhook_url: SITE + '/api/infinitepay/',
-      customer: { name: p.nome, email: p.email },
+      ...(p.teste ? {} : { customer: { name: p.nome, email: p.email } }),
     }),
   });
   const j = await r.json().catch(() => ({}));
@@ -351,6 +351,7 @@ async function confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_ur
   if (!p) return { ok: false, erro: 'Cobrança não encontrada.' };
   const j = await confere(p.tag, { order_nsu, transaction_nsu, slug });
   if (!j || !(Number(j.paid_amount ?? j.amount) >= p.cents)) return { ok: false, erro: 'Pagamento ainda não confirmado.' };
+  if (p.teste) return { ok: true, teste: true }; // só confirma: não cria cliente nem entra na receita
   const volta = (vence) => ({ ok: true, assinatura: true, nome: p.negocio, plano: p.plano, per: p.per, prazo: p.prazo, vence });
   const base = await leCobranca();
   const ja = Object.values(base.clientes).find((c) => c.assinatura === order_nsu);

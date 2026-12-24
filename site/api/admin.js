@@ -6,7 +6,7 @@ import { list } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
-  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
 } from './_lib.js';
 import { PLANOS, CUPONS, DESCONTO_ANUAL, limpaCupom, achaCupom, limpaDesconto, calcula, cota, explica, numero } from './_planos.js';
 
@@ -77,6 +77,15 @@ export default async function handler(req, res) {
     return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, lojas });
   }
   if (req.method !== 'POST') return responde(res, 405, { erro: 'Método não aceito.' });
+
+  // Pagamento teste de R$ 1,00: passa pela InfinitePay de verdade e volta para /pago/.
+  if (b.acao === 'teste') {
+    try { return responde(res, 200, await criaLinkAssinatura({ teste: true, cents: 100 })); }
+    catch (e) {
+      console.error('teste', e.message);
+      return responde(res, 502, { erro: /external_checkout_not_enabled/.test(e.message) ? 'Ligue o checkout integrado na InfinitePay da conta $' + TAG_VITRINEZAP + '.' : 'A InfinitePay não abriu o teste agora. Tente de novo.' });
+    }
+  }
 
   // Link de venda para um cliente novo, com plano, cupom e desconto já aplicados.
   if (b.acao === 'link') {

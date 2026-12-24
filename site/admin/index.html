@@ -290,7 +290,9 @@ function abreVenda(){
       camposPreco({plano:'',per:'m',cupom:''},false)+
       '<button class="bt bt-b" type="submit">Gerar link</button></form><div id="feito"></div>'+
     '<div class="bloco"><h3>Links de indicação</h3><p style="color:var(--suave);font-size:14px;margin:-4px 0 6px">Abrem a página de planos com o cupom aplicado.</p><div class="linhas">'+Object.keys(R.cupons).filter(function(k){return R.cupons[k].link}).map(function(k){var c=R.cupons[k];
-      return '<div><div>'+k+', '+c.p+'%<small>'+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(location.origin+'/'+c.link)+'">Copiar link</button></div>'}).join('')+'</div></div></div>';
+      return '<div><div>'+k+', '+c.p+'%<small>'+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(location.origin+'/'+c.link)+'">Copiar link</button></div>'}).join('')+'</div></div>'+
+    '<div class="bloco"><h3>Testar o pagamento</h3><p style="color:var(--suave);font-size:14px;margin:-4px 0 12px">Abre uma cobrança real de R$ 1,00 na InfinitePay, que cai na conta $'+esc(R.tag)+'. Não cria cliente nem entra na receita.</p><button class="bt bt-a bt-p" type="button" id="teste">Pagar teste de R$ 1,00</button></div></div>';
+  $('#teste').onclick=function(){var b=this;b.disabled=true;b.textContent='Abrindo…';chama('POST',{acao:'teste'}).then(function(j){location.href=j.url},function(e){b.disabled=false;b.textContent='Pagar teste de R$ 1,00';toast(e.message,true)})};
   mostraFicha();$('.x',F).onclick=fecha;ligaCopias(F);
   var f=$('#venda');ligaPreco(f);f.addEventListener('input',function(){$('#feito').innerHTML=''});
   f.onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',f);b.disabled=true;

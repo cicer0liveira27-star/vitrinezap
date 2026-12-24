@@ -106,3 +106,10 @@ test('links curtos de indicação', async () => {
   for (const p of ['/nasceabella', '/NasceAbella/', '/nasceabela']) assert.equal(vai('vitrinezap-recife.vercel.app', p), '/?cupom=NASCEABELLA10#planos');
   assert.equal(vai('vitrinezap-recife.vercel.app', '/thay'), '/?cupom=PSITHAY10#planos'); assert.equal(vai('psithayanycosta.com.br', '/nasceabella'), null);
 });
+test('pagamento teste de R$ 1 confirma sem criar cliente', async () => {
+  assert.equal((await chama(admin, 'POST', { acao: 'teste' })).s, 401);
+  const antes = Object.keys(await clientes()).length, r = await chama(admin, 'POST', { acao: 'teste' }, H());
+  assert.equal(r.s, 200); assert.equal(ultimo.items[0].price, 100); assert.equal(ultimo.handle, 'ciemtechpay'); pagoCents = 100;
+  const g = await chama(aviso, 'GET', { order_nsu: r.j.pedido, transaction_nsu: 't11', slug: 's' });
+  assert.equal(g.j.teste, true); assert.equal(Object.keys(await clientes()).length, antes);
+});
