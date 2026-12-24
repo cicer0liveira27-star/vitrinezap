@@ -394,9 +394,11 @@ function painel(){
       '<div class="lojas" id="lista"></div>'+secaoFb()+'</section>'+
     '<section class="venda-col"><div class="tit"><h2>Links de indicação</h2></div><p class="exp">Abrem a página de planos com o cupom aplicado.</p><div class="indica">'+
       Object.keys(R.cupons).filter(function(k){return R.cupons[k].link}).map(function(k){var c=R.cupons[k];return '<div><div><b>'+k+'</b><small>'+c.p+'% a menos, '+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(R.site+'/'+c.link)+'">Copiar</button></div>'}).join('')+
-      '<div class="testar"><div><b>Testar o pagamento</b><small>Cobrança real de R$ 1,00, que cai na conta $'+esc(R.tag)+'</small></div><button class="bt bt-c bt-p" type="button" id="teste">Pagar R$ 1</button></div></div></section></div>';
+      '<div class="testar"><div><b>Testar o pagamento</b><small>Cobrança real de R$ 1,00, que cai na conta $'+esc(R.tag)+'</small></div><button class="bt bt-c bt-p" type="button" id="teste">Pagar R$ 1</button></div>'+
+      '<div class="testar"><div><b>Testar os e-mails</b><small>Manda os dois e-mails da assinatura só para você</small></div><button class="bt bt-c bt-p" type="button" id="testeEmail">Enviar teste</button></div></div></section></div>';
   desenhaLista();ligaCopias($('#app'));ligaFb($('#fbs'));
   $('#vender').onclick=abreVenda;
+  $('#testeEmail').onclick=function(){var b=this;b.disabled=true;b.textContent='Enviando…';chama('POST',{acao:'teste-email'}).then(function(j){toast('Enviado para '+j.para)},function(e){toast(e.message,true)}).then(function(){b.disabled=false;b.textContent='Enviar teste'})};
   $('#teste').onclick=function(){var b=this;b.disabled=true;b.textContent='Abrindo…';chama('POST',{acao:'teste'}).then(function(j){location.href=j.url},function(e){b.disabled=false;b.textContent='Pagar R$ 1';toast(e.message,true)})};
   if($('#busca'))$('#busca').oninput=function(){busca=this.value;desenhaLista()};
   [].forEach.call(document.querySelectorAll('.filtros .chip'),function(b){b.onclick=function(){filtro=b.dataset.f;[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b)});desenhaLista()}});

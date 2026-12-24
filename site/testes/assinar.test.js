@@ -171,3 +171,14 @@ test('com o Resend: confirma para o cliente, avisa o Cícero e uma falha não de
     resendFora = true; await compra('Outra Loja', 'r2');
   } finally { delete process.env.RESEND_API_KEY; delete process.env.AVISO_EMAIL; }
 });
+test('e-mail de teste: só com login, só para o Cícero e sem criar cliente', async () => {
+  const vai = (h) => chama(admin, 'POST', { acao: 'teste-email' }, h), antes = Object.keys(await clientes()).length;
+  assert.equal((await vai({})).s, 401); assert.equal((await vai(H())).s, 502); // sem a chave, explica o que falta
+  Object.assign(process.env, { RESEND_API_KEY: 'k', AVISO_EMAIL: 'eu@x.com' }); resendFora = false; cartas.length = 0;
+  try {
+    const r = await vai(H()); assert.equal(r.s, 200); assert.equal(r.j.para, 'eu@x.com');
+    assert.deepEqual(cartas.map((c) => c.to[0]), ['eu@x.com', 'eu@x.com']);
+    resendFora = true; assert.match((await vai(H())).j.erro, /Resend 500/);
+  } finally { delete process.env.RESEND_API_KEY; delete process.env.AVISO_EMAIL; resendFora = false; }
+  assert.equal(Object.keys(await clientes()).length, antes);
+});

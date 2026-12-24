@@ -6,7 +6,7 @@ import { list, put, del } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
-  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, logoDoSite, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, testaEmail, logoDoSite, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
 } from './_lib.js';
 import { PLANOS, CUPONS, DESCONTO_ANUAL, limpaCupom, achaCupom, limpaDesconto, calcula, cota, explica, numero } from './_planos.js';
 import { linkFeedback, leFeedbacks, semInterno, gravaFeedback, apagaFeedback } from './_feedback.js';
@@ -91,6 +91,16 @@ export default async function handler(req, res) {
     catch (e) {
       console.error('teste', e.message);
       return responde(res, 502, { erro: /external_checkout_not_enabled/.test(e.message) ? 'Ligue o checkout integrado na InfinitePay da conta $' + TAG_VITRINEZAP + '.' : 'A InfinitePay não abriu o teste agora. Tente de novo.' });
+    }
+  }
+
+  // E-mail de teste: os dois e-mails da assinatura, só para o AVISO_EMAIL.
+  if (b.acao === 'teste-email') {
+    try { return responde(res, 200, { ok: true, para: await testaEmail() }); }
+    catch (e) {
+      console.error('teste-email', e.message);
+      const n = (e.message.match(/^resend (\d+)/) || [])[1];
+      return responde(res, 502, { erro: e.aviso || (n === '401' || n === '403' ? 'O Resend recusou o envio (' + n + '). Confira a chave e o domínio.' : 'O e-mail não saiu agora' + (n ? ' (Resend ' + n + ')' : '') + '. Tente de novo.') });
     }
   }
 

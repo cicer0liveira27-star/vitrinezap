@@ -387,6 +387,13 @@ async function resend(para, assunto, html, responder, id) {
   });
   if (!r.ok) throw new Error('resend ' + r.status);
 }
+// Teste do painel: manda para o próprio AVISO_EMAIL os dois e-mails de uma venda de mentira. Não cobra nem cria cliente.
+export async function testaEmail() {
+  const { RESEND_API_KEY, AVISO_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !AVISO_EMAIL) throw Object.assign(new Error('faltam variáveis'), { aviso: 'Faltam RESEND_API_KEY ou AVISO_EMAIL na Vercel.' });
+  await avisaVenda({ negocio: 'TESTE (não é uma venda)', nome: 'Teste', whatsapp: '5581999999999', email: AVISO_EMAIL, plano: 'Catálogo', per: 'm', cents: 15900 }, somaMes(hojeISO(), 1), 'teste-' + Date.now());
+  return AVISO_EMAIL;
+}
 async function avisaVenda(p, vence, nsu) {
   const { RESEND_API_KEY, CORREIO_URL, CORREIO_CHAVE, AVISO_EMAIL } = process.env;
   const valor = (p.cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), ciclo = p.per === 'a' ? 'anual' : 'mensal';
