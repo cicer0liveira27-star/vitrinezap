@@ -9,7 +9,7 @@
   "whatsappLink": "https://wa.me/message/OBGJTN5KMZVDF1",
   "instagram": "anaraquelpsi",
   "titulo1": "Cuidar também",
-  "titulo2": "é força.",
+  "titulo2": "é força",
   "sub": "Psicoterapia para mulheres, online e em Fortaleza. Um espaço para se escutar e decidir por você.",
   "foto": "",
   "fotoTerapia": "fotos/poltrona.webp",
@@ -21,9 +21,7 @@
   "horarios": "",
   "endereco": "Fortaleza (CE). O endereço vai pelo WhatsApp",
   "roda": [
-    { "foto": "fotos/caderno.webp", "legenda": "Mulher jovem escrevendo em um caderno" },
-    { "foto": "fotos/janela.webp", "legenda": "Mulher jovem com uma caneca, sentada perto da janela" },
-    { "foto": "fotos/praia.webp", "legenda": "Mulher de costas, caminhando na beira do mar" }
+    { "foto": "fotos/mar.webp", "legenda": "Mulher jovem de vestido, de pé dentro do mar, olhando o horizonte" }
   ],
   "mensagens": [
     "A mensagem que você releu cinco vezes antes de mandar.",

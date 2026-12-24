@@ -5,60 +5,66 @@
 <title>Ana Raquel Sousa, psicóloga para mulheres | Online e em Fortaleza</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Ana Raquel Sousa, psicóloga, CRP 11/15405. Psicoterapia para mulheres, online e em Fortaleza.">
-<meta name="theme-color" content="#F8F7F2"><link rel="icon" href="fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="fotos/icone.png">
+<meta name="theme-color" content="#DCC5B0"><link rel="icon" href="fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="fotos/icone.png">
 <link rel="canonical" href="https://vitrinezap-hub.vercel.app/anaraquel/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Ana Raquel Sousa, psicóloga"><meta property="og:description" content="Cuidar também é força. Psicoterapia para mulheres, online e em Fortaleza."><meta property="og:image" content="https://vitrinezap-hub.vercel.app/anaraquel/fotos/capa.jpg">
-<link rel="preload" href="fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fotos/mar.webp" as="image">
 <link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="pular" href="#terapia">Ir para o conteúdo</a>
-<header class="topo"><a class="marca" href="#inicio" aria-label="Ana Raquel Psicologia, início"><span data-simbolo></span><span><b>Ana Raquel</b><small>Psicologia</small></span></a><a class="bt" href="#agendar">Agendar</a></header>
+<header class="topo"><a class="marca" href="#inicio" aria-label="Ana Raquel, psicóloga, início"><span data-simbolo></span><span><b>Ana Raquel</b><small>Psicóloga</small></span></a><p>CRP <span data-t="crp"></span></p></header>
 
 <main>
   <section class="capa" id="inicio" data-parte>
-    <div class="voa" id="voa" aria-hidden="true"></div>
-    <div class="txt">
-      <h1><span data-t="titulo1"></span> <span data-t="titulo2"></span></h1>
-      <svg class="onda" viewBox="0 0 600 44" aria-hidden="true"><path d="M4 30C120 -2 210 6 310 22S500 40 596 8"/><path d="M4 32C130 8 220 16 312 28S500 42 596 8"/></svg>
-      <p class="sub" data-t="sub"></p>
-      <a class="bt" href="#agendar">Agendar uma conversa</a>
-      <p class="crp">Ana Raquel Sousa, CRP <span data-t="crp"></span></p>
-    </div>
+    <div class="cena"><img id="cena" alt="" fetchpriority="high"></div>
+    <h1><span data-t="titulo1"></span> <span data-t="titulo2"></span></h1>
+    <div class="agua"><p data-t="sub"></p><a class="bt bt-claro" href="#agendar">Agendar uma conversa</a></div>
   </section>
 
-  <section class="arco" id="arco" aria-label="Talvez você se reconheça"><div id="frases"></div><p class="fim">Você não precisa dar conta disso sozinha.</p></section>
+  <section class="ondas" id="ondas">
+    <h2>Talvez você se reconheça</h2>
+    <div><div id="frases"></div><p class="fim">Você não precisa dar conta disso sozinha.</p></div>
+  </section>
 
   <section class="terapia" id="terapia" data-parte>
-    <div class="fixa"><img id="fterapia" alt="Mulher jovem escrevendo, sentada em uma poltrona" loading="lazy"></div>
-    <div class="passos"><h2>Como a terapia começa</h2>
-      <ol id="passos">
-        <li><h3>Você manda uma mensagem</h3><p>Seu nome, como prefere a sessão e um bom período do dia. É só isso.</p></li>
-        <li><h3>A gente combina</h3><p>Pelo WhatsApp você fica sabendo dos horários livres, do valor e tira suas dúvidas.</p></li>
-        <li><h3>A primeira conversa acontece</h3><p>Você conta o que quiser, na ordem que vier. A gente entende juntas por onde seguir.</p></li>
-      </ol>
+    <svg class="beira" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C230 4 430 10 720 38S1210 88 1440 22V96H0Z"/><path d="M0 60C230 4 430 10 720 38S1210 88 1440 22"/></svg>
+    <div class="faixa">
+      <img id="fterapia" alt="Mulher jovem escrevendo, sentada em uma poltrona" loading="lazy">
+      <div><h2>Como a terapia começa</h2>
+        <ol>
+          <li><h3>Você manda uma mensagem</h3><p>Seu nome, como prefere a sessão e um bom período do dia. É só isso.</p></li>
+          <li><h3>A gente combina</h3><p>Pelo WhatsApp você fica sabendo dos horários livres, do valor e tira suas dúvidas.</p></li>
+          <li><h3>A primeira conversa acontece</h3><p>Você conta o que quiser, na ordem que vier. A gente entende juntas por onde seguir.</p></li>
+        </ol>
+      </div>
     </div>
+    <div class="modos" id="servicos"><h2 class="so-leitor">Atendimento</h2><div id="servs"></div></div>
   </section>
 
-  <section class="largo" id="servicos"><h2 class="so-leitor">Atendimento</h2><div id="servs"></div></section>
-  <section class="largo" id="produtos" hidden><h2>Materiais</h2><div id="prods"></div></section>
+  <section class="bloco" id="produtos" hidden><h2>Materiais</h2><div class="lista" id="prods"></div></section>
 
-  <section class="sobre" id="sobre" data-parte><div class="quem" id="quem"></div><div><h2>Oi, eu sou a Ana Raquel</h2><div id="tsobre"></div><dl id="fatos"></dl></div></section>
+  <section class="bloco sobre" id="sobre" data-parte>
+    <div class="quem" id="quem"></div>
+    <div><h2>Oi, eu sou a Ana Raquel</h2><div id="tsobre"></div></div>
+    <dl id="fatos"></dl>
+  </section>
 
-  <section class="largo" id="ler" data-parte><h2>Para ler com calma</h2><div id="hist"></div></section>
-  <section class="duv" id="duvidas"><h2>Dúvidas</h2><div id="perg"></div></section>
+  <section class="bloco" id="ler" data-parte><h2>Para ler com calma</h2><div class="textos" id="hist"></div></section>
+  <section class="bloco duv" id="duvidas"><h2>Dúvidas</h2><div id="perg"></div></section>
 </main>
 
-<div class="painelfim escuro">
+<div class="mare escuro">
+  <svg class="beira" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C230 88 430 66 720 38S1210 4 1440 60V96H0Z"/><path d="M0 22C230 88 430 66 720 38S1210 4 1440 60"/></svg>
   <section id="agendar" data-parte>
     <h2 data-ag="titulo"></h2>
     <form id="fagenda" novalidate>
       <p class="frase"><label><span data-ag="nome"></span> <input id="anome" autocomplete="given-name" maxlength="40" placeholder="seu nome" aria-label="Seu nome"></label> <label><span data-ag="prefiro"></span> <select id="amod" aria-label="Como prefere a sessão"><option value="por vídeo">por vídeo</option><option value="presencial, em Fortaleza">em Fortaleza</option></select></label>, <label><select id="aper" aria-label="Período"><option>de manhã</option><option>à tarde</option><option selected>à noite</option></select></label>.</p>
-      <button class="bt bt-claro" type="submit" id="bagenda"></button>
-      <p class="nota" data-ag="nota"></p>
+      <div class="envia"><button class="bt bt-claro" type="submit" id="bagenda"></button><p data-ag="nota"></p></div>
     </form>
   </section>
-  <footer><div class="marca"><span data-simbolo></span><span><b>Ana Raquel</b><small>Psicologia</small></span></div>
+  <footer><div class="marca"><span data-simbolo></span><span><b>Ana Raquel</b><small>Psicóloga</small></span></div>
     <p>Psicóloga, CRP <span data-t="crp"></span>. Este site não atende emergências. Em crise, ligue 188 (CVV, gratuito, 24 horas) ou 192 (SAMU).</p>
     <ul><li><a id="fzap" target="_blank" rel="noopener"></a></li><li><a id="fins" target="_blank" rel="noopener"></a></li><li><a href="painel/">Entrar no painel</a></li></ul><div id="cred"></div></footer>
 </div>
