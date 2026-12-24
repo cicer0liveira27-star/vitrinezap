@@ -6,8 +6,8 @@
   function api(m, c, b) { return fetch(T.API + c, { method: m, headers: Object.assign({ Authorization: 'Bearer ' + tok }, b ? { 'Content-Type': 'application/json' } : {}), body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.erro || 'Algo falhou no servidor. Tente de novo.'); e.st = r.status; throw e; } return j; }); }, function () { throw new Error('Sem internet. Confira a conexão e tente de novo.'); }); }
   var copia = function (x) { return JSON.parse(JSON.stringify(x)); }, espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
-  /* ---------- entrada: primeiro a logo em 3D sozinha; ao tocar, o botão cresce e vira o formulário ---------- */
-  var P3 = null; try { P3 = LOGO3D($('#planta'), { tam: .76, soltas: 9, gira: true }); } catch (e) {} if (P3) P3.vive(); else { $('#planta').remove(); $('#marcaporta').hidden = false; $('#marcaporta').innerHTML = T.simbolo(true); /* aparelho sem 3D: fica o símbolo da marca */ }
+  /* ---------- entrada: primeiro o cérebro em 3D sozinho; ao tocar, o botão cresce e vira o formulário ---------- */
+  var P3 = null; try { P3 = CEREBRO3D($('#planta'), { tam: .86, gira: true }); } catch (e) {} if (P3) P3.vive(); else { $('#planta').remove(); $('#marcaporta').hidden = false; $('#marcaporta').innerHTML = T.simbolo(true); /* aparelho sem 3D: fica o símbolo da marca */ }
   function abreForm(criar) {
     var b = $('#vaientrar').getBoundingClientRect(); primeiro = criar; modo(); $('#porta').classList.add('aberta'); var f = $('#porta form'), r = f.getBoundingClientRect();
     if (!T.calmo && f.animate) f.animate([{ clipPath: 'inset(' + Math.max(0, b.top - r.top) + 'px ' + (r.right - b.right) + 'px ' + Math.max(0, r.bottom - b.bottom) + 'px ' + (b.left - r.left) + 'px round 31px)', background: '#6F4B3F' }, { clipPath: 'inset(0 0 0 0 round 34px 34px 0 0)' }], { duration: 620, easing: 'cubic-bezier(.3,1.2,.4,1)' });

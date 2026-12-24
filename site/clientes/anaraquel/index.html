@@ -19,9 +19,13 @@
 
 <main>
   <section class="capa" id="inicio" data-parte>
-    <canvas class="folhas" id="folhas" aria-hidden="true"></canvas>
     <div class="cena"><img id="cena" alt="" fetchpriority="high"></div>
     <div class="txt"><h1 id="h1"></h1><p data-t="sub"></p><a class="bt" href="#agendar">Agendar uma conversa</a></div>
+  </section>
+
+  <section class="cenas" id="cenas" aria-label="Para pensar" hidden>
+    <div class="vista"><img id="gfoto" alt=""><canvas id="gvidro" aria-hidden="true"></canvas></div>
+    <div class="gtx"><p id="gancho" aria-live="polite"></p><div class="glista" id="glista"></div></div>
   </section>
 
   <section class="ondas" id="ondas">
@@ -29,11 +33,10 @@
   </section>
 
   <section class="mente" id="mente" data-parte="terapia" aria-labelledby="hmente">
-    <div class="m3d" id="m3d"><canvas id="cerebro" role="img" aria-label="Cérebro em flor, em 3D. Arraste para girar."></canvas></div>
-    <div class="mtx"><h2 id="hmente">A mesma situação, outro olhar</h2><p>Você manda uma mensagem e ninguém responde.</p>
+    <div class="m3d" id="m3d"><canvas id="cerebro" role="img" aria-label="Cérebro em 3D. Toque nos pontos ou arraste para girar."></canvas></div>
+    <div class="mtx"><h2 id="hmente">O que acontece aí dentro</h2><p>Toque em um ponto do cérebro.</p>
       <div class="tri" id="tri"></div>
-      <button class="bt" type="button" id="virar" aria-pressed="false"></button>
-      <p class="nota">Na TCC, a gente olha junto para o que você pensa, sente e faz.</p></div>
+      <p class="nota">Amígdala, ínsula e hipocampo ficam mais fundo. O ponto mostra a direção.</p></div>
   </section>
 
   <section class="terapia" id="terapia" data-parte>
@@ -63,6 +66,7 @@
   <section class="bloco" id="ler" data-parte><h2>Para ler com calma</h2><div class="textos" id="hist"></div></section>
   <section class="bloco duv" id="duvidas"><h2>Dúvidas</h2><div id="perg"></div></section>
 </main>
+<i class="anel" aria-hidden="true"></i>
 
 <div class="fim-luz">
   <section id="agendar" data-parte>
@@ -79,5 +83,5 @@
 
 <nav class="barra" id="barra" aria-label="Partes da página"></nav>
 <dialog id="leitor" aria-labelledby="ltit"><article class="lcx"><button class="fecha" aria-label="Fechar"></button><img id="lfoto" alt="" hidden><h2 id="ltit" tabindex="-1"></h2><div id="ltexto"></div><a class="bt" id="lzap" target="_blank" rel="noopener"></a></article></dialog>
-<script src="comum.js"></script><script src="dados.js"></script><script src="logo3d.js"></script><script src="site.js"></script>
+<script src="comum.js"></script><script src="dados.js"></script><script src="cerebro3d.js"></script><script src="vidro.js"></script><script src="site.js"></script>
 </body></html>

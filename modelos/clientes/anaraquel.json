@@ -137,5 +137,77 @@
     "video": "",
     "nota": ""
   },
-  "versao": 2
+  "versao": 2,
+  "ganchos": [
+    {
+      "foto": "fotos/g-livro.webp",
+      "rotulo": "Silêncio",
+      "texto": "Quanta coisa você deixa de dizer?",
+      "legenda": "Ana Moreno com um livro cobrindo metade do rosto",
+      "foco": [
+        0.53,
+        0.46
+      ]
+    },
+    {
+      "foto": "fotos/g-celular.webp",
+      "rotulo": "Culpa",
+      "texto": "Demorou a responder e você já se culpou?",
+      "legenda": "Ana Moreno olhando o celular",
+      "foco": [
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "foto": "fotos/g-quadro.webp",
+      "rotulo": "Pensamento",
+      "texto": "Nem tudo que a mente diz é verdade",
+      "legenda": "Mesa de trabalho com um quadro de cérebro e coração na parede",
+      "foco": [
+        0.46,
+        0.34
+      ]
+    },
+    {
+      "foto": "fotos/g-poltrona.webp",
+      "rotulo": "Método",
+      "texto": "Acolhimento também tem método",
+      "legenda": "Ana Moreno lendo um livro de Terapia Cognitivo-Comportamental na poltrona",
+      "foco": [
+        0.7,
+        0.37
+      ]
+    },
+    {
+      "foto": "fotos/g-tablet.webp",
+      "rotulo": "Online",
+      "texto": "Dá para começar sem sair de casa",
+      "legenda": "Ana Moreno sentada à mesa com um tablet",
+      "foco": [
+        0.38,
+        0.46
+      ]
+    },
+    {
+      "foto": "fotos/g-sofa.webp",
+      "rotulo": "Leveza",
+      "texto": "Aqui você não precisa chegar forte",
+      "legenda": "Ana Moreno sentada no sofá, sorrindo",
+      "foco": [
+        0.5,
+        0.37
+      ]
+    },
+    {
+      "foto": "fotos/g-sorriso.webp",
+      "rotulo": "Você",
+      "texto": "E se a próxima conversa fosse sobre você?",
+      "legenda": "Ana Moreno de óculos, sorrindo",
+      "foco": [
+        0.6,
+        0.5
+      ]
+    }
+  ]
 }

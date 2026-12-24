@@ -146,7 +146,8 @@ Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereç
 (`"tipo": "psi"`), com dois campos a mais: `whatsappLink` (link curto, usado enquanto não houver número) e `fotoTerapia`.
 
 - Marca: `site/clientes/anaraquel/fotos/icone.svg` e `avatar.svg`. Cores #6F4B3F, #EDDBC7, #E9E0D7. Logo em Belleza. Site, bio e painel com duas letras: Newsreader nos títulos e Instrument Sans no resto. Arquivos em `marca/anaraquel/`.
-- Logo "cérebro em flor": em 2D no `T.simbolo` (`comum.js`) e em 3D no `logo3d.js` (sem biblioteca). O 3D está na abertura do site (uma vez por visita), nas folhas da capa, na seção "outro olhar" e na porta do painel.
+- Logo "cérebro em flor": em 2D no `T.simbolo` (`comum.js`). O 3D é só um cérebro (`cerebro3d.js`, sem biblioteca): abertura do site (uma vez por visita), seção com um ponto por região e porta do painel. Sem folhas nem pétalas, para não parecer com o da Thayany.
+- Fotos com ganchos: `ganchos` no JSON (foto, rotulo, texto, legenda, foco). A troca com bolha de vidro é o `vidro.js`; os botões que levam a outra parte usam a View Transitions API.
 - Navegação: barra de baixo (`T.barra` em `comum.js`, `.barra` em `estilo.css`), usada no site e no painel do celular.
 - `mensagens` são frases opcionais (até 3) antes de "Você não precisa dar conta de tudo sozinha". A primeira foto de `roda` é a da abertura.
 - Fotos dela tiradas do Instagram (`ana.webp`, `ana-sobre.webp`): pedir as originais em alta. `veu.jpg` é o fundo claro. A da bio (`ana-bio.webp`) é dela, enviada pelo Cícero, já recortada.
