@@ -109,7 +109,8 @@ window.SEED={
   }
  ],
  "bio": {
-  "foto": "fotos/ana-bio.webp",
+  "mostraFoto": true,
+  "foto": "fotos/abraco.webp",
   "botao": "Agendar uma conversa",
   "botaoSub": "Pelo WhatsApp",
   "botaoLink": "",

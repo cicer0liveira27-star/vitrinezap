@@ -51,7 +51,7 @@ export function limpaPsi(n, antigo) {
   const b = n.bio && typeof n.bio === 'object' ? n.bio : null;
   if (b) {
     const v = (antigo && antigo.bio) || {}, tem = (c) => (c in b ? b[c] : v[c]); // painel aberto antes destes campos não manda: fica o que estava
-    d.bio = { foto: foto(b.foto), botao: txt(b.botao, 50), botaoSub: txt(b.botaoSub, 70), botaoLink: link(b.botaoLink), psi: b.psi !== false, servicos: b.servicos !== false, produtos: b.produtos !== false, musica: b.musica !== false,
+    d.bio = { ...(tem('mostraFoto') === undefined ? {} : { mostraFoto: tem('mostraFoto') !== false }), foto: foto(b.foto), botao: txt(b.botao, 50), botaoSub: txt(b.botaoSub, 70), botaoLink: link(b.botaoLink), psi: b.psi !== false, servicos: b.servicos !== false, produtos: b.produtos !== false, musica: b.musica !== false,
       botoes: linhas(tem('botoes'), 8).map((x) => ({ texto: txt(x.texto, 50), sub: txt(x.sub, 70), link: link(x.link), ativo: x.ativo !== false })).filter((x) => x.texto),
       mensagem: txt(tem('mensagem'), 200), tituloPsi: txt(tem('tituloPsi'), 40), tituloServicos: txt(tem('tituloServicos'), 30), tituloProdutos: txt(tem('tituloProdutos'), 24),
       textoLer: txt(tem('textoLer'), 40), ler: tem('ler') !== false, textoSite: txt(tem('textoSite'), 40), site: tem('site') !== false };

@@ -4,7 +4,7 @@
 :root{--lado:max(clamp(28px,6vw,88px),calc((100vw - 1200px)/2 + 40px));--g:clamp(36px,8vw,128px);--texto:#523A30;--titulo:#50342A;--fio:rgba(111,75,63,.2);--chao:#F3F2EE}
 html{scroll-padding-top:32px}
 body{background:var(--chao);color:var(--texto);font:400 1.0625rem/1.7 Instrument,system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(fotos/veu.webp) 50% 50%/cover}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--chao),rgba(243,242,238,0) 150px),url(fotos/veu.jpg) 50% 50%/cover}
 h2,h3{color:var(--titulo);font-family:Newsreader,Georgia,serif;font-weight:300}
 h2{font-size:clamp(2.1rem,3.8vw,3.2rem);line-height:1.08;letter-spacing:-.03em}h3{font-size:1.375rem;line-height:1.25;letter-spacing:-.01em;font-weight:400}
 .bt{min-height:54px;padding:0 28px;border-radius:16px;font-weight:400;background:rgba(237,219,199,.55);color:var(--titulo);border:1px solid rgba(111,75,63,.5);transition:background-color .3s}.bt:active{transform:none;background:var(--creme)}
