@@ -167,6 +167,25 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.5)}
 .hoje:empty{display:none}.hoje{margin:-6px 0 0;font-size:14.5px;color:var(--suave)}
 .conta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:16px 18px;border-radius:18px;background:var(--nevoa);font-size:15px;color:var(--abismo)}
 .conta b{font:700 26px/1.1 Sora,sans-serif;letter-spacing:-.04em}.conta s{font:400 15px Geist,sans-serif;letter-spacing:0;color:var(--suave)}.conta small{flex-basis:100%;font-size:14px;color:var(--suave)}
+.trocar{position:relative;flex:none;padding:0;border:0;background:none;border-radius:14px}
+.trocar .lapis{position:absolute;right:-7px;bottom:-7px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;color:#fff;background:var(--boia2);box-shadow:0 0 0 2.5px var(--abismo3)}
+.trocar .lapis svg{width:13px;height:13px}
+.editor{width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:24px 22px 16px;border:0;border-radius:28px;background:var(--espuma);color:var(--abismo);overflow-y:auto}
+.editor::backdrop{background:rgba(6,26,23,.7)}
+.editor form{display:grid;gap:14px;justify-items:stretch}
+.editor h2{font-size:23px}.editor .exp{margin-top:-8px;font-size:15px;color:var(--suave)}
+.editor canvas{justify-self:center;width:200px;height:200px;border-radius:58px;box-shadow:0 0 0 1px rgba(11,43,38,.16);touch-action:none;cursor:grab}
+.editor input[type=range]{height:32px;padding:0;border:0;background:none;box-shadow:none;accent-color:var(--boia2)}
+.ed-fundo{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 14px Geist,sans-serif}
+.ed-fundo div{display:flex;gap:8px}
+.ed-fundo button,.ed-fundo input{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(11,43,38,.25)}
+.ed-fundo button[aria-pressed=true]{outline:3px solid var(--boia2);outline-offset:2px}
+.ed-fundo input{overflow:hidden;background:conic-gradient(#E8412F,#FFC46B,#1C8A63,#2446A8,#E8412F);cursor:pointer}
+.ed-fundo input::-webkit-color-swatch,.ed-fundo input::-webkit-color-swatch-wrapper{opacity:0}
+.ed-arq{position:relative;cursor:pointer}.ed-arq input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.ed-arq:focus-within{outline:3px solid var(--boia2);outline-offset:2px}
+.editor .erro{margin:0;min-height:0}.editor .erro:empty{display:none}
+.editor .lnk{min-height:44px;margin:-6px 0;color:var(--abismo)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,20px);opacity:0;width:max-content;max-width:90vw;background:var(--abismo3);color:var(--espuma);border-radius:20px;padding:14px 20px;font:600 15px Geist,sans-serif;transition:all .3s;pointer-events:none;text-align:center;box-shadow:0 0 0 1px rgba(243,246,244,.2)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.ruim{background:var(--boia2)}
@@ -188,6 +207,16 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.5)}
 <main id="app"></main>
 <div class="vela" id="vela"></div>
 <aside class="ficha" id="ficha" aria-hidden="true" role="dialog" aria-label="Detalhes do cliente"></aside>
+<dialog class="editor" id="editor" aria-labelledby="ed-t"><form method="dialog">
+  <h2 id="ed-t">Logo no painel</h2><p class="exp">Muda só aqui. O site do cliente continua com a logo dele.</p>
+  <canvas id="ed-c" width="320" height="320" role="img" aria-label="Prévia da logo. Arraste para posicionar."></canvas>
+  <label>Tamanho<input id="ed-z" type="range" min="0.4" max="3" step="0.01" value="1"></label>
+  <div class="ed-fundo"><span id="ed-f">Cor de fundo</span><div role="group" aria-labelledby="ed-f"><button type="button" data-cor="#FFFFFF" style="--c:#FFFFFF" aria-label="Branco"></button><button type="button" data-cor="#0B2B26" style="--c:#0B2B26" aria-label="Verde-escuro"></button><button type="button" data-cor="#000000" style="--c:#000000" aria-label="Preto"></button><input id="ed-cor" type="color" value="#FFFFFF" aria-label="Escolher outra cor"></div></div>
+  <label class="bt bt-c ed-arq">Escolher imagem<input id="ed-arq" type="file" accept="image/*"></label>
+  <div class="erro" id="ed-er" role="alert"></div>
+  <button class="bt bt-b" type="button" id="ed-ok">Salvar no painel</button>
+  <button class="lnk" type="button" id="ed-volta">Voltar para a logo do site</button>
+  <button class="lnk" type="submit">Cancelar</button></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -347,6 +376,33 @@ function ligaPreco(f){
   conta();
 }
 
+/* logo só do painel: recorta aqui no aparelho e manda a imagem pronta */
+function editaLogo(l){
+  var D=$('#editor'),C=$('#ed-c'),g=C.getContext('2d'),img=null,z=1,x=0,y=0,cor='#FFFFFF',S=320,ped=0;
+  function pinta(){
+    g.fillStyle=cor;g.fillRect(0,0,S,S);
+    if(img){var w=img.naturalWidth||S,h=img.naturalHeight||S,k=Math.min(S/w,S/h)*z;g.imageSmoothingQuality='high';g.drawImage(img,(S-w*k)/2+x,(S-h*k)/2+y,w*k,h*k)}
+    else{g.fillStyle='rgba(120,130,127,.9)';g.font='600 20px Geist,sans-serif';g.textAlign='center';g.fillText('Escolha uma imagem',S/2,S/2+7)}
+    $('#ed-ok').disabled=!img;
+    [].forEach.call(D.querySelectorAll('[data-cor]'),function(b){b.setAttribute('aria-pressed',b.dataset.cor===cor.toUpperCase())});
+  }
+  function abreImg(src,falha){var n=++ped,i=new Image();i.crossOrigin='anonymous';i.onload=function(){if(n!==ped)return;img=i;z=1;x=y=0;$('#ed-z').value=1;$('#ed-er').textContent='';pinta()};i.onerror=function(){if(n===ped&&falha)$('#ed-er').textContent='Não deu para abrir essa imagem. Use PNG, JPG ou SVG.'};i.src=src}
+  function manda(imagem,msg,b){b.disabled=true;$('#ed-er').textContent='';
+    chama('POST',{acao:'logo',a:l.a,imagem:imagem}).then(function(j){b.disabled=false;var i=R.lojas.findIndex(function(q){return q.a===l.a});if(i>=0)R.lojas[i]=j.loja;D.close();painel();if(aberta===l.a)desenhaFicha(l.a);toast(msg)},function(e){b.disabled=false;$('#ed-er').textContent=e.message})}
+  $('#ed-er').textContent='';$('#ed-arq').value='';$('#ed-cor').value=cor;$('#ed-volta').hidden=!l.logoPainel;
+  $('#ed-z').oninput=function(){z=+this.value;pinta()};
+  $('#ed-cor').oninput=function(){cor=this.value;pinta()};
+  [].forEach.call(D.querySelectorAll('[data-cor]'),function(b){b.onclick=function(){cor=b.dataset.cor;$('#ed-cor').value=cor;pinta()}});
+  $('#ed-arq').onchange=function(){var a=this.files[0];if(!a)return;var r=new FileReader();r.onload=function(){abreImg(r.result,true)};r.readAsDataURL(a)};
+  var p=null;C.onpointerdown=function(e){p={x:e.clientX-x*C.clientWidth/S,y:e.clientY-y*C.clientWidth/S};C.setPointerCapture(e.pointerId)};
+  C.onpointermove=function(e){if(!p)return;x=(e.clientX-p.x)*S/C.clientWidth;y=(e.clientY-p.y)*S/C.clientWidth;pinta()};
+  C.onpointerup=C.onpointercancel=function(){p=null};
+  $('#ed-ok').onclick=function(){var u;try{u=C.toDataURL('image/jpeg',.92)}catch(e){$('#ed-er').textContent='Escolha a imagem de novo para salvar.';return}manda(u,'Logo do painel salva',this)};
+  $('#ed-volta').onclick=function(){manda(null,'Voltou para a logo do site',this)};
+  pinta();if(l.logo)abreImg(l.logo,false);
+  D.showModal();
+}
+
 /* link de venda para cliente novo */
 function abreVenda(){
   aberta=null;
@@ -376,7 +432,7 @@ var aba='cobranca';
 function abre(a,qual){var l=R.lojas.find(function(x){return x.a===a});aba=qual||(l&&l.st==='sem-plano'?'plano':'cobranca');aberta=a;desenhaFicha(a);$('#ficha').scrollTop=0;mostraFicha()}
 function mostraFicha(){$('#ficha').classList.add('on');$('#ficha').setAttribute('aria-hidden','false');$('#vela').classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=$('#ficha .x');x&&x.focus()},50)}
 function fecha(){aberta=null;$('#ficha').classList.remove('on');$('#ficha').setAttribute('aria-hidden','true');$('#vela').classList.remove('on');document.documentElement.style.overflow=''}
-$('#vela').onclick=fecha;document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
+$('#vela').onclick=fecha;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#editor').open)fecha()});
 
 var EV={'entrar':['→','Entrou no painel','bom'],'entrar-erro':['!','Errou a senha','ruim'],'primeiro-acesso':['★','Criou o acesso','bom'],'senha':['•','Trocou a senha',''],
   'salvou':['✎','Salvou alterações na loja','bom'],'foto':['▣','Enviou foto',''],'pedido-online':['$','Pedido com pagamento online','bom'],'pagou':['✓','Pagou a mensalidade','bom']};
@@ -399,7 +455,7 @@ function desenhaFicha(a){
   else {titulo='Sem plano';frase='Defina o plano, o valor e o vencimento abaixo para começar a cobrar.'}
   var mensalAberta=abertas.find(function(x){return x.tipo==='mensal'&&x.ref===c.vence&&x.tag===R.tag&&x.valor===l.cicloValor});
   var podeCobrar=l.st!=='cortesia'&&l.st!=='sem-plano';
-  var h='<div class="cab">'+selo(l)+'<h2>'+esc(l.nome)+'</h2><button class="x" type="button" aria-label="Fechar">×</button></div>'+
+  var h='<div class="cab"><button class="trocar" type="button" id="edlogo" aria-label="Editar a logo no painel">'+selo(l)+'<span class="lapis">'+I('<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>')+'</span></button><h2>'+esc(l.nome)+'</h2><button class="x" type="button" aria-label="Fechar">×</button></div>'+
     '<div class="estado '+l.st+'"><b>'+esc(titulo)+'</b><p>'+esc(frase)+'</p>'+
       (podeCobrar?'<div class="bts">'+(mensalAberta
         ?'<a class="bt bt-z bt-p" target="_blank" rel="noopener" href="'+esc(zapCobranca(l,mensalAberta))+'">Mandar no WhatsApp</a><button class="bt bt-c bt-p" type="button" data-copia="'+esc(mensalAberta.url)+'">Copiar link</button>'
@@ -450,6 +506,7 @@ function desenhaFicha(a){
     '</div>';
   var F=$('#ficha');F.innerHTML=h;
   $('.x',F).onclick=fecha;
+  $('#edlogo').onclick=function(){editaLogo(l)};
   [].forEach.call(F.querySelectorAll('.abas button'),function(b){b.onclick=function(){aba=b.dataset.aba;[].forEach.call(F.querySelectorAll('.abas button'),function(x){x.setAttribute('aria-selected',x===b)});[].forEach.call(F.querySelectorAll('[data-p]'),function(p){p.hidden=p.dataset.p!==aba})}});
   ligaCopias(F);
   [].forEach.call(F.querySelectorAll('[data-cancela]'),function(b){b.onclick=function(){if(confirm('Cancelar esta cobrança? O link deixa de aparecer aqui.'))acao(a,{acao:'cancelar',nsu:b.dataset.cancela},'Cobrança cancelada',b)}});

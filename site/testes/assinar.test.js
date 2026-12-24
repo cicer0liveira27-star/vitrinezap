@@ -113,3 +113,14 @@ test('pagamento teste de R$ 1 confirma sem criar cliente', async () => {
   const g = await chama(aviso, 'GET', { order_nsu: r.j.pedido, transaction_nsu: 't11', slug: 's' });
   assert.equal(g.j.teste, true); assert.equal(Object.keys(await clientes()).length, antes);
 });
+test('logo do painel: troca e volta sem mexer no cadastro da loja', async () => {
+  const nada = JSON.stringify([...blobs.keys()].filter((k) => k.startsWith('lojas/'))), jpg = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2]).toString('base64');
+  const vai = (imagem, h = H()) => chama(admin, 'POST', { acao: 'logo', a: 'ejemodafitness', imagem }, h);
+  assert.equal((await vai(jpg, {})).s, 401); assert.equal((await vai('data:image/svg+xml;base64,PHN2Zz4=')).s, 400); assert.equal((await vai('data:image/jpeg;base64,AAAA')).s, 400);
+  const r = await vai(jpg); assert.equal(r.j.loja.logoPainel, true); assert.match(r.j.loja.logo, /admin\/logos\/ejemodafitness/);
+  assert.equal((await lib.dadosInternos('ejemodafitness')).logo, 'fotos/logo.svg');
+  await vai(jpg); assert.equal([...blobs.keys()].filter((k) => k.startsWith('admin/logos/')).length, 1);
+  const v = await vai(null); assert.equal(v.j.loja.logoPainel, false); assert.equal(v.j.loja.logo, '/clientes/ejemodafitness/fotos/logo.svg');
+  assert.equal([...blobs.keys()].some((k) => k.startsWith('admin/logos/')), false);
+  assert.equal(JSON.stringify([...blobs.keys()].filter((k) => k.startsWith('lojas/'))), nada);
+});

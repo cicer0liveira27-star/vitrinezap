@@ -2,7 +2,7 @@
 // POST {acao:'entrar', senha} -> {token}. Com o token: GET -> lojas, cobrança e atividade;
 // POST {acao:'salvar'|'cobrar'|'baixa'|'cancelar'|'desfazer', a, ...}.
 import { readdir } from 'node:fs/promises';
-import { list } from '@vercel/blob';
+import { list, put, del } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
@@ -39,7 +39,9 @@ async function resumo(a, base) {
     nome: (c && c.nome) || (d && d.nome) || a,
     site: SITE + '/clientes/' + a + '/',
     // Logo do cadastro da loja; quem tem página própria (psicólogas) usa o ícone do site. Sem nenhuma, ficam as iniciais.
-    logo: !d ? '' : /^https:\/\//.test(d.logo || '') ? d.logo : '/clientes/' + a + '/' + (d.logo || 'fotos/icone.png'),
+    // A logo trocada no painel (c.logoPainel) vale só aqui: o site e o cadastro da loja não mudam.
+    logoPainel: !!(c && c.logoPainel),
+    logo: c && c.logoPainel ? c.logoPainel : !d ? '' : /^https:\/\//.test(d.logo || '') ? d.logo : '/clientes/' + a + '/' + (d.logo || 'fotos/icone.png'),
     produtos: d && d.produtos ? d.produtos.length : 0,
     atualizado: (d && d.atualizado) || null,
     whatsappLoja: (d && d.whatsapp) || '',
@@ -139,6 +141,16 @@ export default async function handler(req, res) {
     } else if (b.acao === 'baixa') {
       const nsu = b.nsu && (c.cobrancas || []).some((x) => x.nsu === b.nsu && x.status === 'aberta') ? b.nsu : null;
       daBaixa(a, c, { nsu, valor: dinheiro(b.valor) || valorDoCiclo(c), via: txt(b.via, 20) || 'manual' });
+    } else if (b.acao === 'logo') {
+      const antiga = c.logoPainel;
+      if (b.imagem) {
+        const m = String(b.imagem).match(/^data:image\/jpeg;base64,([A-Za-z0-9+/]+=*)$/), img = m && Buffer.from(m[1], 'base64');
+        if (!img || img.length > 400000 || img[0] !== 0xff || img[1] !== 0xd8) throw new Error('Não deu para usar essa imagem. Tente outra.');
+        c.logoPainel = (await put('admin/logos/' + a + '.jpg', img, { access: 'public', addRandomSuffix: true, contentType: 'image/jpeg' })).url;
+      } else delete c.logoPainel;
+      await salvaCobranca(base);
+      if (antiga) await del(antiga).catch(() => {});
+      return responde(res, 200, { ok: true, loja: await resumo(a, base) });
     } else if (b.acao === 'cancelar') {
       const cob = (c.cobrancas || []).find((x) => x.nsu === b.nsu);
       if (cob && cob.status === 'aberta') cob.status = 'cancelada';
