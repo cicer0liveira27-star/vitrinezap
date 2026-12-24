@@ -54,6 +54,8 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
 .det{font-size:15px;color:var(--suave);margin-top:-6px}
 .nota a{color:var(--abismo);font-weight:600}
 .enviar[disabled]{opacity:.6}
+.opcoes label[hidden]{display:none}
+.sel:disabled{opacity:1;background-image:none;color:var(--abismo);-webkit-text-fill-color:var(--abismo)}
 </style>
 </head>
 <body>
@@ -94,6 +96,16 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
   var brl=function(c){return 'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})};
   var cupom=(q.get('cupom')||'').replace(/[^a-z0-9]/gi,'').slice(0,20);
   if(q.get('per')==='a')f.per.value='a';
+  var OF=null;
+  function mostraOferta(){
+    var a=OF.per==='a',de=OF.depois!==OF.cents;
+    f.plano.innerHTML='';f.plano.add(new Option(OF.plano,OF.plano));f.plano.disabled=true;f.per.value=OF.per;
+    [].forEach.call(f.querySelectorAll('[name=per]'),function(r){r.closest('label').hidden=r.value!==OF.per});
+    if(!f.negocio.value)f.negocio.value=OF.negocio;if(!f.nome.value)f.nome.value=OF.nome;
+    $('#valor').textContent=brl(OF.cents);$('#cheio').textContent=OF.cents<OF.cheio?brl(OF.cheio):'';
+    $('#r-total').textContent=a?'12 meses':'Primeiro mês';
+    $('#det').textContent=(OF.porque?'Já com '+OF.porque+'. ':'')+(a?'Pago de uma vez, vale por 12 meses.'+(de?' Na renovação, '+brl(OF.depois)+' por ano.':''):(de?'A partir do segundo mês, '+brl(OF.depois)+' por mês':'Os próximos meses têm o mesmo valor')+', e o link para pagar chega no seu WhatsApp. Fidelidade de 12 meses.')+' '+OF.prazo+'. Sem taxa de implantação.';
+  }
   function mostra(){
     var p=T.planos.find(function(x){return x.nome===f.plano.value}),a=f.per.value==='a',v=a?p.a:p.m,cheio=a?p.cheio*12:p.cheio;
     $('#valor').textContent=brl(v);$('#cheio').textContent=v<cheio?brl(cheio):'';
@@ -101,6 +113,8 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
     $('#det').textContent=(a?'Equivale a '+brl(p.aMes)+' por mês, pago de uma vez.':'Os próximos meses têm o mesmo valor, e o link para pagar chega no seu WhatsApp. Fidelidade de 12 meses.'+(T.cupom?' Cupom '+T.cupom+' aplicado.':''))+' '+p.prazo+'. Sem taxa de implantação.';
   }
   function carrega(){
+    if(q.get('o'))return fetch('/api/assinar/?o='+encodeURIComponent(q.get('o'))).then(function(r){return r.json().then(function(j){if(!j.oferta)throw new Error(j.erro);OF=j.oferta;T={};$('#ir').disabled=false;mostraOferta()})})
+      .catch(function(x){$('#valor').textContent='';$('#erro').textContent=x instanceof TypeError||x instanceof SyntaxError||!x.message?'O plano não carregou. Confira a internet e recarregue a página.':x.message});
     fetch('/api/assinar/?cupom='+encodeURIComponent(cupom)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
       T=j;f.plano.innerHTML='';
       j.planos.forEach(function(p){f.plano.add(new Option(p.nome,p.nome))});
@@ -109,7 +123,7 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
     }).catch(function(){$('#valor').textContent='';$('#erro').textContent='Os planos não carregaram. Confira a internet e recarregue a página.'});
   }
   f.plano.onchange=mostra;
-  [].forEach.call(f.querySelectorAll('[name=per]'),function(r){r.onchange=function(){if(T)mostra()}});
+  [].forEach.call(f.querySelectorAll('[name=per]'),function(r){r.onchange=function(){if(T&&!OF)mostra()}});
   f.whatsapp.oninput=function(){var d=this.value.replace(/\D/g,'');if(d.length>11&&d.slice(0,2)==='55')d=d.slice(2);d=d.slice(0,11);
     this.value=d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{4,5})(\d{4})$/,'$1-$2')};
   function erro(t,c){$('#erro').textContent=t;if(c)c.focus()}
@@ -121,7 +135,7 @@ input::placeholder,textarea::placeholder{color:rgba(11,43,38,.55)}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()))return erro('Confira o e-mail.',f.email);
     erro('');var b=$('#ir'),t=b.querySelector('span');b.disabled=true;t.textContent='Abrindo o pagamento…';
     var solta=function(m){b.disabled=false;t.textContent='Ir para o pagamento';if(m)erro(m)};
-    fetch('/api/assinar/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plano:f.plano.value,per:f.per.value,cupom:cupom,negocio:f.negocio.value,nome:f.nome.value,whatsapp:f.whatsapp.value,email:f.email.value})})
+    fetch('/api/assinar/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({o:OF?q.get('o'):undefined,plano:f.plano.value,per:f.per.value,cupom:cupom,negocio:f.negocio.value,nome:f.nome.value,whatsapp:f.whatsapp.value,email:f.email.value})})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.erro);location.href=j.url})})
       .catch(function(x){solta(x instanceof TypeError||!x.message||x instanceof SyntaxError?'Não deu certo. Confira a internet e tente de novo.':x.message)});
   };

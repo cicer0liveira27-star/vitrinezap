@@ -540,7 +540,7 @@
     {n:'Profissional',pub:'Psicólogas, consultórios e marcas pessoais',m:289,prazo:'Prazo combinado com você',it:['Site completo, com a sua identidade','Página da bio','Painel para você mudar tudo','Produtos e depoimentos','Domínio próprio incluído']}
   ];
   // Cupons: desconto na mensalidade do plano mensal. Não soma com o desconto do anual.
-  var CUPONS={PSITHAY10:{p:10,t:'indicação da psicóloga Thayany Costa'}};CUPONS.PSITHAYANY10=CUPONS.PSITHAY10; /* os dois códigos valem */
+  var CUPONS={PSITHAY10:{p:10,t:'indicação da psicóloga Thayany Costa'}};CUPONS.PSITHAYANY10=CUPONS.PSITHAY10;CUPONS.NASCEABELLA10=CUPONS.NASCEABELA10={p:10,t:'indicação da @nasceabella'}; /* com um L ou dois, vale */
   var per='m',cupom='',lp=$('#lista-planos');
   var brl=function(v){return (Math.round(v*100)%100?v.toFixed(2):String(Math.round(v))).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
   lp.innerHTML=P.map(function(p,k){var c=check('#F3F6F4');

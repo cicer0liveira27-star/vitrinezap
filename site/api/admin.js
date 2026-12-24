@@ -6,13 +6,18 @@ import { list } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
-  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
 } from './_lib.js';
+import { PLANOS, CUPONS, DESCONTO_ANUAL, limpaCupom, achaCupom, limpaDesconto, calcula, cota, explica, numero } from './_planos.js';
 
 const txt = (v, max = 120) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
-const dinheiro = (v) => { const n = Math.round(Number(String(v).replace(',', '.')) * 100) / 100; return n >= 0 && n < 100000 ? n : 0; };
+const dinheiro = (v) => { const n = Math.round(numero(v) * 100) / 100; return n >= 0 && n < 100000 ? n : 0; };
 const data = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null);
-const PLANOS = { 'Só o site': [79, 0], Vitrine: [79, 0], Agenda: [139, 0], 'Catálogo': [159, 0], Completo: [239, 0], 'Google Ads': [129, 0], Profissional: [289, 0] };
+const cupomValido = (v, per) => {
+  if (!limpaCupom(v) || per === 'a') return '';
+  if (!achaCupom(v)) throw new Error('Cupom não encontrado. Confira o código.');
+  return achaCupom(v);
+};
 
 async function apelidos(base) {
   const s = new Set(Object.keys(base.clientes));
@@ -37,6 +42,8 @@ async function resumo(a, base) {
     atualizado: (d && d.atualizado) || null,
     whatsappLoja: (d && d.whatsapp) || '',
     cicloValor: c ? valorDoCiclo(c) : 0,
+    cicloCheio: c ? cheioDoCiclo(c) : 0,
+    porque: c ? motivoDoValor(c) : '',
     checkout: !!(d && d.infinitetag),
     acesso: ct ? { email: ct.email } : null,
     ultimoLogin: ult('entrar'),
@@ -67,9 +74,21 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     const lojas = await Promise.all((await apelidos(base)).map((a) => resumo(a, base)));
-    return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, lojas });
+    return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, lojas });
   }
   if (req.method !== 'POST') return responde(res, 405, { erro: 'Método não aceito.' });
+
+  // Link de venda para um cliente novo, com plano, cupom e desconto já aplicados.
+  if (b.acao === 'link') {
+    try {
+      const n = b.dados || {}, per = n.per === 'a' ? 'a' : 'm', desconto = limpaDesconto(n.desconto), cupom = cupomValido(n.cupom, per);
+      const q = cota(String(n.plano || ''), per, cupom, desconto);
+      if (!q) throw new Error('Escolha um plano.');
+      if (q.cents < 100 || q.depois < 100) throw new Error('Com esse desconto o valor fica abaixo de R$ 1,00.');
+      const url = criaOferta({ plano: q.plano, per, cupom, desconto, negocio: txt(n.negocio, 60), nome: txt(n.nome, 60) });
+      return responde(res, 200, { ok: true, url, plano: q.plano, per, cheio: q.cheio / 100, agora: q.cents / 100, depois: q.depois / 100, porque: explica(q) });
+    } catch (e) { return responde(res, 400, { erro: e.message }); }
+  }
 
   const a = String(b.a || '');
   if (!APELIDO.test(a)) return responde(res, 400, { erro: 'Loja inválida.' });
@@ -82,17 +101,22 @@ export default async function handler(req, res) {
       c.contato = txt(n.contato, 60);
       c.whatsapp = String(n.whatsapp || '').replace(/\D/g, '').slice(0, 15);
       if (c.whatsapp && c.whatsapp.length <= 11) c.whatsapp = '55' + c.whatsapp;
-      c.plano = PLANOS[n.plano] ? n.plano : txt(n.plano, 30);
-      c.mensal = dinheiro(n.mensal);
-      if (n.ciclo) c.ciclo = n.ciclo === 'anual' ? 'anual' : 'mensal';
-      c.implantacao = dinheiro(n.implantacao);
+      const per = n.ciclo === 'anual' ? 'a' : 'm', novo = { base: dinheiro(n.base), per, cupom: cupomValido(n.cupom, per), desconto: limpaDesconto(n.desconto) };
+      if (novo.base > 0 && !n.cortesia) {
+        const k = calcula(novo);
+        if (k.agora < 100 || k.depois < 100) throw new Error('Com esse desconto o valor fica abaixo de R$ 1,00.');
+      }
+      c.email = txt(n.email, 120).toLowerCase();
+      c.plano = txt(n.plano, 30);
+      Object.assign(c, { base: novo.base, cupom: novo.cupom, desconto: novo.desconto, ciclo: per === 'a' ? 'anual' : 'mensal' });
+      c.mensal = novo.base > 0 ? mensalidadeFixa(c) : 0;
       c.inicio = data(n.inicio) || c.inicio || hojeISO();
       c.vence = data(n.vence) || c.vence || somaMes(c.inicio, 1);
       c.dia = Number(c.vence.slice(8, 10));
       c.cortesia = !!n.cortesia;
       c.obs = txt(n.obs, 300);
     } else if (b.acao === 'cobrar') {
-      if (!(c.mensal > 0) && b.tipo !== 'avulsa') throw new Error('Salve o valor da mensalidade antes de cobrar.');
+      if (!(valorDoCiclo(c) > 0) && b.tipo !== 'avulsa') throw new Error('Salve o valor da mensalidade antes de cobrar.');
       const tipo = b.tipo === 'avulsa' ? 'avulsa' : 'mensal';
       if (tipo === 'mensal') {
         const aberta = (c.cobrancas || []).find((x) => x.status === 'aberta' && x.tipo === 'mensal' && x.ref === (c.vence || null) && naTagAtual(x) && x.valor === valorDoCiclo(c));
@@ -112,6 +136,7 @@ export default async function handler(req, res) {
       if (!p) throw new Error('Não há pagamento para desfazer.');
       c.pagamentos.shift();
       if (p.tipo === 'mensal' && p.ref) c.vence = p.ref;
+      if (p.desconto && p.ref) c.desconto = p.desconto;
       const cob = (c.cobrancas || []).find((x) => x.nsu && x.nsu === p.nsu);
       if (cob) { cob.status = 'aberta'; delete cob.paga; }
     } else {

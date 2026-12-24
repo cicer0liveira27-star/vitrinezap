@@ -1,5 +1,5 @@
 // Mensalidade da loja logada. GET -> situação; POST -> link de pagamento da mensalidade.
-import { cors, responde, lojaDoToken, leCobranca, salvaCobranca, situacao, criaLinkCobranca, naTagAtual, valorDoCiclo } from './_lib.js';
+import { cors, responde, lojaDoToken, leCobranca, salvaCobranca, situacao, criaLinkCobranca, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor } from './_lib.js';
 
 export default async function handler(req, res) {
   cors(res);
@@ -16,5 +16,5 @@ export default async function handler(req, res) {
     try { aberta = await criaLinkCobranca(a, c, { tipo: 'mensal' }); await salvaCobranca(base); }
     catch (e) { return responde(res, 502, { erro: e.message }); }
   }
-  return responde(res, 200, { ...s, vence: c.vence, mensal: valorDoCiclo(c), plano: c.plano || '', link: aberta ? aberta.url : null });
+  return responde(res, 200, { ...s, vence: c.vence, mensal: valorDoCiclo(c), cheio: cheioDoCiclo(c), motivo: motivoDoValor(c), plano: c.plano || '', link: aberta ? aberta.url : null });
 }

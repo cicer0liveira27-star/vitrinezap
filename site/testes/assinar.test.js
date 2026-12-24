@@ -29,7 +29,8 @@ test('preços e cupons iguais aos da página', async () => {
   const h = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const pag = [...h.matchAll(/\{n:'([^']+)'.*?\bm:(\d+),prazo:'([^']+)'/g)].map((m) => [m[1], +m[2], m[3]]);
   assert.deepEqual(pag, Object.entries(PLANOS).map(([k, v]) => [k, v.m, v.prazo]));
-  assert.match(h, new RegExp('PSITHAY10:\\{p:' + CUPONS.PSITHAY10));
+  const CUP = new Function(h.match(/var CUPONS=[^\n]*?;(?= \/\*)/)[0] + 'return CUPONS')();
+  assert.deepEqual(Object.fromEntries(Object.entries(CUP).map(([k, v]) => [k, v.p + v.t])), Object.fromEntries(Object.entries(CUPONS).map(([k, v]) => [k, v.p + v.t])));
   assert.equal(cota('Agenda', 'a').cents, 133440); assert.equal(cota('Site para Google Ads', 'm', 'psithay10').cents, 11610);
   assert.equal(cota('Agenda', 'a', 'PSITHAY10').cents, 133440); assert.equal(cota('constructor', 'm'), null); assert.equal(cota('Agenda', 'm', 'constructor').cents, 13900);
 });
@@ -51,7 +52,7 @@ test('anual: vence em 12 meses e a renovação cobra o ano', async () => {
   const r = await chama(assinar, 'POST', { ...eu, plano: 'Site para Google Ads', per: 'a', negocio: 'Açaí do Zé' }); pagoCents = 123840;
   assert.equal(ultimo.items[0].price, 123840);
   await chama(aviso, 'POST', { order_nsu: r.j.pedido, transaction_nsu: 't2', slug: 's' });
-  const c = (await clientes()).acaidoze; assert.equal(c.vence, lib.somaMes(lib.hojeISO(), 12)); assert.equal(c.mensal, 103.2); assert.equal(c.plano, 'Google Ads');
+  const c = (await clientes()).acaidoze; assert.equal(c.vence, lib.somaMes(lib.hojeISO(), 12)); assert.equal(c.mensal, 103.2); assert.equal(c.plano, 'Site para Google Ads');
   const h = { authorization: 'Bearer ' + lib.criaTokenAdmin() };
   const k = await chama(admin, 'POST', { acao: 'cobrar', tipo: 'mensal', a: 'acaidoze' }, h);
   assert.equal(k.s, 200); assert.equal(ultimo.items[0].price, 123840);
@@ -65,4 +66,43 @@ test('cobrança antiga é conferida na conta antiga; a nova sai na atual', async
   assert.notEqual(k.j.cobranca.nsu, 'vz-velha-abc'); assert.equal(ultimo.handle, 'ciemtechpay');
   pagoCents = 7900; assert.equal((await chama(aviso, 'POST', { order_nsu: 'vz-velha-abc', transaction_nsu: 't4', slug: 's' })).s, 200);
   assert.equal(checou.handle, 'lucabarberclubtest'); assert.equal((await clientes()).velha.vence, '2027-02-10');
+});
+const H = () => ({ authorization: 'Bearer ' + lib.criaTokenAdmin() });
+const salva = (dados) => chama(admin, 'POST', { acao: 'salvar', a: 'velha', dados: { nome: 'Velha', plano: 'Catálogo', base: '159', ciclo: 'mensal', vence: '2027-03-10', ...dados } }, H());
+const cobra = async () => (await chama(admin, 'POST', { acao: 'cobrar', tipo: 'mensal', a: 'velha' }, H())).j.cobranca;
+
+test('desconto fixo com motivo, cupom e cobrança única por vencimento', async () => {
+  assert.match((await salva({ desconto: { tipo: 'p', valor: '10' } })).j.erro, /motivo/);
+  assert.match((await salva({ cupom: 'NADA' })).j.erro, /Cupom/);
+  assert.equal((await salva({ desconto: { tipo: 'p', valor: '95', motivo: 'x' } })).s, 400);
+  assert.equal((await salva({})).s, 200); assert.equal((await cobra()).valor, 159);
+  const r = await salva({ cupom: 'nasceabella10', desconto: { tipo: 'v', valor: '20,00', motivo: 'Indicou amiga' } });
+  assert.equal(r.j.loja.cobranca.mensal, 123.1);
+  const k = await cobra(); assert.equal(k.valor, 123.1); assert.equal(k.cheio, 159); assert.match(k.motivo, /NASCEABELLA10 \+ R\$ 20 de desconto: Indicou amiga/);
+  assert.equal((await clientes()).velha.cobrancas.filter((x) => x.status === 'aberta').length, 1);
+  assert.equal((await cobra()).nsu, k.nsu);
+});
+test('desconto de uma vez só some depois de pago e volta ao desfazer', async () => {
+  await salva({ desconto: { tipo: 'p', valor: '50', motivo: 'Atraso na entrega', uma: true } });
+  const k = await cobra(); assert.equal(k.valor, 79.5); assert.equal((await clientes()).velha.mensal, 159); pagoCents = 7950;
+  await chama(aviso, 'POST', { order_nsu: k.nsu, transaction_nsu: 't9', slug: 's' });
+  let c = (await clientes()).velha; assert.equal(c.vence, '2027-04-10'); assert.equal(c.desconto, null); assert.equal(lib.valorDoCiclo(c), 159);
+  await chama(admin, 'POST', { acao: 'desfazer', a: 'velha' }, H()); c = (await clientes()).velha; assert.equal(c.vence, '2027-03-10'); assert.equal(lib.valorDoCiclo(c), 79.5);
+});
+test('link de venda: valor vem assinado, não dá para mudar, e a pessoa entra com o desconto', async () => {
+  assert.equal((await chama(admin, 'POST', { acao: 'link', dados: {} })).s, 401);
+  const l = await chama(admin, 'POST', { acao: 'link', dados: { plano: 'Agenda', per: 'm', cupom: 'PSITHAY10', negocio: 'Studio Lua', nome: 'Bia', desconto: { tipo: 'p', valor: '20', motivo: 'Primeira cliente', uma: true } } }, H());
+  assert.equal(l.s, 200); assert.equal(l.j.agora, 100.08); assert.equal(l.j.depois, 125.1);
+  const o = new URL(l.j.url).searchParams.get('o'), g = await chama(assinar, 'GET', { o });
+  assert.equal(g.j.oferta.cents, 10008); assert.equal(g.j.oferta.negocio, 'Studio Lua');
+  const [t, sig] = o.split('.'), falso = Buffer.from(Buffer.from(t, 'base64url').toString().replace('"valor":20', '"valor":80')).toString('base64url');
+  assert.equal((await chama(assinar, 'GET', { o: falso + '.' + sig })).s, 410); assert.equal((await chama(assinar, 'POST', { ...eu, o: falso + '.' + sig })).s, 400);
+  const r = await chama(assinar, 'POST', { ...eu, plano: 'Só o site', negocio: 'Studio Lua', o }); assert.equal(ultimo.items[0].price, 10008); pagoCents = 10008;
+  await chama(aviso, 'POST', { order_nsu: r.j.pedido, transaction_nsu: 't10', slug: 's' });
+  const c = (await clientes()).studiolua; assert.equal(c.plano, 'Agenda'); assert.equal(c.mensal, 125.1); assert.equal(c.desconto, null); assert.equal(lib.valorDoCiclo(c), 125.1);
+});
+test('links curtos de indicação', async () => {
+  const m = (await import('../middleware.js')).default, vai = (h, p) => m(new Request('https://' + h + p, { headers: { host: h } })).headers.get('location');
+  for (const p of ['/nasceabella', '/NasceAbella/', '/nasceabela']) assert.equal(vai('vitrinezap-recife.vercel.app', p), '/?cupom=NASCEABELLA10#planos');
+  assert.equal(vai('vitrinezap-recife.vercel.app', '/thay'), '/?cupom=PSITHAY10#planos'); assert.equal(vai('psithayanycosta.com.br', '/nasceabella'), null);
 });

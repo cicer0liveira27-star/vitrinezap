@@ -25,8 +25,9 @@ const FECHADO = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta n
 
 export default function middleware(req) {
   const u = new URL(req.url), host = (req.headers.get('host') || u.host).toLowerCase();
-  // Link curto da indicação da Thayany: cai nos preços com o cupom dela aplicado.
-  if (/^\/thay\/?$/.test(u.pathname) && !DOMINIOS.some((d) => d[0].test(host))) return new Response(null, { status: 307, headers: { location: '/?cupom=PSITHAY10#planos' } });
+  // Links curtos de indicação: caem nos preços com o cupom aplicado.
+  const indica = { thay: 'PSITHAY10', nasceabella: 'NASCEABELLA10', nasceabela: 'NASCEABELLA10' }[u.pathname.toLowerCase().replace(/^\/|\/$/g, '')];
+  if (indica && !DOMINIOS.some((d) => d[0].test(host))) return new Response(null, { status: 307, headers: { location: '/?cupom=' + indica + '#planos' } });
   if (fora(u, host)) return new Response(u.pathname.startsWith('/api/') ? '{"erro":"indisponível"}' : FECHADO, { status: 404, headers: { 'content-type': u.pathname.startsWith('/api/') ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   const dono = DOMINIOS.find((d) => d[0].test(host));
   // A bio e a página de vendas viraram uma só (22/12): /bio leva para a capa.

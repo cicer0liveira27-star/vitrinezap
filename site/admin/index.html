@@ -51,7 +51,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--abismo)}
 .erro{min-height:20px;margin-top:8px;color:var(--boia2);font:600 14px Geist,sans-serif}
 
 /* resumo */
-.ola{padding:26px 0 6px}
+.ola{padding:26px 0 6px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
 .ola h1{font-size:clamp(26px,6vw,34px)}
 .ola p{color:var(--suave);margin-top:4px}
 .kpis{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;perspective:1400px}
@@ -94,6 +94,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--abismo)}
 .st-sem-plano{background:var(--nevoa);color:var(--suave)}
 .vazio{padding:30px;text-align:center;color:var(--suave)}
 
+[hidden]{display:none!important}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.hoje:empty{display:none}.hoje{margin:-6px 0 0;font-size:14px;color:var(--suave)}.hoje .lnk{padding:6px;color:var(--boia2)}
+.conta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:14px;border-radius:16px;background:var(--espuma);font-size:14.5px;color:var(--abismo)}
+.conta b{font:700 24px/1.1 Sora,sans-serif;letter-spacing:-.04em}.conta s{font:400 14px Geist,sans-serif;letter-spacing:0;color:var(--suave)}.conta small{flex-basis:100%;font-size:13.5px;color:var(--suave)}
 /* ficha */
 .vela{position:fixed;inset:0;z-index:40;background:rgba(6,26,23,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
 .vela.on{opacity:1;pointer-events:auto}
@@ -221,7 +226,7 @@ function painel(){
   var lista=L.filter(function(l){return filtro==='todos'||l.st===filtro});
   var ordem={'atrasado':0,'vence-logo':1,'em-dia':2,'sem-plano':3,'cortesia':4};
   lista.sort(function(x,y){return (ordem[x.st]-ordem[y.st])||((x.dias==null?999:x.dias)-(y.dias==null?999:y.dias))});
-  $('#app').innerHTML='<div class="cx"><div class="ola"><h1>Seus clientes</h1><p>'+L.length+(L.length===1?' loja':' lojas')+' · hoje, '+dm(R.hoje)+'</p></div>'+
+  $('#app').innerHTML='<div class="cx"><div class="ola"><div><h1>Seus clientes</h1><p>'+L.length+(L.length===1?' loja':' lojas')+' · hoje, '+dm(R.hoje)+'</p></div><button class="bt bt-b" type="button" id="vender">Novo link de venda</button></div>'+
     '<div class="kpis">'+
       '<div class="kpi escuro" style="--i:0"><small>Receita mensal</small><b>'+brl(mrr)+'</b><div class="receb"><div><span style="padding:0;margin:0">Recebido este mês</span><strong>'+brl(recebido)+'</strong></div><i style="--p:'+(mrr?Math.min(100,recebido/mrr*100):0)+'%"></i></div><span>'+pagantes.length+(pagantes.length===1?' cliente pagante':' clientes pagantes')+'. Recebido soma InfinitePay e manual.</span></div>'+
       '<div class="kpi'+(atras.length?' alerta':'')+'" style="--i:1"><small>Em atraso</small><b>'+atras.length+'</b><span>'+brl(atras.reduce(function(t,l){return t+(l.cicloValor||0)},0))+' a receber</span></div>'+
@@ -232,18 +237,77 @@ function painel(){
     '<div class="lojas">'+(lista.length?lista.map(function(l,i){
       var c=l.cobranca||{};
       return '<button class="loja" type="button" style="--i:'+Math.min(i,10)+'" data-a="'+esc(l.a)+'"><div class="cabeca"><span class="ini" aria-hidden="true">'+esc((l.nome||'?').split(' ').slice(0,2).map(function(x){return x.charAt(0)}).join('').toUpperCase())+'</span><h3>'+esc(l.nome)+'</h3></div>'+pill(l)+
-        '<div class="meta"><span>'+(c.plano?esc(c.plano)+(c.mensal?', '+brl(c.mensal)+' por mês':''):'Plano não definido')+'</span></div>'+
+        '<div class="meta"><span>'+(c.plano?esc(c.plano)+(c.mensal?', '+brl(c.mensal)+' por mês':'')+(c.ciclo==='anual'?', pago por ano':l.porque?'. Com '+esc(l.porque):''):'Plano não definido')+'</span></div>'+
         '<div class="num"><span><b>'+quando(l.ultimoLogin)+'</b>acesso</span><span><b>'+l.produtos+'</b>produtos</span><span><b>'+(l.pedidos30||0)+'</b>pedidos (30d)</span></div></button>'}).join('')
       :'<p class="vazio">Nenhuma loja nesse filtro.</p>')+'</div></div>';
   if(matchMedia('(hover:hover)').matches)[].forEach.call(document.querySelectorAll('.kpi'),function(k){
     k.onpointermove=function(e){var r=k.getBoundingClientRect();k.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');k.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')};
     k.onpointerleave=function(){k.style.removeProperty('--rx');k.style.removeProperty('--ry')}});
+  $('#vender').onclick=abreVenda;
   [].forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){filtro=b.dataset.f;painel()}});
   [].forEach.call(document.querySelectorAll('.loja'),function(b){b.onclick=function(){abre(b.dataset.a)}});
 }
 
+/* preço: a mesma conta do servidor (site/api/_planos.js), só para mostrar antes de salvar */
+var EXTRAS=[['Domínio','Domínio próprio .com.br','80,00'],['Posts e Reels','8 posts e 4 Reels do mês','350,00'],['Fotos','Fotos no local','150,00']];
+var num=function(v){v=String(v||'').replace(/[^\d.,]/g,'');return Number(v.indexOf(',')>=0?v.replace(/\./g,'').replace(',','.'):v)||0};
+var dec=function(v){return v?String(v).replace('.',','):''};
+function camposPreco(v,comBase){
+  var d=v.desconto||{},nomes=Object.keys(R.planos);if(v.plano&&nomes.indexOf(v.plano)<0)nomes.push(v.plano);
+  return '<label>Plano<select name="plano"><option value="">Escolha</option>'+nomes.map(function(p){return '<option value="'+esc(p)+'"'+(v.plano===p?' selected':'')+'>'+esc(p)+(R.planos[p]?', R$ '+R.planos[p].m:'')+'</option>'}).join('')+'</select></label>'+
+    '<label>Pagamento<select name="per"><option value="m">Todo mês</option><option value="a"'+(v.per==='a'?' selected':'')+'>Anual, '+R.anual+'% a menos</option></select></label>'+
+    (comBase?'<label>Preço do plano por mês, sem desconto<input name="base" inputmode="decimal" value="'+dec(v.base)+'"></label><p class="hoje" data-hoje></p>':'')+
+    '<label>Cupom<select name="cupom"><option value="">Sem cupom</option>'+Object.keys(R.cupons).filter(function(k){return R.cupons[k].link||k===v.cupom}).map(function(k){return '<option value="'+k+'"'+(v.cupom===k?' selected':'')+'>'+k+', '+R.cupons[k].p+'%</option>'}).join('')+'</select></label>'+
+    '<div class="duas"><label>Desconto<input name="dv" inputmode="decimal" value="'+dec(d.valor)+'" placeholder="Sem desconto"></label><label>Tipo<select name="dt"><option value="p">Em %</option><option value="v"'+(d.tipo==='v'?' selected':'')+'>Em R$</option></select></label></div>'+
+    '<div data-sedesc><label>Motivo do desconto (o cliente vê)<input name="dm" maxlength="60" value="'+esc(d.motivo||'')+'" placeholder="Ex.: indicou uma amiga"></label>'+
+    '<label class="check" style="margin-top:12px"><input type="checkbox" name="du"'+(d.uma?' checked':'')+'> Só na próxima cobrança</label></div>'+
+    '<div class="conta" data-conta role="status"></div>';
+}
+function lePreco(f){return {plano:f.plano.value,per:f.per.value,ciclo:f.per.value==='a'?'anual':'mensal',base:f.base?f.base.value:undefined,cupom:f.cupom.value,desconto:num(f.dv.value)>0?{tipo:f.dt.value,valor:f.dv.value,motivo:f.dm.value,uma:f.du.checked}:null}}
+function ligaPreco(f){
+  function conta(){
+    var p=R.planos[f.plano.value],base=f.base?num(f.base.value):p?p.m:0,a=f.per.value==='a',m=a?12:1,cp=R.cupons[f.cupom.value],d=num(f.dv.value);
+    var mes=Math.round(base*100),t=Math.round(mes*(100-(a?R.anual:cp?cp.p:0))/100)*m,v=!d?t:Math.max(0,f.dt.value==='v'?t-Math.round(d*100):Math.round(t*(100-d)/100));
+    $('[data-sedesc]',f).hidden=!d;
+    var h=$('[data-hoje]',f);if(h){h.innerHTML=p&&base!==p.m?'Preço de hoje: '+brl(p.m)+'. <button type="button" class="lnk">Usar</button>':'';var b=$('button',h);if(b)b.onclick=function(){f.base.value=dec(p.m);conta()}}
+    var l=[];if(cp&&a)l.push('O cupom só vale no mensal.');else if(cp)l.push('Cupom por '+cp.t+'.');
+    if(d&&f.du.checked)l.push('Depois, '+brl(t/100)+(a?' por ano.':' por mês.'));
+    $('[data-conta]',f).innerHTML=mes?'<span>'+(a?'Cobrança do ano':'Cobrança do mês')+'</span><b>'+(v<mes*m?'<s>'+brl(mes*m/100)+'</s> ':'')+brl(v/100)+'</b>'+(l.length?'<small>'+esc(l.join(' '))+'</small>':''):'<span>Escolha o plano para ver o valor.</span>';
+  }
+  f.addEventListener('input',conta);
+  f.plano.addEventListener('change',function(){var p=R.planos[f.plano.value];if(p&&f.base)f.base.value=dec(p.m);conta()});
+  conta();
+}
+
+/* link de venda para cliente novo */
+function abreVenda(){
+  aberta=null;
+  var F=$('#ficha');
+  F.innerHTML='<div class="cab"><h2>Novo link de venda</h2><button class="x" type="button" aria-label="Fechar">×</button></div><div class="corpo">'+
+    '<form class="bloco form" id="venda"><p style="color:var(--suave);font-size:14.5px;margin:0">O cliente abre o link com o plano e o valor prontos, preenche os dados e paga. Quando pagar, ele aparece aqui na lista.</p>'+
+      '<div class="duas"><label>Nome do negócio<input name="negocio" maxlength="60" placeholder="Opcional"></label><label>Nome do cliente<input name="nome" maxlength="60" placeholder="Opcional"></label></div>'+
+      '<label>WhatsApp do cliente<input name="whatsapp" inputmode="tel" placeholder="Opcional"></label>'+
+      camposPreco({plano:'',per:'m',cupom:''},false)+
+      '<button class="bt bt-b" type="submit">Gerar link</button></form><div id="feito"></div>'+
+    '<div class="bloco"><h3>Links de indicação</h3><p style="color:var(--suave);font-size:14px;margin:-4px 0 6px">Abrem a página de planos com o cupom aplicado.</p><div class="linhas">'+Object.keys(R.cupons).filter(function(k){return R.cupons[k].link}).map(function(k){var c=R.cupons[k];
+      return '<div><div>'+k+', '+c.p+'%<small>'+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(location.origin+'/'+c.link)+'">Copiar link</button></div>'}).join('')+'</div></div></div>';
+  mostraFicha();$('.x',F).onclick=fecha;ligaCopias(F);
+  var f=$('#venda');ligaPreco(f);f.addEventListener('input',function(){$('#feito').innerHTML=''});
+  f.onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',f);b.disabled=true;
+    chama('POST',{acao:'link',dados:Object.assign(lePreco(f),{negocio:f.negocio.value,nome:f.nome.value})}).then(function(j){
+      b.disabled=false;var n=f.whatsapp.value.replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;
+      var por=j.per==='a'?' por ano':' por mês',quem=f.nome.value.trim().split(' ')[0];
+      var preco=brl(j.agora)+(j.agora===j.depois?por:(j.per==='a'?' no primeiro ano':' no primeiro mês')+', depois '+brl(j.depois)+por)+(j.porque?' (de '+brl(j.cheio)+', já com '+j.porque+')':'');
+      var t='Oi'+(quem?' '+quem:'')+'! Segue o link do plano '+j.plano+' da Vitrinezap: '+preco+'.\n\nÉ só preencher e pagar no Pix ou no cartão:\n'+j.url+'\n\nO link vale por 7 dias.';
+      $('#feito').innerHTML='<div class="estado"><small>Link pronto, vale por 7 dias</small><b>'+brl(j.agora)+'</b><p>'+esc(j.plano)+(j.porque?', já com '+esc(j.porque):'')+'</p><div class="bts"><a class="bt bt-z bt-p" target="_blank" rel="noopener" href="'+esc('https://wa.me/'+n+'?text='+encodeURIComponent(t))+'">Mandar no WhatsApp</a><button class="bt bt-c bt-p" type="button" data-copia="'+esc(j.url)+'">Copiar link</button></div></div>';
+      ligaCopias($('#feito'));$('#feito').scrollIntoView({block:'center',behavior:'smooth'});
+    },function(e){b.disabled=false;toast(e.message,true)})};
+}
+function ligaCopias(F){[].forEach.call(F.querySelectorAll('[data-copia]'),function(b){b.onclick=function(){copia(b.dataset.copia)}})}
+
 /* ficha */
-function abre(a){aberta=a;desenhaFicha(a);$('#ficha').classList.add('on');$('#ficha').setAttribute('aria-hidden','false');$('#vela').classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=$('#ficha .x');x&&x.focus()},50)}
+function abre(a){aberta=a;desenhaFicha(a);mostraFicha()}
+function mostraFicha(){$('#ficha').classList.add('on');$('#ficha').setAttribute('aria-hidden','false');$('#vela').classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=$('#ficha .x');x&&x.focus()},50)}
 function fecha(){aberta=null;$('#ficha').classList.remove('on');$('#ficha').setAttribute('aria-hidden','true');$('#vela').classList.remove('on');document.documentElement.style.overflow=''}
 $('#vela').onclick=fecha;document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
 
@@ -252,18 +316,18 @@ var EV={'entrar':['→','Entrou no painel','bom'],'entrar-erro':['!','Errou a se
 
 function zapCobranca(l,cob){
   var c=l.cobranca||{},quem=c.contato?' '+c.contato.split(' ')[0]:'';
-  var t='Oi'+quem+'! Tudo certo? Segue o link da '+(cob.tipo==='mensal'?'mensalidade':'cobrança')+' da Vitrinezap'+(cob.tipo==='mensal'&&c.vence?', com vencimento em '+dmc(c.vence):'')+': '+brl(cob.valor)+'.\n\nDá para pagar no Pix ou no cartão por aqui:\n'+cob.url+'\n\nQualquer coisa, é só me chamar.';
-  var n=(c.whatsapp||l.whatsappLoja||'').replace(/\D/g,'');
+  var t='Oi'+quem+'! Tudo certo? Segue o link da '+(cob.tipo==='mensal'?'mensalidade':'cobrança')+' da Vitrinezap'+(cob.tipo==='mensal'&&c.vence?', com vencimento em '+dmc(c.vence):'')+': '+brl(cob.valor)+(cob.cheio?' (de '+brl(cob.cheio)+', já com '+cob.motivo+')':'')+'.\n\nDá para pagar no Pix ou no cartão por aqui:\n'+cob.url+'\n\nQualquer coisa, é só me chamar.';
+  var n=(c.whatsapp||l.whatsappLoja||'').replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;
   return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(t);
 }
 
 function desenhaFicha(a){
   var l=R.lojas.find(function(x){return x.a===a});if(!l){fecha();return}
   var c=l.cobranca||{},abertas=(c.cobrancas||[]).filter(function(x){return x.status==='aberta'}),pags=c.pagamentos||[];
-  var titulo,frase;
-  if(l.st==='atrasado'){titulo='Atrasado há '+(-l.dias)+(l.dias===-1?' dia':' dias');frase='Venceu em '+dm(c.vence)+'. Mensalidade de '+brl(c.mensal)+'.'}
-  else if(l.st==='vence-logo'){titulo=l.dias===0?'Vence hoje':'Vence em '+l.dias+(l.dias===1?' dia':' dias');frase='Vencimento em '+dm(c.vence)+'. Mensalidade de '+brl(c.mensal)+'.'}
-  else if(l.st==='em-dia'){titulo='Em dia';frase='Faltam '+l.dias+' dias para o vencimento ('+dm(c.vence)+').'}
+  var titulo,frase,cobra=(c.ciclo==='anual'?'Plano anual de ':'Mensalidade de ')+brl(l.cicloValor)+(l.cicloCheio>l.cicloValor?', já com '+l.porque:'')+'.';
+  if(l.st==='atrasado'){titulo='Atrasado há '+(-l.dias)+(l.dias===-1?' dia':' dias');frase='Venceu em '+dm(c.vence)+'. '+cobra}
+  else if(l.st==='vence-logo'){titulo=l.dias===0?'Vence hoje':'Vence em '+l.dias+(l.dias===1?' dia':' dias');frase='Vencimento em '+dm(c.vence)+'. '+cobra}
+  else if(l.st==='em-dia'){titulo='Em dia';frase='Faltam '+l.dias+' dias para o vencimento ('+dm(c.vence)+'). '+cobra}
   else if(l.st==='cortesia'){titulo='Cortesia';frase='Este cliente não paga mensalidade.'}
   else {titulo='Sem plano';frase='Defina o plano, o valor e o vencimento abaixo para começar a cobrar.'}
   var mensalAberta=abertas.find(function(x){return x.tipo==='mensal'&&x.ref===c.vence&&x.tag===R.tag&&x.valor===l.cicloValor});
@@ -294,8 +358,8 @@ function desenhaFicha(a){
       '<button class="bt bt-c bt-p" type="button" data-copia="'+esc(x.url)+'">Copiar</button>'+
       '<button class="bt bt-c bt-p" type="button" data-cancela="'+esc(x.nsu)+'">Cancelar</button></div></div>'}).join('')+'</div></div>':'')+
 
-    '<div class="bloco"><h3>Cobrança avulsa</h3><p style="color:var(--suave);font-size:14px;margin:-4px 0 12px">Implantação, domínio ou outro valor. Não mexe no vencimento.</p>'+
-      '<div class="duas"><label>Descrição<input id="avD" placeholder="Implantação 1/2"></label><label>Valor<input id="avV" inputmode="decimal" placeholder="'+(c.implantacao?(c.implantacao/2).toFixed(2).replace('.',','):'298,50')+'"></label></div>'+
+    '<div class="bloco"><h3>Cobrança avulsa</h3><p style="color:var(--suave);font-size:14px;margin:-4px 0 12px">Extras da tabela ou outro valor. Não mexe no vencimento.</p><div class="atalhos">'+EXTRAS.map(function(x,i){return '<button class="chip" type="button" data-extra="'+i+'">'+x[0]+'</button>'}).join('')+'</div>'+
+      '<div class="duas"><label>Descrição<input id="avD" placeholder="Domínio próprio"></label><label>Valor<input id="avV" inputmode="decimal" placeholder="80,00"></label></div>'+
       '<button class="bt bt-a bt-p" type="button" id="avulsa" style="margin-top:10px">Gerar link</button></div>'+
 
     '<div class="bloco"><h3>Pagamentos</h3>'+(pags.length?'<div class="linhas">'+pags.map(function(p,i){
@@ -308,32 +372,29 @@ function desenhaFicha(a){
 
     '<form class="bloco form" id="plano"><h3>Plano e cobrança</h3>'+
       '<div class="duas"><label>Nome da loja<input name="nome" value="'+esc(c.nome||l.nome)+'"></label><label>Responsável<input name="contato" value="'+esc(c.contato||'')+'" placeholder="Nome de quem paga"></label></div>'+
-      '<label>WhatsApp do responsável<input name="whatsapp" inputmode="tel" value="'+esc(c.whatsapp||l.whatsappLoja||'')+'" placeholder="81 99999-9999"></label>'+
-      '<div class="duas"><label>Plano<select name="plano"><option value="">Escolha</option>'+Object.keys(R.planos).map(function(p){return '<option'+(c.plano===p?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label>'+
-      '<label>Mensalidade<input name="mensal" inputmode="decimal" value="'+(c.mensal?String(c.mensal).replace('.',','):'')+'"></label></div>'+
-      '<label>Cobrança<select name="ciclo"><option value="mensal">Todo mês</option><option value="anual"'+(c.ciclo==='anual'?' selected':'')+'>Uma vez por ano (12 meses)</option></select></label>'+
-      '<div class="duas"><label>Implantação<input name="implantacao" inputmode="decimal" value="'+(c.implantacao?String(c.implantacao).replace('.',','):'')+'"></label>'+
-      '<label>Início<input name="inicio" type="date" value="'+esc(c.inicio||R.hoje)+'"></label></div>'+
-      '<label>Próximo vencimento<input name="vence" type="date" value="'+esc(c.vence||'')+'"></label>'+
+      '<div class="duas"><label>WhatsApp<input name="whatsapp" inputmode="tel" value="'+esc(c.whatsapp||l.whatsappLoja||'')+'" placeholder="81 99999-9999"></label><label>E-mail<input name="email" type="email" value="'+esc(c.email||'')+'"></label></div>'+
+      camposPreco({plano:c.plano||'',per:c.ciclo==='anual'?'a':'m',base:c.base||c.mensal||'',cupom:c.cupom||'',desconto:c.desconto},true)+
+      '<div class="duas"><label>Início<input name="inicio" type="date" value="'+esc(c.inicio||R.hoje)+'"></label><label>Próximo vencimento<input name="vence" type="date" value="'+esc(c.vence||'')+'"></label></div>'+
       '<label class="check"><input type="checkbox" name="cortesia"'+(c.cortesia?' checked':'')+'> Cliente cortesia (não paga mensalidade)</label>'+
       '<label>Observações<textarea name="obs" placeholder="Combinados, forma de pagamento preferida…">'+esc(c.obs||'')+'</textarea></label>'+
       '<button class="bt bt-a" type="submit">Salvar</button></form>'+
     '</div>';
   var F=$('#ficha');F.innerHTML=h;
   $('.x',F).onclick=fecha;
-  [].forEach.call(F.querySelectorAll('[data-copia]'),function(b){b.onclick=function(){copia(b.dataset.copia)}});
+  ligaCopias(F);
   [].forEach.call(F.querySelectorAll('[data-cancela]'),function(b){b.onclick=function(){if(confirm('Cancelar esta cobrança? O link deixa de aparecer aqui.'))acao(a,{acao:'cancelar',nsu:b.dataset.cancela},'Cobrança cancelada',b)}});
   var cb=$('#cobrar',F);if(cb)cb.onclick=function(){acao(a,{acao:'cobrar',tipo:'mensal'},'Link gerado',cb)};
   var bx=$('#baixa',F);if(bx)bx.onclick=function(){
     var v=prompt('Valor recebido (Pix direto, dinheiro…):',String(l.cicloValor||'').replace('.',','));if(v==null)return;
     acao(a,{acao:'baixa',valor:v,nsu:mensalAberta?mensalAberta.nsu:null},'Pagamento registrado. Vencimento avançou '+(c.ciclo==='anual'?'12 meses.':'1 mês.'),bx)};
-  $('#avulsa',F).onclick=function(){var b=this,v=$('#avV',F).value||$('#avV',F).placeholder;acao(a,{acao:'cobrar',tipo:'avulsa',valor:v,descricao:$('#avD',F).value||'Implantação'},'Link gerado',b)};
+  $('#avulsa',F).onclick=function(){var b=this,v=$('#avV',F).value;if(!v||!$('#avD',F).value.trim()){toast('Preencha a descrição e o valor.',true);return}acao(a,{acao:'cobrar',tipo:'avulsa',valor:v,descricao:$('#avD',F).value},'Link gerado',b)};
+  [].forEach.call(F.querySelectorAll('[data-extra]'),function(b){b.onclick=function(){var x=EXTRAS[b.dataset.extra];$('#avD',F).value=x[1];$('#avV',F).value=x[2]}});
   var dz=$('#desfaz',F);if(dz)dz.onclick=function(){if(confirm('Desfazer o último pagamento registrado? O vencimento volta para a data anterior.'))acao(a,{acao:'desfazer'},'Pagamento desfeito',dz)};
   var pf=$('#plano',F);
-  pf.plano.onchange=function(){var p=R.planos[pf.plano.value];if(p){if(!pf.mensal.value)pf.mensal.value=p[0];if(!pf.implantacao.value)pf.implantacao.value=p[1]}};
+  ligaPreco(pf);
   pf.inicio.onchange=function(){if(!pf.vence.value&&pf.inicio.value){var d=new Date(pf.inicio.value+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+1);pf.vence.value=d.toISOString().slice(0,10)}};
   pf.onsubmit=function(e){e.preventDefault();var b=$('button[type=submit]',pf);
-    acao(a,{acao:'salvar',dados:{nome:pf.nome.value,contato:pf.contato.value,whatsapp:pf.whatsapp.value,plano:pf.plano.value,mensal:pf.mensal.value,ciclo:pf.ciclo.value,implantacao:pf.implantacao.value,inicio:pf.inicio.value,vence:pf.vence.value,cortesia:pf.cortesia.checked,obs:pf.obs.value}},'Salvo',b)};
+    acao(a,{acao:'salvar',dados:Object.assign(lePreco(pf),{nome:pf.nome.value,contato:pf.contato.value,whatsapp:pf.whatsapp.value,email:pf.email.value,inicio:pf.inicio.value,vence:pf.vence.value,cortesia:pf.cortesia.checked,obs:pf.obs.value})},'Salvo',b)};
 }
 
 function acao(a,dados,msg,botao){

@@ -2,6 +2,7 @@
 import { put, head, list, del } from '@vercel/blob';
 import { readFile } from 'node:fs/promises';
 import crypto from 'node:crypto';
+import { calcula, explica } from './_planos.js';
 
 export const APELIDO = /^[a-z0-9](?:[a-z0-9-]{0,40}[a-z0-9])?$/;
 
@@ -199,7 +200,13 @@ const mesRef = (iso) => { const [y, m] = iso.split('-'); return ['jan', 'fev', '
 
 // No plano anual a renovação cobra 12 meses de uma vez; c.mensal continua sendo o valor por mês.
 export const mesesDoCiclo = (c) => (c && c.ciclo === 'anual' ? 12 : 1);
-export const valorDoCiclo = (c) => Math.round((c.mensal || 0) * 100) * mesesDoCiclo(c) / 100;
+const conta4 = (c) => ({ base: c.base, per: c.ciclo === 'anual' ? 'a' : 'm', cupom: c.cupom, desconto: c.desconto });
+// Clientes antigos não têm c.base (preço do plano): vale a mensalidade que já estava salva.
+export const valorDoCiclo = (c) => (c.base > 0 ? calcula(conta4(c)).agora / 100 : Math.round((c.mensal || 0) * 100) * mesesDoCiclo(c) / 100);
+export const cheioDoCiclo = (c) => (c.base > 0 ? calcula(conta4(c)).cheio / 100 : valorDoCiclo(c));
+export const motivoDoValor = (c) => (c.base > 0 ? explica(conta4(c)) : '');
+// Mensalidade que se repete (sem o desconto de uma vez só), usada na receita mensal.
+export const mensalidadeFixa = (c) => Math.round(calcula(conta4(c)).depois / mesesDoCiclo(c)) / 100;
 
 // Cria um link de pagamento na InfinitePay da Vitrinezap.
 export async function criaLinkCobranca(a, c, { tipo = 'mensal', valor, descricao } = {}) {
@@ -226,6 +233,12 @@ export async function criaLinkCobranca(a, c, { tipo = 'mensal', valor, descricao
       : 'A InfinitePay não gerou o link agora. Tente de novo em instantes.');
   }
   const cob = { nsu, tag: TAG_VITRINEZAP, tipo, valor: v / 100, descricao: desc, url, criada: new Date().toISOString(), status: 'aberta', ref: tipo === 'mensal' ? c.vence || null : null };
+  if (tipo === 'mensal') {
+    if (cheioDoCiclo(c) > v / 100) { cob.cheio = cheioDoCiclo(c); cob.motivo = motivoDoValor(c); }
+    if (c.desconto && c.desconto.uma) cob.uma = true;
+    // Um link só por vencimento: o anterior (outro valor ou outra conta) sai da lista.
+    (c.cobrancas || []).forEach((x) => { if (x.status === 'aberta' && x.tipo === 'mensal' && x.ref === cob.ref) x.status = 'cancelada'; });
+  }
   c.cobrancas = [cob, ...(c.cobrancas || [])].slice(0, 30);
   return cob;
 }
@@ -239,6 +252,8 @@ export function daBaixa(a, c, { nsu, valor, via, transacao, recibo }) {
   const pag = { em: new Date().toISOString(), valor: Number(valor) || (cob ? cob.valor : valorDoCiclo(c)) || 0, via, tipo, nsu: nsu || null, transacao: transacao || null, recibo: recibo || null };
   if (tipo === 'mensal') {
     pag.ref = c.vence || null;
+    if (c.desconto && c.desconto.uma && (!cob || cob.uma)) { pag.desconto = c.desconto; c.desconto = null; } // valia só para esta
+    (c.cobrancas || []).forEach((x) => { if (x !== cob && x.status === 'aberta' && x.tipo === 'mensal' && x.ref === pag.ref) x.status = 'cancelada'; });
     c.vence = somaMes(c.vence || hojeISO(), mesesDoCiclo(c), c.dia);
   }
   c.pagamentos = [pag, ...c.pagamentos].slice(0, 60);
@@ -273,6 +288,21 @@ async function confere(handle, { order_nsu, transaction_nsu, slug }) {
 }
 
 // ---------- Assinatura de plano pelo site (/assinar/) ----------
+// Link de venda feito no painel: a oferta vai assinada dentro do link, então ninguém muda o valor.
+const DIAS_OFERTA = 7;
+const assinaOferta = (t) => crypto.createHmac('sha256', chave()).update('oferta:' + t).digest('base64url').slice(0, 32);
+export function criaOferta(o) {
+  const t = Buffer.from(JSON.stringify({ ...o, exp: Date.now() + DIAS_OFERTA * 86400000 })).toString('base64url');
+  return SITE + '/assinar/?o=' + t + '.' + assinaOferta(t);
+}
+export function leOferta(tok) {
+  const [t, sig, x] = String(tok || '').split('.');
+  if (!t || !sig || x !== undefined) return null;
+  const a = Buffer.from(sig), b = Buffer.from(assinaOferta(t));
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try { const o = JSON.parse(Buffer.from(t, 'base64url').toString()); return o.exp > Date.now() ? o : null; } catch { return null; }
+}
+
 // O pedido fica num arquivo só dele até ser pago; assim, quem desiste não aparece no painel do administrador.
 const ASSINATURA = /^vzp-[0-9a-f]{32}$/;
 
@@ -328,10 +358,11 @@ async function confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_ur
   const a = await apelidoLivre(p.negocio, base), hoje = hojeISO(), agora = new Date().toISOString();
   const c = {
     criado: agora, assinatura: order_nsu, nome: p.negocio, contato: p.nome, whatsapp: p.whatsapp, email: p.email,
-    plano: p.admin, ciclo: p.per === 'a' ? 'anual' : 'mensal', mensal: p.mensalCents / 100, implantacao: 0,
+    plano: p.plano, ciclo: p.per === 'a' ? 'anual' : 'mensal', base: p.base, cupom: p.cupom || '',
+    desconto: p.desconto && !p.desconto.uma ? p.desconto : null, mensal: Math.round(p.depois / (p.per === 'a' ? 12 : 1)) / 100,
     inicio: hoje, dia: Number(hoje.slice(8, 10)), vence: somaMes(hoje, p.per === 'a' ? 12 : 1), cortesia: false,
-    obs: 'Assinou pelo site.' + (p.cupom ? ' Cupom ' + p.cupom + '.' : ''),
-    pagamentos: [{ em: agora, valor: p.cents / 100, via: 'infinitepay', tipo: 'mensal', ref: null, nsu: order_nsu, transacao: transaction_nsu, recibo: /^https:\/\//.test(receipt_url || '') ? receipt_url : null }],
+    obs: p.oferta ? 'Assinou pelo link que você mandou.' : 'Assinou pelo site.',
+    pagamentos: [{ em: agora, valor: p.cents / 100, via: 'infinitepay', tipo: 'mensal', ref: null, nsu: order_nsu, transacao: transaction_nsu, recibo: /^https:\/\//.test(receipt_url || '') ? receipt_url : null, ...(p.desconto && p.desconto.uma ? { desconto: p.desconto } : {}) }],
     cobrancas: [],
   };
   base.clientes[a] = c;
