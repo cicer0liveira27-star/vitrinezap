@@ -124,3 +124,23 @@ test('logo do painel: troca e volta sem mexer no cadastro da loja', async () => 
   assert.equal([...blobs.keys()].some((k) => k.startsWith('admin/logos/')), false);
   assert.equal(JSON.stringify([...blobs.keys()].filter((k) => k.startsWith('lojas/'))), nada);
 });
+test('feedback: link por cliente, estrelas, permissão e painel', async () => {
+  const fb = (await import('../api/feedback.js')).default, adm = async () => (await chama(admin, 'GET', {}, H())).j, pub = async () => (await chama(fb, 'GET')).j;
+  assert.deepEqual(await pub(), { total: 0, media: 0, itens: [] });
+  const link = async (a) => new URL((await adm()).lojas.find((l) => l.a === a).linkFeedback).searchParams.get('c'), c = await link('ejemodafitness');
+  assert.equal((await chama(fb, 'GET', { c: 'thayanycosta.' + c.split('.')[1] })).s, 404); assert.equal((await chama(fb, 'POST', { c: 'x.y' })).s, 404);
+  const g = await chama(fb, 'GET', { c }); assert.equal(g.j.nome, 'Eje Moda Fitness'); assert.equal(g.j.resposta, null);
+  const n = { atendimento: 5, praticidade: 4, visual: 5, resultado: 4 }, manda = (x) => chama(fb, 'POST', { c, notas: n, comentario: ' Amei  demais ', publicar: true, ...x });
+  for (const x of [{ notas: { ...n, visual: 6 } }, { notas: { atendimento: 5 } }, { publicar: undefined }]) assert.equal((await manda(x)).s, 400);
+  assert.equal((await manda({})).s, 200); let p = await pub(); assert.equal(p.media, 4.5); assert.equal(p.itens[0].comentario, 'Amei demais'); assert.equal(p.itens[0].logo, '/clientes/ejemodafitness/fotos/logo.svg');
+  const c2 = await link('thayanycosta'); await chama(fb, 'POST', { c: c2, notas: { atendimento: 1, praticidade: 1, visual: 1, resultado: 1 }, comentario: 'Só para vocês', publicar: false });
+  p = await pub(); assert.equal(p.itens.length, 1); assert.equal(p.total, 2); assert.equal(p.media, 2.75); assert.ok(!JSON.stringify(p).includes('Só para vocês'));
+  assert.equal((await adm()).feedbacks.thayanycosta.comentario, 'Só para vocês');
+  await chama(admin, 'POST', { acao: 'feedback', a: 'ejemodafitness', oculto: true }, H()); assert.equal((await pub()).itens.length, 0);
+  await manda({ comentario: 'Mudei' }); assert.equal((await pub()).itens.length, 0);
+  await chama(admin, 'POST', { acao: 'feedback', a: 'ejemodafitness', oculto: false }, H()); p = await pub(); assert.equal(p.itens[0].comentario, 'Mudei'); assert.equal(p.total, 2);
+  assert.equal([...blobs.keys()].filter((k) => k.startsWith('feedbacks/ejemodafitness/')).length, 1);
+  await chama(admin, 'POST', { acao: 'feedback', a: 'thayanycosta', apagar: true }, H()); assert.equal((await pub()).total, 1);
+  assert.equal((await chama(admin, 'POST', { acao: 'feedback', a: 'ejemodafitness', oculto: true })).s, 401);
+  await chama(admin, 'POST', { acao: 'pediu-feedback', a: 'anaraquel' }, H()); assert.ok((await clientes()).anaraquel.pediuFeedback);
+});

@@ -147,6 +147,19 @@
 .ui-rod{display:flex;justify-content:center;align-items:center;gap:7px;border-radius:16px;background:var(--espuma);padding:16px;font-size:14px;color:var(--suave)}
 .ui-rod b{color:var(--abismo)}
 
+/* feedbacks dos clientes */
+.estrelas{--v:0;display:inline-block;position:relative;width:calc(5*var(--t,22px));height:var(--t,22px);vertical-align:-.2em;background:rgba(11,43,38,.2);-webkit-mask:var(--st) 0 0/var(--t,22px) 100%;mask:var(--st) 0 0/var(--t,22px) 100%;--st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23000' stroke-width='1.8' stroke-linejoin='round' d='m12 3 2.750 5.800 6.250.850-4.560 4.400 1.120 6.250L12 17.300 6.440 20.300l1.120-6.250L3 9.650l6.250-.850z'/%3E%3C/svg%3E")}
+.estrelas::after{content:"";position:absolute;inset:0;width:calc(var(--v)*20%);background:var(--boia)}
+.fb-cab p b{color:var(--abismo)}
+.fb-lista{display:grid;gap:14px}
+.fb{margin:0;display:flex;flex-direction:column;gap:16px;padding:24px 22px;border-radius:28px;background:var(--branco);box-shadow:0 0 0 1px var(--linha)}
+.fb blockquote{margin:0;font:600 20px/1.38 Sora,sans-serif;letter-spacing:-.025em;color:var(--abismo);white-space:pre-line;overflow-wrap:anywhere}
+.fb figcaption{display:flex;align-items:center;gap:12px;margin-top:auto}
+.fb img{width:50px;height:50px;object-fit:contain;border-radius:15px;box-shadow:0 0 0 1px var(--linha)}
+.fb figcaption b{display:block;font:600 16.5px/1.25 Geist,sans-serif;color:var(--abismo)}
+.fb figcaption span{font-size:15px;color:var(--suave)}
+@media (min-width:760px){.fb-lista.par{grid-template-columns:1fr 1fr}.fb{padding:32px 30px}.fb blockquote{font-size:22px}}
+
 /* case */
 .case{border-radius:30px;background:var(--branco);box-shadow:0 0 0 1px var(--linha),0 30px 60px -40px rgba(11,43,38,.5);padding:26px 22px;overflow:hidden}
 .case .top{display:flex;align-items:center;gap:12px}
@@ -391,6 +404,13 @@
   </div>
 </section>
 
+<section class="secao" id="feedbacks" style="padding-top:8px" hidden>
+  <div class="cx">
+    <div class="cab fb-cab"><h2>Quem já tem a sua vitrine</h2><p id="fb-media"></p></div>
+    <div class="fb-lista" id="fb-lista"></div>
+  </div>
+</section>
+
 <section class="secao" id="planos" style="padding-top:44px">
   <div class="planos-sec escuro bloco-escuro">
     <svg class="correntes" data-correntes></svg>
@@ -567,6 +587,20 @@
   /* quem chega pelo link do cupom cai nos preços, mesmo que a página ainda esteja carregando */
   if(cq&&location.hash==='#planos'){var mexeu=false,desce=function(){if(!mexeu)document.getElementById('planos').scrollIntoView({behavior:'instant'})};['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){mexeu=true},{once:true,passive:true})});setTimeout(desce,60);addEventListener('load',function(){desce();setTimeout(desce,600)})}
   precos();
+
+  // Feedbacks: só aparecem os que o cliente autorizou. Sem nenhum, a seção nem existe na tela.
+  fetch('/api/feedback/').then(function(r){return r.json()}).then(function(j){
+    if(!j.itens||!j.itens.length)return;
+    var um=function(v){return v.toFixed(1).replace('.',',').replace(',0','')},el=function(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e};
+    var est=function(v,t){var e=el('span');e.className='estrelas';e.style.setProperty('--v',v);e.style.setProperty('--t',t+'px');e.setAttribute('role','img');e.setAttribute('aria-label','Nota '+um(v)+' de 5');return e};
+    var m=$('#fb-media');m.append(est(j.media,24),' ',el('b',um(j.media)),' de 5, '+(j.total===1?'com 1 resposta.':'na média de '+j.total+' respostas.'));
+    j.itens.slice(0,6).forEach(function(x){
+      var f=el('figure'),c=el('figcaption'),d=el('div');f.className='fb';f.append(est(x.media,22));
+      if(x.comentario)f.append(el('blockquote',x.comentario));
+      if(x.logo){var i=el('img');i.alt='';i.width=i.height=50;i.loading='lazy';i.onerror=function(){i.remove()};i.src=x.logo;c.append(i)}
+      d.append(el('b',x.nome));if(x.quem&&x.nome.indexOf(x.quem)!==0)d.append(el('span',x.quem));c.append(d);f.append(c);$('#fb-lista').append(f)});
+    $('#fb-lista').classList.toggle('par',j.itens.length>1);$('#feedbacks').hidden=false;
+  }).catch(function(){});
 
   LG.liga();LG.menisco();LG.iframes();
   document.querySelectorAll('[data-correntes]').forEach(function(s){LG.correntes(s)});

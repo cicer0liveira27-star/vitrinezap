@@ -40,6 +40,9 @@ export async function dadosInternos(a) {
   return semente(a);
 }
 
+// Logo do cadastro da loja; quem tem página própria (psicólogas) usa o ícone do site.
+export const logoDoSite = (a, d) => (!d ? '' : /^https:\/\//.test(d.logo || '') ? d.logo : '/clientes/' + a + '/' + (d.logo || 'fotos/icone.png'));
+
 export function publico(d) {
   if (!d) return d;
   const { conviteHash, ...resto } = d;
@@ -82,7 +85,7 @@ export function confereSenha(senha, c) {
 
 export function sha256(t) { return crypto.createHash('sha256').update(String(t)).digest('hex'); }
 
-function chave() {
+export function chave() {
   return crypto.createHash('sha256').update('vitrinezap-sessao:' + (process.env.BLOB_READ_WRITE_TOKEN || '')).digest();
 }
 

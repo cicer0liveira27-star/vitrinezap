@@ -100,6 +100,26 @@ button{font:inherit;cursor:pointer}
 .redondo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--abismo);background:var(--espuma)}
 .vazio{padding:34px 22px;text-align:center;color:var(--suave)}
 .venda-col p.exp{margin-top:6px;color:var(--suave);font-size:15px}
+.est{--v:0;display:inline-block;position:relative;width:calc(5*var(--t));height:var(--t);vertical-align:-.22em;background:rgba(11,43,38,.2);-webkit-mask:var(--st) 0 0/var(--t) 100%;mask:var(--st) 0 0/var(--t) 100%;--st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23000' stroke-width='1.8' stroke-linejoin='round' d='m12 3 2.750 5.800 6.250.850-4.560 4.400 1.120 6.250L12 17.300 6.440 20.300l1.120-6.250L3 9.650l6.250-.850z'/%3E%3C/svg%3E")}
+.est::after{content:"";position:absolute;inset:0;width:calc(var(--v)*20%);background:var(--boia)}
+.fbs{margin-top:44px}.fbs>.exp{margin-top:6px;color:var(--suave);font-size:15.5px}
+.falta{margin-top:26px;font-size:18px}
+.fb-res{display:grid;gap:18px;margin-top:16px}
+.fb-res .g{display:flex;align-items:center;gap:14px}.fb-res .g b{font:700 48px/1 Sora,sans-serif;letter-spacing:-.05em}
+.fb-res dl{margin:0;display:grid;gap:9px}
+.fb-res dl div{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;font-size:15px}
+.fb-res dd{margin:0;display:grid;grid-template-columns:1fr 26px;align-items:center;gap:12px;font-weight:600;text-align:right}
+.fb-res dd i{height:9px;border-radius:9px;background:linear-gradient(90deg,var(--boia) calc(var(--v)*20%),rgba(11,43,38,.12) 0)}
+.fbk{padding:18px 16px;display:grid;gap:14px}.fbk+.fbk,.pedir+.pedir{border-top:1px solid var(--linha)}
+.fbk-t{display:flex;align-items:center;gap:13px}.fbk h3,.pedir h3{font-size:18px;line-height:1.2}.fbk-t span:not(.ini){font-weight:600;font-size:15px}
+.fbk-c{font-size:16.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.fbk dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:14.5px}
+.fbk dl div{display:flex;justify-content:space-between;color:var(--suave)}.fbk dd{margin:0;font-weight:700;color:var(--abismo)}
+.fbk-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.fbk-p .bts,.pedir .bts,.bloco>.bts{display:flex;flex-wrap:wrap;gap:8px}
+.fb-ficha{margin:0 0 14px}
+.pedir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 13px;align-items:center;padding:16px}
+.pedir span:not(.ini){font-size:14.5px;color:var(--suave)}.pedir .bts{grid-column:2}
+@media (min-width:900px){.fb-res{grid-template-columns:auto 1fr;gap:44px;align-items:center}.fb-res .g{display:grid;gap:8px}.pedir{grid-template-columns:auto 1fr auto;padding:16px 22px}.pedir .bts{grid-column:3}.fbk{padding:22px}}
 .indica{margin-top:14px;display:grid;gap:10px}
 .indica>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 18px;border-radius:20px;background:var(--branco);box-shadow:0 0 0 1px var(--linha)}
 .indica b{display:block;font:600 16px Sora,sans-serif;letter-spacing:-.02em;color:var(--abismo)}
@@ -317,6 +337,41 @@ function linhaLoja(l){
       (n?'<a class="redondo" href="https://wa.me/'+esc(n)+'" target="_blank" rel="noopener" aria-label="WhatsApp de '+esc(l.nome)+'">'+ZAP+'</a>':'')+'</div></div></article>';
 }
 
+/* feedbacks */
+var FBQ=[['atendimento','Atendimento'],['praticidade','Praticidade'],['visual','Visual'],['resultado','Resultado']];
+var um=function(v){return v.toFixed(1).replace('.',',')};
+function est(v,t){return '<span class="est" role="img" aria-label="Nota '+um(v)+' de 5" style="--v:'+v+';--t:'+(t||20)+'px"></span>'}
+function msgFeedback(l){
+  var q=((l.cobranca||{}).contato||(l.pessoa?l.nome:'')).split(' ')[0];
+  return 'Oi'+(q?', '+q:'')+'! Aqui é o Cícero, da *Vitrinezap*. 👋\n\nQueria muito saber como está sendo ter a vitrine '+(l.pessoa?'':'da *'+l.nome+'* ')+'com a gente.\n\n⭐ São 4 notas com estrelas e um comentário, se você quiser. Leva menos de 1 minuto:\n'+l.linkFeedback+'\n\nEu leio cada resposta, e a sua ajuda outros negócios a conhecerem o nosso trabalho.\n\nObrigado pela confiança! 💚';
+}
+function pedeFb(l,curto){
+  var n=fone(l),ja=R.feedbacks[l.a],p=(l.cobranca||{}).pediuFeedback;
+  return '<div class="bts"><a class="bt '+(ja||p?'bt-c':'bt-a')+' bt-p" data-pede="'+esc(l.a)+'" target="_blank" rel="noopener" href="'+esc('https://wa.me/'+n+'?text='+encodeURIComponent(msgFeedback(l)))+'">'+ZAP+(ja?'Pedir de novo':p?'Lembrar':curto?'Pedir':'Pedir no WhatsApp')+'</a><button class="bt bt-c bt-p" type="button" data-copia="'+esc(l.linkFeedback)+'">Copiar link</button></div>';
+}
+function cartaoFb(l){
+  var f=R.feedbacks[l.a],no=f.publicar&&!f.oculto;
+  return '<article class="fbk"><div class="fbk-t">'+selo(l)+'<div><h3>'+esc(l.nome)+'</h3><span>'+est(f.media)+' '+um(f.media)+'</span></div></div>'+(f.comentario?'<p class="fbk-c">'+esc(f.comentario)+'</p>':'')+
+    '<dl>'+FBQ.map(function(q){return '<div><dt>'+q[1]+'</dt><dd>'+f.notas[q[0]]+'</dd></div>'}).join('')+'</dl>'+
+    '<div class="fbk-p"><span class="pill '+(no?'st-em-dia':'st-cortesia')+'"><i></i>'+(no?'Na página de vendas':f.publicar?'Oculto por você':'O cliente pediu para não mostrar')+'</span><div class="bts">'+(f.publicar?'<button class="bt bt-c bt-p" type="button" data-fb="'+esc(l.a)+'" data-oculta="'+(no?1:0)+'">'+(no?'Ocultar':'Mostrar')+'</button>':'')+'<button class="bt bt-c bt-p" type="button" data-fb="'+esc(l.a)+'" data-apaga="1">Apagar</button></div></div></article>';
+}
+function secaoFb(){
+  var com=R.lojas.filter(function(l){return R.feedbacks[l.a]}).sort(function(x,y){return R.feedbacks[x.a].em<R.feedbacks[y.a].em?1:-1}),sem=R.lojas.filter(function(l){return !R.feedbacks[l.a]});
+  var med=function(g){return com.reduce(function(t,l){return t+g(R.feedbacks[l.a])},0)/com.length};
+  return '<section class="fbs" id="fbs"><div class="tit"><h2>Feedbacks</h2><span>'+(com.length?com.length+' de '+R.lojas.length+' responderam':'')+'</span></div>'+
+    (com.length?'<div class="fb-res"><div class="g"><b>'+um(med(function(f){return f.media}))+'</b>'+est(med(function(f){return f.media}),22)+'</div><dl>'+FBQ.map(function(q){var v=med(function(f){return f.notas[q[0]]});return '<div><dt>'+q[1]+'</dt><dd><i style="--v:'+v+'"></i>'+um(v)+'</dd></div>'}).join('')+'</dl></div><div class="lojas">'+com.map(cartaoFb).join('')+'</div>'
+      :'<p class="exp">Mande o link e a resposta aparece aqui. Com a permissão do cliente, ela entra também na página de vendas.</p>')+
+    (sem.length?'<h3 class="falta">Falta responder</h3><div class="lojas">'+sem.map(function(l){var p=(l.cobranca||{}).pediuFeedback;return '<div class="pedir">'+selo(l)+'<div><h3>'+esc(l.nome)+'</h3><span>'+(p?'Pedido '+quando(p):fone(l)?'Ainda não pediu':'Sem WhatsApp no cadastro')+'</span></div>'+pedeFb(l,true)+'</div>'}).join('')+'</div>':'')+'</section>';
+}
+function ligaFb(E){
+  [].forEach.call(E.querySelectorAll('[data-pede]'),function(x){x.addEventListener('click',function(){var a=x.dataset.pede;chama('POST',{acao:'pediu-feedback',a:a}).then(function(j){troca(j.loja);redesenha()},function(){})})});
+  [].forEach.call(E.querySelectorAll('[data-fb]'),function(x){x.onclick=function(){
+    var a=x.dataset.fb,ap=!!x.dataset.apaga;if(ap&&!confirm('Apagar este feedback? Não dá para desfazer.'))return;x.disabled=true;
+    chama('POST',ap?{acao:'feedback',a:a,apagar:true}:{acao:'feedback',a:a,oculto:x.dataset.oculta==='1'}).then(function(j){if(j.feedback)R.feedbacks[a]=j.feedback;else delete R.feedbacks[a];redesenha();toast(ap?'Feedback apagado':j.feedback.oculto?'Saiu da página de vendas':'Voltou para a página de vendas. Aparece em até 1 minuto.')},function(e){x.disabled=false;toast(e.message,true)})}});
+}
+function troca(l){var i=R.lojas.findIndex(function(x){return l&&x.a===l.a});if(i>=0)R.lojas[i]=l}
+function redesenha(){var y=scrollY,t=$('#ficha').scrollTop;painel();scrollTo({top:y,behavior:'instant'});if(aberta){desenhaFicha(aberta);$('#ficha').scrollTop=t}}
+
 function desenhaLista(){
   var ordem={'atrasado':0,'vence-logo':1,'sem-plano':2,'em-dia':3,'cortesia':4},limpa=function(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()},b=limpa(busca);
   var lista=R.lojas.filter(function(l){return (filtro==='todos'||l.st===filtro)&&(!b||limpa(l.nome+' '+((l.cobranca||{}).contato||'')).indexOf(b)>=0)});
@@ -333,11 +388,11 @@ function painel(){
   $('#app').innerHTML=fachada(L)+'<div class="cx vitrine"><section><div class="tit"><h2>Clientes</h2><span>'+L.length+'</span></div>'+
       (L.length>6?'<div class="busca"><input id="busca" type="search" placeholder="Buscar por nome" aria-label="Buscar cliente" value="'+esc(busca)+'"></div>':'')+
       (F.length>2?'<div class="filtros" role="group" aria-label="Filtrar">'+F.map(function(f){return '<button class="chip" type="button" data-f="'+f[0]+'" aria-pressed="'+(filtro===f[0])+'">'+f[1]+' '+cont(f[0])+'</button>'}).join('')+'</div>':'')+
-      '<div class="lojas" id="lista"></div></section>'+
+      '<div class="lojas" id="lista"></div>'+secaoFb()+'</section>'+
     '<section class="venda-col"><div class="tit"><h2>Links de indicação</h2></div><p class="exp">Abrem a página de planos com o cupom aplicado.</p><div class="indica">'+
       Object.keys(R.cupons).filter(function(k){return R.cupons[k].link}).map(function(k){var c=R.cupons[k];return '<div><div><b>'+k+'</b><small>'+c.p+'% a menos, '+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(location.origin+'/'+c.link)+'">Copiar</button></div>'}).join('')+
       '<div class="testar"><div><b>Testar o pagamento</b><small>Cobrança real de R$ 1,00, que cai na conta $'+esc(R.tag)+'</small></div><button class="bt bt-c bt-p" type="button" id="teste">Pagar R$ 1</button></div></div></section></div>';
-  desenhaLista();ligaCopias($('#app'));
+  desenhaLista();ligaCopias($('#app'));ligaFb($('#fbs'));
   $('#vender').onclick=abreVenda;
   $('#teste').onclick=function(){var b=this;b.disabled=true;b.textContent='Abrindo…';chama('POST',{acao:'teste'}).then(function(j){location.href=j.url},function(e){b.disabled=false;b.textContent='Pagar R$ 1';toast(e.message,true)})};
   if($('#busca'))$('#busca').oninput=function(){busca=this.value;desenhaLista()};
@@ -488,6 +543,7 @@ function desenhaFicha(a){
       '<label>Observações<textarea name="obs" placeholder="Combinados, forma de pagamento preferida…">'+esc(c.obs||'')+'</textarea></label>'+
       '<button class="bt bt-a" type="submit">Salvar</button></form>'+
     '</div><div class="corpo" role="tabpanel" data-p="loja"'+(aba==='loja'?'':' hidden')+'>'+
+    '<div class="bloco"><h3>Feedback</h3>'+(R.feedbacks[a]?'<div class="lojas fb-ficha">'+cartaoFb(l)+'</div>':'<p class="exp">'+((c.pediuFeedback)?'Você pediu '+quando(c.pediuFeedback)+'. Ainda sem resposta.':'A mensagem já vai pronta, com o link deste cliente.')+'</p>')+pedeFb(l)+'</div>'+
     '<div class="bloco"><h3>Uso da loja</h3><div class="dados">'+
       '<div><small>Último acesso</small><b>'+quando(l.ultimoLogin)+'</b></div>'+
       '<div><small>Última edição</small><b>'+quando(l.ultimaEdicao||l.atualizado)+'</b></div>'+
@@ -506,6 +562,7 @@ function desenhaFicha(a){
     '</div>';
   var F=$('#ficha');F.innerHTML=h;
   $('.x',F).onclick=fecha;
+  ligaFb(F);
   $('#edlogo').onclick=function(){editaLogo(l)};
   [].forEach.call(F.querySelectorAll('.abas button'),function(b){b.onclick=function(){aba=b.dataset.aba;[].forEach.call(F.querySelectorAll('.abas button'),function(x){x.setAttribute('aria-selected',x===b)});[].forEach.call(F.querySelectorAll('[data-p]'),function(p){p.hidden=p.dataset.p!==aba})}});
   ligaCopias(F);

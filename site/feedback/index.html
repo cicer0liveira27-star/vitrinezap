@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Como está sendo ter a sua vitrine? | Vitrinezap</title>
+<meta name="description" content="São 4 notas com estrelas e um comentário, se quiser. Leva menos de 1 minuto.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061A17">
+<meta property="og:title" content="Como está sendo ter a sua vitrine?">
+<meta property="og:description" content="São 4 notas com estrelas e um comentário, se quiser. Leva menos de 1 minuto.">
+<meta property="og:image" content="https://vitrinezap-recife.vercel.app/assets/icone-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/marca.svg">
+<link rel="apple-touch-icon" href="/assets/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/glass.css">
+<style>
+html{background:var(--abismo3)}
+body{background:var(--espuma);min-height:100svh}
+[hidden]{display:none!important}
+.dentro{max-width:620px;margin:0 auto;padding:0 20px}
+.fachada{position:relative;z-index:1;color:var(--espuma);background:radial-gradient(90% 90% at 92% 0,rgba(34,122,103,.85),transparent 70%),linear-gradient(180deg,var(--abismo3),var(--abismo))}
+.fachada .dentro{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:34px}
+.marca{display:inline-flex;align-items:center;gap:11px;font:700 21px Sora,sans-serif;letter-spacing:-.045em}
+.marca img{width:46px;height:46px;border-radius:13px;box-shadow:0 0 0 1px rgba(243,246,244,.14)}
+.marca i{font-style:normal;color:#FF6A57}
+h1{margin-top:34px;font-size:clamp(34px,9.6vw,54px);line-height:1.04;font-weight:700}
+.sub{margin-top:14px;font-size:17px;color:rgba(243,246,244,.82);max-width:34ch}
+.placa{display:flex;align-items:center;gap:13px;margin-top:26px;font:600 17px/1.3 Geist,sans-serif}
+.placa img{width:54px;height:54px;object-fit:contain;border-radius:16px;background:var(--branco);padding:4px}
+.placa img[src$="icone.png"]{padding:0}
+/* o toldo abre um pedaço a cada nota dada */
+.toldo{position:absolute;left:0;right:0;top:100%;height:calc(20px + var(--n,0)*13px);z-index:2;pointer-events:none;filter:drop-shadow(0 9px 8px rgba(6,26,23,.22));transition:height .7s var(--mola);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23C9301F'/%3E%3Cstop offset='.7' stop-color='%23E8412F'/%3E%3Cstop offset='1' stop-color='%23DB3826'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23DDE5E1'/%3E%3Cstop offset='.7' stop-color='%23FFF'/%3E%3Cstop offset='1' stop-color='%23EEF2F0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 0h39v71a19.500 19 0 0 1-39 0z'/%3E%3Cpath fill='url(%23b)' d='M39 0h39v71a19.500 19 0 0 1-39 0z'/%3E%3C/svg%3E") left bottom/78px 90px round no-repeat;background-repeat:round no-repeat}
+main.dentro{padding-top:116px;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+form{display:grid;gap:38px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend,.per{padding:0;font:700 23px/1.2 Sora,sans-serif;letter-spacing:-.035em;color:var(--abismo)}
+.dica{margin-top:4px;color:var(--suave);font-size:16px}
+.estrelas{display:flex;align-items:center;margin:12px 0 0 -7px}
+.estrelas label{padding:5px;cursor:pointer;color:#C6D1CC;transition:color .15s}
+.estrelas input{position:absolute;opacity:0;width:1px;height:1px}
+.estrelas svg{display:block;width:clamp(40px,11.8vw,48px);height:auto;transition:transform .45s var(--mola)}
+.estrelas label.on{color:var(--boia)}
+.estrelas label.on svg{animation:pula .45s calc(var(--i)*45ms) var(--mola) backwards}
+@keyframes pula{from{transform:scale(.7) rotate(-14deg)}}
+.estrelas label:active svg{transform:scale(.88)}
+.estrelas input:focus-visible+svg{outline:3px solid var(--boia2);outline-offset:3px;border-radius:12px}
+.diz{min-height:24px;margin-top:4px;font-weight:600;color:var(--abismo)}
+textarea{display:block;width:100%;min-height:132px;margin-top:12px;padding:15px 17px;border:0;border-radius:20px;background:var(--branco);color:var(--abismo);font:400 17px/1.5 Geist,sans-serif;resize:vertical;box-shadow:inset 0 0 0 1.5px rgba(11,43,38,.18)}
+textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--abismo),0 0 0 4px rgba(11,43,38,.1)}
+textarea::placeholder{color:rgba(11,43,38,.55)}
+.sn{display:grid;gap:10px;margin-top:14px}
+.sn label{display:block;cursor:pointer}
+.sn input{position:absolute;opacity:0;width:1px;height:1px}
+.sn span{display:flex;align-items:center;gap:13px;min-height:58px;padding:10px 18px;border-radius:20px;background:var(--branco);font-weight:600;color:var(--abismo);box-shadow:inset 0 0 0 1.5px rgba(11,43,38,.16);transition:background .2s,color .2s}
+.sn span::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+.sn input:checked+span{background:var(--abismo);color:var(--espuma);box-shadow:none}
+.sn input:checked+span::before{box-shadow:inset 0 0 0 6px var(--boia),0 0 0 2px var(--espuma)}
+.sn input:focus-visible+span{outline:3px solid var(--boia2);outline-offset:3px}
+.erro{min-height:24px;margin-bottom:8px;font-weight:600;color:var(--boia2)}
+.enviar{width:100%;min-height:62px;font-size:18px;border:0;cursor:pointer}
+.enviar[disabled]{opacity:.6}
+.fim .estrelonas{display:flex;gap:4px;margin-left:-4px;color:var(--boia)}
+.fim svg{width:46px;height:46px;animation:pula .6s calc(var(--i)*90ms) var(--mola) backwards}
+.fim h2{margin-top:18px;font-size:clamp(32px,8.500vw,44px);line-height:1.06;font-weight:700}
+.fim p{margin-top:12px;font-size:17.5px;color:var(--suave);max-width:36ch}
+.fim .acoes{display:grid;gap:10px;margin-top:28px;max-width:360px}
+.fim button.mudar{min-height:48px;border:0;background:none;font:600 16px Geist,sans-serif;color:var(--abismo);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="fachada"><div class="dentro">
+  <a class="marca" href="/" aria-label="Vitrinezap, página inicial"><img src="/assets/logo-3d-96.webp" alt="" width="46" height="46"><span>vitrine<i>zap</i></span></a>
+  <h1 id="tit">Como está sendo ter a sua vitrine?</h1>
+  <p class="sub" id="sub">São 4 notas e um comentário, se quiser. Leva menos de 1 minuto.</p>
+  <div class="placa" id="placa" hidden><img id="logo" alt="" width="54" height="54"><span id="neg"></span></div>
+</div><div class="toldo" id="toldo" aria-hidden="true"></div></header>
+<main class="dentro" id="main">
+  <form id="f" novalidate hidden>
+    <div id="pergs" style="display:grid;gap:38px"></div>
+    <div><label class="per" for="com">Quer contar mais?</label><p class="dica">Um elogio, uma ideia ou o que a gente pode melhorar.</p>
+      <textarea id="com" maxlength="600" placeholder="Escreva do seu jeito"></textarea></div>
+    <fieldset id="pub"><legend>Podemos mostrar na página da Vitrinezap?</legend><p class="dica">Outros negócios veem seu nome, sua logo, as estrelas e o comentário.</p>
+      <div class="sn"><label><input type="radio" name="pub" value="s"><span>Pode mostrar</span></label><label><input type="radio" name="pub" value="n"><span>Prefiro que fique só com vocês</span></label></div></fieldset>
+    <div><p class="erro" id="er" role="alert"></p><button class="enviar lg-btn btn-boia" id="ir"><span>Enviar meu feedback</span></button></div>
+  </form>
+  <section class="fim" id="fim" tabindex="-1" hidden></section>
+</main>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},c=new URLSearchParams(location.search).get('c')||'',N={},Q=null;
+  var P=[['atendimento','Atendimento','Como é falar com a gente no WhatsApp?'],['praticidade','Praticidade','Foi fácil pedir, aprovar e mudar as coisas?'],['visual','Visual','O site ficou com a cara do seu negócio?'],['resultado','Resultado','Ele ajuda seus clientes a encontrar e escolher você?']];
+  var DIZ=['','Ruim','Pode melhorar','Bom','Muito bom','Excelente'];
+  var ST='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.750 5.800 6.250.850-4.560 4.400 1.120 6.250L12 17.300 6.440 20.300l1.120-6.250L3 9.650l6.250-.850z"/></svg>';
+  $('#pergs').innerHTML=P.map(function(p){return '<fieldset data-k="'+p[0]+'"><legend>'+p[1]+'</legend><p class="dica">'+p[2]+'</p><div class="estrelas">'+[1,2,3,4,5].map(function(n){return '<label style="--i:'+(n-1)+'"><input type="radio" name="'+p[0]+'" value="'+n+'" aria-label="'+n+(n>1?' estrelas, ':' estrela, ')+DIZ[n]+'">'+ST+'</label>'}).join('')+'</div><p class="diz" aria-hidden="true"></p></fieldset>'}).join('');
+  function nota(k,n){N[k]=n;var s=$('[data-k="'+k+'"]');[].forEach.call(s.querySelectorAll('.estrelas label'),function(l,i){l.classList.toggle('on',i<n)});s.querySelector('.diz').textContent=DIZ[n];s.querySelector('input[value="'+n+'"]').checked=true;$('#toldo').style.setProperty('--n',Object.keys(N).length);$('#er').textContent=''}
+  $('#pergs').addEventListener('change',function(e){nota(e.target.name,+e.target.value)});
+  function fim(novo){
+    $('#f').hidden=true;var s=$('#fim'),m=Math.round(P.reduce(function(t,p){return t+N[p[0]]},0)/4);s.hidden=false;$('#toldo').style.setProperty('--n',5);
+    s.innerHTML='<div class="estrelonas" aria-hidden="true">'+[0,1,2,3,4].map(function(i){return ST.replace('<svg','<svg style="--i:'+i+(i<m?'':';color:#C6D1CC')+'"')}).join('')+'</div><h2></h2><p></p><div class="acoes"><a class="lg-btn btn-boia" href="/"><span>Conhecer a página da Vitrinezap</span></a><button class="mudar" type="button">Mudar minha resposta</button></div>';
+    s.querySelector('h2').textContent=(novo?'Recebido':'Já temos o seu feedback')+(Q.quem?', '+Q.quem:'')+'. Obrigado!';
+    s.querySelector('p').textContent='A gente lê cada resposta e usa para deixar a sua vitrine melhor.';
+    s.querySelector('.mudar').onclick=function(){s.hidden=true;$('#f').hidden=false;$('#toldo').style.setProperty('--n',Object.keys(N).length);$('#pergs input').focus({preventScroll:true})};
+    if(novo){scrollTo({top:0,behavior:'smooth'});s.focus({preventScroll:true})}
+  }
+  function parou(t){$('#tit').textContent='Não achamos o seu link';$('#sub').textContent=t;$('#main').innerHTML='<a class="lg-btn btn-boia" style="width:100%" href="https://wa.me/5581999565635?text='+encodeURIComponent('Oi! Quero deixar meu feedback da Vitrinezap, mas o link não abriu.')+'"><span>Pedir um novo no WhatsApp</span></a>'}
+  function falha(x){return x instanceof TypeError||x instanceof SyntaxError||!x.message?'Sem conexão agora. Tente de novo em instantes.':x.message}
+  if(!c){parou('Abra o link que você recebeu no WhatsApp.');return}
+  fetch('/api/feedback/?c='+encodeURIComponent(c)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro);return j})}).then(function(j){
+    Q=j;if(j.quem)$('#tit').textContent=j.quem+', como está sendo ter a sua vitrine?';
+    $('#neg').textContent=j.nome;$('#placa').hidden=false;
+    if(j.logo){$('#logo').onerror=function(){this.remove()};$('#logo').src=j.logo}else $('#logo').remove();
+    $('#f').hidden=false;
+    if(j.resposta){Object.keys(j.resposta.notas).forEach(function(k){nota(k,j.resposta.notas[k])});$('#com').value=j.resposta.comentario;$('input[name=pub][value='+(j.resposta.publicar?'s':'n')+']').checked=true;fim(false)}
+  }).catch(function(x){parou(falha(x))});
+  $('#f').onsubmit=function(e){
+    e.preventDefault();var falta=P.find(function(p){return !N[p[0]]}),pub=$('input[name=pub]:checked');
+    if(falta){$('#er').textContent='Falta a nota de '+falta[1]+'.';$('[data-k="'+falta[0]+'"]').scrollIntoView({behavior:'smooth',block:'center'});$('[data-k="'+falta[0]+'"] input').focus({preventScroll:true});return}
+    if(!pub){$('#er').textContent='Diga se podemos mostrar o seu feedback.';$('#pub').scrollIntoView({behavior:'smooth',block:'center'});return}
+    var b=$('#ir'),t=b.querySelector('span');b.disabled=true;t.textContent='Enviando…';$('#er').textContent='';
+    fetch('/api/feedback/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:c,notas:N,comentario:$('#com').value,publicar:pub.value==='s'})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro);fim(true)})}).catch(function(x){$('#er').textContent=falha(x)}).then(function(){b.disabled=false;t.textContent='Enviar meu feedback'});
+  };
+})();
+</script>
+</body>
+</html>

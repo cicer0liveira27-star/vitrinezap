@@ -6,9 +6,10 @@ import { list, put, del } from '@vercel/blob';
 import {
   cors, responde, corpo, espera, APELIDO, dadosInternos, conta, atividade,
   ehAdmin, confereAdmin, criaTokenAdmin, leCobranca, salvaCobranca, situacao,
-  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
+  criaLinkCobranca, daBaixa, naTagAtual, valorDoCiclo, cheioDoCiclo, motivoDoValor, mensalidadeFixa, criaOferta, criaLinkAssinatura, logoDoSite, hojeISO, somaMes, SITE, TAG_VITRINEZAP,
 } from './_lib.js';
 import { PLANOS, CUPONS, DESCONTO_ANUAL, limpaCupom, achaCupom, limpaDesconto, calcula, cota, explica, numero } from './_planos.js';
+import { linkFeedback, leFeedbacks, semInterno, gravaFeedback, apagaFeedback } from './_feedback.js';
 
 const txt = (v, max = 120) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
 const dinheiro = (v) => { const n = Math.round(numero(v) * 100) / 100; return n >= 0 && n < 100000 ? n : 0; };
@@ -38,10 +39,11 @@ async function resumo(a, base) {
     a,
     nome: (c && c.nome) || (d && d.nome) || a,
     site: SITE + '/clientes/' + a + '/',
-    // Logo do cadastro da loja; quem tem página própria (psicólogas) usa o ícone do site. Sem nenhuma, ficam as iniciais.
     // A logo trocada no painel (c.logoPainel) vale só aqui: o site e o cadastro da loja não mudam.
     logoPainel: !!(c && c.logoPainel),
-    logo: c && c.logoPainel ? c.logoPainel : !d ? '' : /^https:\/\//.test(d.logo || '') ? d.logo : '/clientes/' + a + '/' + (d.logo || 'fotos/icone.png'),
+    logo: (c && c.logoPainel) || logoDoSite(a, d),
+    linkFeedback: linkFeedback(a),
+    pessoa: !!(d && d.tipo === 'psi'), // o nome da loja é o nome dela
     produtos: d && d.produtos ? d.produtos.length : 0,
     atualizado: (d && d.atualizado) || null,
     whatsappLoja: (d && d.whatsapp) || '',
@@ -77,8 +79,9 @@ export default async function handler(req, res) {
   const base = await leCobranca();
 
   if (req.method === 'GET') {
-    const lojas = await Promise.all((await apelidos(base)).map((a) => resumo(a, base)));
-    return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, lojas });
+    const [lojas, fb] = await Promise.all([apelidos(base).then((l) => Promise.all(l.map((a) => resumo(a, base)))), leFeedbacks().catch(() => ({}))]);
+    const feedbacks = Object.fromEntries(Object.entries(fb).map(([k, f]) => [k, semInterno(f)]));
+    return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, feedbacks, lojas });
   }
   if (req.method !== 'POST') return responde(res, 405, { erro: 'Método não aceito.' });
 
@@ -105,6 +108,16 @@ export default async function handler(req, res) {
 
   const a = String(b.a || '');
   if (!APELIDO.test(a)) return responde(res, 400, { erro: 'Loja inválida.' });
+  // Feedback: mostrar ou ocultar na página de vendas, ou apagar.
+  if (b.acao === 'feedback') {
+    const f = (await leFeedbacks(a))[a];
+    if (!f) return responde(res, 404, { erro: 'Esse feedback não existe mais.' });
+    if (b.apagar === true) { await apagaFeedback(f._urls); return responde(res, 200, { ok: true, feedback: null }); }
+    const novo = { ...semInterno(f), oculto: b.oculto === true };
+    await gravaFeedback(a, novo, f._urls);
+    return responde(res, 200, { ok: true, feedback: novo });
+  }
+
   const c = base.clientes[a] || (base.clientes[a] = { criado: new Date().toISOString(), pagamentos: [], cobrancas: [] });
 
   try {
@@ -151,6 +164,8 @@ export default async function handler(req, res) {
       await salvaCobranca(base);
       if (antiga) await del(antiga).catch(() => {});
       return responde(res, 200, { ok: true, loja: await resumo(a, base) });
+    } else if (b.acao === 'pediu-feedback') {
+      c.pediuFeedback = new Date().toISOString();
     } else if (b.acao === 'cancelar') {
       const cob = (c.cobrancas || []).find((x) => x.nsu === b.nsu);
       if (cob && cob.status === 'aberta') cob.status = 'cancelada';
