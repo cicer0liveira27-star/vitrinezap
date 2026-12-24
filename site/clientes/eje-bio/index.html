@@ -8,22 +8,18 @@
 <meta property="og:title" content="Eje Moda Fitness | Link da bio">
 <meta property="og:description" content="Veja as peças com preço e tamanho, compre pelo WhatsApp e saiba como chegar na loja em Brasília Teimosa, Recife.">
 <meta property="og:url" content="https://vitrinezaphub.com.br/clientes/eje-bio/">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../ejemodafitness/fotos/logo.svg" type="image/svg+xml">
-<link rel="preload" href="../ejemodafitness/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFF6F4">
+<link rel="icon" href="../ejemodafitness/fotos/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../ejemodafitness/fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../ejemodafitness/marca.css">
 <style>
-main{max-width:520px;margin:0 auto}
-.topo{height:88px;display:grid;place-items:center}.marca img{height:62px}
-.campo{padding:28px var(--lado) 26px}.campo h1{font-size:clamp(35px,10.2vw,52px)}
-.campo .bt{width:100%;margin-top:22px;min-height:60px;font-size:18px}
-.arara{--vao:14px;display:flex;gap:var(--vao);overflow-x:auto;padding:14px var(--lado) 6px;margin-top:-15px;position:relative;scroll-snap-type:x proximity;scroll-padding:0 var(--lado);scrollbar-width:none}.arara::-webkit-scrollbar{display:none}
-.arara .peca{flex:0 0 43%;scroll-snap-align:start;text-decoration:none}
-.arara .peca:first-child .an.e,.arara .peca:last-child .an.d{display:block}
-.arara .peca:first-child .br{left:0}.arara .peca:last-child .br{right:0}
-.arara b{display:block;margin-top:10px;font-weight:700;line-height:1.2}.arara .preco{display:block;margin-top:3px}
-.mais{padding:34px var(--lado) 40px}.mais .bt{width:100%}.dados{margin-top:30px}
-@media(min-width:700px){.topo{height:110px}.campo{padding:40px var(--lado) 34px}}
+.ceu{padding:44px var(--lado) 70px}.marca{display:block;width:max-content;margin:0 auto 34px}.marca img{height:128px;width:auto}
+.ceu h1{font-size:clamp(34px,9.4vw,46px)}.ceu .bt{width:100%;max-width:400px;margin-top:28px;min-height:58px}
+.arara{display:flex;gap:14px;overflow-x:auto;padding:4px var(--lado) 6px;margin-top:-34px;position:relative;scroll-snap-type:x proximity;scroll-padding:0 var(--lado);scrollbar-width:none}.arara::-webkit-scrollbar{display:none}
+.arara .peca{flex:0 0 min(40vw,210px);scroll-snap-align:start;text-decoration:none}
+.arara b{display:block;margin-top:11px;font-weight:400;line-height:1.25}.arara .preco{display:block;font-weight:500}
+.mais{max-width:480px;margin:0 auto;padding:48px var(--lado) 30px}.mais .bt{width:100%}.dados{margin-top:36px}
+@media(min-width:1000px){.arara{justify-content:safe center}}
 </style>
 <!-- Rodapé Vitrinezap (inserido pelo gerar.py em todos os modelos) -->
 <style>
@@ -45,7 +41,7 @@ window.vzCredito=function(nome){
 
 </head>
 <body>
-<main id="app"></main><div id="cred"></div>
+<main id="app"></main><div id="cred" style="background:#FFD6E0"></div>
 <script id="dados" type="application/json">{
  "apelido": "ejemodafitness",
  "nome": "Eje Moda Fitness",
@@ -171,17 +167,15 @@ window.vzCredito=function(nome){
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var brl=function(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
   var slug=function(n){return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
-  var GANCHO='<svg class="gan" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 29V17c0-3 6-4 6-9a6 6 0 0 0-12 0"/></svg>';
   var ZAP='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
-  function mostra(D,balanca){
+  function mostra(D,novo){
     var P=(D.produtos||[]).filter(function(x){return x.foto}),l=function(t,v){return v?'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>':''};
-    app.innerHTML='<header class="topo"><a class="marca" href="'+esc(D0.loja)+'"><img src="../ejemodafitness/fotos/logo.svg" alt="'+esc(D.nome)+'"></a></header>'+
-      '<section class="campo"><h1>'+esc(D.titulo||D.nome)+'</h1><a class="bt" href="'+esc(D0.loja)+'">Entrar na loja</a></section>'+
-      (P.length?'<nav class="arara'+(balanca?' balanca':'')+'" aria-label="Peças da loja" tabindex="0">'+P.map(function(x,k){return '<a class="peca" style="--n:'+Math.min(k,4)+'" href="'+esc(D0.loja)+'#'+slug(x.nome)+'"><span class="br" aria-hidden="true"><i class="an e"></i><i class="an d"></i></span><span class="pend" style="display:block">'+GANCHO+'<span class="foto"><img src="'+esc(x.foto)+'" alt=""'+(k>2?' loading="lazy"':'')+'>'+(x.selo?'<span class="selo">'+esc(x.selo)+'</span>':'')+'</span></span><b>'+esc(x.nome)+'</b><span class="preco">'+brl(x.preco)+'</span></a>'}).join('')+'</nav>':'')+
-      '<section class="mais"><a class="bt bt-linha" target="_blank" rel="noopener" href="https://wa.me/'+esc(D.whatsapp)+'?text='+encodeURIComponent('Oi! Vim pelo link da bio da '+D.nome+' e queria uma ajuda para escolher.')+'">'+ZAP+'Falar no WhatsApp</a>'+
+    app.innerHTML='<section class="ceu"><a class="marca" href="'+esc(D0.loja)+'"><img src="../ejemodafitness/fotos/logo.svg" alt="'+esc(D.nome)+'"></a><h1>'+esc(D.titulo||D.nome)+'</h1><a class="bt" href="'+esc(D0.loja)+'">Entrar na loja</a></section>'+
+      (P.length?'<nav class="arara'+(novo?' surge':'')+'" aria-label="Peças da loja" tabindex="0">'+P.map(function(x,k){return '<a class="peca" style="--n:'+Math.min(k,4)+'" href="'+esc(D0.loja)+'#'+slug(x.nome)+'"><span class="foto"><img src="'+esc(x.foto)+'" alt=""'+(k>2?' loading="lazy"':'')+'>'+(x.selo?'<span class="selo">'+esc(x.selo)+'</span>':'')+'</span><b>'+esc(x.nome)+'</b><span class="preco">'+brl(x.preco)+'</span></a>'}).join('')+'</nav>':'')+
+      '<div class="fim"><section class="mais"><a class="bt bt-linha" target="_blank" rel="noopener" href="https://wa.me/'+esc(D.whatsapp)+'?text='+encodeURIComponent('Oi! Vim pelo link da bio da '+D.nome+' e queria uma ajuda para escolher.')+'">'+ZAP+'Falar no WhatsApp</a>'+
       '<dl class="dados">'+l('Receber',esc(D.faixa))+l('Horário',esc(String(D.horarios||'').replace(/(\d)\s*hs\b/gi,'$1h')))+
       l('Endereço',D.endereco&&'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(D.nome+', '+D.endereco)+'">'+esc(D.endereco)+'</a>')+
-      l('Instagram',D.instagram&&'<a target="_blank" rel="noopener" href="https://instagram.com/'+esc(D.instagram)+'">@'+esc(D.instagram)+'</a>')+'</dl></section>'}
+      l('Instagram',D.instagram&&'<a target="_blank" rel="noopener" href="https://instagram.com/'+esc(D.instagram)+'">@'+esc(D.instagram)+'</a>')+'</dl></section></div>'}
   mostra(D0,true);
   document.getElementById('cred').innerHTML=window.vzCredito?vzCredito(D0.nome):'';
   var campos=['nome','titulo','faixa','endereco','horarios','whatsapp','instagram','produtos'],foto=function(d){return JSON.stringify(campos.map(function(c){return c==='produtos'?(d.produtos||[]).map(function(p){return [p.nome,p.preco,p.foto,p.selo||'']}):d[c]}))};

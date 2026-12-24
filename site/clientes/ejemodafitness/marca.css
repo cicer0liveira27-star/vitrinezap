@@ -1,42 +1,46 @@
 /* Eje Moda Fitness: base única da loja e da bio. Mudou aqui, muda nas duas.
-   Ideia: a barra do haltere da logo vira a arara da loja, e as peças ficam penduradas nela. */
-@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fontes/archivo.woff2) format("woff2")}
-@view-transition{navigation:auto}
-:root{--cor:#FC026A;--sobre-cor:#fff;--texto:#031622;--suave:#4C5A64;--apagado:#66737C;--linha:#DCE1E4;--fundo:#fff;--painel:#fff;--zap:#031622;--lado:18px;--barra:9px}
+   Ideia: a logo vira a abertura (dois "e" em cápsula com foto, o "j" no meio e a barra do haltere atrás),
+   sobre um degradê de amanhecer. O rosa forte só aparece na marca. */
+@font-face{font-family:Jost;font-weight:100 900;font-display:swap;src:url(fontes/jost.woff2) format("woff2")}
+:root{--cor:#FC026A;--sobre-cor:#fff;--texto:#2B0716;--suave:#725360;--linha:rgba(43,7,22,.13);--blush:#FDEAF0;--lado:20px;
+  --ceu:linear-gradient(180deg,#FFF6F4 0%,#FFE6E4 26%,#FFCFDA 56%,#FBD3E6 74%,#FFF 100%)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+body{margin:0;background:#fff;color:var(--texto);font:400 17px/1.5 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--texto);outline-offset:3px;border-radius:4px}
-.cx{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--lado)}
-.marca{view-transition-name:marca;display:block}.marca img{height:52px;width:auto}
-.campo{view-transition-name:campo;background:var(--cor)}
-.campo h1{color:var(--sobre-cor);font-size:clamp(35px,10.2vw,84px);max-width:11.5em}
-.campo .sub{margin-top:14px;font-size:17px;line-height:1.45;font-weight:500;max-width:32em;text-wrap:pretty}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:6px;border:0;background:var(--texto);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
-.bt:active{transform:translateY(1px)}
-.bt-linha{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 2px var(--texto)}
+:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.cx{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--lado)}
+.ceu{position:relative;background:var(--ceu);text-align:center;isolation:isolate;overflow:clip}
+.ceu::before{content:"";position:absolute;z-index:-1;left:50%;top:34%;width:min(150vw,1100px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-30%);
+  background:radial-gradient(closest-side,rgba(255,236,214,.95),rgba(255,226,214,.45) 48%,transparent);animation:respira 14s ease-in-out infinite alternate}
+.ceu::after{content:"";position:absolute;z-index:-1;inset:55% 0 0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 96%)}
+@keyframes respira{to{transform:translate(-50%,-38%) scale(1.12)}}
+.ceu h1{font-size:clamp(38px,10.6vw,72px);max-width:11em;margin:0 auto}
+.ceu .sub{margin:16px auto 0;font-size:17px;color:#5E3E4B;max-width:27em;text-wrap:balance}
+/* a logo com fotos */
+.eje{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:15%;width:min(84%,430px);margin:0 auto;--t:clamp(7px,2vw,10px)}
+.eje a{position:relative;z-index:1;display:block;aspect-ratio:1/2.04;border-radius:999px;overflow:hidden;background:#F6DDE4}
+.eje img{width:100%;height:100%;object-fit:cover}
+.eje i{position:absolute;top:50%;height:var(--t);margin-top:calc(var(--t)/-2);background:var(--cor);width:calc(50% + 14px - var(--t)*1.15)}
+.eje i:first-child{left:-14px}.eje i:last-child{right:-14px}
+.eje svg{position:absolute;left:50%;top:-7%;height:119%;width:auto;overflow:visible;transform:translateX(-75.56%)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:27px;border:0;background:var(--texto);color:#fff;font-weight:500;font-size:17px;text-decoration:none}
+.bt-linha{background:rgba(255,255,255,.7);color:var(--texto);box-shadow:inset 0 0 0 1px rgba(43,7,22,.28)}
 .bt svg{flex:none}
-/* a barra e a peça pendurada */
-.peca{position:relative;padding-top:calc(var(--barra) + 24px);min-width:0}
-.peca .br{position:absolute;top:0;left:calc(var(--vao)/-2);right:calc(var(--vao)/-2);height:var(--barra);background:var(--texto)}
-.peca .an{position:absolute;top:50%;width:26px;height:34px;transform:translateY(-50%);display:none;z-index:1;
-  background:linear-gradient(var(--texto),var(--texto)) 0 50%/7px 34px no-repeat,linear-gradient(var(--texto),var(--texto)) 9px 50%/7px 25px no-repeat,linear-gradient(var(--texto),var(--texto)) 18px 50%/7px 15px no-repeat}
-.peca .an.e{left:0;transform:translateY(-50%) scaleX(-1)}.peca .an.d{right:0}
-.pend{position:relative;transform-origin:50% -24px}
-.pend .gan{position:absolute;left:50%;bottom:100%;width:26px;height:30px;margin-left:-13px;margin-bottom:-2px;fill:none;stroke:var(--texto);stroke-width:2.5;stroke-linecap:round;overflow:visible}
-.foto{display:block;aspect-ratio:4/5;overflow:hidden;position:relative;background:#E9ECEE;border-radius:4px}
-.foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.03)}
-.foto .selo{position:absolute;left:0;bottom:0;font-size:13px;font-weight:700;padding:5px 10px;background:var(--cor);color:var(--texto)}
-.preco{font-weight:800;font-stretch:112%;letter-spacing:-.02em;font-size:19px;line-height:1.2;white-space:nowrap}
-.peca s{font-size:14px;color:var(--apagado);white-space:nowrap}
-@keyframes balanca{0%{transform:rotate(3.2deg)}30%{transform:rotate(-2.1deg)}55%{transform:rotate(1.1deg)}78%{transform:rotate(-.5deg)}100%{transform:none}}
-.balanca .pend{animation:balanca 1.5s ease-in-out both;animation-delay:calc(var(--n,0)*70ms)}
-.dados{margin:0;display:grid;gap:0}
-.dados div{display:grid;grid-template-columns:6.2em 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--linha)}
-.dados dt{font-weight:700}.dados dd{margin:0;color:var(--suave)}.dados dd a{color:var(--texto);font-weight:600;text-underline-offset:3px;display:inline-block;padding:2px 0}
-.vz-cred{border-top:1px solid var(--linha);padding:26px 16px 96px!important}
-@media(min-width:700px){:root{--lado:32px;--barra:11px}.marca img{height:62px}.campo .sub{font-size:19px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}@view-transition{navigation:none}}
+.foto{display:block;aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--blush);border-radius:22px}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto .selo{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:500;line-height:1;padding:7px 11px;border-radius:20px;background:rgba(255,255,255,.92);color:var(--texto)}
+.preco{white-space:nowrap}
+.peca s{font-size:15px;color:var(--suave);white-space:nowrap}
+@keyframes surge{from{opacity:0;transform:translateY(14px)}}
+.surge .peca{animation:surge .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0)*50ms)}
+.dados{margin:0;display:grid}
+.dados div{display:grid;grid-template-columns:5.6em 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--linha)}
+.dados dt{color:#6A4957}.dados dd{margin:0}.dados dd a{text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding:2px 0}
+.fim{background:linear-gradient(180deg,#FFF 0%,#FFEDEA 45%,#FFD6E0 100%)}
+.vz-cred{padding:26px 16px 100px!important;color:#5E3E4B!important}
+.vz-cred svg,.vz-cred b{color:var(--texto)!important}
+@media(min-width:700px){:root{--lado:36px}.ceu .sub{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
