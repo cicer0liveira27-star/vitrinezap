@@ -393,7 +393,7 @@ function painel(){
       (F.length>2?'<div class="filtros" role="group" aria-label="Filtrar">'+F.map(function(f){return '<button class="chip" type="button" data-f="'+f[0]+'" aria-pressed="'+(filtro===f[0])+'">'+f[1]+' '+cont(f[0])+'</button>'}).join('')+'</div>':'')+
       '<div class="lojas" id="lista"></div>'+secaoFb()+'</section>'+
     '<section class="venda-col"><div class="tit"><h2>Links de indicação</h2></div><p class="exp">Abrem a página de planos com o cupom aplicado.</p><div class="indica">'+
-      Object.keys(R.cupons).filter(function(k){return R.cupons[k].link}).map(function(k){var c=R.cupons[k];return '<div><div><b>'+k+'</b><small>'+c.p+'% a menos, '+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(location.origin+'/'+c.link)+'">Copiar</button></div>'}).join('')+
+      Object.keys(R.cupons).filter(function(k){return R.cupons[k].link}).map(function(k){var c=R.cupons[k];return '<div><div><b>'+k+'</b><small>'+c.p+'% a menos, '+esc(c.t)+'</small></div><button class="bt bt-c bt-p" type="button" data-copia="'+esc(R.site+'/'+c.link)+'">Copiar</button></div>'}).join('')+
       '<div class="testar"><div><b>Testar o pagamento</b><small>Cobrança real de R$ 1,00, que cai na conta $'+esc(R.tag)+'</small></div><button class="bt bt-c bt-p" type="button" id="teste">Pagar R$ 1</button></div></div></section></div>';
   desenhaLista();ligaCopias($('#app'));ligaFb($('#fbs'));
   $('#vender').onclick=abreVenda;

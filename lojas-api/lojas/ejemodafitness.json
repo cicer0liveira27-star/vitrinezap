@@ -132,7 +132,7 @@
  "corTexto": "#031622",
  "corSobre": "#FFFFFF",
  "logo": "fotos/logo.svg",
- "api": "https://vitrinezap-recife.vercel.app/api",
+ "api": "https://vitrinezap-hub.vercel.app/api",
  "conviteHash": "388a19235007c2242a369fd9682fe4b6fe189b76502bcba1b90c2c8a4ec31263",
  "entregaAtiva": true,
  "retirada": true,

@@ -136,7 +136,7 @@ export const TAG_VITRINEZAP = process.env.VZ_INFINITETAG || 'ciemtechpay';
 // Cobranças criadas até 24/12/2026 não guardavam a tag: são conferidas na conta antiga.
 const TAG_ANTIGA = 'lucabarberclubtest';
 export const naTagAtual = (cob) => (cob.tag || TAG_ANTIGA) === TAG_VITRINEZAP;
-export const SITE = 'https://vitrinezap-recife.vercel.app';
+export const SITE = 'https://vitrinezap-hub.vercel.app';
 
 function chaveAdmin() {
   return crypto.createHash('sha256').update('vitrinezap-admin:' + (process.env.ADMIN_SENHA || '') + ':' + (process.env.BLOB_READ_WRITE_TOKEN || '')).digest();

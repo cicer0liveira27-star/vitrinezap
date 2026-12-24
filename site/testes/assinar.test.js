@@ -103,8 +103,8 @@ test('link de venda: valor vem assinado, não dá para mudar, e a pessoa entra c
 });
 test('links curtos de indicação', async () => {
   const m = (await import('../middleware.js')).default, vai = (h, p) => m(new Request('https://' + h + p, { headers: { host: h } })).headers.get('location');
-  for (const p of ['/nasceabella', '/NasceAbella/', '/nasceabela']) assert.equal(vai('vitrinezap-recife.vercel.app', p), '/?cupom=NASCEABELLA10#planos');
-  assert.equal(vai('vitrinezap-recife.vercel.app', '/thay'), '/?cupom=PSITHAY10#planos'); assert.equal(vai('psithayanycosta.com.br', '/nasceabella'), null);
+  for (const p of ['/nasceabella', '/NasceAbella/', '/nasceabela']) assert.equal(vai('vitrinezap-hub.vercel.app', p), '/?cupom=NASCEABELLA10#planos');
+  assert.equal(vai('vitrinezap-hub.vercel.app', '/thay'), '/?cupom=PSITHAY10#planos'); assert.equal(vai('psithayanycosta.com.br', '/nasceabella'), null);
 });
 test('pagamento teste de R$ 1 confirma sem criar cliente', async () => {
   assert.equal((await chama(admin, 'POST', { acao: 'teste' })).s, 401);

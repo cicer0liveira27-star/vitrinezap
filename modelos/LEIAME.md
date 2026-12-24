@@ -1,6 +1,6 @@
 # Modelos de site da Vitrinezap
 
-Sete layouts prontos e 36 exemplos ao vivo em vitrinezap-recife.vercel.app/modelos.
+Sete layouts prontos e 36 exemplos ao vivo em vitrinezap-hub.vercel.app/modelos.
 O cliente escolhe um e você só preenche os dados dele.
 
 | Modelo | Para quem | Exemplos ao vivo (/modelos/...) |

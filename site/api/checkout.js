@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     if (d.freteGratisAcima && sub >= d.freteGratisAcima) v = 0;
     if (v > 0) items.push({ description: ('Entrega - ' + (f ? f.bairro : (bairro || 'outro bairro'))).slice(0, 100), price: Math.round(v * 100), quantity: 1 });
   }
-  const volta = /^https:\/\/[^\s]+$/.test(b.volta || '') ? b.volta : 'https://vitrinezap-recife.vercel.app/clientes/' + d.apelido + '/';
+  const volta = /^https:\/\/[^\s]+$/.test(b.volta || '') ? b.volta : 'https://vitrinezap-hub.vercel.app/clientes/' + d.apelido + '/';
   const pedido = {
     handle: d.infinitetag,
     items,

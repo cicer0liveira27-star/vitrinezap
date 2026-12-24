@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Vitrinezap · gera de uma vez todos os exemplos da galeria (vitrinezap-recife.vercel.app/modelos).
+Vitrinezap · gera de uma vez todos os exemplos da galeria (vitrinezap-hub.vercel.app/modelos).
 
     python3 modelos/gerar-exemplos.py
 
