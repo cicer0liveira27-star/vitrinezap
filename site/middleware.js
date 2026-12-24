@@ -2,13 +2,13 @@
 // No domínio dele, a capa, /bio/ e /painel/ precisam abrir as páginas dele, e não as da Vitrinezap,
 // que ficam nesses mesmos caminhos. Os outros arquivos (fotos, fontes, estilos) seguem pelas regras do vercel.json.
 // Vale para qualquer final (.com.br, .com, .psc.br) e com ou sem www.
-const DOMINIOS = [[/^(www\.)?psithayanycosta\./, '/clientes/thayanycosta'], [/^(www\.)?psianaraquel\./, '/clientes/anaraquel']];
+const DOMINIOS = [[/^(www\.)?psithayanycosta\./, '/clientes/thayanycosta'], [/^(www\.)?psi(anaraquel|anamoreno)\./, '/clientes/anaraquel']];
 
 // Fora do ar até o Cícero liberar (21/12/2026): Eje e Thayany abertas. Em 22/12 voltaram a página de vendas, a bio, o Começar e os modelos; as propostas seguem fechadas.
 // ABERTO: caminhos que continuam no ar. O resto responde "Página indisponível" (404).
 // Para liberar tudo de novo, troque LIBERADO para true, faça commit, push e publique.
 const LIBERADO = false;
-const ABERTO = ['/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
+const ABERTO = ['/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
 const FORA_API = []; // dados que saem do ar também pela API
 
 export const config = { matcher: '/:caminho*' };
