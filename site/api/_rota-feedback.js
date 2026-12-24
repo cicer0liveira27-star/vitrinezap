@@ -1,3 +1,4 @@
+// /api/feedback/ entra por aqui (regra no vercel.json, atendida pelo assinar.js): o plano da Vercel aceita só 12 funções.
 // GET -> feedbacks da página de vendas. GET ?c= -> dados do link do cliente. POST {c, notas, comentario, publicar} -> grava a resposta.
 import { cors, responde, corpo, leCobranca } from './_lib.js';
 import { lojaDoLink, quemE, limpaFeedback, leFeedbacks, gravaFeedback, lePublico } from './_feedback.js';
@@ -13,10 +14,10 @@ export default async function handler(req, res) {
   }
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const a = lojaDoLink(b.c), q = a && await quemE(a, await leCobranca());
+    const a = lojaDoLink(b.c), base = a && await leCobranca(), q = a && await quemE(a, base);
     if (!q) return responde(res, 404, { erro: 'Este link está incompleto. Peça um novo no WhatsApp.' });
     const antes = (await leFeedbacks(a))[a];
-    if (!post) return responde(res, 200, { ...q, resposta: antes ? { notas: antes.notas, comentario: antes.comentario, publicar: antes.publicar } : null });
+    if (!post) return responde(res, 200, { ...q, google: base.config.google || '', resposta: antes ? { notas: antes.notas, comentario: antes.comentario, publicar: antes.publicar } : null });
     const f = limpaFeedback(b);
     if (!f) return responde(res, 400, { erro: 'Dê uma nota em cada pergunta e diga se podemos mostrar.' });
     if (antes && antes.oculto) f.oculto = true; // quem foi oculto no painel continua oculto se mudar a resposta

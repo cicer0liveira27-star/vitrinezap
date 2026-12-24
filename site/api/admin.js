@@ -81,7 +81,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     const [lojas, fb] = await Promise.all([apelidos(base).then((l) => Promise.all(l.map((a) => resumo(a, base)))), leFeedbacks().catch(() => ({}))]);
     const feedbacks = Object.fromEntries(Object.entries(fb).map(([k, f]) => [k, semInterno(f)]));
-    return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, feedbacks, lojas });
+    return responde(res, 200, { hoje: hojeISO(), tag: TAG_VITRINEZAP, planos: PLANOS, cupons: CUPONS, anual: DESCONTO_ANUAL, feedbacks, google: base.config.google || '', lojas });
   }
   if (req.method !== 'POST') return responde(res, 405, { erro: 'Método não aceito.' });
 
@@ -92,6 +92,15 @@ export default async function handler(req, res) {
       console.error('teste', e.message);
       return responde(res, 502, { erro: /external_checkout_not_enabled/.test(e.message) ? 'Ligue o checkout integrado na InfinitePay da conta $' + TAG_VITRINEZAP + '.' : 'A InfinitePay não abriu o teste agora. Tente de novo.' });
     }
+  }
+
+  // Link de avaliação do Google da Vitrinezap: aparece para quem termina o feedback, seja qual for a nota.
+  if (b.acao === 'google') {
+    const v = String(b.link || '').trim().slice(0, 300);
+    if (v && !/^https:\/\/(g\.page|maps\.app\.goo\.gl|goo\.gl|share\.google|(www\.|search\.|maps\.)?google\.com(\.br)?)\/\S+$/.test(v)) return responde(res, 400, { erro: 'Cole o link de avaliação do Google, que começa com https://g.page ou parecido.' });
+    base.config.google = v;
+    await salvaCobranca(base);
+    return responde(res, 200, { ok: true, google: v });
   }
 
   // Link de venda para um cliente novo, com plano, cupom e desconto já aplicados.

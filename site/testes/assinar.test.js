@@ -125,7 +125,7 @@ test('logo do painel: troca e volta sem mexer no cadastro da loja', async () => 
   assert.equal(JSON.stringify([...blobs.keys()].filter((k) => k.startsWith('lojas/'))), nada);
 });
 test('feedback: link por cliente, estrelas, permissão e painel', async () => {
-  const fb = (await import('../api/feedback.js')).default, adm = async () => (await chama(admin, 'GET', {}, H())).j, pub = async () => (await chama(fb, 'GET')).j;
+  const fb = (q, s) => assinar(Object.assign(q, { query: { ...q.query, rota: 'feedback' } }), s), adm = async () => (await chama(admin, 'GET', {}, H())).j, pub = async () => (await chama(fb, 'GET')).j;
   assert.deepEqual(await pub(), { total: 0, media: 0, itens: [] });
   const link = async (a) => new URL((await adm()).lojas.find((l) => l.a === a).linkFeedback).searchParams.get('c'), c = await link('ejemodafitness');
   assert.equal((await chama(fb, 'GET', { c: 'thayanycosta.' + c.split('.')[1] })).s, 404); assert.equal((await chama(fb, 'POST', { c: 'x.y' })).s, 404);
@@ -143,4 +143,17 @@ test('feedback: link por cliente, estrelas, permissão e painel', async () => {
   await chama(admin, 'POST', { acao: 'feedback', a: 'thayanycosta', apagar: true }, H()); assert.equal((await pub()).total, 1);
   assert.equal((await chama(admin, 'POST', { acao: 'feedback', a: 'ejemodafitness', oculto: true })).s, 401);
   await chama(admin, 'POST', { acao: 'pediu-feedback', a: 'anaraquel' }, H()); assert.ok((await clientes()).anaraquel.pediuFeedback);
+});
+test('link do Google: só do Google, vale para todos e não se perde', async () => {
+  const g = (link) => chama(admin, 'POST', { acao: 'google', link }, H());
+  assert.equal((await g('https://exemplo.com/x')).s, 400); assert.equal((await g('https://google.com.golpe.net/x')).s, 400);
+  assert.equal((await g('https://g.page/r/abc/review')).s, 200);
+  await chama(admin, 'POST', { acao: 'pediu-feedback', a: 'anaraquel' }, H());
+  const j = (await chama(admin, 'GET', {}, H())).j; assert.equal(j.google, 'https://g.page/r/abc/review');
+  const c = new URL(j.lojas.find((l) => l.a === 'anaraquel').linkFeedback).searchParams.get('c');
+  assert.equal((await chama(assinar, 'GET', { c, rota: 'feedback' })).j.google, 'https://g.page/r/abc/review');
+});
+test('cabe no limite de 12 funções da Vercel, contando o middleware', async () => {
+  const { readdir } = await import('node:fs/promises');
+  assert.ok((await readdir(new URL('../api/', import.meta.url))).filter((f) => /^[^_].*\.js$/.test(f)).length + 1 <= 12);
 });

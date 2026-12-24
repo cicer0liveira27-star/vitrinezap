@@ -20,6 +20,10 @@
   },
   "rewrites": [
     {
+      "source": "/api/feedback/",
+      "destination": "/api/assinar?rota=feedback"
+    },
+    {
       "source": "/thayanycosta/",
       "destination": "/clientes/thayanycosta"
     },

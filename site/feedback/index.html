@@ -100,9 +100,12 @@ textarea::placeholder{color:rgba(11,43,38,.55)}
   $('#pergs').addEventListener('change',function(e){nota(e.target.name,+e.target.value)});
   function fim(novo){
     $('#f').hidden=true;var s=$('#fim'),m=Math.round(P.reduce(function(t,p){return t+N[p[0]]},0)/4);s.hidden=false;$('#toldo').style.setProperty('--n',5);
-    s.innerHTML='<div class="estrelonas" aria-hidden="true">'+[0,1,2,3,4].map(function(i){return ST.replace('<svg','<svg style="--i:'+i+(i<m?'':';color:#C6D1CC')+'"')}).join('')+'</div><h2></h2><p></p><div class="acoes"><a class="lg-btn btn-boia" href="/"><span>Conhecer a página da Vitrinezap</span></a><button class="mudar" type="button">Mudar minha resposta</button></div>';
+    s.innerHTML='<div class="estrelonas" aria-hidden="true">'+[0,1,2,3,4].map(function(i){return ST.replace('<svg','<svg style="--i:'+i+(i<m?'':';color:#C6D1CC')+'"')}).join('')+'</div><h2></h2><p></p><div class="acoes">'+(Q.google?'<a class="lg-btn btn-boia" id="gg" target="_blank" rel="noopener"><span>Avaliar também no Google</span></a>':'<a class="lg-btn btn-boia" href="/"><span>Conhecer a página da Vitrinezap</span></a>')+'<button class="mudar" type="button">Mudar minha resposta</button></div>';
     s.querySelector('h2').textContent=(novo?'Recebido':'Já temos o seu feedback')+(Q.quem?', '+Q.quem:'')+'. Obrigado!';
     s.querySelector('p').textContent='A gente lê cada resposta e usa para deixar a sua vitrine melhor.';
+    var com=$('#com').value.trim(),gg=$('#gg');
+    if(gg){gg.href=Q.google;s.querySelector('p').textContent+=com?' Quer publicar no Google também? O botão copia o seu comentário: lá, é só colar e escolher as estrelas.':' Quer avaliar no Google também? Ajuda muito.';
+      gg.onclick=function(){if(com&&navigator.clipboard)navigator.clipboard.writeText(com).then(function(){gg.querySelector('span').textContent='Comentário copiado'},function(){})}}
     s.querySelector('.mudar').onclick=function(){s.hidden=true;$('#f').hidden=false;$('#toldo').style.setProperty('--n',Object.keys(N).length);$('#pergs input').focus({preventScroll:true})};
     if(novo){scrollTo({top:0,behavior:'smooth'});s.focus({preventScroll:true})}
   }

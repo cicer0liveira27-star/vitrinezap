@@ -116,6 +116,7 @@ button{font:inherit;cursor:pointer}
 .fbk dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:14.5px}
 .fbk dl div{display:flex;justify-content:space-between;color:var(--suave)}.fbk dd{margin:0;font-weight:700;color:var(--abismo)}
 .fbk-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.fbk-p .bts,.pedir .bts,.bloco>.bts{display:flex;flex-wrap:wrap;gap:8px}
+.goo{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-top:26px}.goo .bt{min-height:50px}.goo p{grid-column:1/-1;font-size:14.5px;color:var(--suave)}
 .fb-ficha{margin:0 0 14px}
 .pedir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 13px;align-items:center;padding:16px}
 .pedir span:not(.ini){font-size:14.5px;color:var(--suave)}.pedir .bts{grid-column:2}
@@ -358,12 +359,14 @@ function cartaoFb(l){
 function secaoFb(){
   var com=R.lojas.filter(function(l){return R.feedbacks[l.a]}).sort(function(x,y){return R.feedbacks[x.a].em<R.feedbacks[y.a].em?1:-1}),sem=R.lojas.filter(function(l){return !R.feedbacks[l.a]});
   var med=function(g){return com.reduce(function(t,l){return t+g(R.feedbacks[l.a])},0)/com.length};
+  var gg='<form class="goo" id="goo"><label>Link de avaliação do Google<input name="link" type="url" inputmode="url" placeholder="https://g.page/r/…/review" value="'+esc(R.google)+'"></label><button class="bt bt-c bt-p">Salvar</button><p>'+(R.google?'Quem termina o feedback vê o botão Avaliar também no Google.':'Com o link salvo, quem termina o feedback vê um botão para avaliar também no Google.')+'</p></form>';
   return '<section class="fbs" id="fbs"><div class="tit"><h2>Feedbacks</h2><span>'+(com.length?com.length+' de '+R.lojas.length+' responderam':'')+'</span></div>'+
     (com.length?'<div class="fb-res"><div class="g"><b>'+um(med(function(f){return f.media}))+'</b>'+est(med(function(f){return f.media}),22)+'</div><dl>'+FBQ.map(function(q){var v=med(function(f){return f.notas[q[0]]});return '<div><dt>'+q[1]+'</dt><dd><i style="--v:'+v+'"></i>'+um(v)+'</dd></div>'}).join('')+'</dl></div><div class="lojas">'+com.map(cartaoFb).join('')+'</div>'
       :'<p class="exp">Mande o link e a resposta aparece aqui. Com a permissão do cliente, ela entra também na página de vendas.</p>')+
-    (sem.length?'<h3 class="falta">Falta responder</h3><div class="lojas">'+sem.map(function(l){var p=(l.cobranca||{}).pediuFeedback;return '<div class="pedir">'+selo(l)+'<div><h3>'+esc(l.nome)+'</h3><span>'+(p?'Pedido '+quando(p):fone(l)?'Ainda não pediu':'Sem WhatsApp no cadastro')+'</span></div>'+pedeFb(l,true)+'</div>'}).join('')+'</div>':'')+'</section>';
+    (sem.length?'<h3 class="falta">Falta responder</h3><div class="lojas">'+sem.map(function(l){var p=(l.cobranca||{}).pediuFeedback;return '<div class="pedir">'+selo(l)+'<div><h3>'+esc(l.nome)+'</h3><span>'+(p?'Pedido '+quando(p):fone(l)?'Ainda não pediu':'Sem WhatsApp no cadastro')+'</span></div>'+pedeFb(l,true)+'</div>'}).join('')+'</div>':'')+gg+'</section>';
 }
 function ligaFb(E){
+  var g=$('#goo',E);if(g)g.onsubmit=function(e){e.preventDefault();var b=$('button',g);b.disabled=true;chama('POST',{acao:'google',link:g.link.value}).then(function(j){R.google=j.google;redesenha();toast(j.google?'Link do Google salvo':'Link do Google removido')},function(x){b.disabled=false;toast(x.message,true)})};
   [].forEach.call(E.querySelectorAll('[data-pede]'),function(x){x.addEventListener('click',function(){var a=x.dataset.pede;chama('POST',{acao:'pediu-feedback',a:a}).then(function(j){troca(j.loja);redesenha()},function(){})})});
   [].forEach.call(E.querySelectorAll('[data-fb]'),function(x){x.onclick=function(){
     var a=x.dataset.fb,ap=!!x.dataset.apaga;if(ap&&!confirm('Apagar este feedback? Não dá para desfazer.'))return;x.disabled=true;

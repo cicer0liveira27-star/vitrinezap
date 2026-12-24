@@ -165,11 +165,11 @@ export function confereAdmin(senha) {
 // Cadastro de cobrança dos clientes: um arquivo com nome imprevisível, lido só pelo servidor.
 export async function leCobranca() {
   const { blobs } = await list({ prefix: 'admin/clientes' });
-  if (!blobs.length) return { clientes: {}, _urls: [] };
+  if (!blobs.length) return { clientes: {}, config: {}, _urls: [] };
   blobs.sort((x, y) => new Date(y.uploadedAt) - new Date(x.uploadedAt));
   const r = await fetch(blobs[0].url + '?t=' + Date.now(), { cache: 'no-store' });
   const j = r.ok ? await r.json() : { clientes: {} };
-  return { clientes: j.clientes || {}, _urls: blobs.map((b) => b.url) };
+  return { clientes: j.clientes || {}, config: j.config || {}, _urls: blobs.map((b) => b.url) };
 }
 export async function salvaCobranca(c) {
   const { _urls = [], ...limpo } = c;

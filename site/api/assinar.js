@@ -2,12 +2,14 @@
 // GET ?cupom -> valores de todos os planos. GET ?o -> a oferta de um link feito no painel. POST {plano, per, cupom (ou o), negocio, nome, whatsapp, email} -> {url} da InfinitePay.
 // O cliente só entra no painel do administrador depois do pagamento conferido (confirmaAssinatura, em _lib.js).
 import { cors, responde, corpo, criaLinkAssinatura, leOferta } from './_lib.js';
+import rotaFeedback from './_rota-feedback.js';
 import { PLANOS, cota, achaCupom, explica } from './_planos.js';
 
 const daOferta = (tok) => { const o = leOferta(tok); return o && { ...cota(o.plano, o.per, o.cupom, o.desconto), negocio: o.negocio || '', nome: o.nome || '' }; };
 const txt = (v, max) => String(v || '').replace(/[\s<>]+/g, ' ').trim().slice(0, max);
 
 export default async function handler(req, res) {
+  if ((req.query || {}).rota === 'feedback') return rotaFeedback(req, res);
   cors(res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   res.setHeader('Cache-Control', 'no-store');
