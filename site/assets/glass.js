@@ -17,7 +17,7 @@
   doc.querySelectorAll('[data-icone-zap]').forEach(function(e){e.insertAdjacentHTML('afterbegin',LG.zap)});
 
   /* ---------- links do WhatsApp ---------- */
-  LG.FONE='5581999565635';
+  LG.FONE='5581988671017';
   LG.liga=function(base){
     (base||doc).querySelectorAll('[data-zap]').forEach(function(a){
       a.href='https://wa.me/'+LG.FONE+'?text='+encodeURIComponent(a.getAttribute('data-zap'));

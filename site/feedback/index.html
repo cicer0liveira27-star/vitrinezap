@@ -109,7 +109,7 @@ textarea::placeholder{color:rgba(11,43,38,.55)}
     s.querySelector('.mudar').onclick=function(){s.hidden=true;$('#f').hidden=false;$('#toldo').style.setProperty('--n',Object.keys(N).length);$('#pergs input').focus({preventScroll:true})};
     if(novo){scrollTo({top:0,behavior:'smooth'});s.focus({preventScroll:true})}
   }
-  function parou(t){$('#tit').textContent='Não achamos o seu link';$('#sub').textContent=t;$('#main').innerHTML='<a class="lg-btn btn-boia" style="width:100%" href="https://wa.me/5581999565635?text='+encodeURIComponent('Oi! Quero deixar meu feedback da Vitrinezap, mas o link não abriu.')+'"><span>Pedir um novo no WhatsApp</span></a>'}
+  function parou(t){$('#tit').textContent='Não achamos o seu link';$('#sub').textContent=t;$('#main').innerHTML='<a class="lg-btn btn-boia" style="width:100%" href="https://wa.me/5581988671017?text='+encodeURIComponent('Oi! Quero deixar meu feedback da Vitrinezap, mas o link não abriu.')+'"><span>Pedir um novo no WhatsApp</span></a>'}
   function falha(x){return x instanceof TypeError||x instanceof SyntaxError||!x.message?'Sem conexão agora. Tente de novo em instantes.':x.message}
   if(!c){parou('Abra o link que você recebeu no WhatsApp.');return}
   fetch('/api/feedback/?c='+encodeURIComponent(c)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro);return j})}).then(function(j){

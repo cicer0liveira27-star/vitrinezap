@@ -381,7 +381,7 @@ async function confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_ur
 }
 
 // ---------- E-mails (textos e desenho em _emails.js) ----------
-export const WHATS = '5581999565635';
+export const WHATS = '5581988671017';
 export const EMAIL_OK = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 const assinaSair = (a) => crypto.createHmac('sha256', chave()).update('sair:' + a).digest('base64url').slice(0, 24);
 export const linkSair = (a) => SITE + '/api/assinar/?rota=sair&c=' + a + '.' + assinaSair(a);

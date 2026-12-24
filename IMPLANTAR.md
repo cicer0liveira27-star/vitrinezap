@@ -90,7 +90,7 @@ Na instalação de demonstração (`DB_NAME` começando com `gb_demo`, ou `GB_DE
 A cada cadastro e a cada pedido chega um e-mail em `GB_ALERT_EMAIL` (padrão: `ADMIN_EMAIL`).
 No painel, a aba **Master GestorBarber** (só para `ADMIN_EMAIL`/`SUPPORT_EMAILS`) mostra quem está testando, a linha do tempo de cada um, os pedidos, e permite trocar o plano, liberar recursos, dar +7 dias, bloquear ou reativar.
 
-Variáveis opcionais: `GB_TRIAL_DIAS` (padrão 14), `GB_ALERT_EMAIL`, `GB_SUPORTE_WHATSAPP` (padrão 81999565635).
+Variáveis opcionais: `GB_TRIAL_DIAS` (padrão 14), `GB_ALERT_EMAIL`, `GB_SUPORTE_WHATSAPP` (padrão 81988671017).
 
 Para os e-mails saírem, configure um provedor. Com Gmail: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER=<seu gmail>`, `SMTP_PASSWORD=<senha de app do Google>`.
 No teste ficam bloqueadas ações que alterariam a demonstração para todos: marca e regras, trocar papéis, excluir clientes, restaurar backup, limpar dados e importar equipe.

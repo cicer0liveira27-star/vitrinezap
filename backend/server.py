@@ -8224,7 +8224,7 @@ async def tenant_put(data: TenantIn, master: dict = Depends(require_master)):
 T.GB_DEMO = (os.environ.get("GB_DEMO") or "").strip() in ("1", "true", "sim") or os.environ.get("DB_NAME", "").startswith("gb_demo")
 GB_TRIAL_DAYS = int(os.environ.get("GB_TRIAL_DIAS") or 14)
 GB_ALERT_EMAIL = (os.environ.get("GB_ALERT_EMAIL") or T.ADMIN_EMAIL).strip().lower()
-GB_SUPORTE_WHATSAPP = re.sub(r"\D", "", os.environ.get("GB_SUPORTE_WHATSAPP") or "81999565635")
+GB_SUPORTE_WHATSAPP = re.sub(r"\D", "", os.environ.get("GB_SUPORTE_WHATSAPP") or "81988671017")
 # Mensalidades (dez/2026), alinhadas ao mercado: Booksy R$ 99,99, Trinks R$ 110 (1-2 prof.), AppBarber R$ 109,90 (2-5 prof.),
 # Belasis Pro R$ 189, BestBarbers a partir de R$ 299.
 GB_PRICES = {"essential": 89.90, "professional": 149.90, "premium": 249.90, "teste": 1}

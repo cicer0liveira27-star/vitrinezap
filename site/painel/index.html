@@ -126,7 +126,7 @@ function telaEntrar(primeiro,aberta){
     '<label>'+(primeiro?'Crie uma senha <small>(mínimo 8 caracteres)</small>':'Senha')+'<input name="senha" type="password" required minlength="'+(primeiro?8:1)+'" autocomplete="'+(primeiro?'new-password':'current-password')+'"></label>'+
     '<div class="erro" id="er" role="alert"></div><button class="bt bt-p" style="width:100%;margin-top:6px">'+(primeiro?'Criar meu acesso':'Entrar')+'</button></form>'+
     '<button class="troca" type="button" id="tr">'+(primeiro?'Já tenho acesso: entrar':'Primeiro acesso? Use seu código de convite')+'</button>'+
-    (primeiro?'':'<p style="font-size:14px;color:var(--suave);margin:16px 0 0">Esqueceu a senha? Fale com a Vitrinezap no WhatsApp (81) 99956-5635 que mandamos um convite novo.</p>')+'</div></entrada-3d>';
+    (primeiro?'':'<p style="font-size:14px;color:var(--suave);margin:16px 0 0">Esqueceu a senha? Fale com a Vitrinezap no WhatsApp (81) 98867-1017 que mandamos um convite novo.</p>')+'</div></entrada-3d>';
   var en=$('entrada-3d');en.addEventListener('entrada-criar',function(){telaEntrar(true,true)});
   $('#tr').onclick=function(){telaEntrar(!primeiro,true)};
   $('#f').onsubmit=function(e){e.preventDefault();var f=e.target,b=$('button',f);b.disabled=true;$('#er').textContent='';en.setAttribute('fase','entrando');
