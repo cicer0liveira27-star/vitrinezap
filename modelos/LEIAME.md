@@ -152,3 +152,12 @@ Página própria em `site/clientes/anaraquel/`, com `bio/` e `painel/`. Endereç
 - Está com `noindex`. O `modelos/dominio.py` tira quando o domínio entrar.
 - Domínio: `psianaraquel.com.br` já é reconhecido pelo site. Falta registrar e seguir os passos de "Domínio próprio".
 - Acesso ao painel: `python3 modelos/convite.py modelos/clientes/anaraquel.json`.
+
+## Loja e bio da Eje Moda Fitness (desde 24/12)
+
+Páginas próprias em `site/clientes/ejemodafitness/` e `site/clientes/eje-bio/`. Não gere de novo com `gerar.py`: apagaria o layout.
+
+- `ejemodafitness/marca.css` é a base das duas (cores, letra Archivo, barra de haltere, peça pendurada). Mudou ali, muda na loja e na bio.
+- A bio lê a mesma API da loja: peças, preços, horário, endereço e WhatsApp saem do painel. Não há mais dado para editar em `eje-bio.json`.
+- Tocar em uma peça na bio abre a loja nela (`#nome-da-peca`).
+- O bloco `dados` dentro de cada página é só reserva, para quando a API não responder.
