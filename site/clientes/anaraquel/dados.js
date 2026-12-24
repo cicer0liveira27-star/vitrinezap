@@ -11,8 +11,8 @@ window.SEED={
  "titulo1": "Cuidar também",
  "titulo2": "é força",
  "sub": "Psicoterapia para mulheres, online e em Fortaleza. Um espaço para se escutar e decidir por você.",
- "foto": "",
- "fotoTerapia": "fotos/poltrona.webp",
+ "foto": "fotos/ana-sobre.webp",
+ "fotoTerapia": "",
  "sobre": "Sou Ana Raquel Sousa, psicóloga e pós-graduanda em Terapia Cognitivo-Comportamental (TCC). Atendo mulheres.\n\nO assunto que mais me move é a autonomia emocional: reconhecer o que você sente, entender de onde vem e escolher o que fazer com isso, sem depender da aprovação de todo mundo.\n\nNa terapia, a gente olha para situações reais da sua semana. O que você pensou, o que sentiu, o que fez. A partir daí, constrói outras formas de responder.",
  "formacao": "Psicóloga, pós-graduanda em Terapia Cognitivo-Comportamental",
  "abordagem": "Terapia Cognitivo-Comportamental (TCC)",
@@ -22,8 +22,8 @@ window.SEED={
  "endereco": "Fortaleza (CE). O endereço vai pelo WhatsApp",
  "roda": [
   {
-   "foto": "fotos/mar.webp",
-   "legenda": "Mulher jovem de vestido, de pé dentro do mar, olhando o horizonte"
+   "foto": "fotos/ana.webp",
+   "legenda": "Ana Raquel sorrindo de olhos fechados, com um blazer branco"
   }
  ],
  "mensagens": [
@@ -119,7 +119,7 @@ window.SEED={
   }
  ],
  "bio": {
-  "foto": "",
+  "foto": "fotos/ana.webp",
   "botao": "Agendar uma conversa",
   "botaoSub": "Pelo WhatsApp",
   "botaoLink": "",

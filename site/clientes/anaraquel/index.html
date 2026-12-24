@@ -5,22 +5,21 @@
 <title>Ana Raquel Sousa, psicóloga para mulheres | Online e em Fortaleza</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Ana Raquel Sousa, psicóloga, CRP 11/15405. Psicoterapia para mulheres, online e em Fortaleza.">
-<meta name="theme-color" content="#DCC5B0"><link rel="icon" href="fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="fotos/icone.png">
+<meta name="theme-color" content="#F3F2EE"><link rel="icon" href="fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="fotos/icone.png">
 <link rel="canonical" href="https://vitrinezap-hub.vercel.app/anaraquel/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Ana Raquel Sousa, psicóloga"><meta property="og:description" content="Cuidar também é força. Psicoterapia para mulheres, online e em Fortaleza."><meta property="og:image" content="https://vitrinezap-hub.vercel.app/anaraquel/fotos/capa.jpg">
-<link rel="preload" href="fontes/belleza.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fotos/mar.webp" as="image">
+<link rel="preload" href="fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fotos/ana.webp" as="image">
 <link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="pular" href="#terapia">Ir para o conteúdo</a>
-<header class="topo"><a class="marca" href="#inicio" aria-label="Ana Raquel, psicóloga, início"><span data-simbolo></span><span><b>Ana Raquel</b><small>Psicóloga</small></span></a><p>CRP <span data-t="crp"></span></p></header>
+<header class="topo"><a class="marca" href="#inicio" aria-label="Ana Raquel, psicóloga, início"><span data-simbolo></span></a><p>Ana Raquel Sousa<br>CRP <span data-t="crp"></span></p></header>
 
 <main>
   <section class="capa" id="inicio" data-parte>
     <div class="cena"><img id="cena" alt="" fetchpriority="high"></div>
-    <h1><span data-t="titulo1"></span> <span data-t="titulo2"></span></h1>
-    <div class="agua"><p data-t="sub"></p><a class="bt bt-claro" href="#agendar">Agendar uma conversa</a></div>
+    <div class="txt"><h1 id="h1"></h1><p data-t="sub"></p><a class="bt" href="#agendar">Agendar uma conversa</a></div>
   </section>
 
   <section class="ondas" id="ondas">
@@ -29,9 +28,8 @@
   </section>
 
   <section class="terapia" id="terapia" data-parte>
-    <svg class="beira" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C230 4 430 10 720 38S1210 88 1440 22V96H0Z"/><path d="M0 60C230 4 430 10 720 38S1210 88 1440 22"/></svg>
     <div class="faixa">
-      <img id="fterapia" alt="Mulher jovem escrevendo, sentada em uma poltrona" loading="lazy">
+      <img id="fterapia" alt="" loading="lazy" hidden>
       <div><h2>Como a terapia começa</h2>
         <ol>
           <li><h3>Você manda uma mensagem</h3><p>Seu nome, como prefere a sessão e um bom período do dia. É só isso.</p></li>
@@ -55,13 +53,12 @@
   <section class="bloco duv" id="duvidas"><h2>Dúvidas</h2><div id="perg"></div></section>
 </main>
 
-<div class="mare escuro">
-  <svg class="beira" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C230 88 430 66 720 38S1210 4 1440 60V96H0Z"/><path d="M0 22C230 88 430 66 720 38S1210 4 1440 60"/></svg>
+<div class="fim-luz">
   <section id="agendar" data-parte>
     <h2 data-ag="titulo"></h2>
     <form id="fagenda" novalidate>
       <p class="frase"><label><span data-ag="nome"></span> <input id="anome" autocomplete="given-name" maxlength="40" placeholder="seu nome" aria-label="Seu nome"></label> <label><span data-ag="prefiro"></span> <select id="amod" aria-label="Como prefere a sessão"><option value="por vídeo">por vídeo</option><option value="presencial, em Fortaleza">em Fortaleza</option></select></label>, <label><select id="aper" aria-label="Período"><option>de manhã</option><option>à tarde</option><option selected>à noite</option></select></label>.</p>
-      <div class="envia"><button class="bt bt-claro" type="submit" id="bagenda"></button><p data-ag="nota"></p></div>
+      <div class="envia"><button class="bt" type="submit" id="bagenda"></button><p data-ag="nota"></p></div>
     </form>
   </section>
   <footer><div class="marca"><span data-simbolo></span><span><b>Ana Raquel</b><small>Psicóloga</small></span></div>

@@ -22,11 +22,14 @@
   var vivo = function (x) { return x.ativo !== false && x.nome; }, pub = function () { return (D.historias || []).filter(function (h) { return h.publicada !== false && h.titulo; }); }, prods = function () { return (D.produtos || []).filter(vivo); };
   function pars(t) { return String(t || '').split(/\n+/).filter(Boolean).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
   function desenha() {
-    ['titulo1', 'titulo2', 'sub', 'crp'].forEach(function (k) { $$('[data-t=' + k + ']').forEach(function (e) { e.textContent = D[k] || ''; }); });
+    ['sub', 'crp'].forEach(function (k) { $$('[data-t=' + k + ']').forEach(function (e) { e.textContent = D[k] || ''; }); });
     var ag = D.agendar || {}, sg = window.SEED.agendar; $$('[data-ag]').forEach(function (e) { var k = e.dataset.ag; e.textContent = ag[k] || (k === 'nota' ? '' : sg[k]); });
+    /* título como nos posts dela: a primeira letra caligráfica, a primeira linha em itálico, a segunda em pé */
+    var t1 = String(D.titulo1 || ''), t2 = String(D.titulo2 || ''), l1 = /^[A-Z]/.test(t1); $('#h1').setAttribute('aria-label', (t1 + ' ' + t2).trim());
+    $('#h1').innerHTML = '<span aria-hidden="true"><i>' + (l1 ? '<b>' + t1[0] + '</b>' + esc(t1.slice(1)) : esc(t1)) + '</i> ' + esc(t2) + '</span>';
     var c0 = (D.roda || [])[0], u0 = c0 && T.url(c0.foto) || T.url(window.SEED.roda[0].foto), im = $('#cena'); if (im.getAttribute('src') !== u0) im.src = u0; im.alt = c0 && c0.legenda || '';
     $('#frases').innerHTML = (D.mensagens || []).slice(0, 8).map(function (m) { return '<p>' + esc(m) + '</p>'; }).join(''); $('#ondas').hidden = !(D.mensagens || []).length;
-    var ft = T.url(D.fotoTerapia) || T.url(window.SEED.fotoTerapia); if ($('#fterapia').getAttribute('src') !== ft) $('#fterapia').src = ft;
+    var ft = T.url(D.fotoTerapia), fi = $('#fterapia'); fi.hidden = !ft; if (ft && fi.getAttribute('src') !== ft) fi.src = ft; $('.faixa').classList.toggle('com', !!ft);
     var sv = (D.servicos || []).filter(vivo); $('#servicos').hidden = !sv.length;
     $('#servs').innerHTML = sv.map(function (x) { return '<div><h3>' + esc(x.nome) + '</h3><p>' + esc(x.texto) + '</p><a class="lk" href="#agendar" data-mod="' + (/presencial/i.test(x.nome) ? 1 : 0) + '">Agendar ' + (/presencial/i.test(x.nome) ? 'presencial' : /online/i.test(x.nome) ? 'online' : 'este') + '</a></div>'; }).join('');
     var pr = prods(); $('#produtos').hidden = !pr.length; $('#prods').innerHTML = pr.map(function (x, i) { return '<button type="button" data-p="' + i + '"><b>' + esc(x.nome) + '</b><span>' + esc(x.resumo) + (x.preco ? '<br><strong>' + esc(x.preco) + '</strong>' : '') + '</span>' + seta + '</button>'; }).join('');
