@@ -11,6 +11,15 @@ const LIBERADO = false;
 const ABERTO = ['/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
 const FORA_API = []; // dados que saem do ar também pela API
 
+// Endereços antigos da Vercel saíram do ar em 25/12/2026: toda página leva ao mesmo lugar no domínio próprio.
+// Só /api/ continua respondendo neles, para não perder avisos de pagamento de links já gerados.
+const ANTIGO = /^vitrinezap-(hub|recife|ivory|cicerosilva|git-main-cicerosilva)\.vercel\.app$/;
+const NOVOS = [[/^\/(clientes\/)?thayanycosta(?=\/|$)/, 'https://psithayanycosta.com.br'], [/^\/(clientes\/)?(anaraquel|anamoreno)(?=\/|$)/, 'https://vitrinezaphub.com.br/anamoreno'], [/^\/clientes(?=\/(ejemodafitness|eje-bio)(\/|$))/, 'https://vitrinezaphub.com.br']];
+function enderecoNovo(u) {
+  const n = NOVOS.find((x) => x[0].test(u.pathname));
+  return (n ? n[1] + (u.pathname.replace(n[0], '') || '/') : 'https://vitrinezaphub.com.br' + u.pathname) + u.search;
+}
+
 export const config = { matcher: '/:caminho*' };
 
 function fora(u, host) {
@@ -25,6 +34,7 @@ const FECHADO = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta n
 
 export default function middleware(req) {
   const u = new URL(req.url), host = (req.headers.get('host') || u.host).toLowerCase();
+  if (ANTIGO.test(host) && !u.pathname.startsWith('/api/')) return new Response(null, { status: 308, headers: { location: enderecoNovo(u), 'x-robots-tag': 'noindex' } });
   // Links curtos de indicação: caem nos preços com o cupom aplicado.
   const indica = { thay: 'PSITHAY10', nasceabella: 'NASCEABELLA10', nasceabela: 'NASCEABELLA10' }[u.pathname.toLowerCase().replace(/^\/|\/$/g, '')];
   if (indica && !DOMINIOS.some((d) => d[0].test(host))) return new Response(null, { status: 307, headers: { location: '/?cupom=' + indica + '#planos' } });
