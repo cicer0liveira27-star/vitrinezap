@@ -20,6 +20,14 @@
   },
   "rewrites": [
     {
+      "source": "/l3producoes/",
+      "destination": "/propostas/l3/loja"
+    },
+    {
+      "source": "/l3producoes/:caminho*",
+      "destination": "/propostas/l3/loja/:caminho*"
+    },
+    {
       "source": "/api/feedback/",
       "destination": "/api/assinar?rota=feedback"
     },

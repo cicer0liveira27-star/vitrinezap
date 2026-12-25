@@ -4,11 +4,11 @@
 // Vale para qualquer final (.com.br, .com, .psc.br) e com ou sem www.
 const DOMINIOS = [[/^(www\.)?psithayanycosta\./, '/clientes/thayanycosta'], [/^(www\.)?psi(anaraquel|anamoreno)\./, '/clientes/anaraquel']];
 
-// Fora do ar até o Cícero liberar (21/12/2026): Eje e Thayany abertas. Em 22/12 voltaram a página de vendas, a bio, o Começar e os modelos; as propostas seguem fechadas.
+// Fora do ar até o Cícero liberar (21/12/2026): Eje e Thayany abertas. Em 22/12 voltaram a página de vendas, a bio, o Começar e os modelos; as propostas seguem fechadas. Em 25/12 abriu só a da L3 Produções (/l3producoes/ e /propostas/l3/).
 // ABERTO: caminhos que continuam no ar. O resto responde "Página indisponível" (404).
 // Para liberar tudo de novo, troque LIBERADO para true, faça commit, push e publique.
 const LIBERADO = false;
-const ABERTO = ['/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
+const ABERTO = ['/l3producoes/', '/propostas/l3/', '/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
 const FORA_API = []; // dados que saem do ar também pela API
 
 // Endereços antigos da Vercel saíram do ar em 25/12/2026: toda página leva ao mesmo lugar no domínio próprio.
