@@ -165,7 +165,7 @@ test('com o Resend: confirma para o cliente, avisa o Cícero e uma falha não de
     pago = true; pagoCents = 15900;
     const compra = async (negocio, t) => { const r = await chama(assinar, 'POST', { ...eu, negocio }); const v = { order_nsu: r.j.pedido, transaction_nsu: t, invoice_slug: 's' }; assert.equal((await chama(aviso, 'POST', v)).s, 200); return v; };
     const v = await compra('Loja <b>', 'r1');
-    assert.deepEqual(cartas.map((c) => [c.to[0], c.reply_to]), [['ana@x.com', 'eu@x.com'], ['eu@x.com', 'ana@x.com']]);
+    assert.deepEqual(cartas.map((c) => [c.to[0], c.reply_to]), [['ana@x.com', lib.CONTATO], ['eu@x.com', 'ana@x.com']]);
     assert.ok(cartas.every((c) => c.from.endsWith('@vitrinezaphub.com.br>') && !c.html.includes('Loja <b>')));
     await chama(aviso, 'POST', v); assert.equal(cartas.length, 2); // aviso repetido não manda de novo
     resendFora = true; await compra('Outra Loja', 'r2');
@@ -177,10 +177,10 @@ test('e-mail de teste: só com login, só para o Cícero e sem criar cliente', a
   Object.assign(process.env, { RESEND_API_KEY: 'k', AVISO_EMAIL: 'eu@x.com' }); resendFora = false; cartas.length = 0;
   try {
     const r = await vai(H()); assert.equal(r.s, 200); assert.equal(r.j.para, 'eu@x.com');
-    assert.equal(cartas.length, 5); assert.ok(cartas.every((c) => c.to[0] === 'eu@x.com' && c.subject.startsWith('[TESTE]')));
+    assert.equal(cartas.length, 6); assert.ok(cartas.every((c) => c.to[0] === 'eu@x.com' && c.subject.startsWith('[TESTE]')));
     cartas.length = 0; const dois = (para) => chama(admin, 'POST', { acao: 'teste-email', para }, H());
-    assert.equal((await dois('eu@x.com, Ela@x.com')).j.para, 'eu@x.com e ela@x.com'); assert.equal(cartas.filter((c) => c.to[0] === 'ela@x.com').length, 4); assert.equal(cartas.length, 9);
-    assert.equal((await dois('a@x.com b@x.com c@x.com d@x.com')).s, 400); assert.equal((await dois('errado')).s, 400); assert.equal(cartas.length, 9);
+    assert.equal((await dois('eu@x.com, Ela@x.com')).j.para, 'eu@x.com e ela@x.com'); assert.equal(cartas.filter((c) => c.to[0] === 'ela@x.com').length, 5); assert.equal(cartas.length, 11);
+    assert.equal((await dois('a@x.com b@x.com c@x.com d@x.com')).s, 400); assert.equal((await dois('errado')).s, 400); assert.equal(cartas.length, 11);
     resendFora = true; assert.match((await vai(H())).j.erro, /Resend 500/);
   } finally { delete process.env.RESEND_API_KEY; delete process.env.AVISO_EMAIL; resendFora = false; }
   assert.equal(Object.keys(await clientes()).length, antes);

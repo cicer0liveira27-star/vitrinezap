@@ -46,7 +46,7 @@ services:
       - key: RESEND_API_KEY     # chave só de envio, criada em resend.com/api-keys
         sync: false
       - key: RESEND_FROM
-        value: Vitrinezap <nao-responda@vitrinezaphub.com.br>
+        value: Vitrinezap <contato@vitrinezaphub.com.br>
       - key: EMAIL_REPLY_TO     # para onde vão as respostas dos clientes
         sync: false
       - key: INFINITEPAY_HANDLE # só no plano Premium (pagamento online)

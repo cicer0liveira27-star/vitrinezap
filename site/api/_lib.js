@@ -381,6 +381,8 @@ async function confirmaAssinatura({ order_nsu, transaction_nsu, slug, receipt_ur
 }
 
 // ---------- E-mails (textos e desenho em _emails.js) ----------
+// Caixa no Resend (Inboxes): sai daqui e a resposta do cliente cai aqui. O AVISO_EMAIL recebe só os avisos internos.
+export const CONTATO = 'contato@vitrinezaphub.com.br';
 export const WHATS = '5581988671017';
 export const EMAIL_OK = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 const assinaSair = (a) => crypto.createHmac('sha256', chave()).update('sair:' + a).digest('base64url').slice(0, 24);
@@ -400,7 +402,7 @@ export async function mandaEmails(l, id) {
     method: 'POST', signal: AbortSignal.timeout(9000),
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + RESEND_API_KEY, 'Idempotency-Key': id },
     body: JSON.stringify(l.map((m) => ({
-      from: RESEND_FROM || 'Vitrinezap <nao-responda@vitrinezaphub.com.br>', to: [m.para], subject: m.assunto.replace(/[\r\n]+/g, ' ').slice(0, 180), html: m.html, reply_to: m.responder || AVISO_EMAIL,
+      from: RESEND_FROM || 'Vitrinezap <' + CONTATO + '>', to: [m.para], subject: m.assunto.replace(/[\r\n]+/g, ' ').slice(0, 180), html: m.html, reply_to: m.responder || CONTATO,
       ...(m.sair ? { headers: { 'List-Unsubscribe': '<' + m.sair + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
     }))),
   });
