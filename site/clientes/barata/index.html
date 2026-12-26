@@ -15,6 +15,7 @@
 html{background:var(--pt)}body{margin:0;color:#fff;font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:850;letter-spacing:-.045em;word-spacing:.07em;line-height:.95;text-wrap:balance}
 h2{font-size:clamp(52px,8.4vw,112px)}h3{font-size:23px;letter-spacing:-.04em;line-height:1.1}
+.semgl{background:radial-gradient(90% 55vh at 60% 34vh,#d9a953,#6b4715 45%,#080603) no-repeat #080603}
 @keyframes ouro{to{background-position:100% 50%}}.au{background:var(--ouro) 0 50%/260% 100%;animation:ouro 9s ease-in-out infinite alternate}
 p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%;height:auto}button,input,textarea{font:inherit;color:inherit}
 .in{width:min(1240px,100%);margin-inline:auto;padding-inline:max(20px,4.5vw)}
@@ -142,13 +143,17 @@ input[type=text],textarea{width:100%;min-height:54px;padding:13px 16px;border:0;
 <img src="img/bracos.webp" width="430" height="1081" loading="lazy" alt="Barata de frente, de braços cruzados"></div></section>
 
 <style>
-.vz{position:relative;padding-block:clamp(64px,8vw,110px)}.vz .in{display:grid;gap:8px}.vz h2{font-size:clamp(46px,6.4vw,84px)}
+.vz{position:relative;padding-block:clamp(64px,8vw,110px)}.vz .in{display:grid;gap:28px}.of{display:grid;gap:14px;padding:24px;border-radius:24px;background:#080603;color:#fff}.of .pc{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.of s{color:#cfc4b2;font-size:20px}.of strong{font-family:"Inter Tight",sans-serif;font-weight:850;font-size:clamp(54px,7vw,76px);line-height:1;letter-spacing:-.06em;word-spacing:.06em;color:#f0cd87}
+.cd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border:1.5px dashed #d9a953;border-radius:16px}.cd b{display:block;font-size:23px;font-weight:800;letter-spacing:.02em;user-select:all}.cd small{color:#cfc4b2;font-size:14px}.cd .b{min-height:46px;padding-inline:18px;font-size:15px}.of>.b{width:100%}.of>a:last-child{text-align:center;padding:8px;color:#cfc4b2;font-size:15px}
+.vz h2{font-size:clamp(46px,6.4vw,84px)}
 footer{background:var(--pt);color:var(--tx);font-size:14px}footer .in{padding-block:26px 40px;display:grid;gap:8px}footer p a{display:inline-block;padding:8px 14px 8px 0}
 .lg{display:inline-flex!important;align-items:center;gap:6px;font-weight:750;font-size:22px;letter-spacing:-.04em;color:#fff;text-decoration:none}.lg svg{width:28px;height:28px;color:#f0cd87}
-@media(min-width:900px){.vz .in{grid-template-columns:1.4fr 1fr;align-items:center}.vz .ac{justify-content:end}footer .in{grid-template-columns:auto 1fr auto;align-items:center;gap:30px}}
+@media(min-width:900px){.vz h2{font-size:clamp(46px,5.2vw,72px)}.vz .in{gap:64px;grid-template-columns:1.3fr 1fr;align-items:center}.vz .ac{justify-content:end}footer .in{grid-template-columns:auto 1fr auto;align-items:center;gap:30px}}
 </style>
-<section class="vz lt"><div class="in"><div><h2>Você joga? Tenha uma página como esta.</h2><p class="sb">Títulos, loja, cupons e pedidos direto na conversa. A Vitrinezap cria e cuida de tudo.</p></div>
-<div class="ac"><a class="b" id="vw" style="background:#080603;color:#fff;animation:none" target="_blank" rel="noopener" href="#">Quero a minha</a><a class="b w" href="https://vitrinezaphub.com.br/?ref=barata" target="_blank" rel="noopener">Conhecer a Vitrinezap</a></div></div></section>
+<section class="vz lt"><div class="in"><div><h2>Você joga? Tenha uma página como esta.</h2><p class="sb">A Vitrinezap cria a landing page do jogador por R$ 150. Com o cupom do Barata, sai por R$ 120.</p></div>
+<div class="of"><div class="pc"><strong>R$ 120</strong><s>R$ 150</s></div>
+<div class="cd"><span><small>Cupom do Barata, 20% de desconto</small><b>BARATA20</b></span><button class="b" data-cp="BARATA20" aria-label="Copiar o cupom BARATA20">Copiar</button></div>
+<a class="b" id="vw" target="_blank" rel="noopener" href="#">Quero a minha com 20%</a><a href="https://vitrinezaphub.com.br/?ref=barata" target="_blank" rel="noopener">Conhecer a Vitrinezap</a></div></section>
 <footer><div class="in"><p>Copyright Barata Jr, 2026. Todos os direitos reservados.</p>
 <p><a class="lg" href="https://vitrinezaphub.com.br/?ref=barata" target="_blank" rel="noopener" aria-label="Site criado com Vitrinezap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 13.2 2.4 17.9 7.2 14.1 Z"/><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2.1 2.1 0 0 1-4.1 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.3 0Z"/></svg>vitrinezap</a></p>
 <p><a href="https://wa.me/5581988671017" target="_blank" rel="noopener">WhatsApp (81) 98867-1017</a> <a href="https://instagram.com/vitrinezap.hub" target="_blank" rel="noopener">@vitrinezap.hub</a> <a href="mailto:contato@vitrinezaphub.com.br">contato@vitrinezaphub.com.br</a></p></div></footer>
@@ -186,7 +191,7 @@ $('.nome').innerHTML=[...D.nome].map((c,i)=>`<span style="--i:${i}">${E(c)}</spa
 $('#ln').innerHTML=D.contato.map(([a,b])=>`<div><span><small>${a}</small>${E(b)}</span><button class="b v" data-cp="${E(b)}" aria-label="Copiar ${a}">Copiar</button></div>`).join('');
 const tick=c=>`<article class="cp"><span class="k0">${c.valor}</span><div><b>${c.cod}</b><small>${E(c.texto)}</small></div><button class="b k" data-cu="${c.cod}">Usar</button></article>`;
 $('#cps').innerHTML=D.cupons.map(tick).join('');
-$('#vw').href=zap('Oi! Vi a página do Barata e quero uma página de jogador para mim.');
+$('#vw').href=zap('Oi! Vi a página do Barata e quero a minha landing page com o cupom BARATA20 (de R$ 150 por R$ 120).');
 // O Direct não aceita texto pronto no link: copia, abre a conversa e a pessoa cola.
 const DM='https://ig.me/m/'+D.instagram,direto=(b,aviso,texto)=>{b.href=DM;b.onclick=()=>{const t=texto(),bom=()=>aviso.textContent='Copiado. Cole na conversa e envie.',ruim=()=>{aviso.textContent='Não consegui copiar. Copie o texto abaixo e cole no Direct.';const a=document.createElement('textarea');a.readOnly=true;a.value=t;a.style.marginTop='8px';aviso.append(a);a.select()};try{navigator.clipboard.writeText(t).then(bom,ruim)}catch{ruim()}}};
 direto($('#re'),$('#ra'),()=>'Oi, Barata! '+($('#rt').value.trim()||'Passei na sua página.'));
@@ -263,12 +268,14 @@ void main(){vec2 u=gl_FragCoord.xy/r;u.y=1.-u.y;float as=r.x/r.y;vec2 q=vec2((u.
  float sm=f3(q*2.4+vec2(-T*.09,T*.07)+w*1.6);
  vec3 c=vec3(.03,.023,.012);c=mix(c,C,clamp(core*1.5+ray*.35,0.,1.));c=mix(c,B,clamp(core*1.25+ray*.3-.12,0.,1.));c=mix(c,A,clamp(pow(core,1.7)*(.7+.6*sm)+ray*.22*core+lu*.35,0.,1.));
  float rb=pow(.5+.5*sin((q.x*.8+q.y*1.1+w*1.5)*6.+T*.35),5.);c+=B*rb*.16;c*=1.-smoothstep(.62,1.,u.y)*.85*(1.-min(S,1.));c*=mix(vec3(1.),vec3(.46,.335,.17),smoothstep(.15,1.,S));c+=(h(gl_FragCoord.xy+fract(t))-.5)*.022;gl_FragColor=vec4(c,1.);}`));
-g.linkProgram(O);if(g.getProgramParameter(O,g.LINK_STATUS)){g.useProgram(O);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(O,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+g.linkProgram(O);if(g.getProgramParameter(O,g.LINK_STATUS)){g.useProgram(O);window.luzOk=1;g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(O,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
 const U=k=>g.getUniformLocation(O,k),a=U('r'),b=U('t'),c=U('m'),US=U('S'),cor=k=>{const x=document.createElement('canvas').getContext('2d',{willReadFrequently:true});x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(k).trim();x.fillRect(0,0,1,1);return[...x.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255)},M=[.5,.5,0,0];for(const[k,u]of[['--a1','A'],['--a2','B'],['--a3','C']])g.uniform3fv(U(u),cor(k));let v=true,id=0;
 const mede=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*.6;cv.height=r.height*.6;g.viewport(0,0,cv.width,cv.height);if(!id)id=requestAnimationFrame(des)};
 const des=ms=>{id=0;M[2]+=(M[3]-M[2])*.05;M[3]*=.98;g.uniform2f(a,cv.width,cv.height);g.uniform1f(b,calm?3:ms/1000);g.uniform3f(c,M[0],M[1],M[2]);g.uniform1f(US,scrollY/innerHeight);g.drawArrays(g.TRIANGLES,0,3);if(v&&!calm)id=requestAnimationFrame(des)};
 mede();addEventListener('resize',mede);const io=new IntersectionObserver(e=>{v=e[0].isIntersecting;if(v&&!id)id=requestAnimationFrame(des)});io.observe(cv);
-addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();M[0]=(e.clientX-r.left)/r.width;M[1]=1-(e.clientY-r.top)/r.height;M[3]=1})}else cv.remove()}
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();M[0]=(e.clientX-r.left)/r.width;M[1]=1-(e.clientY-r.top)/r.height;M[3]=1})}}
+
+if(!g||g.isContextLost()||!g.getError||!cv.width||!window.luzOk){cv.remove();document.documentElement.classList.add('semgl')}
 }</script>
 <script src="3d.js" defer></script>
 </body></html>

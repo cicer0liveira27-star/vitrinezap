@@ -182,3 +182,5 @@ Página própria em `site/clientes/barata/`, primeira do modelo "jogador". Ender
 - A loja e os cupons estão escondidos porque os valores são de exemplo. Para mostrar, troque os valores em `dados.js` e `data-loja="nao"` por `data-loja="sim"` na segunda linha do `index.html`.
 - Pedidos e recados vão pelo Direct: o botão copia o texto e abre a conversa (o Instagram não aceita texto pronto no link).
 - Está com `noindex` até ele aprovar.
+- Cupom `BARATA20`: 20% na landing page de jogador, de R$ 150 por R$ 120. O texto e o preço ficam na seção `.vz` do `index.html`; a venda é fechada no WhatsApp da Vitrinezap. Não entra na lista `CUPONS` dos planos mensais.
+- Publicar na Vercel: a pasta do projeto é `site`. Publicação feita pela API precisa de `projectSettings.rootDirectory: "site"`; sem isso todos os endereços dão 404. Teste antes com `target: "staging"`.
