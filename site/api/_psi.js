@@ -32,6 +32,7 @@ export function limpaPsi(n, antigo) {
   d.whatsapp = w.length >= 12 ? w : antigo.whatsapp;
   if ('whatsappLink' in n) { const w2 = link(n.whatsappLink); d.whatsappLink = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(w2) ? w2 : ''; } // link curto, para quem ainda não informou o número
   if ('fotoTerapia' in n) d.fotoTerapia = foto(n.fotoTerapia);
+  for (const k of ['fotoArco', 'fotoSobre']) if (k in n) d[k] = foto(n[k]); // fotos do site novo da Thayany; vazio usa a original
   d.instagram = txt(n.instagram, 40).replace(/^@/, '').replace(/[^\w.]/g, '') || antigo.instagram;
   d.titulo1 = txt(n.titulo1, 40) || antigo.titulo1;
   d.titulo2 = txt(n.titulo2, 40) || antigo.titulo2;

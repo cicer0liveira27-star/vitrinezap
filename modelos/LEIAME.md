@@ -110,8 +110,8 @@ mensagens, cupons, kit, dúvidas e lê as opiniões). Dados com `"tipo": "psi"`:
 1. Mudou `modelos/clientes/thayanycosta.json`? Rode `python3 modelos/psi.py modelos/clientes/thayanycosta.json`.
 2. Acesso dela: `python3 modelos/convite.py modelos/clientes/thayanycosta.json`, depois commit, push e publicar.
 3. Para mostrar sem servidor, abra com `?demo` no fim do endereço: o painel salva só naquele navegador.
-4. Planta em 3D (abertura do site, folhas soltas da capa e painel): a fonte está em `modelos/psi/planta3d.src.js` (three.js + esbuild gera `planta3d.js`).
-5. Na capa, os cartões giram em volta do corpo da Thayany, sempre abaixo do rosto, e a logo não fica atrás dela.
+4. Desde 26/12/2026 o visual é o novo (areia e marrom, barra em pílula). Os objetos em arame (logo, folhas, cérebro, coração, caminho) são do `fio3d.js`, usado no site, na bio e no painel.
+5. Fotos que o painel troca no site novo: `roda` (as quatro primeiras entram na frase), `fotoArco` e `fotoSobre` (vazio usa a original).
 
 Desde 22/12: produtos (aba Produtos do painel, aparecem no site e na bio), depoimentos sobre produtos em carrossel horizontal (aba Depoimentos)
 e a bio virou mini site (resumo, Quero ser paciente, Sobre a psicoterapia e Meus serviços). Cor predominante: marrom (fundos), bege só nos cartões. Serviços = atendimentos; Produtos = materiais à venda.
