@@ -173,3 +173,12 @@ Páginas próprias em `site/clientes/ejemodafitness/` e `site/clientes/eje-bio/`
 
 `lume-unhas`, `casa-amora`, `solar-semijoias` e `tutu-banho-tosa` não passam pelo `gerar.py`: são páginas próprias em `site/modelos/<apelido>/index.html`.
 Fotos, fontes e o que têm em comum ficam em `site/modelos/_novos/`. Fotos: Pexels e Unsplash. O número do WhatsApp está em `_novos/base.js`.
+
+## Página do goleiro Barata Jr (desde 26/12)
+
+Página própria em `site/clientes/barata/`, primeira do modelo "jogador". Endereço: vitrinezaphub.com.br/barata/ (regra no `vercel.json` e lista `ABERTO` do `middleware.js`).
+
+- Textos dos títulos, links, patrocinadores, produtos, cupons e contato: `dados.js`. Textos da abertura e da história: `index.html`. Peças em 3D: `3d.js`.
+- A loja e os cupons estão escondidos porque os valores são de exemplo. Para mostrar, troque os valores em `dados.js` e `data-loja="nao"` por `data-loja="sim"` na segunda linha do `index.html`.
+- Pedidos e recados vão pelo Direct: o botão copia o texto e abre a conversa (o Instagram não aceita texto pronto no link).
+- Está com `noindex` até ele aprovar.

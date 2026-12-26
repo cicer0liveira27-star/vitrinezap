@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- Loja escondida: para mostrar, troque data-loja="nao" por data-loja="sim". Produtos, preços e cupons ficam em dados.js. -->
+<html lang="pt-BR" data-loja="nao"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barata Jr, goleiro</title>
+<meta name="description" content="Goleiro do G3X, camisa 98. Campeão mundial de clubes e de seleções na Kings League. Títulos, figurinha do torcedor e contato.">
+<meta property="og:type" content="website"><meta property="og:title" content="Barata Jr, goleiro campeão do mundo">
+<meta property="og:description" content="Goleiro do G3X, camisa 98. Campeão mundial de clubes e de seleções na Kings League. Títulos, figurinha do torcedor e contato."><meta property="og:url" content="https://vitrinezaphub.com.br/barata/">
+<meta property="og:image" content="https://vitrinezaphub.com.br/barata/img/previa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="img/icone.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#080603">
+<link rel="stylesheet" href="fontes.css">
+<style>
+:root{color-scheme:dark;--a1:#f6dca0;--a2:#b98232;--a3:#3b270b;--pt:#080603;--tx:#cfc4b2;--cl:#f5f3ef;--ln:#ffffff26;--ouro:linear-gradient(115deg,#fbe9bd,#d9a953 22%,#9a6724 45%,#f0cd87 62%,#b98232 80%,#fbe9bd)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html{background:var(--pt)}body{margin:0;color:#fff;font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:850;letter-spacing:-.045em;word-spacing:.07em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(52px,8.4vw,112px)}h3{font-size:23px;letter-spacing:-.04em;line-height:1.1}
+@keyframes ouro{to{background-position:100% 50%}}.au{background:var(--ouro) 0 50%/260% 100%;animation:ouro 9s ease-in-out infinite alternate}
+p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%;height:auto}button,input,textarea{font:inherit;color:inherit}
+.in{width:min(1240px,100%);margin-inline:auto;padding-inline:max(20px,4.5vw)}
+.sec{padding-block:clamp(84px,11vw,160px)}
+.sb{margin-top:18px;font-size:clamp(17px,1.6vw,20px);color:var(--tx);max-width:44ch}.nota{font-size:14px;margin-top:22px;color:var(--tx)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}.lt :focus-visible{outline-color:#000}
+.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border:0;border-radius:14px;background:var(--ouro) 0 50%/260% 100%;animation:ouro 7s ease-in-out infinite alternate;color:#120b02;font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;cursor:pointer;overflow:hidden;box-shadow:inset 0 1px #ffffff4d;transition:transform .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.b::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 35%,#ffffff59 50%,#fff0 65%);transform:translateX(-110%)}.b:hover::after{transform:translateX(110%);transition:transform .7s}
+.b:active{transform:scale(.97)}.b.w{background:#fff;color:var(--pt);box-shadow:none;animation:none}.b.v{background:#ffffff24;color:#fff;animation:none;box-shadow:inset 0 0 0 1px #ffffff2e}
+.lt{color:#120b02;background:var(--ouro) 0 50%/260% 100%;animation:ouro 16s ease-in-out infinite alternate}.lt .sb{color:#120b02}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+[data-loja=nao] .so-loja,[data-loja=nao] #loja,[data-loja=sim] .sem-loja{display:none!important}
+</style></head><body>
+
+<canvas id="luz" aria-hidden="true"></canvas>
+<style>
+.tp{position:fixed;z-index:20;inset:0 0 auto;transition:background .3s}.tp.on{background:#080603d9;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tp .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.mk{word-spacing:.08em;font-family:"Inter Tight",sans-serif;font-weight:850;font-size:23px;letter-spacing:-.055em;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.tp nav{display:flex;align-items:center;gap:4px}.tp nav a{display:none;align-items:center;height:44px;padding:0 9px;color:#e3e6ef;text-decoration:none;font-size:16px;font-weight:500}.tp nav a:nth-child(-n+2),[data-loja=nao] .tp nav a:nth-child(4){display:flex}
+.tp button{display:flex;align-items:center;gap:8px;height:44px;padding:0 15px;border:0;border-radius:12px;background:#ffffff2b;font-weight:600;cursor:pointer}.tp svg{width:20px;height:20px}.tp button.pu{animation:pp .4s}@keyframes pp{40%{transform:scale(1.14)}}
+@media(min-width:760px){.tp nav a{display:flex;align-items:center;height:44px;padding:0 14px;color:#d4d8e4;text-decoration:none;font-size:16px}.tp nav a:hover{color:#fff}.tp button{margin-left:10px}}
+</style>
+<header class="tp"><div class="in"><a class="mk" href="#topo">Barata Jr</a><nav aria-label="Seções"><a href="#titulos">Títulos</a><a class="so-loja" href="#loja">Loja</a><a href="#figurinha">Figurinha</a><a href="#contato">Contato</a><button id="ab" class="so-loja" aria-label="Abrir a sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.3 12H5.3zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg><span id="qn">0</span></button></nav></div></header>
+
+<style>
+.hero{position:relative;height:max(680px,100svh);max-height:1080px;overflow:hidden}
+#luz{position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh}#g1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nome{position:absolute;left:0;right:0;top:74px;text-align:center;font-weight:850;font-size:35vw;line-height:.86;letter-spacing:-.07em;white-space:nowrap}
+.nome span{display:inline-block;animation:su 1s calc(var(--i)*55ms + .1s) cubic-bezier(.16,1,.3,1) both}@keyframes su{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.hero .ft0{position:absolute;right:-7vw;top:20.5%;height:min(74%,148vw);width:auto;max-width:none;animation:en 1.3s .2s cubic-bezier(.16,1,.3,1) both}@keyframes en{from{transform:translateY(50px) scale(1.05);opacity:0}to{transform:none;opacity:1}}
+.hero .ft0{-webkit-mask:linear-gradient(#000 62%,#0000 96%);mask:linear-gradient(#000 62%,#0000 96%)}.hero .ch{position:absolute;inset:42% 0 0;background:linear-gradient(#08060300,#080603cc 55%,#080603b3 78%,#08060300)}
+.hero .in{position:absolute;inset:auto 0 0;padding-bottom:34px}
+.hero .fr{font-family:"Inter Tight",sans-serif;font-size:clamp(38px,5.2vw,72px);line-height:.95;font-weight:850;letter-spacing:-.045em;word-spacing:.07em;max-width:13em;text-wrap:balance}
+.hero .sb{margin-top:12px;color:#ebe2d2}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.ac .b{flex:1 1 auto;padding-inline:18px}
+@media(min-width:900px){.nome{font-size:min(32vw,56vh);top:54px}.hero .ft0{right:auto;left:50%;top:12%;height:100%;translate:-42% 0}.hero .in{padding-bottom:60px}.hero .fr{max-width:9.5em}.hero .sb{max-width:30ch}.ac .b{flex:none;padding-inline:28px}}
+</style>
+<section class="hero" id="topo"><h1 class="nome" aria-label="Barata"></h1>
+<img class="ft0" src="img/bola.webp" width="768" height="1070" alt="Barata com a camisa azul e branca do G3X, segurando a bola da Kings League"><div class="ch"></div><canvas id="g1" aria-hidden="true"></canvas>
+<div class="in"><p class="fr">O goleiro campeão do mundo na Kings League</p><p class="sb">Camisa 98 do G3X FC. Natural de Pernambuco.</p>
+<div class="ac"><a class="b so-loja" href="#loja">Ver a loja</a><a class="b sem-loja" href="#titulos">Ver os títulos</a><a class="b v" href="https://www.instagram.com/baratagoleiro98/" target="_blank" rel="noopener">Seguir no Instagram</a></div></div></section>
+
+<style>
+.fx{overflow:hidden;border-block:1px solid var(--ln);padding-block:26px;-webkit-mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
+.fx div{display:flex;width:max-content;animation:an 34s linear infinite}.fx img{width:calc(var(--w)*.82);margin-right:68px;align-self:center;flex:none;opacity:.8}@keyframes an{to{transform:translateX(-50%)}}
+.pal{position:relative;height:clamp(380px,62vw,780px);touch-action:pan-y;cursor:grab}.pal canvas{width:100%;height:100%;display:block}.pal p{position:absolute;inset:auto 0 0;text-align:center;color:var(--tx);font-size:15px}
+.st{padding-block:clamp(84px,11vw,150px) 0}.st .big{font-family:"Inter Tight",sans-serif;font-size:clamp(42px,6.8vw,92px);line-height:1;font-weight:850;letter-spacing:-.045em;word-spacing:.07em;max-width:17em}.st .big span{opacity:var(--o,1)}
+.nu{display:grid;grid-template-columns:1fr 1fr;gap:36px 20px;margin:56px 0 0}.nu div{border-top:1px solid var(--ln);padding-top:18px}.nu div:first-child{grid-column:auto}
+.nu dt{white-space:nowrap;font-size:clamp(50px,7vw,92px);font-family:"Inter Tight",sans-serif;line-height:1.05;font-weight:850;letter-spacing:-.06em;background:var(--ouro) 0 50%/260% 100%;animation:ouro 9s ease-in-out infinite alternate;-webkit-background-clip:text;background-clip:text;color:transparent}.nu dd{margin:8px 0 0;color:var(--tx);line-height:1.35}
+@media(min-width:900px){.nu{grid-template-columns:repeat(4,1fr)}}
+</style>
+<div class="fx" aria-hidden="true"><div id="pfx"></div></div>
+<section class="st"><div class="in"><p class="big" id="big">Comecei a defender aos 4 anos, no futsal do Náutico. Hoje sou goleiro do G3X, o primeiro time do Brasil a ganhar o Mundial de Clubes da Kings League.</p>
+</div><div class="pal" id="pal"><canvas id="g2" role="img" aria-label="Número 98 dourado em 3D com uma bola girando em volta"></canvas><p>Arraste para girar</p></div><div class="in"><dl class="nu"><div><dt>2</dt><dd>títulos mundiais, por clube e pela seleção</dd></div><div><dt>3</dt><dd>prêmios individuais na Kings League</dd></div><div><dt>33,5%</dt><dd>dos votos de melhor goleiro em 2026</dd></div><div><dt>114 mil</dt><dd>seguidores no Instagram</dd></div></dl></div></section>
+
+<style>
+#titulos .cs{display:grid;gap:16px;margin-top:40px}
+.tc{position:sticky;top:calc(78px + var(--i)*9px);height:clamp(500px,80svh,640px);border-radius:28px;overflow:hidden;background:#1a1105;box-shadow:inset 0 0 0 1px #ffffff2e,0 -14px 40px #08060399;transform-origin:top;isolation:isolate}
+.tc img{position:absolute;inset:0;width:100%;height:78%;object-fit:cover;object-position:var(--f)}
+.tc::before{content:"";position:absolute;z-index:1;inset:34% 0 0;background:linear-gradient(#1a110500,#1a1105e6 42%,#1a1105 60%)}
+.tc .tx3{position:absolute;z-index:2;inset:auto 0 0;padding:0 24px 28px}
+.tc .an{display:inline-block;font-family:"Inter Tight",sans-serif;font-weight:850;font-size:74px;line-height:1;letter-spacing:-.07em;padding-right:.08em;background:var(--ouro) 0 50%/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ouro 9s ease-in-out infinite alternate}
+.tc h3{font-size:clamp(36px,4.8vw,68px);letter-spacing:-.045em;line-height:.96;max-width:11em}.tc p{margin-top:12px;font-size:18px;line-height:1.45;color:#f3e9d6;max-width:36ch}
+@media(min-width:800px){.tc{height:min(78vh,600px)}.tc img{left:auto;width:54%;height:100%}.tc::before{inset:0;background:linear-gradient(90deg,#1a1105 46%,#1a1105b3 56%,#1a110500 74%)}.tc .tx3{width:54%;padding:0 0 48px 48px}.tc .an{font-size:clamp(120px,14vw,190px);line-height:.9;margin-bottom:14px}}
+</style>
+<section class="sec" id="titulos"><div class="in"><h2>Os títulos</h2><div class="cs" id="tt"></div></div></section>
+
+<style>
+.pr{display:grid;gap:14px;margin-top:44px}
+.p{display:flex;flex-direction:column;background:#120d07;box-shadow:inset 0 0 0 1px #ffffff1f;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s;border-radius:24px;overflow:hidden}
+.p .de{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--ouro) 0 50%/260% 100%;animation:ouro 14s ease-in-out infinite alternate;display:grid;place-items:center}.p .de>img{transition:scale .7s cubic-bezier(.16,1,.3,1)}.p:hover .de>img{scale:1.04}
+.de.treino img{position:absolute;width:112%;max-width:none;top:6%;left:0}
+.ce{position:relative;width:50%;aspect-ratio:9/18;border-radius:30px;border:7px solid #0b0c11;background:linear-gradient(#4a320f,#0d0802);overflow:hidden;box-shadow:0 26px 50px #0009}.ce img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:86%;width:auto;max-width:none}.ce b{position:absolute;inset:auto 0 0;padding:44px 12px 14px;font-size:16px;line-height:1.2;color:#fff;background:linear-gradient(#0000,#000c)}
+.ce::after{content:"";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:#ffffffe0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23050609'/%3E%3C/svg%3E") center/30px no-repeat}
+.de.figurinhas img{position:absolute;width:46%;border-radius:8px;box-shadow:0 14px 34px #000a}.de.figurinhas img:nth-child(1){rotate:-11deg;left:9%;top:20%}.de.figurinhas img:nth-child(2){rotate:9deg;right:9%;top:22%}.de.figurinhas img:nth-child(3){left:27%;top:14%}
+.p .tx{display:flex;flex-direction:column;gap:6px;padding:20px;flex:1}.p small{font-size:16px;line-height:1.4;color:var(--tx)}
+.pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}.vl{word-spacing:.08em;font-family:"Inter Tight",sans-serif;font-size:29px;font-weight:850;letter-spacing:-.05em}.pe .b{min-height:48px;padding-inline:20px;font-size:16px}
+.op{display:flex;gap:8px;margin-top:8px}.op label{position:relative}.op input{position:absolute;opacity:0;inset:0}.op span{display:grid;place-items:center;min-width:48px;height:44px;border-radius:11px;box-shadow:inset 0 0 0 1.5px #ffffff45;font-weight:600;font-size:15px;cursor:pointer}.op input:checked+span{background:#fff;color:var(--pt);box-shadow:none}.op input:focus-visible+span{outline:2px solid var(--a2);outline-offset:2px}
+.cu{margin-top:64px}.cu h3{font-size:42px;letter-spacing:-.055em}.cps{margin-top:14px}
+.cp{display:flex;align-items:center;gap:16px;padding:18px 0;border-top:1px solid var(--ln)}.cp .k0{font-family:"Inter Tight",sans-serif;font-size:40px;font-weight:850;letter-spacing:-.06em;min-width:2.6em;color:#f0cd87;white-space:nowrap}.cp div{flex:1;line-height:1.35}.cp div b{display:block;font-weight:650;user-select:all}.cp small{font-size:15px;color:var(--tx)}.cp .b{min-height:46px;padding-inline:18px;font-size:16px}
+@media(min-width:760px){.pr{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.pr{grid-template-columns:repeat(3,1fr)}.p .de{aspect-ratio:auto;height:440px}.ce{width:auto;height:92%;top:5%}.de.treino img{width:auto;height:150%;left:6%}.de.figurinhas img{width:auto;height:58%;top:22%!important}.de.figurinhas img:nth-child(1){left:6%}.de.figurinhas img:nth-child(2){right:6%}.de.figurinhas img:nth-child(3){left:50%;translate:-50% 0;top:17%!important}}
+</style>
+<section class="sec" id="loja"><div class="in"><h2>Loja</h2><p class="sb">Escolha, coloque na sacola e feche o pedido no Direct.</p><div class="pr" id="pr"></div>
+<div class="cu"><h3>Cupons de desconto</h3><div class="cps" id="cps"></div></div><p class="nota">Loja de demonstração. Produtos, preços e cupons são exemplos.</p></div></section>
+
+<style>
+.fg .cv{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s}
+.fg{display:grid;gap:36px;align-items:center}.fg .cv{width:min(100%,430px);margin-inline:auto;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px #08060399;background:var(--pt);aspect-ratio:4/5}.fg .cv>*{width:100%;height:100%;display:block}
+.fm{display:grid;gap:18px;margin-top:30px}.fm label.c{display:grid;gap:8px;font-weight:600}
+input[type=text],textarea{width:100%;min-height:54px;padding:13px 16px;border:0;border-radius:14px;background:#fff;color:var(--pt);font-size:17px}
+.ft{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ft button{height:104px;border:0;border-radius:14px;cursor:pointer;overflow:hidden;padding:8px 0 0;background:#ffffff24}.ft img{height:210px;max-width:none;position:relative;left:50%;translate:-50% 0;width:auto}.ft button[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+#fd{color:var(--tx)}@media(min-width:900px){.fg h2{font-size:clamp(52px,6.6vw,96px)}.fg{grid-template-columns:1.1fr 1fr;gap:80px}.fg .cv{order:2}}
+</style>
+<section class="sec" id="figurinha"><div class="in fg"><div><h2>Faça sua figurinha comigo</h2><p class="sb">Escreva seu nome, escolha a foto e poste marcando @baratagoleiro98.</p><div class="fm">
+<label class="c" for="fn">Seu nome<input type="text" id="fn" maxlength="14" value="Torcida" autocomplete="given-name"></label><div class="ft" id="ft" role="group" aria-label="Escolha a foto"></div>
+<p id="fd">Para salvar, segure o dedo na figurinha.</p><button class="b w" id="fs" hidden>Compartilhar figurinha</button></div></div><div class="cv" id="cv"></div></div></section>
+
+<style>
+.hs{overflow:clip}.hs .in{display:grid;gap:36px}.hs .ph{animation:ouro 14s ease-in-out infinite alternate;position:relative;border-radius:28px;overflow:hidden;height:min(112vw,560px);background:var(--ouro) 0 50%/260% 100%}.hs .ph img{position:absolute;left:50%;top:7%;height:150%;width:auto;max-width:none;translate:-52% 0}
+.hs ol{list-style:none;margin:32px 0 0;padding:0}.hs li{border-top:1px solid var(--ln);padding:18px 0;color:var(--tx);max-width:46ch}.hs li b{display:block;color:#fff;font-family:"Inter Tight",sans-serif;font-size:27px;font-weight:850;letter-spacing:-.045em;line-height:1.15;margin-bottom:2px}
+@media(min-width:900px){.hs h2{font-size:clamp(48px,5.4vw,84px)}.hs .in{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.hs .ph{height:720px}.hs .ph img{height:138%}}
+</style>
+<section class="sec hs" id="sobre"><div class="in"><div class="ph"><img src="img/lado.webp" width="530" height="1032" loading="lazy" alt="Barata de braços cruzados, com a camisa do G3X"></div>
+<div><h2>De Pernambuco para o Mundial</h2><ol><li><b>Náutico</b>Comecei no futsal do clube, aos 4 anos.</li><li><b>Sport</b>Aos 15, fui para o campo.</li><li><b>X1 e Capim FC</b>Joguei muito um contra um e disputei a Kings League Brazil pelo Capim, em 2025.</li><li><b>G3X</b>Cheguei no Mundial de 2024, voltei ao time e fui campeão do mundo em 2026.</li></ol></div></div></section>
+
+<style>
+#patro{padding-top:0}.pt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}.pt>*{display:grid;place-items:center;height:128px;border-radius:20px;background:#0f0b06cc;box-shadow:inset 0 0 0 1px #ffffff1a;text-decoration:none;transition:background .3s}.pt a:hover{background:#4a320f}.pt img{width:var(--w);max-width:76%}
+.pt .cta{background:none;box-shadow:inset 0 0 0 1px var(--ln);text-align:center;font-weight:600;line-height:1.25;padding:10px}
+@media(min-width:900px){.pt{grid-template-columns:repeat(3,1fr)}.pt>*{height:180px}}
+</style>
+<section class="sec" id="patro"><div class="in"><h2>Quem joga comigo</h2><div class="pt" id="pt"></div></div></section>
+
+<style>
+#contato{position:relative;overflow:clip;padding-bottom:0}.ct{display:grid;gap:20px}
+.rc{display:grid;gap:12px;margin-top:28px}.rc textarea{min-height:120px;resize:vertical}.ln{margin-top:26px}.ln div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--ln);padding:14px 0;font-weight:600}.ln span{overflow-wrap:anywhere;font-size:clamp(15px,4.3vw,17px)}.ln .b{flex:none}.ln small{display:block;font-weight:400;font-size:14px;color:var(--tx)}.ln .b{min-height:44px;padding-inline:18px;font-size:15px}
+.lk{display:grid;margin-top:4px}.lk a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--ln);padding:14px 0;text-decoration:none}.lk b{display:block;font-weight:600}.lk small{font-size:14px;color:var(--tx)}.lk svg{width:22px;height:22px;flex:none}
+.ct>img{height:min(140vw,700px);width:auto;margin:20px auto -90px}
+@media(min-width:900px){.ct{grid-template-columns:1.15fr 1fr;align-items:end;gap:60px}.ct>div{padding-bottom:110px}.ct>img{height:800px;margin-bottom:-110px}}
+</style>
+<section class="sec" id="contato"><div class="in ct"><div><h2>Vamos conversar</h2><p class="sb">Evento, parceria, entrevista ou recado de torcedor.</p>
+<div class="rc"><label for="rt" style="font-weight:600">Sua mensagem</label><textarea id="rt" placeholder="Barata, quero te chamar para um evento em Recife"></textarea><a class="b" id="re" target="_blank" rel="noopener" href="#">Enviar no Direct</a><p id="ra" style="font-size:15px;color:var(--tx)" aria-live="polite">A mensagem é copiada e o Direct abre. É só colar e enviar.</p></div>
+<div class="ln" id="ln"></div><nav class="lk" id="links" aria-label="Links"></nav></div>
+<img src="img/bracos.webp" width="430" height="1081" loading="lazy" alt="Barata de frente, de braços cruzados"></div></section>
+
+<style>
+.vz{position:relative;padding-block:clamp(64px,8vw,110px)}.vz .in{display:grid;gap:8px}.vz h2{font-size:clamp(46px,6.4vw,84px)}
+footer{background:var(--pt);color:var(--tx);font-size:14px}footer .in{padding-block:26px 40px;display:grid;gap:8px}footer p a{display:inline-block;padding:8px 14px 8px 0}
+.lg{display:inline-flex!important;align-items:center;gap:6px;font-weight:750;font-size:22px;letter-spacing:-.04em;color:#fff;text-decoration:none}.lg svg{width:28px;height:28px;color:#f0cd87}
+@media(min-width:900px){.vz .in{grid-template-columns:1.4fr 1fr;align-items:center}.vz .ac{justify-content:end}footer .in{grid-template-columns:auto 1fr auto;align-items:center;gap:30px}}
+</style>
+<section class="vz lt"><div class="in"><div><h2>Você joga? Tenha uma página como esta.</h2><p class="sb">Títulos, loja, cupons e pedidos direto na conversa. A Vitrinezap cria e cuida de tudo.</p></div>
+<div class="ac"><a class="b" id="vw" style="background:#080603;color:#fff;animation:none" target="_blank" rel="noopener" href="#">Quero a minha</a><a class="b w" href="https://vitrinezaphub.com.br/?ref=barata" target="_blank" rel="noopener">Conhecer a Vitrinezap</a></div></div></section>
+<footer><div class="in"><p>Copyright Barata Jr, 2026. Todos os direitos reservados.</p>
+<p><a class="lg" href="https://vitrinezaphub.com.br/?ref=barata" target="_blank" rel="noopener" aria-label="Site criado com Vitrinezap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 13.2 2.4 17.9 7.2 14.1 Z"/><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2.1 2.1 0 0 1-4.1 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.3 0Z"/></svg>vitrinezap</a></p>
+<p><a href="https://wa.me/5581988671017" target="_blank" rel="noopener">WhatsApp (81) 98867-1017</a> <a href="https://instagram.com/vitrinezap.hub" target="_blank" rel="noopener">@vitrinezap.hub</a> <a href="mailto:contato@vitrinezaphub.com.br">contato@vitrinezaphub.com.br</a></p></div></footer>
+
+<style>
+dialog{width:min(470px,100%);max-width:none;max-height:90dvh;margin:auto auto 0;padding:22px 20px max(22px,env(safe-area-inset-bottom));border:0;border-radius:26px 26px 0 0;color:var(--pt);background:#fff;overflow:auto}
+dialog[open]{animation:sb .45s cubic-bezier(.16,1,.3,1)}@keyframes sb{from{transform:translateY(70%)}}dialog::backdrop{background:#080603b3}
+@media(min-width:700px){dialog{margin:0 0 0 auto;height:100dvh;max-height:none;border-radius:26px 0 0 26px}@keyframes sb{from{transform:translateX(60%)}}}
+.dt{display:flex;justify-content:space-between;align-items:center}.x{width:44px;height:44px;border:0;border-radius:12px;background:var(--cl);font-size:22px;line-height:1;cursor:pointer}
+.it{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #0806031a;color:#5f574b}.it>div:first-child{flex:1;line-height:1.4}.it b{display:block;font-weight:600;color:var(--pt)}
+.qt{display:flex;align-items:center;gap:4px;font-weight:600;color:var(--pt)}.qt button{width:44px;height:44px;border:0;border-radius:12px;background:var(--cl);font-size:19px;cursor:pointer}
+dialog input[type=text],dialog textarea{background:var(--cl)}.cq{display:flex;gap:8px;margin-top:18px}.cq input{text-transform:uppercase}.cq input::placeholder{text-transform:none}#cm{font-size:15px;min-height:24px;margin-top:6px;color:#5f574b}
+.sm{display:grid;gap:6px;margin:10px 0 18px}.sm div{display:flex;justify-content:space-between}.sm div:last-child{word-spacing:.08em;font-family:"Inter Tight",sans-serif;font-size:31px;font-weight:850;letter-spacing:-.05em}
+dialog .b{width:100%}dialog h2{font-size:44px}.cq .b{width:auto;flex:none}
+</style>
+<dialog id="sa" aria-labelledby="sat"><div class="dt"><h2 id="sat">Sacola</h2><button class="x" id="fx" aria-label="Fechar">×</button></div><div id="si"></div>
+<div id="sf"><div class="cq"><input type="text" id="ci" placeholder="Cupom" aria-label="Cupom" autocomplete="off" autocapitalize="characters"><button class="b k" id="ca">Usar</button></div><p id="cm" aria-live="polite"></p>
+<div class="sm" id="sm"></div><label for="ob" style="font-weight:700">Recado ou nome para o vídeo</label><textarea id="ob" style="margin:6px 0 16px"></textarea>
+<a class="b" id="fc" target="_blank" rel="noopener" href="#">Fechar no Direct</a><p id="fa" style="font-size:15px;margin-top:10px;color:#5f574b" aria-live="polite">O pedido é copiado e o Direct abre. É só colar e enviar.</p></div></dialog>
+
+<script src="dados.js"></script>
+<script>{
+const D=window.DADOS,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R=v=>'R$ '+v.toFixed(2).replace('.',',');
+const zap=t=>'https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t);
+
+// arte dos produtos
+const DES={video:'<div class="ce"><img src="img/dedos.webp" alt=""><b>Fala, Ana! Parabéns pelo seu dia.</b></div>',treino:'<img src="img/bola.webp" alt="Barata com a bola nas mãos">',
+figurinhas:['lado','bracos','dedos'].map(n=>`<img src="img/f-${n}.webp" alt="">`).join('')};
+const PG=D.patrocinadores,lo=([a,i,w],alt)=>`<img src="img/${i}.webp" style="--w:${w}px" alt="${alt?E(a):''}">`;$('#pfx').innerHTML=Array(8).fill(PG.map(p=>lo(p)).join('')).join('');$('#pt').innerHTML=PG.map(p=>p[3]?`<a href="${E(p[3])}" target="_blank" rel="noopener">${lo(p,1)}</a>`:`<div>${lo(p,1)}</div>`).join('')+`<a class="cta" href="#contato">Sua marca aqui?<br>Fale comigo</a>`;
+$('#links').innerHTML=D.links.map(([a,b,u])=>`<a href="${E(u)}" target="_blank" rel="noopener"><span><b>${E(a)}</b><small>${E(b)}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 4c5 3 8 5 9 8-1 3-4 5-9 8"/></svg></a>`).join('');
+$('#pr').innerHTML=D.produtos.map(p=>`<article class="p"><div class="de ${p.arte}">${DES[p.arte]}</div><div class="tx"><h3>${E(p.nome)}</h3><small>${E(p.sub)}</small>${p.opcoes?`<div class="op" role="radiogroup" aria-label="Tamanho">${p.opcoes.map((o,i)=>`<label><input type="radio" name="t-${p.id}" id="t-${p.id}-${o}" value="${o}"${i==1?' checked':''}><span>${o}</span></label>`).join('')}</div>`:''}<div class="pe"><div class="vl">${R(p.preco)}</div><button class="b k" data-add="${p.id}">Adicionar</button></div></div></article>`).join('');
+$('#tt').innerHTML=D.titulos.map(([a,t,d,f,alt,p],i)=>`<article class="tc" style="--i:${i};--f:${p}"><img src="img/${f}.webp" alt="${E(alt)}" loading="lazy"><div class="tx3"><div class="an">${a}</div><h3>${E(t)}</h3><p>${E(d)}</p></div></article>`).join('');
+$('.nome').innerHTML=[...D.nome].map((c,i)=>`<span style="--i:${i}">${E(c)}</span>`).join('');
+$('#ln').innerHTML=D.contato.map(([a,b])=>`<div><span><small>${a}</small>${E(b)}</span><button class="b v" data-cp="${E(b)}" aria-label="Copiar ${a}">Copiar</button></div>`).join('');
+const tick=c=>`<article class="cp"><span class="k0">${c.valor}</span><div><b>${c.cod}</b><small>${E(c.texto)}</small></div><button class="b k" data-cu="${c.cod}">Usar</button></article>`;
+$('#cps').innerHTML=D.cupons.map(tick).join('');
+$('#vw').href=zap('Oi! Vi a página do Barata e quero uma página de jogador para mim.');
+// O Direct não aceita texto pronto no link: copia, abre a conversa e a pessoa cola.
+const DM='https://ig.me/m/'+D.instagram,direto=(b,aviso,texto)=>{b.href=DM;b.onclick=()=>{const t=texto(),bom=()=>aviso.textContent='Copiado. Cole na conversa e envie.',ruim=()=>{aviso.textContent='Não consegui copiar. Copie o texto abaixo e cole no Direct.';const a=document.createElement('textarea');a.readOnly=true;a.value=t;a.style.marginTop='8px';aviso.append(a);a.select()};try{navigator.clipboard.writeText(t).then(bom,ruim)}catch{ruim()}}};
+direto($('#re'),$('#ra'),()=>'Oi, Barata! '+($('#rt').value.trim()||'Passei na sua página.'));
+
+const copia=async(b,t)=>{let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}b.textContent=ok?'Copiado':'Segure o texto';setTimeout(()=>b.textContent='Copiar',1700)};
+
+// sacola
+let S=[],cup=null;try{const s=JSON.parse(localStorage.getItem('barata-sacola'));if(Array.isArray(s))S=s.filter(i=>D.produtos.some(p=>p.id===i.id)&&i.q>0)}catch{}
+const all=[...D.cupons],pr=id=>D.produtos.find(p=>p.id===id);
+const conta=()=>{const sub=S.reduce((a,i)=>a+pr(i.id).preco*i.q,0);let de=0;if(cup){const b=cup.so?S.filter(i=>i.id===cup.so).reduce((a,i)=>a+pr(i.id).preco*i.q,0):sub;de=cup.pct?Math.round(b*cup.pct)/100:sub>=(cup.min||0)?cup.menos:0}return{sub,de,tot:sub-de}};
+const pinta=()=>{const n=S.reduce((a,i)=>a+i.q,0),c=conta();$('#qn').textContent=n;$('#ab').setAttribute('aria-label',`Abrir a sacola, ${n} ${n==1?'item':'itens'}`);
+ $('#si').innerHTML=S.length?S.map((i,k)=>`<div class="it"><div><b>${E(pr(i.id).nome)}</b>${i.o?'Tamanho '+E(i.o)+', ':''}${R(pr(i.id).preco)}</div><div class="qt"><button data-q="${k},-1" aria-label="Tirar um">−</button><span style="min-width:22px;text-align:center">${i.q}</span><button data-q="${k},1" aria-label="Pôr mais um">+</button></div></div>`).join(''):'<p style="padding:24px 0">Sua sacola está vazia. Escolha algo na loja e volte aqui.</p>';
+ $('#sf').hidden=!S.length;
+ $('#cm').textContent=!cup?'':c.de?`Cupom ${cup.cod} aplicado.`:cup.so?`O ${cup.cod} vale só para ${pr(cup.so).nome.toLowerCase()}.`:`O ${cup.cod} vale a partir de ${R(cup.min||0)}.`;
+ $('#sm').innerHTML=(c.de?`<div><span>Produtos</span><span>${R(c.sub)}</span></div><div><span>Desconto</span><span>− ${R(c.de)}</span></div>`:'')+`<div><span>Total</span><span>${R(c.tot)}</span></div>`;
+ try{localStorage.setItem('barata-sacola',JSON.stringify(S))}catch{}};
+direto($('#fc'),$('#fa'),()=>{const c=conta(),o=$('#ob').value.trim();return [D.avisoPedido,'',...S.map(i=>`${i.q}x ${pr(i.id).nome}${i.o?' ('+i.o+')':''}: ${R(pr(i.id).preco*i.q)}`),...(c.de?[`Cupom ${cup.cod}: -${R(c.de)}`]:[]),`Total: ${R(c.tot)}`,...(o?['','Recado: '+o]:[])].join('\n')});
+
+const usa=cod=>{cod=cod.trim().toUpperCase();const c=all.find(x=>x.cod===cod);if(c){cup=c;$('#ci').value=cod;pinta();return true}cup=null;pinta();$('#cm').textContent=cod?'Não achei esse cupom. Confira as letras.':'Digite o cupom primeiro.'};
+const abre=()=>{if(!$('#sa').open)$('#sa').showModal()};
+$('#ab').onclick=abre;$('#fx').onclick=()=>$('#sa').close();$('#sa').onclick=e=>{if(e.target===$('#sa'))$('#sa').close()};
+$('#ca').onclick=()=>usa($('#ci').value);$('#ci').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();usa(e.target.value)}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.cp)copia(t,t.dataset.cp);
+ if(t.dataset.cu){usa(t.dataset.cu);if(S.length)abre();else{t.textContent='Guardado';setTimeout(()=>{t.textContent='Usar'},1600)}}
+ if(t.dataset.q){const[k,d]=t.dataset.q.split(',').map(Number);S[k].q+=d;if(S[k].q<1)S.splice(k,1);pinta()}
+ if(t.dataset.add){const id=t.dataset.add,o=document.querySelector(`[name="t-${id}"]:checked`)?.value||'',i=S.find(x=>x.id===id&&x.o===o);i?i.q++:S.push({id,o,q:1});pinta();t.textContent='Adicionado';clearTimeout(t._t);t._t=setTimeout(()=>t.textContent='Adicionar',1500);$('#ab').classList.remove('pu');void $('#ab').offsetWidth;$('#ab').classList.add('pu')}});
+pinta();
+
+// figurinha
+const F=D.fotos;let fi=0,im={},url=null,blob=null;
+$('#ft').innerHTML=F.map(([a,b],i)=>`<button aria-pressed="${!i}" aria-label="${E(b)}"><img src="img/${a}.webp" alt=""></button>`).join('');
+const pega=async n=>{if(im[n])return im[n];const b=await(await fetch('img/'+n+'.webp')).blob(),i=new Image;i.src=URL.createObjectURL(b);await i.decode();return im[n]=i};
+let vez=0;const faz=async()=>{const eu=++vez,[n,,h,dx]=F[fi];let i;try{[i]=await Promise.all([pega(n),document.fonts.load('850 80px "Inter Tight"')])}catch{return}if(eu!==vez)return;
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#f8e2ae');g.addColorStop(.45,'#bb8434');g.addColorStop(1,'#1a1004');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ const lz=x.createRadialGradient(620,420,40,620,420,760);lz.addColorStop(0,'#fff3d2aa');lz.addColorStop(1,'#fff3d200');x.fillStyle=lz;x.fillRect(0,0,1080,1350);
+ x.textAlign='center';x.fillStyle='#1a1004';x.font='850 640px "Inter Tight"';x.letterSpacing='-40px';x.fillText('98',520,545);
+ const w=h*i.width/i.height;x.drawImage(i,540-w/2+dx,1350-h-(n==='bola'?0:10),w,h);
+ const s=x.createLinearGradient(0,820,0,1350);s.addColorStop(0,'#08060300');s.addColorStop(.62,'#080603ee');s.addColorStop(1,'#080603');x.fillStyle=s;x.fillRect(0,820,1080,530);
+ const nm=$('#fn').value.trim()||'Torcida';x.textAlign='left';x.fillStyle='#fff';let t=176;do{x.font='850 '+t+'px "Inter Tight"';x.letterSpacing=-t*.05+'px';t-=6}while(x.measureText(nm).width>940);x.fillText(nm,70,1210);
+ x.fillStyle='#f0dfbd';x.letterSpacing='0px';x.font='600 38px Figtree';x.fillText('com Barata Jr',72,1276);x.textAlign='right';x.fillText('@baratagoleiro98',1010,1276);
+ c.setAttribute('role','img');c.setAttribute('aria-label','Figurinha de '+nm+' com o Barata');
+ c.toBlob(b=>{if(eu!==vez||!b)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const g=new Image;g.alt='Figurinha de '+nm+' com o Barata';g.src=url;g.onload=()=>$('#cv').replaceChildren(g);
+  try{$('#fs').hidden=!navigator.canShare?.({files:[new File([b],'figurinha-barata.png',{type:'image/png'})]})}catch{}},'image/png')};
+let ft;$('#fn').oninput=()=>{clearTimeout(ft);ft=setTimeout(faz,160)};
+$('#ft').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=$$('#ft button');fi=k.indexOf(b);k.forEach((y,i)=>y.setAttribute('aria-pressed',i===fi));faz()};
+$('#fs').onclick=async()=>{try{await navigator.share({files:[new File([blob],'figurinha-barata.png',{type:'image/png'})]})}catch(e){if(e.name!=='AbortError')$('#fd').textContent='Aqui não deu para compartilhar. Segure o dedo na figurinha para salvar.'}};
+const fo=new IntersectionObserver(e=>{if(e[0].isIntersecting){fo.disconnect();faz()}},{rootMargin:'900px'});fo.observe($('#cv'));
+
+// inclinação 3D nos cartões
+if(!calm)$$('.p,.cv').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
+// rolagem
+const tp=$('.tp'),big=$('#big'),tcs=$$('.tc'),f0=$('.hero .ft0'),nome=$('.nome');let tk=0;const cl=v=>Math.max(0,Math.min(1,v));
+big.innerHTML=big.textContent.split(' ').map(w=>`<span>${E(w)}</span>`).join(' ');const ws=[...big.children];
+const rola=()=>{tk=0;const h=innerHeight;tp.classList.toggle('on',scrollY>30);if(calm)return;
+ if(scrollY<h){f0.style.marginTop=scrollY*.1+'px';nome.style.transform=`translateY(${scrollY*.3}px)`}
+ const r=big.getBoundingClientRect();if(r.bottom>-50&&r.top<h+50){const p=cl((h*.92-r.top)/(h*.42+r.height*.75));ws.forEach((s,i)=>s.style.setProperty('--o',(.22+.78*cl(p*(ws.length+6)-i)).toFixed(2)))}
+ tcs.forEach((c,i)=>{const n=tcs[i+1];if(!n)return;const a=n.getBoundingClientRect().top,b=c.getBoundingClientRect();if(b.top<h&&b.bottom>0){const k=cl(1-(a-b.top)/b.height);c.style.transform=`scale(${(1-k*.05).toFixed(4)})`}})};
+const ped=()=>{if(!tk)tk=requestAnimationFrame(rola)};addEventListener('scroll',ped,{passive:true});addEventListener('resize',ped);rola();
+
+// tecido da camisa em movimento
+const cv=$('#luz'),g=cv.getContext('webgl',{antialias:false,alpha:false});
+if(g){const sh=(k,s)=>{const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);return x},O=g.createProgram();
+g.attachShader(O,sh(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+g.attachShader(O,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform float t;uniform vec3 m,A,B,C;uniform float S;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float f3(vec2 p){return n(p)*.55+n(p*2.1+3.)*.3+n(p*4.3+9.)*.15;}
+void main(){vec2 u=gl_FragCoord.xy/r;u.y=1.-u.y;float as=r.x/r.y;vec2 q=vec2((u.x-.5)*as,u.y);
+ vec2 md=q-vec2((m.x-.5)*as,1.-m.y);float lu=exp(-dot(md,md)*7.)*m.z;
+ float T=t*1.9;float w=f3(q*1.4+vec2(T*.07,-T*.1)+S*.6);vec2 p=q+(w-.5)*.55+vec2(sin(T*.17+S*1.3)*.16,cos(T*.13+S)*.09);
+ float core=exp(-pow(length((p-vec2(.06,.36))*vec2(1.55,1.75)),2.)*2.6);
+ float ang=atan(q.x-.08,q.y+.35);float ray=f3(vec2(ang*7.+T*.07,T*.08))*f3(vec2(ang*17.-t*.04,2.));ray=pow(ray*2.1,2.)*smoothstep(1.05,.05,u.y);
+ float sm=f3(q*2.4+vec2(-T*.09,T*.07)+w*1.6);
+ vec3 c=vec3(.03,.023,.012);c=mix(c,C,clamp(core*1.5+ray*.35,0.,1.));c=mix(c,B,clamp(core*1.25+ray*.3-.12,0.,1.));c=mix(c,A,clamp(pow(core,1.7)*(.7+.6*sm)+ray*.22*core+lu*.35,0.,1.));
+ float rb=pow(.5+.5*sin((q.x*.8+q.y*1.1+w*1.5)*6.+T*.35),5.);c+=B*rb*.16;c*=1.-smoothstep(.62,1.,u.y)*.85*(1.-min(S,1.));c*=mix(vec3(1.),vec3(.46,.335,.17),smoothstep(.15,1.,S));c+=(h(gl_FragCoord.xy+fract(t))-.5)*.022;gl_FragColor=vec4(c,1.);}`));
+g.linkProgram(O);if(g.getProgramParameter(O,g.LINK_STATUS)){g.useProgram(O);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(O,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(O,k),a=U('r'),b=U('t'),c=U('m'),US=U('S'),cor=k=>{const x=document.createElement('canvas').getContext('2d',{willReadFrequently:true});x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(k).trim();x.fillRect(0,0,1,1);return[...x.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255)},M=[.5,.5,0,0];for(const[k,u]of[['--a1','A'],['--a2','B'],['--a3','C']])g.uniform3fv(U(u),cor(k));let v=true,id=0;
+const mede=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*.6;cv.height=r.height*.6;g.viewport(0,0,cv.width,cv.height);if(!id)id=requestAnimationFrame(des)};
+const des=ms=>{id=0;M[2]+=(M[3]-M[2])*.05;M[3]*=.98;g.uniform2f(a,cv.width,cv.height);g.uniform1f(b,calm?3:ms/1000);g.uniform3f(c,M[0],M[1],M[2]);g.uniform1f(US,scrollY/innerHeight);g.drawArrays(g.TRIANGLES,0,3);if(v&&!calm)id=requestAnimationFrame(des)};
+mede();addEventListener('resize',mede);const io=new IntersectionObserver(e=>{v=e[0].isIntersecting;if(v&&!id)id=requestAnimationFrame(des)});io.observe(cv);
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();M[0]=(e.clientX-r.left)/r.width;M[1]=1-(e.clientY-r.top)/r.height;M[3]=1})}else cv.remove()}
+}</script>
+<script src="3d.js" defer></script>
+</body></html>

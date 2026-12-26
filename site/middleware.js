@@ -8,7 +8,7 @@ const DOMINIOS = [[/^(www\.)?psithayanycosta\./, '/clientes/thayanycosta'], [/^(
 // ABERTO: caminhos que continuam no ar. O resto responde "Página indisponível" (404).
 // Para liberar tudo de novo, troque LIBERADO para true, faça commit, push e publique.
 const LIBERADO = false;
-const ABERTO = ['/l3producoes/', '/propostas/l3/', '/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
+const ABERTO = ['/l3producoes/', '/propostas/l3/', '/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/barata/', '/clientes/barata/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
 const FORA_API = []; // dados que saem do ar também pela API
 
 // Endereços antigos da Vercel saíram do ar em 25/12/2026: toda página leva ao mesmo lugar no domínio próprio.

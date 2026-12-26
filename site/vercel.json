@@ -66,6 +66,14 @@
       "destination": "/clientes/anaraquel/:caminho*"
     },
     {
+      "source": "/barata/",
+      "destination": "/clientes/barata"
+    },
+    {
+      "source": "/barata/:caminho*",
+      "destination": "/clientes/barata/:caminho*"
+    },
+    {
       "source": "/ejemodafitness/",
       "destination": "/clientes/ejemodafitness"
     },
