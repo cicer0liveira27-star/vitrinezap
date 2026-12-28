@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F1E8DD">
+<title>Obrigada | Thayany Costa</title><link rel="icon" href="../fotos/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../estilo.css">
+<style>body{min-height:100dvh;display:grid;place-items:center;background:#F1E8DD}main{width:min(560px,100%);padding:32px 22px 56px;text-align:center}.n{font:italic 400 2rem/1.1 Lora,Georgia,serif;color:var(--casca);text-decoration:none}canvas{display:block;width:210px;height:210px;margin:14px auto 6px}h1{font-size:clamp(2rem,8.4vw,3rem)}main p{margin:16px auto 0;max-width:27em;text-wrap:pretty}#acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}</style></head>
+<body><main><a class="n" href="../">Thayany Costa</a><canvas id="obj" aria-hidden="true"></canvas><div aria-live="polite"><h1 id="t">Conferindo o pagamento</h1><p id="x">Leva só alguns segundos. Deixe esta página aberta.</p></div><div id="acoes"></div></main>
+<script src="../comum.js"></script><script src="../dados.js"></script><script src="../fio3d.js"></script>
+<script>
+(function(){var T=TH,$=T.$,esc=T.esc,q=new URLSearchParams(location.search),n=0,D=T.ultima()||window.SEED;
+var c=$('#obj');function pinta(t){try{FIO.mini(c,{o:'planner',t:210,rx:.16,ry:.35+(T.calmo?0:Math.sin(t*.8)*.4)})}catch(e){c.remove();return false}return true}
+if(pinta(0)&&!T.calmo)T.laco(pinta);
+function zap(t){return '<a class="bt bt-linha" href="'+esc(T.wa(D,t))+'" target="_blank" rel="noopener">Chamar no WhatsApp</a>'}
+function diz(t,x,a){$('#t').textContent=t;$('#x').textContent=x;$('#acoes').innerHTML=a||''}
+var volta='<a class="bt bt-linha" href="../">Voltar ao site</a>';
+if(!q.get('order_nsu'))return diz('Obrigada pela visita','Se você acabou de comprar, o material chega no seu e-mail assim que o pagamento for confirmado.',volta);
+function confere(){n++;fetch(T.API+'/infinitepay/?'+q.toString(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+ if(j.ok&&j.venda){var l=T.link(j.link);return diz((j.nome?j.nome+', obrigada':'Obrigada')+' pela compra',j.enviado?'O pagamento foi confirmado. Seu '+j.produto+' também foi para '+j.email+'. Se não achar, olhe o spam.':'O pagamento foi confirmado. Baixe por aqui; o e-mail com o acesso pode demorar um pouco.',(l?'<a class="bt" href="'+esc(l)+'" target="_blank" rel="noopener">Baixar meu material</a>':'')+(j.enviado?volta:zap('Oi, Thayany! Comprei o '+j.produto+' e quero confirmar o e-mail.')))}
+ de_novo()},de_novo)}
+function de_novo(){if(n<6)return setTimeout(confere,2500);diz('Ainda não recebemos a confirmação','Se você já pagou, não precisa pagar de novo: o material chega no seu e-mail assim que o pagamento cair.',zap('Oi, Thayany! Fiz um pagamento pelo site e quero confirmar.')+volta)}
+confere()})();
+</script></body></html>

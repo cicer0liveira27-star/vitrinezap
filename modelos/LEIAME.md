@@ -189,4 +189,11 @@ Página própria em `site/clientes/barata/`, primeira do modelo "jogador". Ender
 
 A Thayany usa a conta dela no Resend. O código está em `site/api/_correio-loja.js` (remetentes, envio e modelos) e `site/api/_rota-correio.js` (situação e teste no painel, em Início, "E-mails do site").
 Para ligar, na Vercel, projeto `vitrinezap`: `RESEND_API_KEY_THAYANYCOSTA` (chave só de envio, da conta dela) e `EMAIL_THAYANYCOSTA` (caixa que ela lê). Depois, publicar de novo: variável nova só vale na publicação seguinte.
-Sem a chave dela nada é enviado. `cartaMaterial` e `cartaVenda` estão prontas, mas ainda não são chamadas: entram com o checkout.
+Sem a chave dela nada é enviado.
+
+## Checkout da InfinitePay da cliente (só o Planner da Thayany)
+
+Código: `site/api/_venda-loja.js` (regras e entrega), `site/api/_rota-compra.js` (rota) e `site/clientes/thayanycosta/obrigado/`. O aviso de pagamento chega em `/api/infinitepay/`.
+Na Vercel: `INFINITETAG_THAYANYCOSTA` e `MATERIAL_THAYANYCOSTA_PLANNER_2027` (link https do arquivo). O preço vem do painel, aba Produtos.
+Sem preço, tag, arquivo ou Resend, o checkout fica desligado e o botão segue como antes. O painel mostra o que falta em Início, "Venda pelo site".
+Os outros produtos continuam no "Link de venda". Para vender outro, mude `VENDE`.

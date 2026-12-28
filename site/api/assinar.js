@@ -5,6 +5,7 @@ import { cors, responde, corpo, criaLinkAssinatura, leOferta } from './_lib.js';
 import rotaFeedback from './_rota-feedback.js';
 import rotaSair from './_rota-sair.js';
 import rotaCorreio from './_rota-correio.js';
+import rotaCompra from './_rota-compra.js';
 import { PLANOS, cota, achaCupom, explica } from './_planos.js';
 
 const daOferta = (tok) => { const o = leOferta(tok); return o && { ...cota(o.plano, o.per, o.cupom, o.desconto), negocio: o.negocio || '', nome: o.nome || '' }; };
@@ -14,6 +15,7 @@ export default async function handler(req, res) {
   if ((req.query || {}).rota === 'feedback') return rotaFeedback(req, res);
   if ((req.query || {}).rota === 'sair') return rotaSair(req, res);
   if ((req.query || {}).rota === 'correio') return rotaCorreio(req, res);
+  if ((req.query || {}).rota === 'compra') return rotaCompra(req, res);
   cors(res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   res.setHeader('Cache-Control', 'no-store');

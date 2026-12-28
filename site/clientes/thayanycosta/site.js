@@ -44,7 +44,7 @@
   function benef(c) { return /^\d{1,2}%?$/.test(c.beneficio) ? parseInt(c.beneficio, 10) + '% ' + (vz(c) ? 'na mensalidade do seu site' : 'de desconto') : c.beneficio; }
   function servs() { return (D.servicos || []).filter(function (x) { return x.ativo !== false && x.nome; }); }
   function prods() { return (D.produtos || []).filter(function (x) { return x.ativo !== false && x.nome; }); }
-  function preco(x) { return x.preco ? '<p class="preco">' + (x.precoAntes ? '<s>' + esc(x.precoAntes) + '</s> ' : '') + '<b>' + esc(x.preco) + '</b></p>' : ''; }
+  function preco(x) { return x.preco ? '<p class="preco">' + (x.precoAntes ? '<s>' + esc(T.reais(x.precoAntes)) + '</s> ' : '') + '<b>' + esc(T.reais(x.preco)) + '</b></p>' : ''; }
 
   /* ---------- conteúdo ---------- */
   var iMsg = 0, pub = function () { return (D.historias || []).filter(function (h) { return h.publicada !== false && h.titulo; }); }, cup = function () { return (D.cupons || []).filter(T.valeCupom); };
@@ -78,16 +78,25 @@
     mostraMsg(); agenda(); fuso(); mede();
   }
   $('#lcupons').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; var c = cup()[+b.dataset.c], ir = vz(c); if (ir) T.abre(ir); T.copia(c.codigo).then(function (ok) { T.aviso(ok ? 'Código copiado' : 'O código é ' + c.codigo); }); });
+  var venda = null; // material que vende pelo checkout (hoje, o Planner); sem ele ligado, vale o link de venda ou o WhatsApp
   function abreProd(i) {
     var x = prods()[i]; if (!x) return; var l = $('#leitor'), f = T.url(x.foto), lk = T.link(x.link), lista = function (t, a) { return (a || []).length ? '<h3>' + t + '</h3><ul>' + a.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>' : ''; };
     $('#lfoto').hidden = !f; if (f) $('#lfoto').src = f; $('#ltag').textContent = x.categoria || ''; $('#ltit').textContent = x.nome;
     $('#ltexto').innerHTML = String(x.descricao || x.resumo || '').split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + lista('O que vem', x.itens) + lista('Bônus', x.bonus) + preco(x);
-    $('#lzap').href = lk || wa('Oi, Thayany! Vi no site "' + x.nome + '" e quero saber mais.'); $('#lzap').innerHTML = (lk ? '' : T.ic('zap')) + esc(x.botao || 'Quero este'); l.showModal(); l.scrollTop = 0; $('#ltit').focus();
+    $('#lzap').href = lk || wa('Oi, Thayany! Vi no site "' + x.nome + '" e quero saber mais.'); $('#lzap').innerHTML = (lk ? '' : T.ic('zap')) + esc(x.botao || 'Quero este'); var pg = !!(venda && venda.ligado && venda.produto === x.id); $('#fcompra').hidden = !pg; $('#lzap').hidden = pg; $('#perro').textContent = ''; l.showModal(); l.scrollTop = 0; $('#ltit').focus();
   }
+  $('#fcompra').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = $('#fcompra button'), n = $('#pnome').value.trim(), m = $('#pemail').value.trim(), er = $('#perro'), ruim = !n ? ['#pnome', 'Escreva o seu nome.'] : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? ['#pemail', 'Confira o e-mail. É nele que o material chega.'] : null;
+    er.textContent = ''; if (ruim) { er.textContent = ruim[1]; $(ruim[0]).focus(); return; }
+    b.disabled = true; b.textContent = 'Abrindo o pagamento';
+    fetch(T.API + '/assinar/?rota=compra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: T.LOJA, id: venda.produto, nome: n, email: m }) }).then(function (r) { return r.json(); }).then(function (j) { if (!/^https:\/\//.test(j.url || '')) throw new Error(j.erro || ''); location.href = j.url; }).catch(function (x) { er.textContent = x.name === 'Error' && x.message || 'O pagamento não abriu agora. Tente de novo.'; b.disabled = false; b.textContent = 'Ir para o pagamento'; });
+  });
+  addEventListener('pageshow', function () { var b = $('#fcompra button'); b.disabled = false; b.textContent = 'Ir para o pagamento'; });
   $('#trilho').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) abreProd(+b.dataset.p); });
+  function abreId(id) { var i = prods().findIndex(function (x) { return x.id === id; }); if (i >= 0) abreProd(i); }
   function abre(id) {
     var h = pub().find(function (x) { return x.id === id; }); if (!h) return; var l = $('#leitor'), f = T.url(h.foto);
-    $('#lfoto').hidden = !f; if (f) $('#lfoto').src = f; $('#ltag').textContent = ''; $('#ltit').textContent = h.titulo; $('#ltexto').innerHTML = String(h.texto).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    $('#fcompra').hidden = true; $('#lzap').hidden = false; $('#lfoto').hidden = !f; if (f) $('#lfoto').src = f; $('#ltag').textContent = ''; $('#ltit').textContent = h.titulo; $('#ltexto').innerHTML = String(h.texto).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
     $('#lzap').href = 'https://wa.me/?text=' + encodeURIComponent(h.titulo + '\n' + T.SITE + '#h-' + h.id); $('#lzap').textContent = 'Mandar para alguém'; l.showModal(); l.scrollTop = 0; $('#ltit').focus(); if (!T.demo) history.replaceState(null, '', '#h-' + h.id);
   }
   $('#hist').addEventListener('click', function (e) { var b = e.target.closest('[data-h]'); if (b) abre(b.dataset.h); });
@@ -222,6 +231,7 @@
   function comeca() { solto = true; if (/^#(?!h-)[a-z]+$/.test(location.hash)) setTimeout(function () { var e = $(location.hash); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY - 20, behavior: 'instant' }); }, 250); if (T.calmo) { cards.forEach(function (c) { if (c.m) FIO.mini(c.m, { o: c.m.dataset.o, ry: .4, rx: .14 }); }); return; } T.laco(quadro); }
   if (html.classList.contains('entrando')) { if (F) { scrollTo(0, 0); T.entrada(F, { alvo: function () { var r = $('.marca svg').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .5, t: r.height * .95 }; }, fim: comeca }); } else { html.classList.remove('entrando'); $('#entrada').remove(); comeca(); } }
   else { $('#entrada').remove(); nasce = 1; comeca(); }
-  var abreHash = function () { var m = /^#h-([\w-]+)$/.exec(location.hash); if (m) abre(m[1]); };
-  T.dados().then(function (d) { if (d && !d.produtos && window.SEED.produtos) ['produtos', 'depoimentos', 'sobreCurto', 'sobrePsicoterapia', 'servicos'].forEach(function (k) { d[k] = window.SEED[k]; }); if (d && d.tipo === 'psi' && JSON.stringify(d) !== JSON.stringify(D)) { D = d; desenha(); } abreHash(); });
+  var abreHash = function () { var m = /^#h-([\w-]+)$/.exec(location.hash); if (m) abre(m[1]); m = /^#p-([\w-]+)$/.exec(location.hash); if (m) abreId(m[1]); };
+  var pv = T.venda().then(function (v) { venda = v; });
+  T.dados().then(function (d) { if (d && !d.produtos && window.SEED.produtos) ['produtos', 'depoimentos', 'sobreCurto', 'sobrePsicoterapia', 'servicos'].forEach(function (k) { d[k] = window.SEED[k]; }); if (d && d.tipo === 'psi' && JSON.stringify(d) !== JSON.stringify(D)) { D = d; desenha(); } return pv; }).then(function () { abreHash(); });
 })();

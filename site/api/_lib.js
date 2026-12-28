@@ -285,7 +285,7 @@ export async function confirmaPagamento({ order_nsu, transaction_nsu, slug, rece
 }
 
 // Pergunta à InfinitePay se foi pago. Devolve os dados do pagamento ou null.
-async function confere(handle, { order_nsu, transaction_nsu, slug }) {
+export async function confere(handle, { order_nsu, transaction_nsu, slug }) {
   const r = await fetch('https://api.checkout.infinitepay.io/payment_check', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ handle, order_nsu, transaction_nsu, slug }),

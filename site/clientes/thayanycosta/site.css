@@ -76,3 +76,5 @@ dialog::backdrop{background:rgba(70,48,38,.5)}#leitor{margin:auto;width:min(680p
 }
 @media(prefers-reduced-motion:reduce){.arco{height:auto}.arco-f,.arco-t{position:relative}.dia{height:auto}.dp{position:relative}}
 .cupons .bt{margin-top:16px}
+/* compra pelo checkout */
+#fcompra{margin-top:28px;padding:22px;border-radius:22px;background:var(--linho)}#fcompra h3{margin:0 0 6px}#fcompra label{display:block;margin-top:14px;font-weight:500;color:var(--titulo)}#fcompra input{display:block;width:100%;height:52px;margin-top:6px;padding:0 18px;border:1px solid rgba(111,75,63,.35);border-radius:16px;background:#fff;color:var(--titulo);font-size:1rem}#fcompra .bt{width:100%;margin-top:18px}#fcompra small{display:block;margin-top:12px;text-align:center}#perro{margin-top:12px;color:#96401F;font-weight:500}#perro:empty{display:none}
