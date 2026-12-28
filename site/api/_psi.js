@@ -60,6 +60,9 @@ export function limpaPsi(n, antigo) {
   // Parte de agendar do site: mesma regra, painel antigo não manda e fica o que estava.
   const g = n.agendar && typeof n.agendar === 'object' ? n.agendar : null;
   if (g) d.agendar = { titulo: txt(g.titulo, 80), tamanho: ['p', 'm', 'g'].includes(g.tamanho) ? g.tamanho : 'p', nome: txt(g.nome, 30), fala: txt(g.fala, 30), prefiro: txt(g.prefiro, 30), video: txt(g.video, 160), nota: txt(g.nota, 260) };
+  // Textos dos e-mails do planner. Vazio usa o texto padrão.
+  const em = n.emails && typeof n.emails === 'object' ? n.emails : null;
+  if (em) d.emails = Object.fromEntries(['boasvindas', 'codigo', 'denovo'].map((k) => [k, { assunto: txt(em[k] && em[k].assunto, 90), mensagem: longo(em[k] && em[k].mensagem, 900) }]));
   const slug = (v, i) => (/^[a-z0-9-]{1,60}$/.test(v || '') ? v : 'produto-' + (i + 1));
   d.produtos = linhas(n.produtos, 24).map((x, i) => ({ id: slug(x.id, i), nome: txt(x.nome, 70), categoria: txt(x.categoria, 40), resumo: txt(x.resumo, 160), descricao: longo(x.descricao, 2000),
     preco: txt(x.preco, 30), precoAntes: txt(x.precoAntes, 30), link: link(x.link), botao: txt(x.botao, 40), foto: foto(x.foto), itens: lista(x.itens, 40, 80), bonus: lista(x.bonus, 10, 90),

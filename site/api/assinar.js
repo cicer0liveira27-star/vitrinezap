@@ -1,7 +1,7 @@
 // Assinatura de plano pela página /assinar/.
 // GET ?cupom -> valores de todos os planos. GET ?o -> a oferta de um link feito no painel. POST {plano, per, cupom (ou o), negocio, nome, whatsapp, email} -> {url} da InfinitePay.
 // O cliente só entra no painel do administrador depois do pagamento conferido (confirmaAssinatura, em _lib.js).
-import { cors, responde, corpo, criaLinkAssinatura, leOferta } from './_lib.js';
+import { cors, responde, corpo, criaLinkAssinatura, leOferta, lojaDoToken } from './_lib.js';
 import rotaFeedback from './_rota-feedback.js';
 import rotaSair from './_rota-sair.js';
 import { PLANOS, cota, achaCupom, explica } from './_planos.js';
@@ -15,6 +15,7 @@ export default async function handler(req, res) {
   cors(res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   res.setHeader('Cache-Control', 'no-store');
+  if ((req.query || {}).rota === 'quem') { const a = lojaDoToken(req); return a ? responde(res, 200, { a }) : responde(res, 401, { erro: 'Entre de novo no painel.' }); } // o planner da Thayany confere aqui o login do painel
   if (req.method === 'GET') {
     if ((req.query || {}).o) {
       const o = daOferta(req.query.o);
