@@ -184,3 +184,9 @@ Página própria em `site/clientes/barata/`, primeira do modelo "jogador". Ender
 - Está com `noindex` até ele aprovar.
 - Cupom `BARATA20`: 20% na landing page de jogador, de R$ 150 por R$ 120. O texto e o preço ficam na seção `.vz` do `index.html`; a venda é fechada no WhatsApp da Vitrinezap. Não entra na lista `CUPONS` dos planos mensais.
 - Publicar na Vercel: a pasta do projeto é `site`. Publicação feita pela API precisa de `projectSettings.rootDirectory: "site"`; sem isso todos os endereços dão 404. Teste antes com `target: "staging"`.
+
+## E-mails pela conta Resend da cliente
+
+A Thayany usa a conta dela no Resend. O código está em `site/api/_correio-loja.js` (remetentes, envio e modelos) e `site/api/_rota-correio.js` (situação e teste no painel, em Início, "E-mails do site").
+Para ligar, na Vercel, projeto `vitrinezap`: `RESEND_API_KEY_THAYANYCOSTA` (chave só de envio, da conta dela) e `EMAIL_THAYANYCOSTA` (caixa que ela lê). Depois, publicar de novo: variável nova só vale na publicação seguinte.
+Sem a chave dela nada é enviado. `cartaMaterial` e `cartaVenda` estão prontas, mas ainda não são chamadas: entram com o checkout.
