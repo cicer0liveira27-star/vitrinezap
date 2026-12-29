@@ -159,14 +159,15 @@
     $('#glista').innerHTML = l.map(function (g, i) { return '<button type="button" data-g="' + i + '"><i></i>' + esc(g.rotulo || i + 1) + '</button>'; }).join(''); if (fvisto) foto(0);
   }
   function corre(c, x) { var a = c.scrollLeft, t0 = performance.now(); x = Math.max(0, Math.min(c.scrollWidth - c.clientWidth, x)); if (T.calmo) { c.scrollLeft = x; return; } (function q(t) { var k = Math.max(0, Math.min(1, (t - t0) / 700)); c.scrollLeft = a + (x - a) * (1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(q); })(t0); }
-  function carrega(i) { return fimg[i] || (fimg[i] = new Promise(function (ok, no) { var m = new Image(); m.onload = function () { (m.decode ? m.decode() : Promise.resolve()).then(function () { ok(m); }, function () { ok(m); }); }; m.onerror = no; m.src = T.url(FT[i].foto); })); }
+  function carrega(i) { return fimg[i] || (fimg[i] = new Promise(function (ok, no) { var m = new Image(); m.onload = function () { (m.decode ? m.decode() : Promise.resolve()).then(function () { ok(m); }, function () { ok(m); }); }; var u = T.url(FT[i].foto); /* foto enviada pelo painel fica em outro endereço: sem crossOrigin o vidro 3D não consegue usá-la */
+    if (/^https:/.test(u)) m.crossOrigin = 'anonymous'; m.onerror = function () { if (!m.crossOrigin) return no(); m = new Image(); m._plana = true; m.onload = function () { ok(m); }; m.onerror = no; m.src = u; }; m.src = u; })); }
   function foto(i) {
     if (i === fi0 || !FT[i]) return; var g = FT[i], v = ++fvez, antes = fi0; fi0 = i;
     $$('#glista button').forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); if (k === i && antes >= 0) { var c = $('#glista'); corre(c, b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2); } });
     var q = $('#gancho'); q.classList.remove('foi');
     carrega(i).then(function (m) {
       if (v !== fvez) return; var im = $('#gfoto'), f = g.foco || [.5, .4]; if (!VD && !T.calmo) { try { VD = window.VIDRO && VIDRO($('#gvidro')); } catch (e) {} if (!VD) $('#gvidro').hidden = true; } else if (T.calmo) $('#gvidro').hidden = true;
-      if (VD) { if (antes < 0) VD.poe(m, f); else VD.troca(m, f); $('#cenas').classList.add('viva'); } im.src = m.src; im.alt = g.legenda || ''; im.style.objectPosition = f[0] * 100 + '% ' + f[1] * 100 + '%';
+      var gl = false; if (VD && !m._plana) try { if (antes < 0 || !$('#cenas').classList.contains('viva')) VD.poe(m, f); else VD.troca(m, f); gl = true; } catch (e) {} $('#cenas').classList.toggle('viva', gl); im.src = m.src; im.alt = g.legenda || ''; im.style.objectPosition = f[0] * 100 + '% ' + f[1] * 100 + '%';
       setTimeout(function () { if (v !== fvez) return; q.innerHTML = String(g.texto || '').split(/\s+/).map(function (p, k) { return '<span style="--k:' + k + '">' + esc(p) + '</span>'; }).join(' '); q.offsetWidth; q.classList.add('foi'); }, antes < 0 ? 0 : 520);
       conta0(); carrega((i + 1) % FT.length).catch(function () {});
     }, function () { conta0(); });

@@ -42,6 +42,9 @@ export function limpaPsi(n, antigo) {
   d.sobre = longo(n.sobre, 1200);
   for (const k of ['formacao', 'abordagem', 'publico', 'duracao', 'horarios', 'endereco']) d[k] = txt(n[k], 200);
   d.roda = linhas(n.roda, 10).map((x) => ({ foto: foto(x.foto), legenda: txt(x.legenda, 90) })).filter((x) => x.foto);
+  // fotos do carrossel do site da Ana; foco é o ponto da foto que fica no centro, de 0 a 1
+  const ponto = (v, p) => { const x = Number(v); return v !== null && v !== '' && x >= 0 && x <= 1 ? Math.round(x * 100) / 100 : p; };
+  if (Array.isArray(n.ganchos)) d.ganchos = linhas(n.ganchos, 12).map((x) => { const f = Array.isArray(x.foco) ? x.foco : []; return { foto: foto(x.foto), rotulo: txt(x.rotulo, 24), texto: txt(x.texto, 160), legenda: txt(x.legenda, 90), foco: [ponto(f[0], .5), ponto(f[1], .4)] }; }).filter((x) => x.foto);
   d.historias = linhas(n.historias, 60).map((x, i) => ({ id: id(x.id, i), titulo: txt(x.titulo, 90), resumo: txt(x.resumo, 180), foto: foto(x.foto), data: dia(x.data), publicada: x.publicada !== false, texto: longo(x.texto, 8000) })).filter((x) => x.titulo);
   d.mensagens = lista(n.mensagens, 60, 160);
   d.cupons = linhas(n.cupons, 40).map((x) => ({ marca: txt(x.marca, 50), beneficio: txt(x.beneficio, 80), codigo: txt(x.codigo, 40), link: link(x.link), validade: dia(x.validade), ativo: x.ativo !== false })).filter((x) => x.marca);
