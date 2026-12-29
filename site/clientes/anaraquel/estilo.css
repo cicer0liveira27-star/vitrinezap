@@ -71,5 +71,5 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none}dialog::b
 /* abertura do site e do painel */
 #entrada{display:none}.entrando #entrada,#entrada.sai{display:grid}#entrada{position:fixed;inset:0;z-index:100;place-items:center;cursor:pointer}#entrada.sai{pointer-events:none}
 #entrada canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#entrada .logo{width:min(74vw,46svh,470px);aspect-ratio:1612/1286;margin-top:-17svh}#entrada.some canvas{opacity:0;transition:opacity .3s}
-#entrada .nome{position:absolute;left:50%;width:min(62vw,36svh,370px);top:calc(50% + min(16svh,150px));transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#000 45%,transparent 60%) 100% 0/250% 100%;mask:linear-gradient(90deg,#000 45%,transparent 60%) 100% 0/250% 100%;transition:opacity .35s}#entrada.sai .nome{opacity:0}
+#entrada .nome{position:absolute;left:50%;width:min(82vw,56svh,578px);top:calc(50% + min(16svh,150px));transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#000 45%,transparent 60%) 100% 0/250% 100%;mask:linear-gradient(90deg,#000 45%,transparent 60%) 100% 0/250% 100%;transition:opacity .35s}#entrada.sai .nome{opacity:0}
 #entrada.anda .nome{animation:letreiro 1.5s cubic-bezier(.4,.1,.3,1) 2.5s forwards}@keyframes letreiro{to{-webkit-mask-position:0 0;mask-position:0 0}}

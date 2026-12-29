@@ -12,7 +12,7 @@ h2{font-size:clamp(2.1rem,3.8vw,3.2rem);line-height:1.08;letter-spacing:-.03em}h
 @media(hover:hover){.bt:hover{background:rgba(237,219,199,.9);color:var(--titulo)}}
 .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:400;color:var(--marrom);text-decoration:underline;text-decoration-color:var(--onda);text-decoration-thickness:1px;text-underline-offset:7px;transition:text-decoration-color .3s}
 @media(hover:hover){.lk:hover{text-decoration-color:currentColor}}
-.simb,.letreiro{display:block;width:100%;height:auto}.marca{display:flex;align-items:center;gap:16px;--peso:7px;--fio-logo:#85614F}.marca [data-simbolo]{width:86px}.marca [data-nome]{width:150px}
+.simb,.letreiro{display:block;width:100%;height:auto}.marca{display:flex;align-items:center;gap:16px;--peso:7px;--fio-logo:#85614F}.marca [data-simbolo]{width:86px}.marca [data-nome]{width:234px}
 .topo{position:absolute;z-index:20;inset:0 0 auto;display:flex;gap:18px;align-items:center;padding:28px var(--lado)}.topo p{font-size:.9375rem;line-height:1.5}
 
 /* abertura: a foto dela se desfaz na luz do fundo */
@@ -86,7 +86,7 @@ dialog#leitor{margin:auto;width:min(700px,100vw - 24px);max-height:calc(100dvh -
 #ltexto ul{margin-top:12px;list-style:disc;padding-left:1.2em}
 
 @media(max-width:820px){
- .topo{padding:22px 28px}.marca{gap:12px}.marca [data-simbolo]{width:70px}.marca [data-nome]{width:124px}
+ .topo{padding:22px 28px}.marca{gap:12px}.marca [data-simbolo]{width:70px}.marca [data-nome]{width:min(194px,calc(100vw - 138px))}
  .capa{min-height:0;padding:min(99vw,53svh) 28px 72px;display:block}.cena{width:100%;height:min(126vw,68svh)}.cena img{object-position:60% 12%;-webkit-mask:linear-gradient(#000 56%,transparent);mask:linear-gradient(#000 56%,transparent)}
  .topo p{display:none}.capa h1{font-size:clamp(3rem,14.4vw,4.1rem)}.txt p{margin:20px 0 24px}.txt .bt{width:100%}
  .mente{grid-template-columns:1fr;padding-top:0}.m3d{height:min(90vw,39svh);margin:0 -20px}.mtx>p{margin-top:12px}.tri{margin-top:16px}
@@ -165,3 +165,6 @@ dialog#leitor{margin:auto;width:min(700px,100vw - 24px);max-height:calc(100dvh -
 /* materiais lado a lado, com o dedo */
 .lista{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-28px;margin-right:-28px;padding:0 28px 8px;scroll-padding:28px;scrollbar-width:none}.lista::-webkit-scrollbar{display:none}.lista button{flex:0 0 min(66vw,270px);scroll-snap-align:start}.lista .livro{width:88%}.obs{margin-top:24px}}
 .pt.fundo:not(.on) i::after{display:none}
+/* celular: a logo com o nome completo fica acima do cabelo, na parte clara da foto */
+@media(max-width:820px){.topo{padding:13px 24px}.topo .marca{gap:10px}.topo .marca [data-simbolo]{width:54px}.topo .marca [data-nome]{width:172px}.cena{top:20px}.cena img{-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 54%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 54%,transparent)}}
+@media(max-width:820px) and (min-width:541px){.cena img{object-position:60% 32%}}@media(max-width:360px){.cena{top:0}.cena img{transform:translate3d(var(--x,0),calc(var(--y,0px) - 6px),0) scale(1.02)}.capa{--ct:calc(min(99vw,53svh) - 100px)}}
