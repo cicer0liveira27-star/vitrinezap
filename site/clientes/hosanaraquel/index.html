@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hosana Raquel, estética e beleza</title>
+<meta name="description" content="Marque seu horário com a Hosana Raquel. Escolha o serviço, pague por Pix ou cartão e receba a confirmação na hora.">
+<meta name="theme-color" content="#7F3A43">
+<meta name="robots" content="noindex"><!-- tirar quando o agendamento de verdade entrar no ar -->
+<link rel="canonical" href="https://vitrinezaphub.com.br/hosanaraquel/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Hosana Raquel, estética e beleza"><meta property="og:description" content="Marque seu horário, pague por Pix ou cartão e receba a confirmação na hora."><meta property="og:image" content="https://vitrinezaphub.com.br/hosanaraquel/fotos/capa.jpg"><meta property="og:url" content="https://vitrinezaphub.com.br/hosanaraquel/">
+<link rel="icon" href="fotos/icone.png"><link rel="apple-touch-icon" href="fotos/icone.png">
+<link rel="preload" href="fontes/outfit-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>// Esconde o conteúdo só enquanto a logo se monta; se algo falhar, ele aparece em 6 segundos
+(function(){try{var d=document.documentElement,p=localStorage.getItem('hr-parado');if(!location.hash&&!sessionStorage.getItem('hr-abriu')&&(p?p==='0':!matchMedia('(prefers-reduced-motion:reduce)').matches)){d.classList.add('abrindo');setTimeout(function(){d.classList.remove('abrindo')},6000)}}catch(e){}})()</script>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Demonstração: nada é cobrado nem agendado. Os preços são da tabela; dias, horários e durações são de exemplo.</div>
+<div id="inicio">
+<div class="palco"><canvas class="metal" aria-hidden="true"></canvas>
+<header class="col topo"><a href="#inicio" aria-label="Hosana Raquel, início"><img data-marca src="fotos/logo.svg" width="212" height="47" alt="Hosana Raquel, estética e beleza"></a><a class="bt vidrado" data-zap hidden href="#" target="_blank" rel="noopener">WhatsApp</a></header>
+<section class="col abre">
+<div class="fala"><h1><span>Cílios e unhas</span> <span>com hora marcada.</span></h1>
+<p>Escolha o serviço, pague por Pix ou cartão e receba a confirmação na hora<span data-t="canal"></span>.</p>
+<a class="bt claro" href="#marcar"><i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Marcar horário</a></div>
+<div class="flor">
+<div class="p1 foto"><img src="fotos/olho.webp" width="1080" height="990" alt="Olho de perto com cílios longos e volumosos" fetchpriority="high"></div>
+<div class="p2 foto"><img src="fotos/esmalte.webp" width="1080" height="990" alt="Mão recebendo esmalte rosa"></div>
+<div class="p3 foto"><img src="fotos/unhas.webp" width="1080" height="990" alt="Mão com unhas cor-de-rosa e uma flor"></div>
+<button type="button" class="perola" id="perola">Ver horários</button>
+</div>
+</section></div>
+<main>
+<section class="marcar" id="marcar"><div class="col">
+<h2 data-entra>Marque seu horário</h2>
+<noscript><p>Para marcar, ative o JavaScript do navegador.</p></noscript>
+<form class="fluxo" id="fluxo" novalidate>
+<div>
+<fieldset class="passo" id="p-serv"><h3><span class="num"><i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>1</span>O que você quer fazer?</h3><div id="servicos"><p>Carregando os serviços…</p></div></fieldset>
+<fieldset class="passo espera" id="p-hora"><h3 tabindex="-1"><span class="num"><i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>2</span>Qual dia e hora?</h3><div class="quem horas" id="quem" hidden></div><div id="agenda"></div></fieldset>
+<fieldset class="passo espera" id="p-voce"><h3 tabindex="-1"><span class="num"><i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>3</span>Seus dados</h3>
+<div class="campos">
+<div class="campo t"><label for="nome">Nome e sobrenome</label><input id="nome" name="nome" autocomplete="name" maxlength="80"><em hidden></em></div>
+<div class="campo"><label for="whatsapp">WhatsApp com DDD</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="11 99999-0000"><em hidden></em></div>
+<div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email"><em hidden></em></div>
+<div class="campo t"><label for="obs">Algo que a Hosana precisa saber? Alergia, gestação, tratamento em andamento (opcional)</label><textarea id="obs" name="obs" maxlength="300"></textarea></div>
+</div></fieldset>
+</div>
+<aside class="resumo" aria-label="Resumo do horário"><h3>Seu horário</h3><div id="resumo"></div>
+<div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
+<button class="bt" id="pagar" disabled>Pagar e confirmar</button>
+<p class="aviso" id="aviso" role="alert" hidden></p>
+<p class="nota">O horário fica guardado por <span data-t="reserva">15</span> minutos enquanto você paga.</p></aside>
+</form></div></section>
+<section class="fotos col" id="galeria" aria-label="Fotos dos serviços"><div class="quadro" data-entra><img src="fotos/olho.webp" width="1080" height="990" alt="Olho de perto com cílios longos e volumosos" loading="lazy"><p>Extensões de cílios</p><div class="minis"></div></div><small>Imagens ilustrativas.</small></section>
+<section class="col duvidas" id="duvidas"><h2 data-entra>Antes de marcar</h2><div>
+<details><summary>Como eu pago?<i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></summary><p>Por Pix ou cartão, na página segura da InfinitePay. Os dados do cartão não passam por este site.</p></details>
+<details><summary>Por quanto tempo o horário fica guardado?<i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></summary><p>Por <span data-t="reserva">15</span> minutos, enquanto você paga. Se o pagamento não entrar nesse prazo, ele volta para a agenda.</p></details>
+<details><summary>Posso mudar o dia?<i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></summary><p>Pode. No link da confirmação, dá para remarcar até <span data-t="remarca">24</span> horas antes. O pagamento vale para o novo horário.</p></details>
+<details><summary>E se eu precisar cancelar?<i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></summary><p>Chame a Hosana no WhatsApp para combinar a devolução ou um novo dia.</p></details>
+<details><summary>O que vocês fazem com os meus dados?<i class="anel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></summary><p>Nome, WhatsApp e e-mail servem só para marcar, confirmar e lembrar o seu horário. Para ver ou apagar, é só pedir no WhatsApp.</p></details>
+</div></section>
+</main>
+<footer id="contato"><canvas class="metal" aria-hidden="true"></canvas><div class="col">
+<div data-entra><span class="casa"><img data-marca src="fotos/logo.svg" width="360" height="59" alt=""></span><h2 class="so-leitor">Hosana Raquel, estética e beleza</h2><p data-t="endereco"></p><p data-t="funciona"></p></div>
+<a class="bt claro" data-zap hidden href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div></footer>
+<div class="cred"><p>Copyright Hosana Raquel, 2026. Todos os direitos reservados.</p>
+<a href="https://vitrinezaphub.com.br/?ref=site" target="_blank" rel="noopener">criado por <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 13.2 2.4 17.9 7.2 14.1 Z"/><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2.1 2.1 0 0 1-4.1 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.3 0Z"/></svg><b>vitrinezap</b></a>
+<small><a href="https://wa.me/5581988671017" target="_blank" rel="noopener">WhatsApp (81) 98867-1017</a><a href="https://instagram.com/vitrinezap.hub" target="_blank" rel="noopener">@vitrinezap.hub</a><a href="mailto:contato@vitrinezaphub.com.br">contato@vitrinezaphub.com.br</a></small></div>
+</div>
+<main class="lugar" id="lugar" hidden></main>
+<script src="dados.js"></script><script src="marca.js"></script><script src="icones.js"></script><script src="motion.js"></script><script src="site.js"></script>
+</body>
+</html>

@@ -424,6 +424,7 @@ export const arteDaEntrega = (a) => (COM_ARTE.includes(a) ? 'clientes/' + a : 'e
 export function linksDaEntrega(a, d) {
   const dom = (d && d.dominio) || DOMINIOS[a];
   if (d && d.tipo === 'psi') { const s = dom ? 'https://' + dom + '/' : SITE + '/' + (CAMINHO[a] || a) + '/'; return { site: s, bio: s + 'bio/', painel: s + 'painel/' }; }
+  if (d && d.tipo === 'agenda') return { site: dom ? 'https://' + dom + '/' : SITE + '/' + a + '/', bio: '', painel: d.painel || '' }; // site de agendamento: o painel é outro serviço
   return { site: dom ? 'https://' + dom + '/' : SITE + '/clientes/' + a + '/', bio: BIOS[a] || '', painel: SITE + '/painel/?loja=' + a };
 }
 const linhaVenda = (p) => {

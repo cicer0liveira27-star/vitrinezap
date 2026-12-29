@@ -90,6 +90,18 @@
       "destination": "/clientes/eje-bio/:caminho*"
     },
     {
+      "source": "/hosanaraquel/",
+      "destination": "/clientes/hosanaraquel"
+    },
+    {
+      "source": "/hosanaraquel/horario/",
+      "destination": "/clientes/hosanaraquel/horario"
+    },
+    {
+      "source": "/hosanaraquel/:caminho*",
+      "destination": "/clientes/hosanaraquel/:caminho*"
+    },
+    {
       "source": "/anaraquel/",
       "destination": "/clientes/anaraquel"
     },
