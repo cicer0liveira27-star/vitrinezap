@@ -65,6 +65,32 @@ window.TH = (function () {
     return '<svg class="simb' + (v ? ' desenha' : '') + '" viewBox="60 74 1612 1286" aria-hidden="true">' + (v ? '<defs>' + LETRA.map(function (l, i) { return '<mask id="' + id + i + '" maskUnits="userSpaceOnUse" x="60" y="74" width="1612" height="1286"><path pathLength="1" style="--a:' + la[i] + 's;--d:' + ld[i] + 's" d="' + l[1] + '" fill="none" stroke="#fff" stroke-width="66" stroke-linecap="square"/></mask>'; }).join('') + '</defs>' : '') + '<g class="fio">' + FIO.map(function (d, i) { return '<path pathLength="1" style="--a:' + at[i] + 's;--d:' + du[i] + 's" d="' + d + '"/>'; }).join('') + '</g><g class="letra">' + LETRA.map(function (l, i) { return '<path' + (v ? ' mask="url(#' + id + i + ')"' : '') + ' d="' + l[0] + '"/>'; }).join('') + '</g></svg>';
   };
   T.nome = function () { return '<svg class="letreiro" viewBox="1890 304 4651 816" aria-hidden="true"><path d="' + NOME[0] + '"/><path d="' + NOME[1] + '"/></svg>'; };
+  /* Ícones em movimento, com o mesmo fio 3D da logo: cada um se desenha, balança e, de tempos em tempos, dá uma volta. Tocar também faz girar. */
+  T.fios = function (ul) {
+    if (T.calmo || !window.LOGO3D) return; var li = T.$$('li', ul), sv = li.map(function (x) { return T.$('svg', x); }), cv = document.createElement('canvas'), G, vis = false, giro = li.map(function () { return -9; }), ag = 0, L = [], larg = 0;
+    /* um traço por parte: "M...M..." vira dois fios separados */
+    function partes(s) { var l = []; [].slice.call(s.children).forEach(function (e) { var d = e.getAttribute('d'); if (!d) return l.push(e); (d.match(/M[^M]+/g) || []).forEach(function (x) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'path'); c.setAttribute('d', x); l.push(c); }); }); return l; }
+    var tracos = sv.map(function (s, k) { return partes(s).map(function (e, j, todas) {
+      var n = Math.max(10, Math.min(64, Math.round(e.getTotalLength() / .75))), T0 = e.getTotalLength(), a = [], w = todas.length; for (var i = 0; i < n; i++) { var q = e.getPointAtLength(T0 * i / (n - 1)); a.push((q.x - 12) / 21 * 1e4, (12 - q.y) / 21 * 1e4); }
+      return [k + '.' + j, j * .8 / w, .2 + .8 / w, a, null];
+    }); });
+    /* os dois anéis passam um por dentro do outro; nos demais, o fio vai e volta */
+    function prof(n, u, x, y) { var k = n.split('.'), j = +k[1]; return k[0] === '3' ? (j ? 1 : -1) * .30 * Math.sin((y > 0 ? 1 : -1) * Math.min(1, Math.abs(y) * 5) * Math.PI / 2) * (1 - Math.min(1, Math.abs(x) * 2.6)) : .2 * Math.sin(u * Math.PI * 2.1 + j * 1.9 + +k[0]); }
+    cv.className = 'fios'; cv.setAttribute('aria-hidden', 'true'); ul.insertBefore(cv, ul.firstChild);
+    function lugares() { var r = cv.getBoundingClientRect(); larg = r.width; L = sv.map(function (s) { var b = s.getBoundingClientRect(); return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2, b.width]; }); }
+    var S = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    function quadro(t) {
+      ag = t; if (cv.clientWidth !== larg) lugares(); var c = t - 4.5, vez = c > 0 ? Math.floor(c / 1.7) % 9 : -1, vt = c % 1.7; /* a volta passa de um para o outro e depois descansa */
+      return L.map(function (l, i) {
+        var d = t - .1 - i * .22, e = S(d / 1.5), v = S(vt / 1.6), m = S((t - giro[i]) / 1.1), g = (vez === i ? v : 0) + (m < 1 ? m : 0); if (d <= 0) return null;
+        return { i: i, x: l[0], y: l[1], w: l[2] * 1.985 * (1 + .12 * Math.sin(Math.PI * Math.min(1, g))), p: Math.min(1, d / 1.5), m: .9 - .45 * e + .5 * Math.sin(Math.PI * Math.min(1, g)), ry: 1.3 * (1 - e) + e * Math.sin(t * 1.1 + i * 1.05) * .42 + g * Math.PI * 2, rx: .4 * (1 - e) + e * Math.sin(t * .8 + i * 1.7) * .16, sombra: .26 };
+      });
+    }
+    try { G = LOGO3D(cv, { tracos: tracos, fio: .027, prof: prof, quadro: quadro }); } catch (e) { cv.remove(); return; }
+    cv.addEventListener('webglcontextlost', function () { G.dorme(); cv.remove(); ul.classList.remove('vivo'); });
+    ul.classList.add('vivo'); li.forEach(function (x, i) { x.addEventListener('pointerdown', function () { if (ag - giro[i] > 1.1) giro[i] = ag; }); });
+    new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v === vis) return; vis = v; if (v) G.vive(); else G.dorme(); }, { threshold: .35 }).observe(ul); new ResizeObserver(lugares).observe(ul);
+  };
   T.abre = function (u) { var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
   T.credito = function () { return '<div class="cred"><p>Copyright Ana Raquel Moreno, ' + new Date().getFullYear() + '. Todos os direitos reservados.</p><a href="https://vitrinezaphub.com.br/?ref=site" target="_blank" rel="noopener">criado por <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 13.2 2.4 17.9 7.2 14.1 Z"/><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a2.1 2.1 0 0 1-4.1 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.3 0Z"/></svg><b>vitrinezap</b></a><small class="vzc"><a href="https://wa.me/5581988671017" target="_blank" rel="noopener">WhatsApp (81) 98867-1017</a><a href="https://instagram.com/vitrinezap.hub" target="_blank" rel="noopener">@vitrinezap.hub</a><a href="mailto:contato@vitrinezaphub.com.br">contato@vitrinezaphub.com.br</a></small></div>'; };
   // Itens da barra: [chave, nome, ícone, endereço]. Sem endereço, vira botão com data-vai.
