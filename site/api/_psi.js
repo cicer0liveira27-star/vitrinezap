@@ -36,7 +36,8 @@ export function limpaPsi(n, antigo) {
   d.instagram = txt(n.instagram, 40).replace(/^@/, '').replace(/[^\w.]/g, '') || antigo.instagram;
   d.titulo1 = txt(n.titulo1, 40) || antigo.titulo1;
   d.titulo2 = txt(n.titulo2, 40) || antigo.titulo2;
-  d.sub = txt(n.sub, 160);
+  d.sub = txt(n.sub, 260);
+  for (const k of ['sub2', 'nomeRegistro']) if (k in n) d[k] = txt(n[k], 160); // site da Ana Moreno
   d.foto = foto(n.foto) || (antigo.apelido === 'anaraquel' ? '' : antigo.foto); // no site da Ana Raquel, sem foto aparece o símbolo
   d.sobre = longo(n.sobre, 1200);
   for (const k of ['formacao', 'abordagem', 'publico', 'duracao', 'horarios', 'endereco']) d[k] = txt(n[k], 200);
@@ -54,7 +55,8 @@ export function limpaPsi(n, antigo) {
     const v = (antigo && antigo.bio) || {}, tem = (c) => (c in b ? b[c] : v[c]); // painel aberto antes destes campos não manda: fica o que estava
     d.bio = { ...(tem('mostraFoto') === undefined ? {} : { mostraFoto: tem('mostraFoto') !== false }), foto: foto(b.foto), botao: txt(b.botao, 50), botaoSub: txt(b.botaoSub, 70), botaoLink: link(b.botaoLink), psi: b.psi !== false, servicos: b.servicos !== false, produtos: b.produtos !== false, musica: b.musica !== false,
       botoes: linhas(tem('botoes'), 8).map((x) => ({ texto: txt(x.texto, 50), sub: txt(x.sub, 70), link: link(x.link), ativo: x.ativo !== false })).filter((x) => x.texto),
-      mensagem: txt(tem('mensagem'), 200), tituloPsi: txt(tem('tituloPsi'), 40), tituloServicos: txt(tem('tituloServicos'), 30), tituloProdutos: txt(tem('tituloProdutos'), 24),
+      mensagem: txt(tem('mensagem'), 200), tituloPsi: txt(tem('tituloPsi'), 40), tituloServicos: txt(tem('tituloServicos'), 30), tituloProdutos: txt(tem('tituloProdutos'), 40),
+      ...Object.fromEntries(['nome', 'linha', 'sobre'].filter((c) => tem(c) !== undefined).map((c) => [c, c === 'sobre' ? longo(tem(c), 1200) : txt(tem(c), c === 'nome' ? 60 : 160)])),
       textoLer: txt(tem('textoLer'), 40), ler: tem('ler') !== false, textoSite: txt(tem('textoSite'), 40), site: tem('site') !== false };
   }
   // Parte de agendar do site: mesma regra, painel antigo não manda e fica o que estava.

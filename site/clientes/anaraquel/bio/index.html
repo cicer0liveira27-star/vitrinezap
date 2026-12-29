@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ana Moreno, psicóloga</title><meta name="robots" content="noindex"><meta name="description" content="Ana Moreno, psicóloga, CRP 11/15405. TCC, terapia para mulheres, online e em Fortaleza.">
+<title>Ana Raquel Moreno, psicóloga</title><meta name="robots" content="noindex"><meta name="description" content="Ana Raquel Moreno, psicóloga, CRP 11/15405. Saúde emocional das mulheres, com TCC, online e presencial em Fortaleza.">
 <meta name="color-scheme" content="only light"><meta name="theme-color" content="#F3F2EE"><link rel="icon" href="../fotos/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../fotos/icone.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Ana Moreno, psicóloga"><meta property="og:description" content="Cuidar também é força."><meta property="og:image" content="https://vitrinezaphub.com.br/anamoreno/fotos/capa.jpg">
 <link rel="stylesheet" href="../estilo.css">
 <style>
-/* Bio compacta: cabe quase toda em uma tela. Logo no claro, foto recortada, um texto só, botão e duas opções lado a lado. */
+/* Bio: apresentação, temas, modalidades, trajetória, caminhos e agendamento. O botão fixo some quando outro botão de agendar está na tela. */
 :root{--texto:#523A30;--titulo:#50342A;--fio:rgba(111,75,63,.2)}
 html{background:radial-gradient(90% 60% at 10% 10%,#EFDCC8,transparent),radial-gradient(80% 50% at 95% 95%,#DCC0A6,transparent),#F6F3EE fixed}body{background:none;color:var(--texto);font:400 1rem/1.55 Instrument,system-ui,sans-serif}
 #fundo{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
@@ -14,47 +14,60 @@ main{max-width:430px;min-height:100dvh;position:relative;margin:0 auto;padding:c
 .selo{position:absolute;z-index:1;top:calc(20px + env(safe-area-inset-top));right:14px;width:104px;height:88px;--peso:6px}.selo canvas{display:block;width:100%;height:100%}.selo .simb{width:80%;margin:6% auto}.simb{display:block;width:100%;height:auto}
 .foto{width:256px;margin:0 auto -4px}.foto img{display:block;width:100%;height:auto}
 .foto.cheia{overflow:hidden;height:224px;width:180px;margin:8px auto 10px;border-radius:90px 90px 0 0}.foto.cheia img{height:100%;object-fit:cover;object-position:50% 20%}
-h1{font:300 2.75rem/1 Newsreader,serif;letter-spacing:-.025em;color:var(--titulo);text-align:center;margin-top:2px}.crp{margin-top:6px;font-size:.9375rem;text-align:center}
-.ap,#psi p{text-align:justify}.ap{margin-top:14px;font-size:clamp(.75rem,3.72vw,.9375rem);line-height:1.55}
-.bts{display:grid;gap:8px;margin-top:16px}.bts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:8px 18px;border-radius:14px;text-align:center;text-decoration:none;color:var(--titulo);line-height:1.3;overflow-wrap:anywhere;border:1px solid rgba(111,75,63,.45);transition:background-color .3s}.bts small{font-size:.875rem}.bts a.um{min-height:58px;background:rgba(237,219,199,.6);font-size:1.0625rem}@media(hover:hover){.bts a:hover{background:rgba(237,219,199,.85)}}
-section{padding-top:22px}h2{font:400 1.25rem/1.2 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo)}#sserv h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#sserv.nome h2{position:static;width:auto;height:auto;clip-path:none}
-#psi p{margin-top:6px}
-.par{display:grid;grid-template-columns:1fr 1fr;gap:8px}h2+.par{margin-top:10px}#sserv:not(.nome) .par{margin-top:0}.par a{display:flex;flex-direction:column;padding:13px 15px 12px;border:1px solid rgba(111,75,63,.3);border-radius:14px;text-decoration:none;line-height:1.4;background:rgba(251,250,247,.5)}.par a:nth-child(odd):last-child{grid-column:1/-1}
-.par b{font:400 1.25rem/1.15 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo)}.par span{margin-top:5px;font-size:.9375rem}
-.links{margin-top:20px;border-top:1px solid var(--fio)}.links a{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--fio);font:400 1.25rem/1.2 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo);text-decoration:none}.links svg{width:20px;height:20px;stroke-width:1.3;color:#A9826D}.links:not(:has(a:not([hidden]))){display:none}
-footer{margin-top:auto;padding-top:20px;text-align:center;font-size:.875rem}footer>p{margin-bottom:4px}.cred{font-size:.8125rem!important}.cred a{min-height:34px!important}
+h1{font:300 2.5rem/1.02 Newsreader,serif;letter-spacing:-.03em;color:var(--titulo);text-align:center;margin-top:4px}.crp{margin-top:8px;font-size:.9375rem;text-align:center}
+.ap{margin-top:16px;text-align:center;text-wrap:pretty}.ap+.ap{margin-top:10px;font-size:.9375rem;text-wrap:balance}
+.bts{display:grid;gap:8px;margin-top:20px}.bts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:9px 18px;border-radius:16px;text-align:center;text-decoration:none;color:var(--titulo);line-height:1.3;overflow-wrap:anywhere;border:1px solid rgba(111,75,63,.45);transition:background-color .3s}.bts small{font-size:.875rem;margin-top:2px}.bts a.um{min-height:66px;background:var(--marrom);border-color:var(--marrom);color:#FBFAF7;font-size:1.125rem}@media(hover:hover){.bts a:hover{background:rgba(237,219,199,.85)}.bts a.um:hover{background:var(--fundo)}}
+section{padding-top:44px}h2{font:400 1.6rem/1.15 Newsreader,serif;letter-spacing:-.02em;color:var(--titulo)}
+.temas{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:16px}.temas li{display:flex;align-items:center;gap:12px;min-height:58px;border-top:1px solid var(--fio);line-height:1.25;color:var(--titulo)}.temas li:nth-last-child(-n+2){border-bottom:1px solid var(--fio)}.temas svg{width:26px;height:26px;stroke-width:1.15;color:#96735E}
+details{border-bottom:1px solid var(--fio)}summary{min-height:58px;padding:12px 0;font:400 1.25rem/1.25 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo)}summary small{display:block;margin-top:3px;font:400 .9375rem/1.4 Instrument,sans-serif;letter-spacing:0;color:var(--texto)}summary svg{stroke-width:1.3;color:#A9826D}details p{padding-bottom:16px}
+.mods{display:grid;gap:26px;margin-top:18px}.mods img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:14px}.mods b{display:block;font:400 1.3rem/1.2 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo)}.mods p{margin-top:5px}.mods a{display:inline-flex;align-items:center;min-height:46px;color:var(--marrom);text-decoration:underline;text-decoration-color:var(--onda);text-decoration-thickness:1px;text-underline-offset:6px}
+#sobre{padding-top:36px}#sobre details{border-top:1px solid var(--fio)}
+.links{margin-top:14px;border-top:1px solid var(--fio)}.links a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px;padding:14px 0;border-bottom:1px solid var(--fio);text-decoration:none}.links b{display:block;font:400 1.25rem/1.2 Newsreader,serif;letter-spacing:-.01em;color:var(--titulo)}.links small{display:block;margin-top:3px;font-size:.9375rem;line-height:1.4}.links svg{width:20px;height:20px;stroke-width:1.3;color:#A9826D}
+.fecho{text-align:center;padding-top:56px}.fecho h2{font:italic 300 2.2rem/1.1 Newsreader,serif;letter-spacing:-.025em}.fecho p{margin-top:10px;font-size:.9375rem}
+.fixo{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:rgba(246,243,238,.94);border-top:1px solid var(--fio);transform:translateY(110%);visibility:hidden;transition:transform .45s var(--calma),visibility 0s .45s}.fixo.vis{transform:none;visibility:visible;transition:transform .45s var(--calma),visibility 0s}.fixo a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:378px;min-height:50px;margin:auto;border-radius:16px;background:var(--marrom);color:#FBFAF7;text-decoration:none}
+.contato{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}.contato a{display:inline-flex;align-items:center;gap:8px;min-height:46px;text-decoration-thickness:1px;text-decoration-color:var(--onda);text-underline-offset:5px}
+footer{margin-top:auto;padding:40px 0 calc(72px + env(safe-area-inset-bottom));text-align:center;font-size:.875rem}footer>p{margin-bottom:4px}.cred{font-size:.8125rem!important}.cred a{min-height:34px!important}
 .pv{scrollbar-width:none}
 .semfoto main{padding-top:calc(92px + env(safe-area-inset-top))}
 @media(min-width:700px){main{padding-top:26px}.semfoto main{padding-top:110px}.selo{top:30px}}
-.ap.curto{text-align:center;font:300 1.45rem/1.3 Newsreader,serif;letter-spacing:-.015em;color:var(--titulo)}
+@media(max-width:350px){.temas{grid-template-columns:1fr}.temas li:nth-last-child(2){border-bottom:0}h1{font-size:2.2rem}}
 </style></head>
 <body><canvas id="fundo" aria-hidden="true"></canvas><main>
-<header><div class="selo" id="selo"></div><div class="foto" id="moldura"><img id="foto" alt="Ana Moreno"></div><h1>Ana Moreno</h1><p class="crp">Psicóloga, CRP <span id="crp"></span></p><p class="ap" id="ap"></p><nav class="bts" id="bts" aria-label="Agendar"></nav></header>
-<section id="sserv"><h2 id="tserv"></h2><div class="par" id="serv"></div></section>
-<section id="psi"><h2 id="tpsi"></h2><p id="xpsi"></p></section>
-<section id="sprod"><h2 id="tprod"></h2><div class="par" id="prod"></div></section>
-<nav class="links" aria-label="Mais"><a id="ler"></a><a id="site"></a></nav>
-<footer><p>Em crise, ligue 188 (CVV) ou 192 (SAMU).</p><div id="cred"></div></footer>
+<header><div class="selo" id="selo"></div><div class="foto" id="moldura"><img id="foto" alt="Ana Moreno"></div><h1 id="nome"></h1><p class="crp">Psicóloga | CRP <span id="crp"></span></p><p class="ap" id="ap"></p><p class="ap" id="linha"></p><nav class="bts" id="bts" aria-label="Agendar"></nav></header>
+<section><h2>O que podemos trabalhar na psicoterapia?</h2><ul class="temas" id="temas"></ul>
+<details id="psi"><summary><span id="tpsi"></span></summary><div id="xpsi"></div></details></section>
+<section id="sserv"><h2 id="tserv"></h2><div class="mods" id="serv"></div></section>
+<section id="sobre"><details><summary><span>Sobre mim<small>Minha trajetória, formação e atuação clínica.</small></span></summary><div id="xsobre"></div></details></section>
+<section><h2>Conteúdos e materiais</h2><nav class="links" aria-label="Conteúdos e materiais"><a id="site"></a><a id="sprod"></a><a id="ler"></a></nav></section>
+<section class="fecho"><h2>Cuidar também é força.</h2><p id="assina"></p><nav class="bts" id="bfim" aria-label="Agendar minha sessão"></nav></section>
+<footer><p>Esta página não atende emergências. Em crise, ligue 188 (CVV, 24 horas) ou 192 (SAMU).</p><div class="contato" id="contato"></div><div id="cred"></div></footer>
 </main>
+<div class="fixo" id="fixo"></div>
 <script src="../comum.js"></script><script src="../logo3d.js"></script><script src="../dados.js"></script>
 <script>
-(function(){var T=TH,D=T.ultima()||window.SEED,$=T.$,esc=T.esc;T.base='../';T.fundo($('#fundo'));$('#cred').innerHTML=T.credito();
+(function(){var T=TH,D=T.ultima()||window.SEED,$=T.$,$$=T.$$,esc=T.esc;T.base='../';T.fundo($('#fundo'));$('#cred').innerHTML=T.credito();
 var SITE='../';
 function site(h){return SITE+(T.demo?'index.html?demo':'')+(h||'')}
 function bt(t,s,h,c){return '<a class="'+(c||'')+'" href="'+esc(h)+'" target="_blank" rel="noopener"><span>'+esc(t)+'</span>'+(s?'<small>'+esc(s)+'</small>':'')+'</a>'}
 /* logo em 3D no canto; sem 3D, a versão que se desenha */
 (function(){var s=$('#selo'),pv=/[?&]previa\b/.test(location.search);if(!pv&&!T.calmo&&window.LOGO3D)try{var c=document.createElement('canvas');s.appendChild(c);LOGO3D(c,{peso:.006,quadro:function(t){var o=LOGO3D.entra(t);o.x=c.clientWidth/2;o.y=c.clientHeight*.47;o.w=c.clientWidth*.8;return o}}).vive();return}catch(e){}s.innerHTML=T.simbolo(!pv)})();var seta=T.ic('sobe').replace('<svg','<svg style="rotate:90deg"');
-function desenha(){var B=D.bio||window.SEED.bio,f=T.url(B.foto)||T.url(D.foto),msg=B.mensagem||T.msg.agendar('sua bio'),vivo=function(x){return x.ativo!==false&&x.nome};
- function poe(k,mostra,t){$('#'+k).hidden=!mostra;if(t)$(t[0]).textContent=t[1]}
- var im=$('#foto'),m=$('#moldura');if(B.mostraFoto===false)f='';m.hidden=!f;document.documentElement.classList.toggle('semfoto',!f);if(f&&im.getAttribute('src')!==f)im.src=f;im.alt="Ana Moreno";m.classList.toggle('cheia',!/ana-bio\.webp$/.test(f||''));$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';$('#ap').classList.toggle('curto',(D.sobreCurto||'').length<44);
- $('#bts').innerHTML=(B.botao?bt(B.botao,B.botaoSub,T.link(B.botaoLink)||T.wa(D,msg),'um'):'')+(B.botoes||[]).filter(function(x){return x.ativo!==false&&x.texto}).map(function(x){return bt(x.texto,x.sub,T.link(x.link)||T.wa(D,'Oi, Ana! Vim pela sua bio e quero falar sobre: '+x.texto+'.'))}).join('');
- var sv=(D.servicos||[]).filter(vivo),pr=(D.produtos||[]).filter(function(x){return vivo(x)&&x.bio!==false}),h=(D.historias||[]).filter(function(x){return x.publicada!==false&&x.titulo}).slice(0,3);
- function par(n,s,a,l){return '<a href="'+esc(a)+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b>'+(s?'<span>'+esc(s)+'</span>':'')+'</a>'}
- poe('sserv',B.servicos!==false&&sv.length,['#tserv',B.tituloServicos||'Atendimento']);$('#serv').innerHTML=sv.map(function(x){return par(x.nome,x.texto,T.wa(D,T.msg.servico('sua bio',x)),'Saber mais')}).join('');
- poe('psi',B.psi!==false&&D.sobrePsicoterapia,['#tpsi',B.tituloPsi||'Sobre a psicoterapia']);$('#xpsi').textContent=D.sobrePsicoterapia||'';
- $('#ler').hidden=B.ler===false||!h.length;$('#ler').href=site('#ler');$('#ler').innerHTML=esc(B.textoLer||'Para ler com calma')+seta;$('#sserv').classList.toggle('nome',!!B.tituloServicos);
- poe('sprod',B.produtos!==false&&pr.length,['#tprod',B.tituloProdutos||'Materiais']);$('#prod').innerHTML=pr.map(function(x){return par(x.nome,[x.resumo,x.preco].filter(Boolean).join(' '),T.link(x.link)||T.wa(D,T.msg.material('sua bio',x)),x.botao||'Quero este')}).join('');
- $('#site').hidden=B.site===false;$('#site').href=site();$('#site').innerHTML=esc(B.textoSite||'Conhecer o site')+seta}
+$('#temas').innerHTML=[['ansiedade','Ansiedade'],['autonomia','Autonomia emocional'],['autoestima','Autoestima'],['relacionamentos','Relacionamentos'],['limites','Limites'],['regulacao','Regulação emocional']].map(function(x){return '<li>'+T.ic(x[0])+x[1]+'</li>'}).join('');$$('summary').forEach(function(x){x.insertAdjacentHTML('beforeend',T.ic('mais'))});
+function pars(t){return String(t||'').split(/\n+/).filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}
+function desenha(){var B=D.bio||window.SEED.bio,f=T.url(B.foto)||T.url(D.foto),msg=B.mensagem||T.msg.bio(''),vivo=function(x){return x.ativo!==false&&x.nome},nome=B.nome||D.nome,zap=T.link(B.botaoLink)||T.wa(D,msg);
+ var im=$('#foto'),m=$('#moldura');if(B.mostraFoto===false)f='';m.hidden=!f;document.documentElement.classList.toggle('semfoto',!f);if(f&&im.getAttribute('src')!==f)im.src=f;im.alt=nome;m.classList.toggle('cheia',!/ana-bio\.webp$/.test(f||''));$('#nome').textContent=nome;$('#crp').textContent=D.crp;$('#ap').textContent=D.sobreCurto||'';$('#linha').textContent=B.linha||'';$('#linha').hidden=!B.linha;
+ $('#bts').innerHTML=(B.botao?bt(B.botao,B.botaoSub,zap,'um'):'')+(B.botoes||[]).filter(function(x){return x.ativo!==false&&x.texto}).map(function(x){return bt(x.texto,x.sub,T.link(x.link)||T.wa(D,'Oi, Ana! Vim pela sua bio e quero falar sobre: '+x.texto+'.'))}).join('');
+ var sv=(D.servicos||[]).filter(vivo),venda=(D.produtos||[]).some(function(x){return vivo(x)&&x.bio!==false&&T.link(x.link)}),h=(D.historias||[]).some(function(x){return x.publicada!==false&&x.titulo});
+ $('#psi').hidden=B.psi===false||!D.sobrePsicoterapia;$('#tpsi').textContent=B.tituloPsi||'Sobre a psicoterapia';$('#xpsi').innerHTML=pars(D.sobrePsicoterapia);
+ $('#sserv').hidden=B.servicos===false||!sv.length;$('#tserv').textContent=B.tituloServicos||'Modalidades de atendimento';$('#serv').innerHTML=sv.map(function(x){var u=T.url(x.foto);return '<div>'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" width="900" height="600">':'')+'<b>'+esc(x.nome)+'</b><p>'+esc(x.texto)+'</p><a target="_blank" rel="noopener" href="'+esc(T.wa(D,T.msg.bio(x.nome)))+'">Conversar pelo WhatsApp</a></div>'}).join('');
+ $('#sobre').hidden=!B.sobre;$('#xsobre').innerHTML=pars(B.sobre);
+ function li(id,mostra,h,n,s){var e=$('#'+id);e.hidden=!mostra;e.href=h;e.innerHTML='<span><b>'+esc(n)+'</b><small>'+s+'</small></span>'+seta}
+ li('site',B.site!==false,site(),B.textoSite||'Conheça meu site','Explore minha abordagem e saiba mais sobre o acompanhamento psicológico.');
+ li('sprod',B.produtos!==false&&venda,site('#produtos'),B.tituloProdutos||'Materiais psicoeducativos','Recursos para compreender pensamentos, emoções e comportamentos.');/* só com material já à venda */
+ li('ler',B.ler!==false&&h,site('#ler'),B.textoLer||'Para ler com calma','Reflexões e conteúdos sobre saúde emocional feminina.');
+ $('#assina').textContent=nome+' | Psicóloga | CRP '+D.crp+(D.nomeRegistro&&D.nomeRegistro!==nome?' | '+D.nomeRegistro:'');$('#bfim').innerHTML=bt('Agendar minha sessão','',zap,'um');$('#fixo').innerHTML='<a target="_blank" rel="noopener" href="'+esc(zap)+'">'+T.ic('agenda')+'Agendar minha sessão</a>';
+ $('#contato').innerHTML='<a target="_blank" rel="noopener" href="'+esc(T.wa(D,msg))+'">'+T.ic('zap')+'WhatsApp</a><a target="_blank" rel="noopener" href="https://www.instagram.com/'+encodeURIComponent(D.instagram)+'/">'+T.ic('insta')+'@'+esc(D.instagram)+'</a><a href="'+(T.demo?'../privacidade/index.html':'../privacidade/')+'">Política de privacidade</a>'}
+/* botão fixo: aparece só quando nenhum outro botão de agendar está à vista e some no rodapé */
+(function(){var v={},o=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.id||'pe']=e.isIntersecting});var x=!(v.bts||v.bfim||v.pe)&&scrollY>80;$('#fixo').classList.toggle('vis',x)});[$('#bts'),$('#bfim'),$('footer')].forEach(function(x){o.observe(x)})})();
 desenha();
 /* prévia dentro do painel: mostra o que está sendo digitado, antes de salvar */
 if(/[?&]previa\b/.test(location.search)&&parent!==window){document.documentElement.classList.add('pv');addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.previa){D=e.data.previa;desenha();if(e.data.ir){var x=document.getElementById(e.data.ir);scrollTo({top:x&&!x.hidden?x.getBoundingClientRect().top+scrollY-16:0,behavior:T.calmo?'auto':'smooth'})}}});document.addEventListener('click',function(e){if(e.target.closest('a'))e.preventDefault()},true);return}

@@ -58,7 +58,7 @@
       "destination": "/clientes/anaraquel"
     },
     {
-      "source": "/anamoreno/:pagina(bio|painel)/",
+      "source": "/anamoreno/:pagina(bio|painel|privacidade)/",
       "destination": "/clientes/anaraquel/:pagina"
     },
     {
