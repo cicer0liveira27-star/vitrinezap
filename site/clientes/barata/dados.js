@@ -33,10 +33,10 @@ window.DADOS = {
   ],
   // [ano, título, texto, foto, descrição da foto, ponto da foto que nunca é cortado]
   titulos: [
-    ['2026', 'Campeão mundial de clubes', 'G3X 9 a 5 Alpak, em Milão. Na final, defendi o pênalti do presidente deles.', 't-clubes', 'Barata ajoelhado ao lado da taça do Mundial de Clubes, mostrando a medalha', '50% 12%'],
+    ['2026', 'Campeão mundial de clubes', 'G3X 9 a 5 Alpak, na Itália. Na final, defendi o pênalti do presidente deles.', 't-clubes', 'Barata ajoelhado ao lado da taça do Mundial de Clubes, mostrando a medalha', '50% 12%'],
     ['2026', 'Melhor defesa do ano', 'Vencedor no Golden Crown, a premiação anual da Kings League.', 't-defesa', 'Barata de uniforme laranja, pedindo silêncio com a luva', '40% 15%'],
     ['2026', 'Goleiro do Best 7 da temporada', 'Escolhido para a seleção do ano, com 33,5% dos votos entre os goleiros.', 't-best7', 'Barata sorrindo com a taça nas mãos', '50% 8%'],
-    ['2025', 'Campeão mundial com o Brasil', 'Mundial de seleções, na Itália. Na final, 6 a 2 na Colômbia.', 't-brasil', 'Barata com a taça da seleção e a bandeira de Pernambuco no gramado', '50% 5%'],
+    ['2025', 'Campeão mundial com o Brasil', 'Mundial de seleções. Na final, em Turim, 6 a 2 na Colômbia.', 't-brasil', 'Barata com a taça da seleção e a bandeira de Pernambuco no gramado', '50% 5%'],
     ['2024', 'Melhor goleiro do Mundial de Clubes', 'O primeiro da história, no México. O G3X ficou com o vice.', 't-goleiro', 'Barata vibrando em campo, de punhos fechados', '55% 15%']
   ],
   // [arquivo, descrição, altura na figurinha, deslocamento horizontal]
