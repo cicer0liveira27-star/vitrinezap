@@ -132,6 +132,12 @@ async function rota(req, res, s, r) {
     await avisa(s, x, 'remarcado'); return ver(x);
   }
 
+  if (r === 'autoteste' && process.env.VERCEL_ENV !== 'production') {
+    const t0 = Date.now(), l = await Promise.allSettled(Array.from({ length: 6 }, (_, i) => altera('auto', s.inicial, (d) => { d.config.n = (d.config.n || 0) + 1; return d.config.n; })));
+    const f = await le('auto', s.inicial), t1 = Date.now();
+    let conta = []; for (let i = 0; i < 5; i++) { const n = await altera('auto', s.inicial, (d) => ++d.config.n); conta.push([n, (await le('auto', s.inicial)).d.config.n]); }
+    return { l: l.map((x) => x.value || String(x.reason && x.reason.stack).slice(0, 300)), final: f.d.config.n, etag: f.etag, ms: t1 - t0, seq: conta, ms2: Date.now() - t1 };
+  }
   // ---------- Painel da dona ----------
   if (!/^painel(\/|$)/.test(r)) throw new Erro(404, 'Endereço não encontrado.');
   res.setHeader('Cache-Control', 'no-store');
