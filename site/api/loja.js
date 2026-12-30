@@ -1,6 +1,7 @@
 // GET /api/loja?a=apelido -> dados públicos da loja. PUT /api/loja (com login) -> salva.
 import { cors, responde, corpo, dadosInternos, publico, salvaDados, lojaDoToken, registra } from './_lib.js';
 import { limpaPsi, textosNovos } from './_psi.js';
+import { limpaAtleta, vitrineAtleta } from './_atleta.js';
 
 const txt = (v, max = 300) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, max));
 const longo = (v, max = 900) => (v == null ? '' : String(v).trim().slice(0, max));
@@ -62,15 +63,15 @@ export default async function handler(req, res) {
     const d = await dadosInternos(String(req.query.a || ''));
     if (!d) return responde(res, 404, { erro: 'Loja não encontrada.' });
     res.setHeader('Cache-Control', req.query.painel ? 'no-store' : 'public, max-age=0, s-maxage=5');
-    return responde(res, 200, publico(textosNovos(d)));
+    return responde(res, 200, publico(lojaDoToken(req) === d.apelido ? textosNovos(d) : vitrineAtleta(textosNovos(d))));
   }
   if (req.method === 'PUT') {
     const a = lojaDoToken(req);
     if (!a) return responde(res, 401, { erro: 'Entre de novo no painel.' });
     const antigo = await dadosInternos(a);
     if (!antigo) return responde(res, 404, { erro: 'Loja não encontrada.' });
-    const psi = antigo.tipo === 'psi';
-    const d = psi ? limpaPsi(corpo(req), antigo) : limpa(corpo(req), antigo);
+    const atleta = antigo.tipo === 'atleta', psi = antigo.tipo === 'psi' || atleta;
+    const d = atleta ? limpaAtleta(corpo(req), antigo) : psi ? limpaPsi(corpo(req), antigo) : limpa(corpo(req), antigo);
     if (!psi && !d.produtos.length) return responde(res, 400, { erro: 'Cadastre pelo menos um produto com nome e preço.' });
     await salvaDados(a, d);
     await registra(a, 'salvou');

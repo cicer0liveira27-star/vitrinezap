@@ -74,6 +74,10 @@
       "destination": "/clientes/barata"
     },
     {
+      "source": "/barata/:pagina(cupons|painel)/",
+      "destination": "/clientes/barata/:pagina"
+    },
+    {
       "source": "/barata/:caminho*",
       "destination": "/clientes/barata/:caminho*"
     },
