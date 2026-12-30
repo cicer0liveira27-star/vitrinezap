@@ -16,5 +16,8 @@ export function limpaAtleta(n, antigo) {
 export const valeCupom = (c, hoje = new Date(Date.now() - 108e5).toISOString().slice(0, 10)) =>
   !!(c && c.ativo !== false && c.marca && c.beneficio && (c.codigo || c.link) && (!c.validade || c.validade >= hoje));
 
+// O cupom da Vitrinezap sem logo enviada usa a nossa.
+export const comLogo = (d) => (d && d.tipo === 'atleta' ? { ...d, cupons: (d.cupons || []).map((c) => (!c.logo && /^vitrine\s*zap$/i.test(c.marca) ? { ...c, logo: 'img/p-vitrinezap.webp' } : c)) } : d);
+
 // O que o público recebe: rascunho e cupom vencido ficam só no painel.
-export const vitrineAtleta = (d) => (d && d.tipo === 'atleta' ? { ...d, cupons: (d.cupons || []).filter((c) => valeCupom(c)) } : d);
+export const vitrineAtleta = (d) => (d && d.tipo === 'atleta' ? { ...d, cupons: comLogo(d).cupons.filter((c) => valeCupom(c)) } : d);
