@@ -133,19 +133,10 @@ async function rota(req, res, s, r) {
   }
 
   if (r === 'autoteste' && process.env.VERCEL_ENV !== 'production') {
-    const N = await import('blob-novo'), log = [], t0 = Date.now(), p = 'agenda-teste/diag/' + (req.query.k || 'x') + '.bin';
-    const T = async (n, f) => { const t = Date.now(); try { const x = await Promise.race([f(), new Promise((_, no) => setTimeout(() => no(new Error('demorou')), 4000))]); log.push([n, Date.now() - t, x]); return x; } catch (e) { log.push([n, Date.now() - t, e.name + ': ' + e.message.slice(0, 200)]); } };
-    const O = { access: 'public', addRandomSuffix: false, contentType: 'application/octet-stream', cacheControlMaxAge: 60 };
-    const G = (o) => async () => { const x = await N.get(p, { access: 'public', ...o }); return x && [x.blob.etag, await new Response(x.stream).text()]; };
-    await T('get vazio', G({ useCache: false }));
-    const w1 = await T('put 1', async () => (await N.put(p, Buffer.from('um'), { ...O, allowOverwrite: false })).etag);
-    await T('put repetido', async () => (await N.put(p, Buffer.from('dois'), { ...O, allowOverwrite: false })).etag);
-    await T('get sem cache', G({ useCache: false }));
-    await T('head', async () => (await N.head(p)).etag);
-    const w2 = await T('put ifMatch certo', async () => (await N.put(p, Buffer.from('tres'), { ...O, ifMatch: w1 })).etag);
-    await T('get sem cache', G({ useCache: false }));
-    await T('put ifMatch velho', async () => (await N.put(p, Buffer.from('quatro'), { ...O, ifMatch: w1 })).etag);
-    return { log, ms: Date.now() - t0 };
+    const N = await import('blob-novo'), t0 = Date.now(), p = 'agenda-teste/diag/' + (req.query.k || 'x') + '.bin', log = [], O = { access: 'public', addRandomSuffix: false, cacheControlMaxAge: 60 };
+    let et = (await N.put(p, 'x', { ...O, allowOverwrite: true })).etag;
+    const l = await Promise.all(Array.from({ length: 5 }, async (_, i) => { const t = Date.now(); try { const x = await N.put(p, 'v' + i, { ...O, ifMatch: et, abortSignal: AbortSignal.timeout(6000) }); return [i, Date.now() - t, x.etag]; } catch (e) { return [i, Date.now() - t, e.name + ' ' + e.message.slice(0, 160)]; } }));
+    return { l, ms: Date.now() - t0 };
   }
   // ---------- Painel da dona ----------
   if (!/^painel(\/|$)/.test(r)) throw new Erro(404, 'Endereço não encontrado.');
