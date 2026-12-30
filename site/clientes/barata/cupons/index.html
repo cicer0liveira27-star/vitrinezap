@@ -15,7 +15,7 @@ header{display:flex;align-items:center;justify-content:space-between;height:72px
 .topo{position:relative;display:grid;min-height:380px;align-content:end;padding-bottom:28px}h1{font-size:clamp(66px,19vw,170px);line-height:.86;position:relative}.topo p{position:relative;margin-top:16px;max-width:19em;font-size:18px;color:#fff}
 .topo img{position:absolute;right:-20px;top:6px;height:430px;width:auto;-webkit-mask:linear-gradient(#000 56%,#0000 92%);mask:linear-gradient(#000 56%,#0000 92%)}
 ul{list-style:none;margin:0;padding:8px 0 72px;display:grid;gap:18px}
-.c{display:grid;border-radius:26px;overflow:hidden;background:#0e0a05;box-shadow:0 24px 60px #0007}
+.c{display:grid;grid-template-rows:auto 1fr;border-radius:26px;overflow:hidden;background:#0e0a05;box-shadow:0 24px 60px #0007}
 .m{position:relative;display:grid;place-items:center;height:150px;background:var(--ouro) 0 50%/260% 100%;animation:ouro 12s ease-in-out infinite alternate}@keyframes ouro{to{background-position:100% 50%}}
 .m img{max-width:62%;max-height:78px;width:auto;height:auto}.m img.pt{filter:brightness(0)}.m b{font:850 40px/1 "Inter Tight",sans-serif;letter-spacing:-.05em;color:#120b02;padding:0 20px;text-align:center}
 .m::before,.m::after{content:"";position:absolute;bottom:-13px;width:26px;height:26px;border-radius:50%;background:#1a1106}.m::before{left:-13px}.m::after{right:-13px}
@@ -25,7 +25,7 @@ ul{list-style:none;margin:0;padding:8px 0 72px;display:grid;gap:18px}
 .vazio{padding:30px 24px;border-radius:26px;background:#0e0a05e6;color:var(--tx)}.vazio h2{color:#fff;font-size:34px;line-height:1.02;margin-bottom:8px}
 footer{padding:0 0 44px;font-size:15px;color:var(--tx)}footer a{display:inline-block;padding:10px 0}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(min-width:760px){ul{grid-template-columns:1fr 1fr}.topo{min-height:430px}.topo img{right:4%;top:0;height:560px}}
+@media(min-width:760px){.topo p{margin-top:44px}ul{grid-template-columns:1fr 1fr}.topo{min-height:430px}.topo img{right:4%;top:0;height:560px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style></head><body><div class="luz" aria-hidden="true"></div>
 <header class="in"><a class="mk" href="/barata/">Barata Jr</a><a href="/barata/">Voltar para a bio</a></header>
