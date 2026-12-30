@@ -133,10 +133,19 @@ async function rota(req, res, s, r) {
   }
 
   if (r === 'autoteste' && process.env.VERCEL_ENV !== 'production') {
-    const t0 = Date.now(), l = await Promise.allSettled(Array.from({ length: 6 }, (_, i) => altera('auto', s.inicial, (d) => { d.config.n = (d.config.n || 0) + 1; return d.config.n; })));
-    const f = await le('auto', s.inicial), t1 = Date.now();
-    let conta = []; for (let i = 0; i < 5; i++) { const n = await altera('auto', s.inicial, (d) => ++d.config.n); conta.push([n, (await le('auto', s.inicial)).d.config.n]); }
-    return { l: l.map((x) => x.value || String(x.reason && x.reason.stack).slice(0, 300)), final: f.d.config.n, etag: f.etag, ms: t1 - t0, seq: conta, ms2: Date.now() - t1 };
+    const N = await import('blob-novo'), log = [], t0 = Date.now(), p = 'agenda-teste/diag/' + (req.query.k || 'x') + '.bin';
+    const T = async (n, f) => { const t = Date.now(); try { const x = await Promise.race([f(), new Promise((_, no) => setTimeout(() => no(new Error('demorou')), 4000))]); log.push([n, Date.now() - t, x]); return x; } catch (e) { log.push([n, Date.now() - t, e.name + ': ' + e.message.slice(0, 200)]); } };
+    const O = { access: 'public', addRandomSuffix: false, contentType: 'application/octet-stream', cacheControlMaxAge: 60 };
+    const G = (o) => async () => { const x = await N.get(p, { access: 'public', ...o }); return x && [x.blob.etag, await new Response(x.stream).text()]; };
+    await T('get vazio', G({ useCache: false }));
+    const w1 = await T('put 1', async () => (await N.put(p, Buffer.from('um'), { ...O, allowOverwrite: false })).etag);
+    await T('put repetido', async () => (await N.put(p, Buffer.from('dois'), { ...O, allowOverwrite: false })).etag);
+    await T('get sem cache', G({ useCache: false }));
+    await T('head', async () => (await N.head(p)).etag);
+    const w2 = await T('put ifMatch certo', async () => (await N.put(p, Buffer.from('tres'), { ...O, ifMatch: w1 })).etag);
+    await T('get sem cache', G({ useCache: false }));
+    await T('put ifMatch velho', async () => (await N.put(p, Buffer.from('quatro'), { ...O, ifMatch: w1 })).etag);
+    return { log, ms: Date.now() - t0 };
   }
   // ---------- Painel da dona ----------
   if (!/^painel(\/|$)/.test(r)) throw new Erro(404, 'Endereço não encontrado.');
