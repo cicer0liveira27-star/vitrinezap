@@ -28,11 +28,12 @@ export async function le(a, inicial) {
 const CONFLITO = /precondition|already exists|etag|412|409/i;
 // Lê, muda e grava. Se outra pessoa gravou no meio, refaz a conta com o dado novo.
 export async function altera(a, inicial, muda) {
-  for (let i = 0; i < 7; i++) {
+  const fim = Date.now() + 8000; // a função tem 15 s no total
+  for (let i = 0; i < 7 && (!i || Date.now() < fim); i++) {
     const { d, etag } = await le(a, inicial), r = await muda(d);
     limpa(d);
     try {
-      await put(arquivo(a), cifra(d), { access: 'public', addRandomSuffix: false, contentType: 'application/octet-stream', cacheControlMaxAge: 60, ...(etag ? { ifMatch: etag } : { allowOverwrite: false }) });
+      await put(arquivo(a), cifra(d), { access: 'public', addRandomSuffix: false, contentType: 'application/octet-stream', cacheControlMaxAge: 60, abortSignal: AbortSignal.timeout(5000), ...(etag ? { ifMatch: etag } : { allowOverwrite: false }) });
       return r;
     } catch (e) {
       if (!CONFLITO.test(e.name + ' ' + e.message)) throw e;

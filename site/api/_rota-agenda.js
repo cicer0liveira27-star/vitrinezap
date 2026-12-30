@@ -97,15 +97,16 @@ async function rota(req, res, s, r) {
     freio(req, 'r', 12, 3600);
     const p = pessoa(b, true); if (!dataOk(b.data) || isNaN(min(b.hora))) throw new Erro(400, 'Escolha o dia e a hora.');
     if (b.site) throw new Erro(400, 'Confira os dados.'); // campo invisível, só robô preenche
-    let paga;
+    let paga; const id = idNovo();
     let x = await L((d) => {
+      const ja = d.horarios.find((y) => y.id === id); if (ja) return ja; // a gravação anterior valeu, só a resposta se perdeu
       const c = d.config, sv = c.servicos.find((y) => y.id === b.servico_id && y.ativo);
       if (!c.aberta) throw new Erro(400, 'A agenda pelo site está fechada agora. Chame no WhatsApp para marcar.');
       if (!sv) throw new Erro(404, 'Esse serviço não está mais disponível. Atualize a página.');
       if (d.horarios.filter((y) => y.origem === 'site' && y.whatsapp === p.whatsapp && ocupa(y) && y.data >= hoje()).length >= 3) throw new Erro(400, 'Você já tem três horários marcados. Para marcar mais um, chame no WhatsApp.');
       if (!cabe(d, b.data, b.hora, sv.duracao)) throw new Erro(409, 'Esse horário acabou de ser ocupado. Escolha outro.');
       paga = c.pagaSite && c.tag;
-      const y = { id: idNovo(), token: crypto.randomBytes(24).toString('base64url'), ...p, sid: sv.id, servico: sv.nome, valor: sv.preco, duracao: sv.duracao, data: b.data, hora: b.hora, origem: 'site', criado: new Date().toISOString(),
+      const y = { id, token: crypto.randomBytes(24).toString('base64url'), ...p, sid: sv.id, servico: sv.nome, valor: sv.preco, duracao: sv.duracao, data: b.data, hora: b.hora, origem: 'site', criado: new Date().toISOString(),
         ...(paga ? { st: 'espera', tag: c.tag, ate: new Date(Date.now() + RESERVA_MIN * 6e4).toISOString() } : { st: 'marcado' }) };
       s.c = c; d.horarios.push(y); return y;
     });
@@ -141,14 +142,15 @@ async function rota(req, res, s, r) {
   if (r === 'painel' && req.method === 'PUT') return L((d) => { d.config = limpaConfig(b, d.config); return tudo(d); });
   if (r === 'painel/marcar' && post) {
     const p = pessoa(b, false); if (!dataOk(b.data) || b.data < hoje() || isNaN(min(b.hora))) throw new Erro(400, 'Confira o dia e a hora.');
-    let novo;
+    let novo; const id = idNovo();
     const t = await L((d) => {
+      if (d.horarios.some((y) => y.id === id)) return tudo(d);
       const sv = d.config.servicos.find((y) => y.id === b.servico_id); if (!sv) throw new Erro(400, 'Escolha o serviço.');
       const i = min(b.hora), f = i + sv.duracao; // a dona pode marcar fora do expediente, mas não em cima de outra cliente
       if (f > 1440) throw new Erro(400, 'Esse horário passa da meia-noite.');
       const bate = d.horarios.find((y) => y.data === b.data && ocupa(y) && min(y.hora) < f && min(y.hora) + y.duracao > i);
       if (bate) throw new Erro(409, `Nesse horário já está marcada ${primeiro(bate.nome)}, às ${bate.hora}.`);
-      s.c = d.config; novo = { id: idNovo(), token: crypto.randomBytes(24).toString('base64url'), ...p, sid: sv.id, servico: sv.nome, valor: sv.preco, duracao: sv.duracao, data: b.data, hora: b.hora, origem: 'painel', st: 'marcado', criado: new Date().toISOString() };
+      s.c = d.config; novo = { id, token: crypto.randomBytes(24).toString('base64url'), ...p, sid: sv.id, servico: sv.nome, valor: sv.preco, duracao: sv.duracao, data: b.data, hora: b.hora, origem: 'painel', st: 'marcado', criado: new Date().toISOString() };
       d.horarios.push(novo); return tudo(d);
     });
     const dona = s.c.email; s.c = { ...s.c, email: '' }; await avisa(s, novo, 'marcado'); s.c.email = dona; return t;
