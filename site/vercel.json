@@ -28,6 +28,10 @@
       "destination": "/propostas/l3/loja/:caminho*"
     },
     {
+      "source": "/api/agenda/",
+      "destination": "/api/assinar?rota=agenda"
+    },
+    {
       "source": "/api/feedback/",
       "destination": "/api/assinar?rota=feedback"
     },
@@ -94,8 +98,8 @@
       "destination": "/clientes/hosanaraquel"
     },
     {
-      "source": "/hosanaraquel/horario/",
-      "destination": "/clientes/hosanaraquel/horario"
+      "source": "/hosanaraquel/:pagina(horario|painel)/",
+      "destination": "/clientes/hosanaraquel/:pagina"
     },
     {
       "source": "/hosanaraquel/:caminho*",

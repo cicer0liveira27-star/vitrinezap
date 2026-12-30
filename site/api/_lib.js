@@ -285,7 +285,7 @@ export async function confirmaPagamento({ order_nsu, transaction_nsu, slug, rece
 }
 
 // Pergunta à InfinitePay se foi pago. Devolve os dados do pagamento ou null.
-async function confere(handle, { order_nsu, transaction_nsu, slug }) {
+export async function confere(handle, { order_nsu, transaction_nsu, slug }) {
   const r = await fetch('https://api.checkout.infinitepay.io/payment_check', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ handle, order_nsu, transaction_nsu, slug }),
@@ -424,7 +424,7 @@ export const arteDaEntrega = (a) => (COM_ARTE.includes(a) ? 'clientes/' + a : 'e
 export function linksDaEntrega(a, d) {
   const dom = (d && d.dominio) || DOMINIOS[a];
   if (d && d.tipo === 'psi') { const s = dom ? 'https://' + dom + '/' : SITE + '/' + (CAMINHO[a] || a) + '/'; return { site: s, bio: s + 'bio/', painel: s + 'painel/' }; }
-  if (d && d.tipo === 'agenda') return { site: dom ? 'https://' + dom + '/' : SITE + '/' + a + '/', bio: '', painel: d.painel || '' }; // site de agendamento: o painel é outro serviço
+  if (d && d.tipo === 'agenda') return { site: dom ? 'https://' + dom + '/' : SITE + '/' + a + '/', bio: '', painel: dom ? 'https://' + dom + '/painel/' : SITE + '/' + a + '/painel/' }; // site de agendamento (api/_rota-agenda.js)
   return { site: dom ? 'https://' + dom + '/' : SITE + '/clientes/' + a + '/', bio: BIOS[a] || '', painel: SITE + '/painel/?loja=' + a };
 }
 const linhaVenda = (p) => {

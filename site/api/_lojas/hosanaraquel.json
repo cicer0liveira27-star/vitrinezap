@@ -7,5 +7,88 @@
  "whatsapp": "5511973091408",
  "logo": "fotos/icone.png",
  "cor": "#8C434B",
- "produtos": []
+ "produtos": [],
+ "conviteHash": "5ff233cba537b624d801142272779c7cc6c72f52e41e6d783916f7714ed5e36a",
+ "agenda": [
+  [
+   "Tufinho Volume Clássico",
+   40,
+   60
+  ],
+  [
+   "Tufinho Volume Gatinho",
+   45,
+   60
+  ],
+  [
+   "Tufinho Mega Volume",
+   60,
+   60
+  ],
+  [
+   "Volume Brasileiro",
+   75,
+   120
+  ],
+  [
+   "Volume Egípcio",
+   90,
+   120
+  ],
+  [
+   "Volume Gatinho",
+   80,
+   120
+  ],
+  [
+   "Aplicação Molde F1",
+   90,
+   120
+  ],
+  [
+   "Aplicação de Gel na Tip",
+   80,
+   120
+  ],
+  [
+   "Banho de Gel",
+   55,
+   90
+  ],
+  [
+   "Manutenção Molde F1",
+   65,
+   90
+  ],
+  [
+   "Manutenção de Gel na Tip",
+   60,
+   90
+  ],
+  [
+   "Manutenção Banho de Gel",
+   50,
+   60
+  ],
+  [
+   "Esmaltação Tradicional nas Mãos",
+   35,
+   45
+  ],
+  [
+   "Esmaltação Tradicional nos Pés",
+   35,
+   45
+  ],
+  [
+   "Esmaltação em Gel nas Mãos",
+   40,
+   60
+  ],
+  [
+   "Esmaltação em Gel nos Pés",
+   40,
+   60
+  ]
+ ]
 }

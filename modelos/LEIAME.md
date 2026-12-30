@@ -184,3 +184,15 @@ Página própria em `site/clientes/barata/`, primeira do modelo "jogador". Ender
 - Está com `noindex` até ele aprovar.
 - Cupom `BARATA20`: 20% na landing page de jogador, de R$ 150 por R$ 120. O texto e o preço ficam na seção `.vz` do `index.html`; a venda é fechada no WhatsApp da Vitrinezap. Não entra na lista `CUPONS` dos planos mensais.
 - Publicar na Vercel: a pasta do projeto é `site`. Publicação feita pela API precisa de `projectSettings.rootDirectory: "site"`; sem isso todos os endereços dão 404. Teste antes com `target: "staging"`.
+
+## Site com agendamento sem custo extra (Hosana Raquel)
+
+Endereço: vitrinezaphub.com.br/hosanaraquel/ e painel da dona em /hosanaraquel/painel/. Roda dentro do próprio site da Vitrinezap
+(Vercel Functions e Blob), sem serviço no Render: `site/api/_rota-agenda.js` (rotas e e-mails) e `site/api/_agenda.js` (dados e horários livres).
+O endereço é /api/agenda/, que o `vercel.json` leva a /api/assinar por causa do limite de 12 funções.
+
+- Cliente novo: em `site/api/_lojas/APELIDO.json`, `"tipo": "agenda"`, `"agenda": [["Serviço", preço, minutos], ...]`, `whatsapp`, `cor` e `conviteHash`.
+- A dona entra com o código de convite, marca dias, durações e abre a agenda. Fechada, o site leva ao WhatsApp.
+- Pagamento pelo site é opcional (InfiniteTag dela). Sem isso, a cliente marca e paga no dia.
+- A agenda fica num arquivo cifrado com chave tirada do `BLOB_READ_WRITE_TOKEN`. Trocar esse token apaga o acesso às agendas: exporte antes.
+- Testes: `cd site && node --test --experimental-test-module-mocks testes/*.test.js`

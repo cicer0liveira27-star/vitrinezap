@@ -1,8 +1,5 @@
-// Configuração do site da Hosana Raquel.
-// api vazia = demonstração: preços da tabela dela, durações de exemplo, nada é cobrado e nada vai para a agenda.
-// Quando o painel dela estiver no ar, troque por: 'https://vz-hosanaraquel.onrender.com/api'
+// Configuração do site da Hosana Raquel. Serviços, preços, dias e pagamento ela muda no painel (/hosanaraquel/painel/).
 window.HR = {
-  api: '',
-  whatsapp: '11973091408',   // só números com DDD. Com a api ligada, vale o do painel
-  avisoWhats: false,         // true depois que o WhatsApp automático estiver aprovado na Meta
+  a: 'hosanaraquel',         // apelido na agenda (api/_lojas/hosanaraquel.json)
+  whatsapp: '11973091408',   // usado enquanto a agenda carrega; depois vale o do painel
 };
