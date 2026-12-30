@@ -68,6 +68,11 @@ export function limpaPsi(n, antigo) {
   // Textos dos e-mails do planner. Vazio usa o texto padrão.
   const em = n.emails && typeof n.emails === 'object' ? n.emails : null;
   if (em) d.emails = Object.fromEntries(['boasvindas', 'codigo', 'denovo'].map((k) => [k, { assunto: txt(em[k] && em[k].assunto, 90), mensagem: longo(em[k] && em[k].mensagem, 900) }]));
+  // Textos e áreas do Meu planner da Thayany. Vazio usa o padrão, que fica no servidor do planner.
+  const pl = n.planner && typeof n.planner === 'object' ? n.planner : null;
+  if (pl) d.planner = { pagina: Object.fromEntries(['titulo', 'sub', 'dorTitulo', 'dorTexto', 'frase', 'ofertaFrase', 'autoraTitulo', 'autoraTexto', 'fimTitulo', 'fimTexto'].map((k) => [k, longo((pl.pagina || {})[k], 700)]).filter((x) => x[1])),
+    perguntas: linhas(pl.perguntas, 20).map((x) => ({ p: txt(x.p, 120), r: longo(x.r, 700) })).filter((x) => x.p && x.r), frases: lista(pl.frases, 400, 160),
+    telas: linhas(pl.telas, 20).map((x) => ({ id: /^[a-z]{3,20}$/.test(x.id || '') ? x.id : '', nome: txt(x.nome, 40), sub: txt(x.sub, 160), ativo: x.ativo !== false })).filter((x) => x.id) };
   const slug = (v, i) => (/^[a-z0-9-]{1,60}$/.test(v || '') ? v : 'produto-' + (i + 1));
   d.produtos = linhas(n.produtos, 24).map((x, i) => ({ id: slug(x.id, i), nome: txt(x.nome, 70), categoria: txt(x.categoria, 40), resumo: txt(x.resumo, 160), descricao: longo(x.descricao, 2000),
     preco: txt(x.preco, 30), precoAntes: txt(x.precoAntes, 30), link: link(x.link), botao: txt(x.botao, 40), foto: foto(x.foto), itens: lista(x.itens, 40, 80), bonus: lista(x.bonus, 10, 90),
