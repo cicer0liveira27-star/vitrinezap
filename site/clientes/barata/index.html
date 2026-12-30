@@ -149,7 +149,7 @@ input[type=text],textarea{width:100%;min-height:54px;padding:13px 16px;border:0;
 @media(min-width:900px){.ct{grid-template-columns:1.15fr 1fr;align-items:end;gap:60px}.ct>div{padding-bottom:110px}.ct>img{height:800px;margin-bottom:-110px}}
 </style>
 <section class="sec" id="contato"><div class="in ct"><div><h2>Vamos conversar</h2><p class="sb">Evento, parceria, entrevista ou recado de torcedor.</p>
-<div class="rc"><label for="rt" style="font-weight:600">Sua mensagem</label><textarea id="rt" placeholder="Barata, quero te chamar para um evento em Recife"></textarea><a class="b" id="re" target="_blank" rel="noopener" href="#">Enviar no Direct</a><p id="ra" style="font-size:15px;color:var(--tx)" aria-live="polite">A mensagem é copiada e o Direct abre. É só colar e enviar.</p></div>
+<div class="rc"><label for="rt" style="font-weight:600">Sua mensagem</label><textarea id="rt" placeholder="Barata, quero te chamar para um evento em Recife"></textarea><a class="b" id="re" href="mailto:contatobaratajr@gmail.com">Enviar por e-mail</a><p id="ra" style="font-size:15px;color:var(--tx)" aria-live="polite">Seu e-mail abre com a mensagem pronta. Não abriu? <a id="rg" target="_blank" rel="noopener" href="#" style="display:inline-block;padding:8px 0;color:#f0cd87">Enviar pelo Gmail</a></p></div>
 <div class="ln" id="ln"></div><nav class="lk" id="links" aria-label="Links"></nav></div>
 <img src="img/bracos.webp" width="430" height="1081" loading="lazy" alt="Barata de frente, de braços cruzados"></div></section>
 
@@ -204,7 +204,8 @@ const tick=c=>`<article class="cp"><span class="k0">${c.valor}</span><div><b>${c
 $('#cps').innerHTML=D.cupons.map(tick).join('');
 // O Direct não aceita texto pronto no link: copia, abre a conversa e a pessoa cola.
 const DM='https://ig.me/m/'+D.instagram,direto=(b,aviso,texto)=>{b.href=DM;b.onclick=()=>{const t=texto(),bom=()=>aviso.textContent='Copiado. Cole na conversa e envie.',ruim=()=>{aviso.textContent='Não consegui copiar. Copie o texto abaixo e cole no Direct.';const a=document.createElement('textarea');a.readOnly=true;a.value=t;a.style.marginTop='8px';aviso.append(a);a.select()};try{navigator.clipboard.writeText(t).then(bom,ruim)}catch{ruim()}}};
-direto($('#re'),$('#ra'),()=>'Oi, Barata! '+($('#rt').value.trim()||'Passei na sua página.'));
+// recado por e-mail: o endereço sai de D.contato; os links acompanham o que a pessoa escreve
+{const em=D.contato.find(c=>/@.+\./.test(c[1]))[1],q=encodeURIComponent,as=q('Contato pela sua bio'),f=()=>{const t=q('Oi, Barata! '+$('#rt').value.trim());$('#re').href='mailto:'+em+'?subject='+as+'&body='+t;$('#rg').href='https://mail.google.com/mail/?view=cm&fs=1&to='+q(em)+'&su='+as+'&body='+t};$('#rt').oninput=f;f()}
 
 const copia=async(b,t)=>{let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}b.textContent=ok?'Copiado':'Segure o texto';setTimeout(()=>b.textContent='Copiar',1700)};
 

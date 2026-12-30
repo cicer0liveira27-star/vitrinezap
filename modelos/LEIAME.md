@@ -180,7 +180,7 @@ Página própria em `site/clientes/barata/`, primeira do modelo "jogador". Ender
 
 - Textos dos títulos, links, patrocinadores, produtos, cupons e contato: `dados.js`. Textos da abertura e da história: `index.html`. Peças em 3D: `3d.js`.
 - A loja e os cupons estão escondidos porque os valores são de exemplo. Para mostrar, troque os valores em `dados.js` e `data-loja="nao"` por `data-loja="sim"` na segunda linha do `index.html`.
-- Pedidos e recados vão pelo Direct: o botão copia o texto e abre a conversa (o Instagram não aceita texto pronto no link).
+- Recados ("Vamos conversar") vão por e-mail (endereço em `contato`, no `dados.js`). Pedidos da loja vão pelo Direct: o botão copia o texto e abre a conversa (o Instagram não aceita texto pronto no link).
 - Aberta para o Google desde 30/12, com a aprovação dele. Só o painel tem `noindex`.
 - História (30/12): parte `#sobre` do `index.html`, escrita a partir da entrevista gravada com ele, com dois trechos na voz dele em `voz/`. Ele autorizou o uso da voz e das partes da mãe e da dispensa.
 - Cupons das parcerias (desde 30/12): página em `/barata/cupons/`, painel em `/barata/painel/` (marca, desconto, código, link, validade, logo, ordem e liga/desliga). Usa a API das lojas com `tipo: "atleta"` (`site/api/_atleta.js`, `site/api/_lojas/barata.json`). O público só recebe cupom ligado, completo e na validade. Os botões de cupom da bio aparecem quando há algum no ar. Acesso novo: `python3 modelos/convite.py modelos/clientes/barata.json`. Teste: `cd site && node --test testes/atleta.test.js`.
