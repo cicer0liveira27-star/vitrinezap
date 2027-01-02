@@ -8,13 +8,13 @@ const DOMINIOS = [[/^(www\.)?psithayanycosta\./, '/clientes/thayanycosta'], [/^(
 // ABERTO: caminhos que continuam no ar. O resto responde "Página indisponível" (404).
 // Para liberar tudo de novo, troque LIBERADO para true, faça commit, push e publique.
 const LIBERADO = false;
-const ABERTO = ['/l3producoes/', '/propostas/l3/', '/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/barata/', '/clientes/barata/', '/hosanaraquel/', '/clientes/hosanaraquel/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
+const ABERTO = ['/l3producoes/', '/propostas/l3/', '/bio/', '/comecar/', '/assinar/', '/feedback/', '/modelos/', '/thayanycosta/', '/clientes/thayanycosta/', '/anaraquel/', '/anamoreno/', '/clientes/anaraquel/', '/ejemodafitness/', '/clientes/ejemodafitness/', '/eje-bio/', '/clientes/eje-bio/', '/eje-painel/', '/clientes/eje-painel/', '/barata/', '/clientes/barata/', '/hosanaraquel/', '/clientes/hosanaraquel/', '/painel/', '/pago/', '/admin/', '/assets/', '/api/'];
 const FORA_API = []; // dados que saem do ar também pela API
 
 // Endereços antigos da Vercel saíram do ar em 25/12/2026: toda página leva ao mesmo lugar no domínio próprio.
 // Só /api/ continua respondendo neles, para não perder avisos de pagamento de links já gerados.
 const ANTIGO = /^vitrinezap-(hub|recife|ivory|cicerosilva|git-main-cicerosilva)\.vercel\.app$/;
-const NOVOS = [[/^\/(clientes\/)?thayanycosta(?=\/|$)/, 'https://psithayanycosta.com.br'], [/^\/(clientes\/)?(anaraquel|anamoreno)(?=\/|$)/, 'https://vitrinezaphub.com.br/anamoreno'], [/^\/clientes(?=\/(ejemodafitness|eje-bio)(\/|$))/, 'https://vitrinezaphub.com.br']];
+const NOVOS = [[/^\/(clientes\/)?thayanycosta(?=\/|$)/, 'https://psithayanycosta.com.br'], [/^\/(clientes\/)?(anaraquel|anamoreno)(?=\/|$)/, 'https://vitrinezaphub.com.br/anamoreno'], [/^\/clientes(?=\/(ejemodafitness|eje-bio|eje-painel)(\/|$))/, 'https://vitrinezaphub.com.br']];
 function enderecoNovo(u) {
   const n = NOVOS.find((x) => x[0].test(u.pathname));
   return (n ? n[1] + (u.pathname.replace(n[0], '') || '/') : 'https://vitrinezaphub.com.br' + u.pathname) + u.search;

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Painel | Eje Moda Fitness</title>
+<meta name="theme-color" content="#FFF6F4">
+<link rel="icon" href="/ejemodafitness/fotos/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/eje-painel/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Eje">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/eje-painel/manifest.webmanifest">
+<link rel="preload" href="/ejemodafitness/fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ejemodafitness/marca.css">
+<style>
+/* Painel da Eje: cores, letra e degradê vêm do marca.css da loja. O funcionamento é o de /painel/painel.js. */
+:root{--erro:#B8003F;--borda:#A58A95}
+[hidden]{display:none!important}
+body{min-height:100dvh;background:linear-gradient(180deg,#FFF6F4 0,#FFE6E4 130px,#FFD9E1 250px,#FFF 430px) no-repeat}
+.topo{max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) var(--lado) 0;display:flex;align-items:center;justify-content:space-between}
+.topo img{height:46px;width:auto}.acoes{display:flex;gap:4px;margin-right:-12px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;background:none;color:var(--texto);font-size:17px;text-decoration:none}
+body:has(.porta) .topo{display:none}
+/* entrada */
+.porta{min-height:100dvh;background:var(--ceu);display:grid;align-content:center;justify-items:center;padding:40px var(--lado) 48px}
+.porta>img{height:128px;width:auto;margin-bottom:34px}.porta>div{width:100%;max-width:400px}
+.porta h1{font-size:38px;text-align:center}.porta h1+p{text-align:center;color:#5E3E4B!important;margin:12px 0 10px!important;text-wrap:balance}
+.porta p{color:#5E3E4B!important;text-align:center;font-size:16px!important}.porta .troca{display:block;margin:12px auto 0}
+.porta[fase=entrando] form{opacity:.6}
+/* corpo */
+.cx{max-width:760px;padding-bottom:150px}
+.abas{display:flex;gap:2px;margin:26px -8px 30px;overflow-x:auto;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:none;color:#5E3E4B;font-size:17px}
+.abas button[aria-pressed=true]{background:var(--texto);color:#fff}
+.cartao{margin-bottom:46px}.cartao h2{font-size:32px}.cartao h3{font-size:21px!important;margin-top:32px!important}.cartao>p.l,.cartao p.l{color:#5E3E4B;margin:6px 0 0!important}
+.cx[data-aba=pecas] [data-s]:not([data-s=pecas]),.cx[data-aba=loja] [data-s]:not([data-s=loja]),.cx[data-aba=entrega] [data-s]:not([data-s=entrega]),.cx[data-aba=pagamento] [data-s]:not([data-s=pagamento]),.resumo,[data-c]{display:none}
+label{display:block;margin-top:20px;font-size:16px;color:#5E3E4B}label small{font-size:15px}
+input,textarea,select{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;border:1px solid var(--borda);border-radius:16px;background:#fff;color:var(--texto);font:400 17px/1.4 Jost,sans-serif}
+textarea{padding:13px 16px;min-height:96px;resize:vertical}input::placeholder{color:#806571}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--texto);outline-offset:0;border-color:var(--texto)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}
+.chk{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--texto);min-height:44px;margin-top:8px}.chk input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--texto)}
+.bt:disabled{opacity:.55;cursor:wait}.bt-s{background:#fff;color:var(--texto);box-shadow:inset 0 0 0 1px rgba(43,7,22,.28)}#addp{width:100%}
+.erro{color:var(--erro);min-height:22px;margin-top:12px;font-size:16px}.erro.ok,.msg.ok{color:var(--texto)}
+.troca{min-height:44px;border:0;background:none;padding:0 8px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* peças: uma linha por peça, com a foto na cápsula do "e" */
+#prods{margin-top:22px}.prod{border-top:1px solid var(--linha)}
+.cab{display:flex;align-items:center;gap:18px;width:100%;padding:14px 0;border:0;background:none;text-align:left}
+.cab i{flex:none;width:46px;height:82px;border-radius:23px;background:#F6DDE4 center/cover}
+.cab span{flex:1;min-width:0}.cab b{display:block;font-weight:400;font-size:19px;line-height:1.25}.cab small{display:block;margin-top:3px;font-size:16px;color:var(--suave)}
+.cab::after{content:"";flex:none;width:10px;height:10px;margin:0 6px 6px;border:solid var(--texto);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .25s}.cab[aria-expanded=true]::after{transform:translateY(6px) rotate(225deg)}
+.fechada>:not(.cab){display:none}.prod>div:last-child{padding:4px 0 30px}
+.ft{position:relative;width:132px;aspect-ratio:1/1.6;margin-top:8px;border-radius:66px;overflow:hidden;background:#F6DDE4 center/cover;display:grid;place-items:center;color:#5E3E4B;font-size:15px}
+.ft input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}.ft span{position:absolute;bottom:22px;padding:7px 12px;border-radius:20px;background:rgba(255,255,255,.94);color:var(--texto);font-size:14px;font-weight:500;line-height:1}
+.ft:focus-within{outline:2px solid var(--texto);outline-offset:3px}
+.linha-bts{display:flex;gap:8px;margin-top:20px}.mini{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--blush);font-size:16px}.mini.x{color:var(--erro)}.linha-bts .x{margin-left:auto}
+.lin{display:grid;grid-template-columns:1fr 96px 44px;gap:8px;margin-top:10px}.lin.u{grid-template-columns:1fr 1.5fr 44px}.lin input{margin:0}.lin .mini{padding:0;font-size:22px}
+.passos{margin:16px 0 0;padding-left:22px}.passos li{margin:8px 0}.passos b,.dica b{font-weight:500}.dica{margin-top:22px;padding:18px 20px;border-radius:22px;background:var(--blush)}
+/* mensalidade */
+.mensal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#5E3E4B;font-size:16px}.mensal.forte{padding:16px 20px;border-radius:22px;background:#fff;color:var(--texto)}.mensal .bt{min-height:46px}
+/* salvar */
+.barra{position:fixed;z-index:5;inset:auto 0 0;padding:12px max(var(--lado),calc(50vw - 380px + var(--lado))) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-top:1px solid var(--linha)}
+.barra .msg{font-size:15px;line-height:1.3;color:#5E3E4B}.barra .bt{flex:none;padding:0 26px}
+@media(max-width:560px){.lin.u{grid-template-columns:1fr 44px}.lin.u input[data-uk=endereco]{grid-column:1;grid-row:2}.cartao:not([data-s=pecas]) .dupla{grid-template-columns:1fr}}
+@media(min-width:700px){.prod:not(.fechada){display:grid;grid-template-columns:132px 1fr;gap:0 30px}.cab{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="topo"><img src="/ejemodafitness/fotos/simbolo.svg" alt="Eje Moda Fitness"><div class="acoes" id="acoes" hidden><a class="lnk" id="versite" target="_blank" rel="noopener">Ver a loja</a><button class="lnk" type="button" id="sair">Sair</button></div></header>
+<main id="app"></main>
+<script>
+window.PAINEL={loja:'ejemodafitness',site:'/ejemodafitness/',dobra:true,
+  porta:function(miolo){return '<div class="porta"><img src="/ejemodafitness/fotos/logo.svg" alt="Eje Moda Fitness"><div>'+miolo+'</div></div>'},
+  aba:function(a){var cx=document.querySelector('.cx');cx.dataset.aba=a;cx.querySelectorAll('.abas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a===a)})},
+  aoAbrir:function(){
+    var n=document.createElement('nav');n.className='abas';n.setAttribute('aria-label','Partes do painel');
+    n.innerHTML=[['pecas','Peças'],['loja','Loja'],['entrega','Entrega'],['pagamento','Pagamento']].map(function(x){return '<button type="button" data-a="'+x[0]+'">'+x[1]+'</button>'}).join('');
+    n.onclick=function(e){var b=e.target.closest('button');if(b){PAINEL.aba(b.dataset.a);scrollTo(0,0)}};
+    document.querySelector('.cx').prepend(n);PAINEL.aba('pecas');
+    document.querySelector('[data-s=pecas] h2').textContent='Peças';
+    document.querySelector('[data-s=pecas] .l').textContent='Toque em uma peça para mudar foto, preço e tamanhos.';
+    document.getElementById('addp').textContent='Adicionar peça'}};
+</script>
+<script src="/painel/painel.js?v=1"></script>
+</body>
+</html>

@@ -98,6 +98,14 @@
       "destination": "/clientes/eje-bio/:caminho*"
     },
     {
+      "source": "/eje-painel/",
+      "destination": "/clientes/eje-painel"
+    },
+    {
+      "source": "/eje-painel/:caminho*",
+      "destination": "/clientes/eje-painel/:caminho*"
+    },
+    {
       "source": "/hosanaraquel/",
       "destination": "/clientes/hosanaraquel"
     },

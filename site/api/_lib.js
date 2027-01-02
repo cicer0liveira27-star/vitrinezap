@@ -419,14 +419,14 @@ async function vitrineDe(a) {
   return !d ? '' : d.dominio ? 'https://' + d.dominio + '/' : SITE + '/clientes/' + a + '/';
 }
 // O que já vai preenchido no e-mail de entrega de cada cliente.
-const BIOS = { ejemodafitness: SITE + '/clientes/eje-bio/' }, COM_ARTE = ['anaraquel', 'thayanycosta'], DOMINIOS = { thayanycosta: 'psithayanycosta.com.br' }, CAMINHO = { anaraquel: 'anamoreno' };
+const BIOS = { ejemodafitness: SITE + '/clientes/eje-bio/' }, PAINEIS = { ejemodafitness: SITE + '/eje-painel/' }, COM_ARTE = ['anaraquel', 'thayanycosta'], DOMINIOS = { thayanycosta: 'psithayanycosta.com.br' }, CAMINHO = { anaraquel: 'anamoreno' };
 export const arteDaEntrega = (a) => (COM_ARTE.includes(a) ? 'clientes/' + a : 'entrega');
 export function linksDaEntrega(a, d) {
   const dom = (d && d.dominio) || DOMINIOS[a];
   if (d && d.tipo === 'psi') { const s = dom ? 'https://' + dom + '/' : SITE + '/' + (CAMINHO[a] || a) + '/'; return { site: s, bio: s + 'bio/', painel: s + 'painel/' }; }
   if (d && d.tipo === 'atleta') return { site: SITE + '/' + a + '/', bio: '', painel: SITE + '/' + a + '/painel/' }; // bio de jogador (api/_atleta.js)
   if (d && d.tipo === 'agenda') return { site: dom ? 'https://' + dom + '/' : SITE + '/' + a + '/', bio: '', painel: dom ? 'https://' + dom + '/painel/' : SITE + '/' + a + '/painel/' }; // site de agendamento (api/_rota-agenda.js)
-  return { site: dom ? 'https://' + dom + '/' : SITE + '/clientes/' + a + '/', bio: BIOS[a] || '', painel: SITE + '/painel/?loja=' + a };
+  return { site: dom ? 'https://' + dom + '/' : SITE + '/clientes/' + a + '/', bio: BIOS[a] || '', painel: PAINEIS[a] || SITE + '/painel/?loja=' + a };
 }
 const linhaVenda = (p) => {
   const valor = (p.cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), ciclo = p.per === 'a' ? 'anual' : 'mensal';

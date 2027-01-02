@@ -1,0 +1,2 @@
+{"name":"Painel da Eje Moda Fitness","short_name":"Eje","start_url":"/eje-painel/","scope":"/eje-painel/","display":"standalone","background_color":"#FFF6F4","theme_color":"#FFF6F4",
+ "icons":[{"src":"/eje-painel/icone-192.png","sizes":"192x192","type":"image/png"},{"src":"/eje-painel/icone-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

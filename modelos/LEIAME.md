@@ -166,6 +166,7 @@ Páginas próprias em `site/clientes/ejemodafitness/` e `site/clientes/eje-bio/`
 - `ejemodafitness/marca.css` é a base das duas (cores, letra Jost, degradê, logo com fotos). Mudou ali, muda na loja e na bio. As cores não vêm mais do painel.
 - A abertura usa duas peças com modelo (lista `FOCO` em `index.html`). Se elas saírem do painel, entram as duas primeiras com foto.
 - A bio lê a mesma API da loja: peças, preços, horário, endereço e WhatsApp saem do painel. Não há mais dado para editar em `eje-bio.json`.
+- Painel com o visual dela: `/eje-painel/`, em `site/clientes/eje-painel/`. O funcionamento é o mesmo do `/painel/` (`site/painel/painel.js`, usado pelos dois); a página só define `window.PAINEL` e o estilo. Mudou o `painel.js`, confira os dois e suba o `?v=`.
 - Tocar em uma peça na bio abre a loja nela (`#nome-da-peca`).
 - O bloco `dados` dentro de cada página é só reserva, para quando a API não responder.
 
