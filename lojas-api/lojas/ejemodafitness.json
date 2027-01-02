@@ -133,7 +133,6 @@
  "corSobre": "#FFFFFF",
  "logo": "fotos/logo.svg",
  "api": "https://vitrinezaphub.com.br/api",
- "conviteHash": "388a19235007c2242a369fd9682fe4b6fe189b76502bcba1b90c2c8a4ec31263",
  "entregaAtiva": true,
  "retirada": true,
  "fretes": [],
@@ -144,5 +143,6 @@
    "nome": "Eje Moda Fitness",
    "endereco": "Rua Artur Bernardes, 202, Brasília Teimosa, Recife"
   }
- ]
+ ],
+ "conviteHash": "ddca8e94833ba4b2dadcbc57ae6601b30a225ca3d15f926fcfe22d21ec8a0ea9"
 }
